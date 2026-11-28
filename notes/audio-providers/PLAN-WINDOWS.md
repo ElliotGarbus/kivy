@@ -69,6 +69,7 @@ the `video-provider-notes` branch, `notes/video-providers/`:
 | W4a | `gstplayer` meets the contracts | `audio-gstplayer-contract` | SP6, S1 (local merge), S2 | W6 |
 | W4b | `android` (`MediaPlayer`) meets the contracts | `audio-android-contract` | S1 (local merge), S2 | W5 |
 | W4c | Check the Mac's `sdl3` contract branch on 4 platforms | none (results only) | S4 pushed | S4 merge |
+| W4d | Check the Mac's `ffpyplayer` contract branch on Windows, WSL2, the Pi | none (results only) | M2 pushed | M2 merge |
 | SP7 | Spike: Media3 load wait across threads | scratch only | nothing | W5 |
 | W5 | Phase 5: Media3 in the `android` provider | `audio-android-media3` | SP7, W4b | W6 |
 | W6 | Phase 6: streaming through `mediafoundation`, `gstplayer`, `android` | one branch per provider | W3, W4a, W5 | none |
@@ -99,7 +100,8 @@ read the header when opening (O4).
    claims it, record: does `load()` fail; if not, what `length` says and
    what `play()` does (error, early stop, noise, silence for the full
    length). Providers: `sdl3` on Windows, WSL2, the Pi and Android;
-   `gstplayer` on Windows and WSL2; `android` (`MediaPlayer`) on Android.
+   `gstplayer` and `ffpyplayer` (installed) on Windows and WSL2; `android`
+   (`MediaPlayer`) on Android.
 2. `gstplayer` returns before GStreamer opens the file today: record when
    the error arrives (milliseconds after `load()`) for both kinds.
 3. Write `results/spikes/W-SP1.md` and add a hand-off for the Mac, which
@@ -175,7 +177,9 @@ No Kivy changes; results go to `notes/audio-providers/results/`.
 
 1. Run `tools/format_probe.py` with Kivy `upstream/master` on:
    - Windows 11 (source build), with and without the GStreamer wheels
-     installed;
+     installed, and once with `ffpyplayer==4.5.4` installed (it has 3.14
+     wheels for Windows, Linux x86_64 and aarch64; also install it for one
+     run on WSL2 and the Pi);
    - WSL2 Ubuntu 26.04 (source build, or the manylinux wheel from the
      latest `manylinux_wheels.yml` run);
    - the Pi 5 (source build, or the `rpi_wheels.yml` artifact);
@@ -205,10 +209,11 @@ When the Mac pushes `origin/audio-sdl3-first`:
    (kivy-dev-build guide) and run the check app.
 3. Expected on Windows, Linux and the Pi: wav/flac/mp3/ogg (and opus,
    tracker and game-music formats where W1 found the decoders) go to
-   `SoundSDL3`, also with GStreamer installed (on master `gstplayer` took
-   them, because `PROVIDER_CONFIGS` listed it first); m4a/aac go to
-   `gstplayer` (on Windows only with GStreamer; nothing without it until
-   W3). The log line `Audio_output: Providers:` lists `audio_sdl3` first.
+   `SoundSDL3`, also with GStreamer or ffpyplayer installed (on master
+   they took them, because `PROVIDER_CONFIGS` listed them first); m4a/aac
+   go to `ffpyplayer` if installed, else `gstplayer` (on Windows nothing
+   without either until W3). The log line `Audio_output: Providers:` lists
+   `audio_sdl3` first, then `audio_ffpyplayer` before `audio_gstplayer`.
    Expected on Android (C1, O1: `sdl3` first, as on master): wav, mp3, ogg,
    flac and whatever else the build's decoders cover go to `SoundSDL3`;
    m4a, aac, 3gp, MIDI and `content://` go to `SoundAndroidPlayer`.
@@ -283,7 +288,8 @@ Design:
 - **Register**: two edits, the only shared-file edits W3 makes:
   - `kivy/core/__init__.py`: insert `('mediafoundation',
     'audio_mediafoundation')` after `avplayer`, so the list is exactly
-    `sdl3, avplayer, mediafoundation, android, gstplayer` (C1). This list
+    `sdl3, avplayer, mediafoundation, android, ffpyplayer, gstplayer`
+    (C1). This list
     is what sets the order.
   - `kivy/core/audio_output/__init__.py`: make the module importable on
     Windows only, with `kivy.utils.platform == 'win'` (the file already
@@ -311,8 +317,9 @@ Verify:
   count (`psutil.Process().num_handles()`) back near its starting value.
 - `format_probe.py` on Windows without GStreamer: m4a/aac/wma go to
   `SoundMediaFoundation` and play to the end; `notaudio.m4a` falls back
-  (with GStreamer installed, to `gstplayer`, which also fails, and the
-  aggregated warning names both).
+  (with ffpyplayer and GStreamer installed, to `ffpyplayer`, then
+  `gstplayer`; the aggregated warning names every provider that failed;
+  `gstplayer` returns early, so its failure arrives as `on_error`).
 - The shared suite (`test_audio_behavior.py`) passes for
   `mediafoundation` with a local merge of S1 and S2.
 - Windows CI (`test_windows_python.yml`) builds the module; tests skip
@@ -396,6 +403,14 @@ work for device checks.
    running the suite's checks in-app), and the probe.
 
 PR title: "Android audio: pause, gapless loops, on_eos and on_error".
+
+## W4d. Check the `ffpyplayer` contract branch on Windows, WSL2 and the Pi
+
+When the Mac pushes `origin/audio-ffpyplayer-contract` (M2): with
+`ffpyplayer==4.5.4` installed, run the shared suite for `ffpyplayer` and
+the probe on Windows, WSL2 and the Pi (Python only; no rebuild needed
+beyond the S1 merge). Check by ear on the Pi that `loop` and `seek` work,
+and record the loop gap. Report in `README.md`.
 
 ## W4c. Check the `sdl3` contract branch on 4 platforms
 
@@ -492,12 +507,14 @@ declares its scheme (C6). Only the owner is tried, and it returns from
 | Provider | `schemes()` | Owner of | Notes |
 |---|---|---|---|
 | `mediafoundation` | `http`, `https` | `http`, `https` on Windows | the source resolver opens progressive HTTP; check HLS on Windows 11 and document what works |
-| `gstplayer` | `http`, `https`, `rtsp` | all three on Linux and the Pi; `rtsp` on Windows | playbin3 opens them already; HLS/DASH through the same `http(s)` URLs. On Windows it plays `http(s)` only when the app asks for it (`audio_output_provider='gstplayer'`) or reorders `KIVY_AUDIO_OUTPUT` |
+| `ffpyplayer` | `http`, `https`, `rtsp` | all three on Linux and the Pi when installed; `rtsp` on Windows and macOS when installed | FFmpeg opens them; HLS through `http(s)`. Branch `audio-ffpyplayer-streams` (Mac owns `ffpyplayer`; the Windows machine tests it here) |
+| `gstplayer` | `http`, `https`, `rtsp` | whatever `ffpyplayer` doesn't own: all three on Linux and the Pi without ffpyplayer; `rtsp` on Windows without it | playbin3 opens them already; HLS/DASH through the same `http(s)` URLs. Otherwise it plays a URL only when the app asks for it (`audio_output_provider='gstplayer'`) or reorders `KIVY_AUDIO_OUTPUT` |
 | `android` | `content`, `http`, `https` | all three on Android | `http(s)` on the Media3 backend only; HLS/DASH need the app's `media3-exoplayer-hls`/`-dash` modules. Without Media3, `schemes()` returns `('content',)` and `http(s)` has no owner (warning, `None`) |
 
 - Windows tests: an `http` MP3 goes to `mediafoundation` with GStreamer
-  installed; the same URL with `audio_output_provider='gstplayer'` goes to
-  `gstplayer`; an `rtsp` URL goes to `gstplayer`, and without GStreamer
+  and ffpyplayer installed; the same URL with
+  `audio_output_provider='gstplayer'` goes to `gstplayer`; an `rtsp` URL
+  goes to `ffpyplayer` when installed, else `gstplayer`, and with neither
   gives the "no provider opens 'rtsp' URLs" warning.
 
 - `length` is 0 for live streams; `seek` is ignored on live streams (log at

@@ -17,7 +17,9 @@ machines.
 | Raspberry Pi | SDL3 | GStreamer (modernized, shared with video) |
 | Android | SDL3 | `android`: Media3 ExoPlayer when the app includes it (shared with video), `MediaPlayer` otherwise |
 
-Removed in 3.0: `ffpyplayer` (audio, and with the video plan, video and image).
+Optional on desktop (installed by the app): `ffpyplayer`, after the native
+provider and before `gstplayer`. Kept; whether to remove it (#9546) is
+under discussion and not assumed here.
 
 ## Goals
 
@@ -31,9 +33,9 @@ Removed in 3.0: `ffpyplayer` (audio, and with the video plan, video and image).
 - Share secondary providers with video (AVFoundation, Media Foundation,
   GStreamer, Media3), so audio adds no new frameworks.
 - No extra binary dependencies for a default install.
-- Keep the number of maintained providers small: five audio providers,
-  the same count as today (ffpyplayer goes, Media Foundation comes in), and
-  four of the five share their framework with a video provider.
+- Keep the number of maintained providers small: six audio providers
+  (today's five plus Media Foundation), and five of the six share their
+  framework with a video provider. If #9546 merges, five.
 - The same behavior from every provider (errors, end of stream, loop,
   pause), so switching provider by file type doesn't change what an app
   sees.
@@ -102,8 +104,11 @@ unless the app set `KIVY_AUDIO`; kivy-ios's template sets
 macOS SDL2 came before AVFoundation.
 
 New order: `sdl3`, then the platform's secondary (`avplayer`,
-`mediafoundation`, `android`), then `gstplayer` where its runtime exists.
-One global list does it for every platform. `content://` routes to the
+`mediafoundation`, `android`), then `ffpyplayer` where it's installed,
+then `gstplayer` where its runtime exists. One global list does it for
+every platform. `ffpyplayer` goes before `gstplayer` (today it's after)
+because it can confirm a file opens before `load()` returns, which keeps
+`gstplayer`, which can't, last everywhere (C2). `content://` routes to the
 Android provider by scheme. Each secondary keeps its full extension list;
 it only receives the formats SDL3 doesn't claim. The exact rule is
 contract C1 in `CONTRACTS.md`.
@@ -118,29 +123,32 @@ quality gaps of Kivy 2's `sdl2` provider (whole-file decode at load, no
 seek or position, buffer-copy pitch, gapped loops); AAC/m4a, streaming and
 `content://` are still gaps, and the secondaries keep them.
 
-## Removing ffpyplayer
+## ffpyplayer
 
-Why: not installable on Python 3.14 (the `media`/`full` extras already skip
-it there, and CI carries a TODO), open crash reports
-([#8747](https://github.com/kivy/kivy/issues/8747),
-[#6552](https://github.com/kivy/kivy/issues/6552),
-[#6744](https://github.com/kivy/kivy/issues/6744)), an asynchronous seek
-that breaks play-then-seek ([#8591](https://github.com/kivy/kivy/issues/8591)),
-and every format it plays is covered by SDL3 plus the platform secondary.
+Status: kept. Removing it ([#9546](https://github.com/kivy/kivy/pull/9546),
+open) is under discussion; this plan doesn't assume it, and nothing waits
+for it.
 
-Scope (audio part of a coordinated removal; #9546 implements all of it):
-
-- `kivy/core/audio_output/audio_ffpyplayer.py` and its registry and
-  `audio_output/__init__.py` entries.
-- With the video plan: `kivy/core/video/video_ffpyplayer.py`,
-  `kivy/core/image/img_ffpyplayer.py`.
-- `pyproject.toml` `media` and `full` extras, PyInstaller hooks and test
-  specs, `environment.rst` values, installation docs, the CI TODO.
-- Migration guide: what replaces it per platform, and that
-  `KIVY_AUDIO_OUTPUT=ffpyplayer` is gone.
-
-Open PRs that become moot: [#8546](https://github.com/kivy/kivy/pull/8546)
-(ffpyplayer volume at load).
+- The main installability argument has gone: ffpyplayer 4.5.4
+  (2026-10-30) ships Python 3.14 wheels for macOS, Windows, and Linux
+  x86_64 and aarch64 (so the Pi). There are none for iOS or Android, so it
+  stays desktop-only. Kivy's `media`/`full` extras and the Ubuntu CI
+  workflow still exclude 3.14 with a TODO; M2 proposes lifting that.
+- The other arguments stand and are what M2 addresses or documents: open
+  crash reports ([#8747](https://github.com/kivy/kivy/issues/8747),
+  [#6552](https://github.com/kivy/kivy/issues/6552),
+  [#6744](https://github.com/kivy/kivy/issues/6744)), the asynchronous
+  seek ([#8591](https://github.com/kivy/kivy/issues/8591)), no `pitch`, and
+  a format list mostly covered by SDL3 plus the platform secondary.
+- What it still offers: FFmpeg's format and protocol coverage in one pip
+  install (useful on Linux without GStreamer's bad/ugly plugins, and for
+  `rtsp`), and continuity for apps that select it today.
+- Order (C1): after the native provider, before `gstplayer`.
+- Contracts: M2 (Mac) brings it to C2-C9; W4d checks it on Windows, WSL2
+  and the Pi. [#8546](https://github.com/kivy/kivy/pull/8546) (volume at
+  load) is still relevant; check whether M2 covers it.
+- If removal is decided later, #9546 applies as written, and the plan
+  drops `ffpyplayer` from C1's list, M2, W4d and the `rtsp` owner rows.
 
 ## Same behavior from every provider
 
@@ -201,10 +209,11 @@ Like `on_error` for video ([#9528](https://github.com/kivy/kivy/pull/9528)):
    sets. The `android` provider keeps its MIDI extensions (see Decisions).
    Update #9533's migration note, which says tracker formats aren't
    supported, for the builds where `XMP` is mapped.
-2. **Remove ffpyplayer**: done as
-   [#9546](https://github.com/kivy/kivy/pull/9546) (open), together with
-   the video and image providers. The native video providers it waited on
-   are merged (Media Foundation #9525, Media3 #9534, GStreamer #9540/#9542).
+2. **ffpyplayer**: kept, and brought to the contracts with the other
+   providers in phase 4 (M2). Its removal
+   ([#9546](https://github.com/kivy/kivy/pull/9546), open, with the video
+   and image providers) is under discussion; if it's decided, #9546
+   replaces M2.
 3. **Windows Media Foundation audio provider**, reusing the merged video
    provider's Media Engine code.
 4. **Consistent behavior**: load failures raise so `SoundLoader` falls

@@ -14,7 +14,9 @@ rebased when S1 merges.
 Names used below:
 
 - **Provider**: a `Sound` subclass registered with `SoundLoader`
-  (`sdl3`, `avplayer`, `mediafoundation`, `android`, `gstplayer`).
+  (`sdl3`, `avplayer`, `mediafoundation`, `android`, `ffpyplayer`,
+  `gstplayer`). `ffpyplayer` is kept and must meet these contracts too;
+  its removal (#9546) is undecided and not assumed.
 - **Candidate**: a provider whose `extensions()` contains the file's
   extension. URLs have a single owner instead (C6).
 - **Constructed**: `Sound.__init__` has returned.
@@ -26,14 +28,24 @@ Names used below:
 ## C1. Provider order
 
 `sdl3` first on every platform, then the platform's native provider, then
-`gstplayer` where its runtime is importable:
+the optional providers the app installs: `ffpyplayer` (pip package; desktop
+only, no iOS or Android wheels), then `gstplayer` where its runtime is
+importable:
 
 | Platform | Order |
 |---|---|
-| macOS, iOS | `sdl3`, `avplayer` |
-| Windows | `sdl3`, `mediafoundation` (after phase 3), `gstplayer` |
-| Linux, Raspberry Pi | `sdl3`, `gstplayer` |
+| macOS | `sdl3`, `avplayer`, `ffpyplayer` |
+| iOS | `sdl3`, `avplayer` |
+| Windows | `sdl3`, `mediafoundation` (after phase 3), `ffpyplayer`, `gstplayer` |
+| Linux, Raspberry Pi | `sdl3`, `ffpyplayer`, `gstplayer` |
 | Android | `sdl3`, `android` |
+
+- `ffpyplayer` before `gstplayer`: `ffpyplayer` confirms a file before
+  `load()` returns (C2), so `gstplayer` stays the only provider that
+  returns early, and it stays last everywhere. Today the two are the other
+  way round (`gstplayer, ffpyplayer, ...`); it only matters where both are
+  installed, and then only for what SDL3 and the native provider don't
+  play.
 
 - How the order is set: `core_register_libs()` imports providers in the
   order of `kivy.kivy_options['audio_output']`, which is
@@ -45,9 +57,9 @@ Names used below:
   follows `PROVIDER_CONFIGS`.
 - One global list gives every row of the table, because each platform only
   has its own subset of modules:
-  - after M1 (phase 1): `sdl3, avplayer, android, gstplayer`;
+  - after M1 (phase 1): `sdl3, avplayer, android, ffpyplayer, gstplayer`;
   - after W3 (phase 3): `sdl3, avplayer, mediafoundation, android,
-    gstplayer`.
+    ffpyplayer, gstplayer`.
 - Android (decided 2026-11-25, O1): `sdl3` first. Sounds pause with the app
   and resume with it, start with lower latency, have no per-sound player
   limit, and `pitch` and `loop` behave as elsewhere. `android` plays what
@@ -80,8 +92,10 @@ Provider side:
   Media Foundation, Media3) does one of the following:
   - **Confirms before returning**: waits in `load()` for "metadata loaded"
     or "error" for a local file, with a timeout of 2 s, and raises on error
-    or timeout. Required for `mediafoundation` (`gstplayer` is behind it on
-    Windows). `android`'s Media3 backend also confirms for local files, so
+    or timeout. Required for `mediafoundation` and `ffpyplayer` (both have
+    providers behind them). `ffpyplayer` already waits for metadata in
+    `load()` but never raises, and its error callback can't stop the wait
+    (M2 fixes both). `android`'s Media3 backend also confirms for local files, so
     it behaves like the `MediaPlayer` backend (`prepare()` is synchronous):
     `length` is known when `load()` returns and a bad file gives `None`.
   - **Is the last candidate**: it may return, and report a later failure
@@ -187,7 +201,8 @@ Every transition, with the events it dispatches:
   natively from position 0, then calls `super().play()`. `stop()` stops
   natively, then calls `super().stop()`. A provider whose framework
   resumes on "start" (`MediaPlayer.start()`, `AVAudioPlayer.play`,
-  GStreamer `PLAYING`, ExoPlayer `play()`) seeks to 0 first.
+  GStreamer `PLAYING`, ExoPlayer `play()`, ffpyplayer `set_pause(False)`)
+  seeks to 0 first.
 - Turning `loop` off while playing lets the current pass finish, then
   `on_eos` and `on_stop`.
 - `on_stop` semantics match #9533 for `sdl3` and Kivy 2.x.
@@ -209,8 +224,8 @@ def resume(self):
 - The base methods only change `state`. Providers override them, act on
   the framework (`MIX_PauseTrack`/`MIX_ResumeTrack`, `AVAudioPlayer.pause`/
   `play`, `IMFMediaEngine::Pause`/`Play`, GStreamer `PAUSED`/`PLAYING`,
-  `MediaPlayer.pause`/`start`, ExoPlayer `pause`/`play`), then call
-  `super()`.
+  `MediaPlayer.pause`/`start`, ExoPlayer `pause`/`play`, ffpyplayer
+  `set_pause(True/False)`), then call `super()`.
 - No new events. Apps bind `state`.
 - While paused: `get_pos()` returns the paused position, `seek()` moves it,
   `volume` and `pitch` changes apply on resume at the latest.
@@ -262,12 +277,13 @@ def schemes():
   | Scheme | macOS, iOS | Windows | Linux, Pi | Android |
   |---|---|---|---|---|
   | `content` | | | | `android` |
-  | `http`, `https` | `avplayer` | `mediafoundation` | `gstplayer` | `android` (Media3 backend) |
-  | `rtsp` | | `gstplayer` | `gstplayer` | |
+  | `http`, `https` | `avplayer` | `mediafoundation` | `ffpyplayer` if installed, else `gstplayer` | `android` (Media3 backend) |
+  | `rtsp` | `ffpyplayer` if installed (macOS) | `ffpyplayer` if installed, else `gstplayer` | `ffpyplayer` if installed, else `gstplayer` | |
 
-  On Windows, `gstplayer` also declares `http`/`https` but isn't their
-  owner, because `mediafoundation` comes first; apps that want GStreamer
-  for a stream pass `audio_output_provider='gstplayer'` or reorder with
+  A provider that declares a scheme but comes later isn't its owner: on
+  Windows, `ffpyplayer` and `gstplayer` declare `http`/`https`, and
+  `mediafoundation` owns them. Apps that want another provider for a
+  stream pass `audio_output_provider=` or reorder with
   `KIVY_AUDIO_OUTPUT`.
 - Today's `content://` special case becomes `android`'s
   `schemes() == ('content',)`. `sdl3` never declares a scheme.
@@ -277,10 +293,10 @@ def schemes():
 | Property | Rule |
 |---|---|
 | `volume` | 0 to 1, applied while playing and before play |
-| `pitch` | Speed factor. Document per provider what happens to pitch: `sdl3` and `gstplayer` change speed and pitch together; `avplayer`, `mediafoundation` and Media3 change speed and keep pitch; `MediaPlayer` changes speed and keeps pitch (`PlaybackParams.setSpeed`, API 23+). Values outside a framework's range are clamped (for example `AVAudioPlayer` 0.5 to 2), logged at debug |
+| `pitch` | Speed factor. Document per provider what happens to pitch: `sdl3` and `gstplayer` change speed and pitch together; `avplayer`, `mediafoundation` and Media3 change speed and keep pitch; `MediaPlayer` changes speed and keeps pitch (`PlaybackParams.setSpeed`, API 23+). Values outside a framework's range are clamped (for example `AVAudioPlayer` 0.5 to 2), logged at debug. Exception: `ffpyplayer` has no playback-rate control (an `atempo` filter can only be set when the player opens); it ignores `pitch`, logs that once at info level, and documents it |
 | `length` | Seconds, exact to 50 ms for the fixtures (C8), as soon as `load()` returns for providers that confirm before returning. Providers allowed to return early (C2) report 0 until known. 0 for live streams, and if the format has no duration (raw ADTS `.aac` is about 1 s off on Apple; record such cases in the provider's docstring) |
 | `get_pos()` | Seconds while playing or paused, 0 when stopped |
-| `seek(s)` | Works while playing and while paused. While stopped, providers may ignore it (unchanged from today; documented). Ignored for live streams (debug log) |
+| `seek(s)` | Works while playing and while paused. While stopped, providers may ignore it (unchanged from today; documented). Ignored for live streams (debug log). `ffpyplayer` seeks asynchronously (#8591): `get_pos()` may report the old position briefly; C8 test 5 polls with a deadline |
 | `loop` | C4 |
 
 ## C8. Tests

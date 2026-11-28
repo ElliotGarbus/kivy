@@ -42,7 +42,7 @@ upstream PR.
 | S2 shared behavior suite | Mac | `audio-behavior-tests` | not started |
 | S3 `avplayer` contract | Mac | `audio-avplayer-contract` | waits for #9530 |
 | S4 `sdl3` contract | Mac | `audio-sdl3-contract` | waits for #9533 |
-| M2 ffpyplayer removal (phase 2) | Mac | #9546 | open |
+| M2 `ffpyplayer` contract (kept; #9546 removal undecided) | Mac | `audio-ffpyplayer-contract` | not started |
 | M6 Apple streaming | Mac | `audio-avplayer-streaming` | not started |
 | W1 SDL3 formats per platform, O2 measurement | Windows | `audio-provider-notes` | waits for M0 |
 | W-SP1 spike: bad files on Windows, Linux, Pi, Android | Windows | `audio-provider-notes` | waits for M0 |
@@ -55,6 +55,7 @@ upstream PR.
 | W4a `gstplayer` contract | Windows | `audio-gstplayer-contract` | not started |
 | W4b `android` (`MediaPlayer`) contract | Windows | `audio-android-contract` | not started |
 | W4c `sdl3` contract checks | Windows | none | waits for S4 |
+| W4d `ffpyplayer` contract checks | Windows | none | waits for M2 |
 | W5 Media3 (phase 5) | Windows | `audio-android-media3` | not started |
 | W6 streaming | Windows | per provider | not started |
 
@@ -62,7 +63,8 @@ PRs this depends on: [#9529](https://github.com/kivy/kivy/pull/9529),
 [#9530](https://github.com/kivy/kivy/pull/9530),
 [#9531](https://github.com/kivy/kivy/pull/9531) (rubicon-objc, avplayer),
 [#9533](https://github.com/kivy/kivy/pull/9533) (SDL3 loops and events),
-[#9546](https://github.com/kivy/kivy/pull/9546) (ffpyplayer removal).
+[#9546](https://github.com/kivy/kivy/pull/9546) (ffpyplayer removal: under
+discussion; the plans assume ffpyplayer stays and don't wait for it).
 
 ## Hand-offs
 
@@ -115,6 +117,19 @@ Record each change to `CONTRACTS.md` here with the date and the commit.
     `damaged` moves to test 11; `_KNOWN_FAILURES` keyed by
     `(provider, platform, ext, test)`.
   - C9 (new): lifecycle and native cleanup, `_generation` and `_post()`.
+
+- 2026-11-28: `ffpyplayer` is kept (its removal is undecided).
+  - C1: `ffpyplayer` after the native provider and before `gstplayer`
+    (desktop only). Lists: M1 `sdl3, avplayer, android, ffpyplayer,
+    gstplayer`; W3 inserts `mediafoundation` after `avplayer`.
+  - C2: `ffpyplayer` confirms before returning, so `gstplayer` stays the
+    only early-returning provider and stays last.
+  - C6: `ffpyplayer` declares `http`, `https`, `rtsp`; it owns them on
+    Linux and the Pi when installed, and `rtsp` on Windows and macOS.
+  - C7: `ffpyplayer` ignores `pitch` (documented exception); its seek is
+    asynchronous.
+  - Plans: M2 becomes "`ffpyplayer` meets the contracts"; W4d checks it on
+    Windows, WSL2 and the Pi; M1 no longer waits for #9546.
 
 ## Open questions
 
