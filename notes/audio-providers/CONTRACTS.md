@@ -15,9 +15,9 @@ Names used below:
 
 - **Provider**: a `Sound` subclass registered with `SoundLoader`
   (`sdl3`, `avplayer`, `mediafoundation`, `android`, `gstplayer`, and
-  `ffpyplayer`). `ffpyplayer` is kept with minimal effort and isn't held to
-  C2-C9; see "`ffpyplayer`" at the end. Its removal (#9546) is undecided
-  and not assumed.
+  `ffpyplayer`). Whether `ffpyplayer` is kept (#9546 removes it) is
+  undecided. If it's kept, it meets these contracts like every other
+  provider (step M2); see "`ffpyplayer`" at the end.
 - **Candidate**: a provider whose `extensions()` contains the file's
   extension. URLs have a single owner instead (C6).
 - **Constructed**: `Sound.__init__` has returned.
@@ -93,10 +93,11 @@ Provider side:
     it behaves like the `MediaPlayer` backend (`prepare()` is synchronous):
     `length` is known when `load()` returns and a bad file gives `None`.
   - **Is the last candidate**: it may return, and report a later failure
-    through `on_error` (C3). Allowed for `gstplayer` (last of the providers
-    held to these contracts; `ffpyplayer` after it only gets files
-    `gstplayer` doesn't claim or rejects at once, such as when its runtime
-    is missing), and for every URL, since a URL has exactly one owner (C6).
+    through `on_error` (C3). Allowed for `gstplayer` (`ffpyplayer`, the
+    only provider after it, then only gets files `gstplayer` doesn't claim
+    or rejects at once, such as when its runtime is missing), and for every
+    URL, since a URL has exactly one owner (C6). `ffpyplayer` confirms
+    before returning for local files (M2).
 - Providers never log a load failure at warning or error level themselves.
   Use `Logger.debug`; `SoundLoader` does the user-facing warning.
 
@@ -289,7 +290,7 @@ def schemes():
 | Property | Rule |
 |---|---|
 | `volume` | 0 to 1, applied while playing and before play |
-| `pitch` | Speed factor. Document per provider what happens to pitch: `sdl3` and `gstplayer` change speed and pitch together; `avplayer`, `mediafoundation` and Media3 change speed and keep pitch; `MediaPlayer` changes speed and keeps pitch (`PlaybackParams.setSpeed`, API 23+). Values outside a framework's range are clamped (for example `AVAudioPlayer` 0.5 to 2), logged at debug |
+| `pitch` | Speed factor. Document per provider what happens to pitch: `sdl3` and `gstplayer` change speed and pitch together; `avplayer`, `mediafoundation` and Media3 change speed and keep pitch; `MediaPlayer` changes speed and keeps pitch (`PlaybackParams.setSpeed`, API 23+); `ffpyplayer` (if kept) changes speed and keeps pitch (`atempo`, M2). Values outside a framework's range are clamped (for example `AVAudioPlayer` 0.5 to 2), logged at debug |
 | `length` | Seconds, exact to 50 ms for the fixtures (C8), as soon as `load()` returns for providers that confirm before returning. Providers allowed to return early (C2) report 0 until known. 0 for live streams, and if the format has no duration (raw ADTS `.aac` is about 1 s off on Apple; record such cases in the provider's docstring) |
 | `get_pos()` | Seconds while playing or paused, 0 when stopped |
 | `seek(s)` | Works while playing and while paused. While stopped, providers may ignore it (unchanged from today; documented). Ignored for live streams (debug log) |
@@ -340,9 +341,8 @@ restored `SoundLoader._classes`. Never skipped. Covers:
 - Parametrized over `SoundLoader._classes` and the fixtures each provider
   claims. Each test constructs the provider class directly
   (`cls(source=path)`), so a failing provider can't fall back to another.
-  `ffpyplayer` is skipped (reason: "not held to the audio contracts"); CI
-  jobs that install it through the `media` extra keep running today's
-  `test_audio.py` checks for it.
+  `ffpyplayer` is included wherever it's installed (CI installs it through
+  the `media` extra), with `_KNOWN_FAILURES` entries until M2 removes them.
 - Skipped per provider when `KIVY_TEST_AUDIO=0` or when the provider can't
   open an audio device (detect once per provider; skip with the reason).
   CI must still run the contract tests above; S2 checks the skip count on
@@ -416,30 +416,36 @@ restored `SoundLoader._classes`. Never skipped. Covers:
   provider's step checks a count it can observe (open tracks, live
   players, pipeline objects) after 50 cycles.
 
-## `ffpyplayer`: kept with minimal effort
+## `ffpyplayer`: held to the contracts if it's kept
 
-The hope is that `ffpyplayer` becomes obsolete; there isn't maintainer
-bandwidth to bring it to these contracts. It stays registered, last in the
-order (C1), and keeps today's behavior. S1 makes the only changes, so the
-new base class doesn't make it misbehave:
+Whether to keep `ffpyplayer` is undecided (the hope is it becomes
+obsolete; #9546 removes it). If it's kept, it's updated to meet C2-C9 like
+every other provider: step M2 (Mac), checked by W4d (Windows machine). If
+it's removed, #9546 applies and M2 and W4d are dropped. Either way it's
+last in the order (C1), and nothing else waits on the decision.
 
-- `pause()` and `resume()`: overridden to log once at warning level
-  ("ffpyplayer doesn't support pause; use stop() and seek()") and leave
-  `state` unchanged. Without this, the base methods would report `'pause'`
-  while the audio keeps playing.
+Until M2 lands (or if the decision is still open when S1 merges), S1 makes
+two interim changes so the new base class doesn't make it misbehave, and
+M2 replaces both:
+
+- `pause()` and `resume()`: log once at warning level and leave `state`
+  unchanged. Without this, the base methods would report `'pause'` while
+  the audio keeps playing.
 - `schemes()` returns `('http', 'https', 'rtsp')`, so URLs it plays today
   can still reach it when the app selects it (C6 routes URLs by owner, not
   extension).
-- Its docstring lists what it doesn't do: fallback on a bad file (it
-  returns a `Sound` that never plays, after waiting up to 10 s), `on_eos`,
-  `on_error`, pause, `pitch`, gapless loops; and its seek is asynchronous
-  (#8591).
 
-Nothing else: no contract step, no behavior tests (C8 skips it), no
-device checks. Its own `_do_eos(self, *args)` overrides the base
-`_do_eos()`; leave it, since only the provider calls it. ffpyplayer
-installs on Python up to 3.14 (Python 3.15 needs more work in ffpyplayer);
-where it doesn't install, it's simply absent.
+Two contract items may need changes in the ffpyplayer library itself, not
+only in Kivy's provider (M2 says how to proceed if they don't come):
+
+- `pitch` (C7): `MediaPlayer` has no runtime rate control; an audio filter
+  (`af`, for example `atempo`) can only be set when the player opens.
+- Gapless `loop` (C4): ffplay's `loop` option is also read only when the
+  player opens.
+
+ffpyplayer installs on Python up to 3.14 (4.5.4: macOS, Windows, Linux
+x86_64 and aarch64; no iOS or Android). Python 3.15 needs more work in
+ffpyplayer; where it doesn't install, it's simply absent.
 
 ## Open questions
 

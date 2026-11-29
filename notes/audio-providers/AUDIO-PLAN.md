@@ -17,9 +17,9 @@ machines.
 | Raspberry Pi | SDL3 | GStreamer (modernized, shared with video) |
 | Android | SDL3 | `android`: Media3 ExoPlayer when the app includes it (shared with video), `MediaPlayer` otherwise |
 
-Optional on desktop (installed by the app): `ffpyplayer`, last. Kept with
-minimal effort, in the hope it becomes obsolete; whether to remove it
-(#9546) is under discussion and not assumed here.
+Optional on desktop (installed by the app): `ffpyplayer`, last. Whether to
+keep it (#9546 removes it) is under discussion; the hope is it becomes
+obsolete. If it's kept, it meets the same contracts as every provider.
 
 ## Goals
 
@@ -123,28 +123,32 @@ seek or position, buffer-copy pitch, gapped loops); AAC/m4a, streaming and
 
 ## ffpyplayer
 
-Status: kept with minimal effort. The hope is that it becomes obsolete:
-there isn't maintainer bandwidth to bring it to the contracts. Removing it
+Status: undecided. The hope is that it becomes obsolete; removing it
 ([#9546](https://github.com/kivy/kivy/pull/9546), open) is under
-discussion; this plan doesn't assume it, and nothing waits for it.
+discussion, and nothing else in this plan waits for the decision.
 
+- If it's kept, it's updated to meet the contracts like every other
+  provider: M2 (Mac), checked on Windows, WSL2 and the Pi by W4d. Two items
+  may need changes in the ffpyplayer library: runtime `pitch` (rate or
+  audio filter) and gapless loops; M2 has a Kivy-side fallback for both
+  (reopen with `atempo` or ffplay's `loop` option).
+- If it's removed, #9546 applies as written, and the plan drops
+  `ffpyplayer` from C1's list, S1's interim changes, M2 and W4d.
+- Until then: last in the order (C1), with two interim changes in S1 so the
+  new base class doesn't make it misbehave (`pause()`/`resume()` warn and
+  leave `state` alone; `schemes()` keeps URLs reachable). The behavior
+  suite runs it with `_KNOWN_FAILURES` entries.
 - It installs on Python up to 3.14 (ffpyplayer 4.5.4, 2026-10-30: macOS,
   Windows, Linux x86_64 and aarch64; no iOS or Android). Python 3.15 needs
   more work in ffpyplayer; where it doesn't install it's simply absent.
-- Known problems stay as they are and are documented, not fixed: crash
-  reports ([#8747](https://github.com/kivy/kivy/issues/8747),
+- M2 addresses the known problems that fall under the contracts (no pause,
+  no `pitch`, no `on_eos`/`on_error`, no fallback on a bad file, threads
+  left running after `unload()`). The crash reports
+  ([#8747](https://github.com/kivy/kivy/issues/8747),
   [#6552](https://github.com/kivy/kivy/issues/6552),
-  [#6744](https://github.com/kivy/kivy/issues/6744)), the asynchronous
-  seek ([#8591](https://github.com/kivy/kivy/issues/8591)), no pause, no
-  `pitch`, no `on_eos`/`on_error`, and no fallback on a bad file.
-- Order (C1): last, after `gstplayer`, as a last resort.
-- Changes: only what S1 needs so the new base class doesn't make it
-  misbehave (CONTRACTS, "`ffpyplayer`"): `pause()`/`resume()` warn and
-  leave `state` alone, `schemes()` keeps URLs reachable when the app
-  selects it, and the docstring lists the gaps. The behavior suite skips
-  it.
-- If removal is decided, #9546 applies as written, and the plan drops
-  `ffpyplayer` from C1's list and S1.
+  [#6744](https://github.com/kivy/kivy/issues/6744)) and the asynchronous
+  seek ([#8591](https://github.com/kivy/kivy/issues/8591)) are for
+  ffpyplayer itself.
 
 ## Same behavior from every provider
 
@@ -205,10 +209,10 @@ Like `on_error` for video ([#9528](https://github.com/kivy/kivy/pull/9528)):
    sets. The `android` provider keeps its MIDI extensions (see Decisions).
    Update #9533's migration note, which says tracker formats aren't
    supported, for the builds where `XMP` is mapped.
-2. **ffpyplayer**: kept with minimal effort (see "ffpyplayer"); the only
-   changes are in S1. Its removal
-   ([#9546](https://github.com/kivy/kivy/pull/9546), open, with the video
-   and image providers) is under discussion.
+2. **ffpyplayer**: undecided (see "ffpyplayer"). If kept, it meets the
+   contracts in phase 4 (M2); if removed,
+   [#9546](https://github.com/kivy/kivy/pull/9546) (open, with the video
+   and image providers) applies.
 3. **Windows Media Foundation audio provider**, reusing the merged video
    provider's Media Engine code.
 4. **Consistent behavior**: load failures raise so `SoundLoader` falls

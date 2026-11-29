@@ -69,6 +69,7 @@ the `video-provider-notes` branch, `notes/video-providers/`:
 | W4a | `gstplayer` meets the contracts | `audio-gstplayer-contract` | SP6, S1 (local merge), S2 | W6 |
 | W4b | `android` (`MediaPlayer`) meets the contracts | `audio-android-contract` | S1 (local merge), S2 | W5 |
 | W4c | Check the Mac's `sdl3` contract branch on 4 platforms | none (results only) | S4 pushed | S4 merge |
+| W4d | Check the Mac's `ffpyplayer` contract branch on Windows, WSL2, the Pi (only if ffpyplayer is kept) | none (results only) | M2 pushed | M2 merge |
 | SP7 | Spike: Media3 load wait across threads | scratch only | nothing | W5 |
 | W5 | Phase 5: Media3 in the `android` provider | `audio-android-media3` | SP7, W4b | W6 |
 | W6 | Phase 6: streaming through `mediafoundation`, `gstplayer`, `android` | one branch per provider | W3, W4a, W5 | none |
@@ -399,6 +400,15 @@ work for device checks.
 
 PR title: "Android audio: pause, gapless loops, on_eos and on_error".
 
+## W4d. Check the `ffpyplayer` contract branch (only if ffpyplayer is kept)
+
+When the Mac pushes `origin/audio-ffpyplayer-contract` (M2): with
+`ffpyplayer==4.5.4` installed, run the shared suite for `ffpyplayer` and
+the probe on Windows, WSL2 and the Pi (Python only; no rebuild needed
+beyond the S1 merge). Check by ear on the Pi that `loop`, `seek` and
+`pitch` work, and record the loop gap and the gap when `pitch` changes.
+Report in `README.md`.
+
 ## W4c. Check the `sdl3` contract branch on 4 platforms
 
 When the Mac pushes `origin/audio-sdl3-contract` (S4): build it on Windows,
@@ -497,8 +507,9 @@ declares its scheme (C6). Only the owner is tried, and it returns from
 | `gstplayer` | `http`, `https`, `rtsp` | all three on Linux and the Pi; `rtsp` on Windows | playbin3 opens them already; HLS/DASH through the same `http(s)` URLs. On Windows it plays `http(s)` only when the app asks for it (`audio_output_provider='gstplayer'`) or reorders `KIVY_AUDIO_OUTPUT` |
 
 `ffpyplayer` declares `http`, `https` and `rtsp` from S1 on, but comes
-last, so it owns a scheme only where nothing else declares it; no
-streaming work is planned for it (CONTRACTS, "`ffpyplayer`").
+last, so it owns a scheme only where nothing else declares it, or when the
+app selects it. If it's kept, M2 makes its URL loads return early and
+report failures through `on_error`, like every owner.
 | `android` | `content`, `http`, `https` | all three on Android | `http(s)` on the Media3 backend only; HLS/DASH need the app's `media3-exoplayer-hls`/`-dash` modules. Without Media3, `schemes()` returns `('content',)` and `http(s)` has no owner (warning, `None`) |
 
 - Windows tests: an `http` MP3 goes to `mediafoundation` with GStreamer
