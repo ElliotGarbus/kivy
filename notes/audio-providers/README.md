@@ -8,7 +8,7 @@ upstream PR.
 | `AUDIO-PLAN.md` | The high-level plan: provider matrix, phases, decisions |
 | `CONTRACTS.md` | The API and behavior every provider implements (C1-C9), and the open questions (O1-O4) |
 | `MOBILE-AUDIO.md` | SDL3 versus native audio on Android and iOS, for the default order; spike SP8 |
-| `PLAN-MAC.md` | Shared work (Python, `sdl3`, test suite, docs), macOS and iOS. Steps M0, M1, M2, M6, S1-S4 |
+| `PLAN-MAC.md` | Shared work (Python, `sdl3`, test suite, docs), macOS and iOS. Steps M0, M1, M6, S1-S4 |
 | `PLAN-WINDOWS.md` | Windows, Linux, Raspberry Pi and Android. Steps W1-W6 |
 | `tools/` | `make_fixtures.py`, `format_probe.py` (M0), `bench_audio.py`, `summarize_audio.py` (from the rubicon spike) |
 | `fixtures/` | Test audio for both machines (M0) |
@@ -42,7 +42,6 @@ upstream PR.
 | S2 shared behavior suite | Mac | `audio-behavior-tests` | not started |
 | S3 `avplayer` contract | Mac | `audio-avplayer-contract` | waits for #9530 |
 | S4 `sdl3` contract | Mac | `audio-sdl3-contract` | waits for #9533 |
-| M2 `ffpyplayer` contract (kept; #9546 removal undecided) | Mac | `audio-ffpyplayer-contract` | not started |
 | M6 Apple streaming | Mac | `audio-avplayer-streaming` | not started |
 | W1 SDL3 formats per platform, O2 measurement | Windows | `audio-provider-notes` | waits for M0 |
 | W-SP1 spike: bad files on Windows, Linux, Pi, Android | Windows | `audio-provider-notes` | waits for M0 |
@@ -55,7 +54,6 @@ upstream PR.
 | W4a `gstplayer` contract | Windows | `audio-gstplayer-contract` | not started |
 | W4b `android` (`MediaPlayer`) contract | Windows | `audio-android-contract` | not started |
 | W4c `sdl3` contract checks | Windows | none | waits for S4 |
-| W4d `ffpyplayer` contract checks | Windows | none | waits for M2 |
 | W5 Media3 (phase 5) | Windows | `audio-android-media3` | not started |
 | W6 streaming | Windows | per provider | not started |
 
@@ -64,7 +62,8 @@ PRs this depends on: [#9529](https://github.com/kivy/kivy/pull/9529),
 [#9531](https://github.com/kivy/kivy/pull/9531) (rubicon-objc, avplayer),
 [#9533](https://github.com/kivy/kivy/pull/9533) (SDL3 loops and events),
 [#9546](https://github.com/kivy/kivy/pull/9546) (ffpyplayer removal: under
-discussion; the plans assume ffpyplayer stays and don't wait for it).
+discussion; the plans keep ffpyplayer with minimal effort and don't wait
+for it).
 
 ## Hand-offs
 
@@ -118,18 +117,16 @@ Record each change to `CONTRACTS.md` here with the date and the commit.
     `(provider, platform, ext, test)`.
   - C9 (new): lifecycle and native cleanup, `_generation` and `_post()`.
 
-- 2026-11-28: `ffpyplayer` is kept (its removal is undecided).
-  - C1: `ffpyplayer` after the native provider and before `gstplayer`
-    (desktop only). Lists: M1 `sdl3, avplayer, android, ffpyplayer,
-    gstplayer`; W3 inserts `mediafoundation` after `avplayer`.
-  - C2: `ffpyplayer` confirms before returning, so `gstplayer` stays the
-    only early-returning provider and stays last.
-  - C6: `ffpyplayer` declares `http`, `https`, `rtsp`; it owns them on
-    Linux and the Pi when installed, and `rtsp` on Windows and macOS.
-  - C7: `ffpyplayer` ignores `pitch` (documented exception); its seek is
-    asynchronous.
-  - Plans: M2 becomes "`ffpyplayer` meets the contracts"; W4d checks it on
-    Windows, WSL2 and the Pi; M1 no longer waits for #9546.
+- 2026-11-28: `ffpyplayer` is kept with minimal effort (its removal is
+  undecided; the hope is it becomes obsolete).
+  - C1: `ffpyplayer` last, after `gstplayer` (as today). Lists: M1 `sdl3,
+    avplayer, android, gstplayer, ffpyplayer`; W3 inserts
+    `mediafoundation` after `avplayer`.
+  - New section "`ffpyplayer`": not held to C2-C9. S1 only overrides
+    `pause()`/`resume()` (warn, leave `state`), declares `schemes()`
+    (`http`, `https`, `rtsp`) and documents the gaps. C8's behavior suite
+    skips it. No contract step, no device checks, no streaming work.
+  - M1 no longer waits for #9546.
 
 ## Open questions
 

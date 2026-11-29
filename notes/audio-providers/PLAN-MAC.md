@@ -81,7 +81,6 @@ both machines implement.
 | S4 | `sdl3` meets the contracts | `audio-sdl3-contract` | S1, #9533 | W4 checks on 4 platforms |
 | SP3 | Spike: `AVAudioPlayer.play()` off the main thread (O3) | scratch only | nothing | S3 |
 | S3 | `avplayer` meets the contracts | `audio-avplayer-contract` | S1, #9530, SP3 | none |
-| M2 | `ffpyplayer` meets the contracts | `audio-ffpyplayer-contract` | S1 (stack locally), S2 | W4d checks on Windows, Linux, Pi |
 | SP4 | Spike: `AVPlayer` streams through rubicon-objc | scratch only | nothing | M6 |
 | M6 | Phase 6: Apple streaming | `audio-avplayer-streaming` | S1, S3, SP4 | none |
 
@@ -91,8 +90,9 @@ work needs it. M1 can be prepared alongside S1 but merges after #9533.
 SP3 and SP4 can run any time before their steps.
 
 #9546 (removing ffpyplayer) stays open while that's discussed; nothing in
-this plan waits for it or assumes it. If it's decided to merge, M1's list
-loses `ffpyplayer` and M2 is dropped.
+this plan waits for it or assumes it. `ffpyplayer` is kept with minimal
+effort (CONTRACTS, "`ffpyplayer`"): S1 makes its only changes. If removal
+is decided, M1's list loses `ffpyplayer` and S1 drops those changes.
 
 ## Spikes
 
@@ -253,13 +253,12 @@ Code:
          ('sdl3', 'audio_sdl3'),
          ('avplayer', 'audio_avplayer'),
          ('android', 'audio_android'),
-         ('ffpyplayer', 'audio_ffpyplayer'),
          ('gstplayer', 'audio_gstplayer'),
+         ('ffpyplayer', 'audio_ffpyplayer'),
      ],
      ```
      No `mediafoundation` (W3 inserts it after `avplayer`). `ffpyplayer`
-     stays (its removal in #9546 is undecided) and moves behind the native
-     providers and ahead of `gstplayer` (C1).
+     stays (its removal in #9546 is undecided), last (C1).
    - In `kivy/core/audio_output/__init__.py`, keep the platform
      conditions as they are (`android` on Android, `avplayer` on macOS and
      iOS, `sdl3` when `USE_SDL3`, `ffpyplayer` unconditionally (its import
@@ -312,7 +311,6 @@ Code:
      every platform". What changes against 3.0 master is small: with
      GStreamer or ffpyplayer installed (desktop), wav/mp3/ogg/flac move
      from them to `sdl3`, and the native provider comes before both.
-     Where both are installed, `ffpyplayer` now comes before `gstplayer`.
      Against Kivy 2.x: macOS mp3/wav already played
      through SDL2 ahead of AVFoundation; Android and iOS played everything
      through SDL2, and now m4a/aac play through the native provider. Also
@@ -379,7 +377,11 @@ overlay.
        scheme; replaces the `content://` special case; `resource_find`
        skipped for URLs.
    - `SoundAndroidPlayer.schemes()` returns `('content',)`
-     (`audio_android.py`); it's the only provider change in this PR.
+     (`audio_android.py`).
+   - `ffpyplayer`, the only other provider change (CONTRACTS,
+     "`ffpyplayer`"): `pause()`/`resume()` log once at warning level and
+     leave `state` unchanged; `schemes()` returns `('http', 'https',
+     'rtsp')`; the docstring lists what it doesn't do. Nothing more.
    - `pitch` docstring: drop "only implemented for SDL3"; describe C7's
      per-provider behavior.
 2. `kivy/core/__init__.py`, `load_with_provider_selection()` (shared with
@@ -490,71 +492,6 @@ Branch `audio-avplayer-contract`, from `upstream/master` after #9530 merges
 
 PR title: "avplayer audio: pause, pitch, on_eos, errors, and the iOS
 session category".
-
-## M2. `ffpyplayer` meets the contracts
-
-Branch `audio-ffpyplayer-contract`, stacked locally on S1 until S1 merges.
-`ffpyplayer` is kept: its removal (#9546) is under discussion and not
-assumed. Python only (`kivy/core/audio_output/audio_ffpyplayer.py`); the
-Windows machine checks it on Windows, WSL2 and the Pi (W4d).
-
-ffpyplayer 4.5.4 (2026-10-30) has Python 3.14 wheels for macOS, Windows and
-Linux x86_64/aarch64 (no iOS or Android). Install it in the venv:
-`pip install ffpyplayer==4.5.4`. Checked against 4.5.4 in a scratch venv:
-`MediaPlayer` has `set_pause`, `get_pause`, `close_player`; a missing file
-and a random-bytes file both report `('read:error', '')` through the
-callback within about 12 ms, with `duration` still `None`.
-
-1. **Load failure** (C2; `ffpyplayer` confirms before returning). Today
-   `load()` busy-waits up to 10 s for `duration`, and only a `'quit'`
-   callback, delivered through the Clock that the wait itself blocks, can
-   end it early; it never raises.
-   - The callback sets a `threading.Event` directly (it runs on
-     ffpyplayer's thread) for `'read:error'`, `'quit'` and any other
-     `*:error` selector, storing the selector and value.
-   - `load()` waits on that event or for `duration`, up to 2 s (C2's
-     timeout), with short sleeps; on error or timeout it calls
-     `close_player()` and raises `SoundLoadError` with the selector and the
-     last error line from the log callback.
-   - URLs (W6 schemes) return without waiting; errors go through
-     `_do_error()`.
-2. **Name clash.** The provider defines `_do_eos(self, *args)` for its own
-   end-of-file handling, which overrides S1's base `_do_eos()`. Rename it
-   to `_on_eof`, and have it call the base `_do_eos()` when not looping.
-3. **Restart** (C4). Today `play()` while playing dispatches `on_play`
-   without restarting or `on_stop`. Follow C4: `self.stop()` when playing
-   or paused, then `seek(0)` and `set_pause(False)`, then `super().play()`.
-   `stop()`: `set_pause(True)`, `seek(0)`, then `super().stop()`.
-4. **Pause** (C5): `set_pause(True)` / `set_pause(False)`. Replace
-   `toggle_pause()` and the private `_state` string with `get_pause()`.
-5. **Loop.** Today `'eof'` seeks to 0 (a gap, plus the asynchronous seek).
-   ffplay's `loop` option (`ff_opts={'loop': 0}`, 0 = forever) is only
-   read when the player opens, and `loop` can change at any time, so keep
-   the seek on `'eof'`; measure the gap with `tone10.wav` and document it.
-6. **`pitch`** (C7): not supported; log once at info level, document.
-7. **Extensions.** `extensions()` returns `formats_in`, FFmpeg's demuxer
-   names: it contains wav, mp3, ogg, flac, m4a, mp4, aac, caf, aiff, but
-   not `opus` (Ogg demuxer), `oga`, `wma` (ASF demuxer) or `mka`, and it
-   contains names that aren't extensions (`matroska`, `3dostr`). Return
-   `formats_in` plus those aliases, mapped from the demuxers present
-   (`ogg` gives `opus`, `oga`; `asf` gives `wma`; `matroska` gives `mka`).
-8. **Lifecycle** (C9). Today `unload()` drops the player without
-   `close_player()`, so its threads run until garbage collection. Call
-   `close_player()`, unschedule Clock events, then `super()`. The callback
-   runs on ffpyplayer's thread: deliver `'eof'` and errors through
-   `self._post()`. `__del__` closes the player without events and restores
-   the log callback as today. 50 cycles: thread count
-   (`threading.active_count()` and the OS thread count) back to its
-   starting value.
-9. Remove `ffpyplayer` from `_KNOWN_FAILURES`; run S2's suite and the
-   probe on macOS.
-10. Separate small PR, if the maintainers agree: drop the
-    `python_version < "3.14"` markers on `ffpyplayer` in `pyproject.toml`'s
-    `media` and `full` extras, and the matching TODO in
-    `test_ubuntu_python.yml`, now that 4.5.4 ships 3.14 wheels.
-
-PR title: "ffpyplayer audio: pause, on_eos, on_error and fallback on load
-failure".
 
 ## M6. Phase 6: Apple streaming
 

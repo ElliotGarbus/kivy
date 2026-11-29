@@ -17,9 +17,9 @@ machines.
 | Raspberry Pi | SDL3 | GStreamer (modernized, shared with video) |
 | Android | SDL3 | `android`: Media3 ExoPlayer when the app includes it (shared with video), `MediaPlayer` otherwise |
 
-Optional on desktop (installed by the app): `ffpyplayer`, after the native
-provider and before `gstplayer`. Kept; whether to remove it (#9546) is
-under discussion and not assumed here.
+Optional on desktop (installed by the app): `ffpyplayer`, last. Kept with
+minimal effort, in the hope it becomes obsolete; whether to remove it
+(#9546) is under discussion and not assumed here.
 
 ## Goals
 
@@ -104,11 +104,9 @@ unless the app set `KIVY_AUDIO`; kivy-ios's template sets
 macOS SDL2 came before AVFoundation.
 
 New order: `sdl3`, then the platform's secondary (`avplayer`,
-`mediafoundation`, `android`), then `ffpyplayer` where it's installed,
-then `gstplayer` where its runtime exists. One global list does it for
-every platform. `ffpyplayer` goes before `gstplayer` (today it's after)
-because it can confirm a file opens before `load()` returns, which keeps
-`gstplayer`, which can't, last everywhere (C2). `content://` routes to the
+`mediafoundation`, `android`), then `gstplayer` where its runtime exists,
+then `ffpyplayer` where it's installed, as a last resort. One global list
+does it for every platform. `content://` routes to the
 Android provider by scheme. Each secondary keeps its full extension list;
 it only receives the formats SDL3 doesn't claim. The exact rule is
 contract C1 in `CONTRACTS.md`.
@@ -125,30 +123,28 @@ seek or position, buffer-copy pitch, gapped loops); AAC/m4a, streaming and
 
 ## ffpyplayer
 
-Status: kept. Removing it ([#9546](https://github.com/kivy/kivy/pull/9546),
-open) is under discussion; this plan doesn't assume it, and nothing waits
-for it.
+Status: kept with minimal effort. The hope is that it becomes obsolete:
+there isn't maintainer bandwidth to bring it to the contracts. Removing it
+([#9546](https://github.com/kivy/kivy/pull/9546), open) is under
+discussion; this plan doesn't assume it, and nothing waits for it.
 
-- The main installability argument has gone: ffpyplayer 4.5.4
-  (2026-10-30) ships Python 3.14 wheels for macOS, Windows, and Linux
-  x86_64 and aarch64 (so the Pi). There are none for iOS or Android, so it
-  stays desktop-only. Kivy's `media`/`full` extras and the Ubuntu CI
-  workflow still exclude 3.14 with a TODO; M2 proposes lifting that.
-- The other arguments stand and are what M2 addresses or documents: open
-  crash reports ([#8747](https://github.com/kivy/kivy/issues/8747),
+- It installs on Python up to 3.14 (ffpyplayer 4.5.4, 2026-10-30: macOS,
+  Windows, Linux x86_64 and aarch64; no iOS or Android). Python 3.15 needs
+  more work in ffpyplayer; where it doesn't install it's simply absent.
+- Known problems stay as they are and are documented, not fixed: crash
+  reports ([#8747](https://github.com/kivy/kivy/issues/8747),
   [#6552](https://github.com/kivy/kivy/issues/6552),
   [#6744](https://github.com/kivy/kivy/issues/6744)), the asynchronous
-  seek ([#8591](https://github.com/kivy/kivy/issues/8591)), no `pitch`, and
-  a format list mostly covered by SDL3 plus the platform secondary.
-- What it still offers: FFmpeg's format and protocol coverage in one pip
-  install (useful on Linux without GStreamer's bad/ugly plugins, and for
-  `rtsp`), and continuity for apps that select it today.
-- Order (C1): after the native provider, before `gstplayer`.
-- Contracts: M2 (Mac) brings it to C2-C9; W4d checks it on Windows, WSL2
-  and the Pi. [#8546](https://github.com/kivy/kivy/pull/8546) (volume at
-  load) is still relevant; check whether M2 covers it.
-- If removal is decided later, #9546 applies as written, and the plan
-  drops `ffpyplayer` from C1's list, M2, W4d and the `rtsp` owner rows.
+  seek ([#8591](https://github.com/kivy/kivy/issues/8591)), no pause, no
+  `pitch`, no `on_eos`/`on_error`, and no fallback on a bad file.
+- Order (C1): last, after `gstplayer`, as a last resort.
+- Changes: only what S1 needs so the new base class doesn't make it
+  misbehave (CONTRACTS, "`ffpyplayer`"): `pause()`/`resume()` warn and
+  leave `state` alone, `schemes()` keeps URLs reachable when the app
+  selects it, and the docstring lists the gaps. The behavior suite skips
+  it.
+- If removal is decided, #9546 applies as written, and the plan drops
+  `ffpyplayer` from C1's list and S1.
 
 ## Same behavior from every provider
 
@@ -209,11 +205,10 @@ Like `on_error` for video ([#9528](https://github.com/kivy/kivy/pull/9528)):
    sets. The `android` provider keeps its MIDI extensions (see Decisions).
    Update #9533's migration note, which says tracker formats aren't
    supported, for the builds where `XMP` is mapped.
-2. **ffpyplayer**: kept, and brought to the contracts with the other
-   providers in phase 4 (M2). Its removal
+2. **ffpyplayer**: kept with minimal effort (see "ffpyplayer"); the only
+   changes are in S1. Its removal
    ([#9546](https://github.com/kivy/kivy/pull/9546), open, with the video
-   and image providers) is under discussion; if it's decided, #9546
-   replaces M2.
+   and image providers) is under discussion.
 3. **Windows Media Foundation audio provider**, reusing the merged video
    provider's Media Engine code.
 4. **Consistent behavior**: load failures raise so `SoundLoader` falls
