@@ -138,11 +138,18 @@ Provider side:
 
 `Sound` side, for `source` changed after construction:
 
-- `Sound.on_source` calls `load()`. During construction a
-  `SoundLoadError` propagates (so `SoundLoader` can fall back). After
-  construction there's nothing to fall back to: catch it and call
-  `self._do_error(str(e))` (C3). Track this with a `_constructed` flag set
+- `Sound.on_source` calls `load()`. During construction, if `load()`
+  raises (`SoundLoadError` or any other exception), `on_source` calls
+  `self.unload()` (logging and suppressing anything it raises), then
+  re-raises, so `SoundLoader` can fall back and whatever `load()` created
+  before failing is released now rather than at garbage collection (SP2).
+  After construction there's nothing to fall back to: catch it and call
+  `self._do_error(str(e))` (C3), logging the traceback for exceptions
+  other than `SoundLoadError`. Track this with a `_constructed` flag set
   at the end of `Sound.__init__`.
+- `SoundLoader` keeps each failure as a message (`str(e)`), never the
+  exception object: its traceback holds the failed `Sound` and its native
+  objects alive (SP2).
 
 ## C3. `on_error`
 
@@ -323,7 +330,12 @@ restored `SoundLoader._classes`. Never skipped. Covers:
   retrying it; unknown and incompatible names; strict mode); an
   asynchronous last candidate returns a `Sound` and its later failure
   dispatches `on_error`, not a warning from `SoundLoader`; `on_source`
-  after construction dispatches `on_error`.
+  after construction dispatches `on_error`. A provider whose `load()`
+  schedules a Clock interval and then raises during construction: its
+  `unload()` runs once, the interval is cancelled, the exception reaches
+  `SoundLoader`, and the failed instance is collected (a `weakref` is dead
+  after `gc.collect()`). A non-`SoundLoadError` exception falls back the
+  same way.
 - C3, C4: every row of the C4 table with a fake provider: events, their
   order, and `state`.
 - C6: each `file://` case from C6 under patched platforms; URL owner
@@ -420,7 +432,16 @@ restored `SoundLoader._classes`. Never skipped. Covers:
   drops it if `_generation` changed in between. Providers deliver every
   native callback through it.
 - `unload()` is idempotent, and safe during an asynchronous load (the
-  late "ready" or "error" is dropped).
+  late "ready" or "error" is dropped). It's also safe on a half-built
+  object (C2 calls it when `load()` fails during construction): set every
+  attribute it touches before `super().__init__()`, as every provider on
+  master does.
+- No Clock interval runs while a sound is idle (stopped or paused, not
+  loading): a scheduled Kivy Clock event holds a strong reference to its
+  callback, so a `Sound` dropped without `unload()` would never be
+  collected (SP2; `gstplayer`'s 1/30 s tick on master). Poll only while
+  playing or loading, or schedule a function that holds a weak reference
+  to `self`.
 - Repeated construct/`unload()` must not grow native resources: the
   provider's step checks a count it can observe (open tracks, live
   players, pipeline objects) after 50 cycles.

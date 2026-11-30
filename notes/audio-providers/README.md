@@ -33,7 +33,7 @@ upstream PR.
 |---|---|---|---|
 | M0 fixtures and probe | Mac | `audio-provider-notes` | done 2026-11-30 (`results/macosx-m0/`) |
 | SP1 spike: bad files in `sdl3`/`avplayer` | Mac | `audio-provider-notes` | not started |
-| SP2 spike: raising from `on_source` | Mac | scratch | not started |
+| SP2 spike: raising from `on_source` | Mac | scratch | done 2026-11-30 (`results/spikes/SP2.md`) |
 | SP3 spike: `AVAudioPlayer.play()` off the main thread | Mac | scratch | not started |
 | SP4 spike: `AVPlayer` streams through rubicon-objc | Mac | scratch | not started |
 | SP8 spike: mobile audio measurements, iPhone half | Mac | `audio-provider-notes` (results only) | not started |
@@ -148,6 +148,14 @@ Record each change to `CONTRACTS.md` here with the date and the commit.
   load (noted in S1). #9565 (Opus in `SoundAndroidPlayer` on Android 10+)
   merged; W2 records whether opus goes to `sdl3` or `android`. kivyforge's
   path added to the Mac environment.
+- 2026-11-30: SP2 (`results/spikes/SP2.md`). C2: during construction
+  `on_source` calls `unload()` before re-raising, for any exception;
+  `SoundLoader` keeps failure messages, not exception objects. C8: a
+  contract test for that. C9: `unload()` must be safe on a half-built
+  object; no Clock interval while idle (a scheduled Clock event holds a
+  strong reference). W4a: `gstplayer`'s 1/30 s tick keeps a dropped sound
+  and its pipeline alive on master. W2's opus note corrected to API 21+
+  (#9565's title says Android 10+; the code gates on API 21).
 
 ## Open questions
 

@@ -362,8 +362,9 @@ overlay.
      `'pause'`; `pause()`, `resume()`, `on_eos()`, `on_error()`,
      `_do_eos()`, `_do_error()`, `schemes()` with the docstrings in
      `CONTRACTS.md`; `_constructed` set at the end of `__init__`;
-     `on_source` re-raises during construction and calls `_do_error`
-     after.
+     `on_source` calls `unload()` and re-raises (any exception) during
+     construction, and calls `_do_error` after (C2, SP2). `SoundLoader`
+     collects failures as `str(e)`, never exception objects.
    - C4 transitions in the base: `stop()` returns without dispatching when
      `state` is `'stop'`; `play()` sets `'play'` and dispatches `on_play`.
      Check every provider on master against the C4 rule (`play()` calls
