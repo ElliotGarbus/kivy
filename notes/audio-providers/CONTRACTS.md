@@ -381,11 +381,13 @@ restored `SoundLoader._classes`. Never skipped. Covers:
   9. Restart (C4): at 0.5 s into play, `play()` again: one `on_stop`, then
      one `on_play`, and `get_pos()` below 0.2 s. The same from `'pause'`.
      `stop()` while stopped: no event.
-  10. Lifecycle (C9): `unload()` while playing, then wait 1.5 s: one
-      `on_stop` at most, no other event, `state == 'stop'`. `unload()`
-      immediately after construction, then wait 1.5 s: no event. 50 cycles
-      of construct, `play()`, `unload()`: no exception, and no event after
-      each `unload()`.
+  10. Lifecycle (C9): `unload()` while playing, then wait 1.5 s: exactly
+      one `on_stop`, no other event, `state == 'stop'`. `unload()`
+      immediately after construction, then wait 1.5 s: no event. Setting
+      `source` to another fixture on a stopped sound: no event; on a
+      playing sound: exactly one `on_stop`, then `state == 'stop'`. 50
+      cycles of construct, `play()`, `unload()`: no exception, and no
+      event after each `unload()`.
   11. `damaged.<ext>`: defined after SP1 (O4).
 - Known failures: `_KNOWN_FAILURES` at the top of the file is a set of
   `(provider, platform, ext, test)` tuples, where `platform` and `ext` may
@@ -422,6 +424,13 @@ restored `SoundLoader._classes`. Never skipped. Covers:
 - Repeated construct/`unload()` must not grow native resources: the
   provider's step checks a count it can observe (open tracks, live
   players, pipeline objects) after 50 cycles.
+- Users see this change: `migration.rst` documents the C4 and C9 rules and
+  the differences from each 2.3.1 provider (S1 step 4). On master today,
+  `unload()` differs per provider: `sdl3` and `avplayer` stop first and
+  dispatch `on_stop` even when already stopped; `android` and `gstplayer`
+  release without `on_stop` and leave `state` unchanged; `ffpyplayer`
+  sets `state` to `'stop'` silently and leaves its player running until
+  garbage collection.
 
 ## `ffpyplayer`: held to the contracts if it's kept
 

@@ -400,9 +400,42 @@ overlay.
    - Strict mode stays as it is.
 3. Tests in a new `kivy/tests/test_audio_contracts.py`: every item in C8's
    "Contract tests" list. No audio device; never skipped.
-4. Docs: the module docstring gets "Errors", "End of stream" and "Pausing"
-   sections; `migration.rst` Audio section: new events and states, and
-   that `SoundLoader.load()` now tries the next provider when one fails.
+4. Docs: the module docstring gets "Errors", "End of stream", "Pausing"
+   and "Stopping and unloading" sections; `migration.rst` Audio section:
+   new events and states, that `SoundLoader.load()` now tries the next
+   provider when one fails, and a "Stopping, unloading and changing
+   `source`" entry stating the 3.0 rules (C4, C9) and what changes from
+   2.3.1:
+   - The rules, for every provider: `play()` while playing or paused
+     restarts from 0 (`on_stop`, then `on_play`); `stop()` on a stopped
+     sound does nothing; `unload()`, and setting `source`, stops a
+     playing or paused sound with exactly one `on_stop` and leaves `state`
+     at `'stop'`, and does nothing visible to a stopped one; after
+     `unload()` no event arrives for the old source, and native players
+     are released then rather than at garbage collection.
+   - From SDL2 (most 2.x apps, and all iOS and Android apps without
+     ffpyplayer): no change. SDL2's `stop()` returned early when not
+     playing and its `play()` stopped first, as the rules say.
+   - From GStreamer: `unload()` and `source` changes on a playing sound
+     now dispatch `on_stop` and set `state` to `'stop'` (2.3.1 did
+     neither); `stop()` on a stopped sound no longer dispatches `on_stop`.
+   - From AVFoundation (`avplayer`): `unload()` and `source` changes no
+     longer dispatch `on_stop` when the sound was already stopped.
+   - From ffpyplayer: `unload()` now dispatches `on_stop` when it was
+     playing (2.3.1 set `state` silently) and closes the player;
+     `play()` while playing restarts instead of only dispatching
+     `on_play`.
+   - Apps that relied on `on_stop` from `unload()` or a `source` change
+     on a stopped sound, or that reset UI on `on_stop` when swapping
+     sources, should check `state` or bind `on_eos` instead.
+
+   Each provider PR that brings a provider to C4/C9 (S3, S4, W3, W4a,
+   W4b, W5, M2) checks this entry against what it ships and corrects it in
+   the same PR. 3.0 master's `sdl3` dispatches `on_stop` on every load and
+   `source` change (its `load()` calls `unload()`, which calls `stop()`
+   unconditionally); that's a bug fixed by S1's base `stop()` before any
+   release, so it isn't a migration item; C8's behavior test 10 covers it
+   (setting `source` on a stopped sound dispatches nothing).
 5. Push the branch as soon as the API compiles and the unit tests pass,
    before polishing docs: the Windows machine merges it locally for W3-W5.
    Note the push in `README.md`.

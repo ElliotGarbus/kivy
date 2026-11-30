@@ -139,6 +139,11 @@ Record each change to `CONTRACTS.md` here with the date and the commit.
   are desktop only. Corrected the 2.x history: Android apps that bundled
   ffpyplayer played all audio through it (M1 migration note). kivy-ios's
   `KIVY_AUDIO=sdl2` has no effect in 3.0.
+- 2026-11-30: S1 step 4 adds a `migration.rst` entry for stopping,
+  unloading and changing `source` (C4, C9), with the differences from each
+  2.3.1 provider; each provider PR keeps it accurate. C9 records master's
+  per-provider `unload()` behavior. C8 test 10 now requires exactly one
+  `on_stop` and checks `source` changes.
 
 ## Open questions
 
