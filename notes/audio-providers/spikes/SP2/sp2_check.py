@@ -204,9 +204,8 @@ try:
     # _SDL3AudioTrack isn't tracked by gc (no Python fields), so it can't
     # be counted; the Sound holds its only reference, so the track is
     # deallocated (MIX_DestroyAudio, MIX_DestroyTrack) when the Sound is.
-    fixture = os.path.join(os.path.dirname(__file__), "..", "..",
-                           "kivy-audio-notes", "notes", "audio-providers",
-                           "fixtures", "short1.wav")
+    fixture = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                           "..", "..", "fixtures", "short1.wav")
     REFS.clear()
     for _ in range(50):
         try:
