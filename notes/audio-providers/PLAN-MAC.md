@@ -64,8 +64,9 @@ both machines implement.
   cd ~/Developer/kivyPRs/kivy-audio-notes/notes/audio-providers/ios-check
   cp ../../../../ios-build/wheelhouse-<short-name>-*/kivy-*.whl wheels/
   # set the kivy== pin in pyproject.toml to the wheels' version
-  kivyforge lock -p ios
-  kivyforge run -p ios --device --destination 00008160-0001192601A0000A
+  KF=~/Developer/kivyforge/.venv/bin/kivyforge   # not on PATH
+  $KF lock -p ios
+  $KF run -p ios --device --destination 00008160-0001192601A0000A
   ```
 
 ## Order
@@ -433,9 +434,10 @@ overlay.
    W4b, W5, M2) checks this entry against what it ships and corrects it in
    the same PR. 3.0 master's `sdl3` dispatches `on_stop` on every load and
    `source` change (its `load()` calls `unload()`, which calls `stop()`
-   unconditionally); that's a bug fixed by S1's base `stop()` before any
-   release, so it isn't a migration item; C8's behavior test 10 covers it
-   (setting `source` on a stopped sound dispatches nothing).
+   unconditionally). #9533 fixes it (`stop()` dispatches only when `state`
+   is `'play'`), and S1's base `stop()` makes the rule general; it never
+   shipped in a release, so it isn't a migration item. C8's behavior test
+   10 covers it (setting `source` on a stopped sound dispatches nothing).
 5. Push the branch as soon as the API compiles and the unit tests pass,
    before polishing docs: the Windows machine merges it locally for W3-W5.
    Note the push in `README.md`.

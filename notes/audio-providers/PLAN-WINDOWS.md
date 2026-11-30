@@ -213,6 +213,10 @@ When the Mac pushes `origin/audio-sdl3-first`:
    Expected on Android (C1, O1: `sdl3` first, as on master): wav, mp3, ogg,
    flac and whatever else the build's decoders cover go to `SoundSDL3`;
    m4a, aac, 3gp, MIDI and `content://` go to `SoundAndroidPlayer`.
+   `opus`: `SoundAndroidPlayer` claims it on Android 10+ since #9565
+   (merged 2026-11-30); it goes to `SoundSDL3` if W1 found an Opus
+   decoder in the Android build, otherwise to `SoundAndroidPlayer`.
+   Record which.
 4. Save to `results/<platform>-w2/` and report in `README.md`.
 
 ## W3. Phase 3: `mediafoundation` audio provider

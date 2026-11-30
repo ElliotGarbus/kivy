@@ -144,6 +144,10 @@ Record each change to `CONTRACTS.md` here with the date and the commit.
   2.3.1 provider; each provider PR keeps it accurate. C9 records master's
   per-provider `unload()` behavior. C8 test 10 now requires exactly one
   `on_stop` and checks `source` changes.
+- 2026-11-30: readiness check. #9533 already fixes `sdl3`'s `on_stop` on
+  load (noted in S1). #9565 (Opus in `SoundAndroidPlayer` on Android 10+)
+  merged; W2 records whether opus goes to `sdl3` or `android`. kivyforge's
+  path added to the Mac environment.
 
 ## Open questions
 
