@@ -27,8 +27,8 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).parent
-FIX = HERE / "fixtures"
-OUT = HERE / "results"
+FIX = HERE.parent / "fixtures"
+OUT = HERE.parent / "results"
 FORMATS = ["wav", "aiff", "flac", "mp3", "ogg", "opus", "m4a", "aac", "caf"]
 VOLUME = float(os.environ.get("BENCH_VOLUME", "0.1"))
 

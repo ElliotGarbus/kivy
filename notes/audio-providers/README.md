@@ -31,12 +31,12 @@ upstream PR.
 
 | Step | Owner | Branch / PR | Status |
 |---|---|---|---|
-| M0 fixtures and probe | Mac | `audio-provider-notes` | not started |
-| SP1 spike: bad files in `sdl3`/`avplayer` | Mac | `audio-provider-notes` | waits for M0 |
+| M0 fixtures and probe | Mac | `audio-provider-notes` | done 2026-11-30 (`results/macosx-m0/`) |
+| SP1 spike: bad files in `sdl3`/`avplayer` | Mac | `audio-provider-notes` | not started |
 | SP2 spike: raising from `on_source` | Mac | scratch | not started |
 | SP3 spike: `AVAudioPlayer.play()` off the main thread | Mac | scratch | not started |
 | SP4 spike: `AVPlayer` streams through rubicon-objc | Mac | scratch | not started |
-| SP8 spike: mobile audio measurements, iPhone half | Mac | `audio-provider-notes` (results only) | waits for M0 |
+| SP8 spike: mobile audio measurements, iPhone half | Mac | `audio-provider-notes` (results only) | not started |
 | M1 `sdl3` first (phase 1) | Mac | `audio-sdl3-first` | worktree created |
 | S1 contracts in `Sound`/`SoundLoader` | Mac | `audio-sound-contracts` | not started |
 | S2 shared behavior suite | Mac | `audio-behavior-tests` | not started |
@@ -44,12 +44,12 @@ upstream PR.
 | S4 `sdl3` contract | Mac | `audio-sdl3-contract` | waits for #9533 |
 | M2 `ffpyplayer` contract (only if ffpyplayer is kept) | Mac | `audio-ffpyplayer-contract` | waits for the keep decision |
 | M6 Apple streaming | Mac | `audio-avplayer-streaming` | not started |
-| W1 SDL3 formats per platform, O2 measurement | Windows | `audio-provider-notes` | waits for M0 |
-| W-SP1 spike: bad files on Windows, Linux, Pi, Android | Windows | `audio-provider-notes` | waits for M0 |
+| W1 SDL3 formats per platform, O2 measurement | Windows | `audio-provider-notes` | not started |
+| W-SP1 spike: bad files on Windows, Linux, Pi, Android | Windows | `audio-provider-notes` | not started |
 | SP5 spike: Media Foundation audio-only engine | Windows | scratch | not started |
 | SP6 spike: GStreamer gapless loop | Windows | scratch | not started |
 | SP7 spike: Media3 load wait across threads | Windows | scratch | not started |
-| SP8 spike: mobile audio measurements, Android half | Windows | `audio-provider-notes` (results only) | waits for M0 |
+| SP8 spike: mobile audio measurements, Android half | Windows | `audio-provider-notes` (results only) | not started |
 | W2 phase 1 checks | Windows | none | waits for M1 |
 | W3 `mediafoundation` (phase 3) | Windows | `audio-mediafoundation` | not started |
 | W4a `gstplayer` contract | Windows | `audio-gstplayer-contract` | not started |
@@ -71,7 +71,7 @@ else waits for the decision).
 
 | From | To | What | Done |
 |---|---|---|---|
-| Mac | Windows | M0: fixtures and `format_probe.py` pushed | |
+| Mac | Windows | M0: fixtures and `format_probe.py` pushed (run: `cd notes/audio-providers/tools && python format_probe.py --label w1`, with `PYTHONPATH` set to the Kivy build under test; results go to `results/<platform>-w1/probe.json`) | 2026-11-30 |
 | Mac | Windows | S1 branch pushed (API usable for local merges) | |
 | Windows | Mac | W1: SDL3 decoder sets and AIFF `length` per platform (O2) | |
 | Windows | Mac | W-SP1: bad-file behavior per provider (O4, with SP1) | |

@@ -1,0 +1,290 @@
+{
+  "damaged.aac": {
+    "kind": "damaged",
+    "nominal": null,
+    "afinfo": null,
+    "soundfile": null,
+    "size": 65543,
+    "sha256": "3d15bfb0d3e9eeeb342dea162a648b37ee2d0bdca9de7037fc26cc036cc60376"
+  },
+  "damaged.aiff": {
+    "kind": "damaged",
+    "nominal": null,
+    "afinfo": 10.0,
+    "soundfile": 0.6826666666666666,
+    "size": 65590,
+    "sha256": "ad3f92324b85bd50eeadf46c13bcfd60ec7db23eb0d9966f185c94daa0076ed7"
+  },
+  "damaged.caf": {
+    "kind": "damaged",
+    "nominal": null,
+    "afinfo": 10.0,
+    "soundfile": null,
+    "size": 69632,
+    "sha256": "6561fb7de9c7175c36dfb02d6b49ea9c10d4ce90a2667ac69fe83d8c8d98029f"
+  },
+  "damaged.flac": {
+    "kind": "damaged",
+    "nominal": null,
+    "afinfo": 10.0,
+    "soundfile": 10.0,
+    "size": 65622,
+    "sha256": "84d848310a20468e79511ca11448a3a4aa731a81e70e63ca4c8a14eec166d39e"
+  },
+  "damaged.m4a": {
+    "kind": "damaged",
+    "nominal": null,
+    "afinfo": 10.0,
+    "soundfile": null,
+    "size": 69632,
+    "sha256": "056642b87b5b1a9cf7ea13dda9acafc9bfb48f07825da8176c59c5a2efd98fc3"
+  },
+  "damaged.mp3": {
+    "kind": "damaged",
+    "nominal": null,
+    "afinfo": null,
+    "soundfile": null,
+    "size": 65540,
+    "sha256": "6d588626cde28b0b12d46ed514dfa0ac10ff3fcfe971d021c35e0d4b9e807f18"
+  },
+  "damaged.ogg": {
+    "kind": "damaged",
+    "nominal": null,
+    "afinfo": 0.0,
+    "soundfile": 0.0,
+    "size": 69186,
+    "sha256": "6caea3b34eb0778b0f80b2fe19fa31925fa26e8a266ec7ba6aa9923d5e761e10"
+  },
+  "damaged.opus": {
+    "kind": "damaged",
+    "nominal": null,
+    "afinfo": 0.0,
+    "soundfile": null,
+    "size": 66405,
+    "sha256": "8b1cdcb96738005601c0adc84b3835ac1efb4a491008033cc54cd2bab50f0786"
+  },
+  "damaged.wav": {
+    "kind": "damaged",
+    "nominal": null,
+    "afinfo": 0.682667,
+    "soundfile": 0.6826666666666666,
+    "size": 65580,
+    "sha256": "87616953fbefe49ec5281856fbc7fe4fb11c7f248bc8312fefa64bbf8233c214"
+  },
+  "notaudio.aac": {
+    "kind": "notaudio",
+    "nominal": null,
+    "afinfo": null,
+    "soundfile": null,
+    "size": 4096,
+    "sha256": "4cac33b26e635d879730555ad7d6c0445f5c2457b225e44f3401764f031245f4"
+  },
+  "notaudio.aiff": {
+    "kind": "notaudio",
+    "nominal": null,
+    "afinfo": null,
+    "soundfile": null,
+    "size": 4096,
+    "sha256": "6538ca8471511f753a934f6ad61f4de03ab61ceef26ea77a6d3b1d2fdbfac5f0"
+  },
+  "notaudio.caf": {
+    "kind": "notaudio",
+    "nominal": null,
+    "afinfo": null,
+    "soundfile": null,
+    "size": 4096,
+    "sha256": "c7bfb27b771e0ae53c755cdc0a9a4a14528511f016fe04799279100cc61d9487"
+  },
+  "notaudio.flac": {
+    "kind": "notaudio",
+    "nominal": null,
+    "afinfo": null,
+    "soundfile": null,
+    "size": 4096,
+    "sha256": "95a5b594cb567e887c9173d01967027f65224dca031e285af242a036492118e0"
+  },
+  "notaudio.m4a": {
+    "kind": "notaudio",
+    "nominal": null,
+    "afinfo": null,
+    "soundfile": null,
+    "size": 4096,
+    "sha256": "91583d3993ca0033ddee9389c5060e5b8a40b9d234bd9b454e4189c776075f02"
+  },
+  "notaudio.mp3": {
+    "kind": "notaudio",
+    "nominal": null,
+    "afinfo": 1.2145,
+    "soundfile": null,
+    "size": 4096,
+    "sha256": "840254983c44813284e607fa4d511c05fae80199ea4ee13e442a12269aa81afc"
+  },
+  "notaudio.ogg": {
+    "kind": "notaudio",
+    "nominal": null,
+    "afinfo": null,
+    "soundfile": null,
+    "size": 4096,
+    "sha256": "d411632bf55d4031427da128158204b96357c42f4ed64cf9c0ab925db5ef484f"
+  },
+  "notaudio.opus": {
+    "kind": "notaudio",
+    "nominal": null,
+    "afinfo": null,
+    "soundfile": null,
+    "size": 4096,
+    "sha256": "261d8a587115acbf8d96e044c845b53cb6a509f7c12f54b532f46eeb854c7819"
+  },
+  "notaudio.wav": {
+    "kind": "notaudio",
+    "nominal": null,
+    "afinfo": null,
+    "soundfile": null,
+    "size": 4096,
+    "sha256": "d4fd7a5d0df7559dd5f5b56267edf5b028c13a18cd9f9925c9f32f2a86753b2f"
+  },
+  "short1.aac": {
+    "kind": "short1",
+    "nominal": 1.0,
+    "afinfo": 1.039061,
+    "soundfile": null,
+    "size": 4307,
+    "sha256": "218118523823602bf9429ecf0f0d9bcc829d3d436bffb615683d1409beff3c5a"
+  },
+  "short1.aiff": {
+    "kind": "short1",
+    "nominal": 1.0,
+    "afinfo": 1.0,
+    "soundfile": 1.0,
+    "size": 96054,
+    "sha256": "621dcf370a2e851aa480c191b930d33c725d5163ed0e93375f802e82b7c3563d"
+  },
+  "short1.caf": {
+    "kind": "short1",
+    "nominal": 1.0,
+    "afinfo": 1.0,
+    "soundfile": 1.0,
+    "size": 100096,
+    "sha256": "3378083baa6dce3fac2d96e7bef88a842f0669abacfb084178dff5720daee748"
+  },
+  "short1.flac": {
+    "kind": "short1",
+    "nominal": 1.0,
+    "afinfo": 1.0,
+    "soundfile": 1.0,
+    "size": 19064,
+    "sha256": "455b5056670bc544a3d75feeb07159ac6b0087e2ab0767989c4169d62f4dec85"
+  },
+  "short1.m4a": {
+    "kind": "short1",
+    "nominal": 1.0,
+    "afinfo": 1.0,
+    "soundfile": null,
+    "size": 8060,
+    "sha256": "45843e9ce1ecd153cca5243c399c00b1a591103363e62d2a77434d797462db20"
+  },
+  "short1.mp3": {
+    "kind": "short1",
+    "nominal": 1.0,
+    "afinfo": 1.032,
+    "soundfile": 1.0,
+    "size": 5208,
+    "sha256": "fd1d650c0ab5129f4f44b637b3cd201769d5df9d031ee241b0ed01fcf89e52a9"
+  },
+  "short1.ogg": {
+    "kind": "short1",
+    "nominal": 1.0,
+    "afinfo": 1.0,
+    "soundfile": 1.0,
+    "size": 5754,
+    "sha256": "bdf34af39f7c7c1c4da4da976a30ad091daef7523d24df594abb8385eb71805c"
+  },
+  "short1.opus": {
+    "kind": "short1",
+    "nominal": 1.0,
+    "afinfo": 1.0065,
+    "soundfile": 1.0,
+    "size": 8680,
+    "sha256": "b0ed89ba47b27cec15c970a0df460c15aa35bbea83a02508ebcada4f3ff11d2c"
+  },
+  "short1.wav": {
+    "kind": "short1",
+    "nominal": 1.0,
+    "afinfo": 1.0,
+    "soundfile": 1.0,
+    "size": 96044,
+    "sha256": "39122dae85b8434b309f83d360a797243bf1eb32dd8090adb1d68e1e685ac179"
+  },
+  "tone10.aac": {
+    "kind": "tone10",
+    "nominal": 10.0,
+    "afinfo": 14.649771,
+    "soundfile": null,
+    "size": 60136,
+    "sha256": "a8f1972b10694ea1d1b2a0ad2bf3fae28cd59accd82a98c1666fa194f8c5bffb"
+  },
+  "tone10.aiff": {
+    "kind": "tone10",
+    "nominal": 10.0,
+    "afinfo": 10.0,
+    "soundfile": 10.0,
+    "size": 960054,
+    "sha256": "300fe9e99ce065c25a782858b6a73652cfa0aa6f12ef62e2acb7b8be2787de4b"
+  },
+  "tone10.caf": {
+    "kind": "tone10",
+    "nominal": 10.0,
+    "afinfo": 10.0,
+    "soundfile": 10.0,
+    "size": 964096,
+    "sha256": "63369c7edc16ce04b628309824548e1b9984a649c19eab04ff32c7389af088b0"
+  },
+  "tone10.flac": {
+    "kind": "tone10",
+    "nominal": 10.0,
+    "afinfo": 10.0,
+    "soundfile": 10.0,
+    "size": 207177,
+    "sha256": "2c8fdf1eee268ccf87a1dccae015109994878494e1c0080dc6b15ec578945124"
+  },
+  "tone10.m4a": {
+    "kind": "tone10",
+    "nominal": 10.0,
+    "afinfo": 10.0,
+    "soundfile": null,
+    "size": 60935,
+    "sha256": "1b05a76061bf5f0fec10a7638efbf756c5925c790b0bea9ecc4053ed4196eaa8"
+  },
+  "tone10.mp3": {
+    "kind": "tone10",
+    "nominal": 10.0,
+    "afinfo": 10.032,
+    "soundfile": 10.0,
+    "size": 45288,
+    "sha256": "ba9536281aabb06258952b18dd0c67576e422f882a312838171d617fc7e96b89"
+  },
+  "tone10.ogg": {
+    "kind": "tone10",
+    "nominal": 10.0,
+    "afinfo": 10.0,
+    "soundfile": 10.0,
+    "size": 24255,
+    "sha256": "cc8d600185a0fd2611d92ea240e20540391385dd208e98d0b9ffaceffe82b708"
+  },
+  "tone10.opus": {
+    "kind": "tone10",
+    "nominal": 10.0,
+    "afinfo": 10.0065,
+    "soundfile": 10.0,
+    "size": 77323,
+    "sha256": "c40a2f39d28bc472997b31a2949bf15e282de562a0cb0896299f123489c56e6f"
+  },
+  "tone10.wav": {
+    "kind": "tone10",
+    "nominal": 10.0,
+    "afinfo": 10.0,
+    "soundfile": 10.0,
+    "size": 960044,
+    "sha256": "b9a1bb2a1d811773bf7a02cffc06b3e98566e5ed3f259aa20ef8e5ca75d8220a"
+  }
+}

@@ -15,7 +15,7 @@ from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).parent
-RES = HERE / "results"
+RES = HERE.parent / "results"
 
 FORMATS = ["wav", "aiff", "flac", "mp3", "ogg", "opus", "m4a", "aac", "caf"]
 TABLE_METRICS = [
