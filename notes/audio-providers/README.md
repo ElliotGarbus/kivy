@@ -32,7 +32,7 @@ upstream PR.
 | Step | Owner | Branch / PR | Status |
 |---|---|---|---|
 | M0 fixtures and probe | Mac | `audio-provider-notes` | done 2026-11-30 (`results/macosx-m0/`) |
-| SP1 spike: bad files in `sdl3`/`avplayer` | Mac | `audio-provider-notes` | not started |
+| SP1 spike: bad files in `sdl3`/`avplayer` | Mac | `audio-provider-notes` | macOS done 2026-11-30 (`results/spikes/SP1.md`); iPhone half pending |
 | SP2 spike: raising from `on_source` | Mac | scratch | done 2026-11-30 (`results/spikes/SP2.md`) |
 | SP3 spike: `AVAudioPlayer.play()` off the main thread | Mac | scratch | not started |
 | SP4 spike: `AVPlayer` streams through rubicon-objc | Mac | scratch | not started |
@@ -74,7 +74,7 @@ else waits for the decision).
 | Mac | Windows | M0: fixtures and `format_probe.py` pushed (run: `cd notes/audio-providers/tools && python format_probe.py --label w1`, with `PYTHONPATH` set to the Kivy build under test; results go to `results/<platform>-w1/probe.json`) | 2026-11-30 |
 | Mac | Windows | S1 branch pushed (API usable for local merges) | |
 | Windows | Mac | W1: SDL3 decoder sets and AIFF `length` per platform (O2) | |
-| Windows | Mac | W-SP1: bad-file behavior per provider (O4, with SP1) | |
+| Windows | Mac | W-SP1: bad-file behavior per provider (O4, with SP1). Use the outcome categories and the table format of `results/spikes/SP1.md`; `spikes/SP1/sp1_badfiles.py` shows how to read each provider's native load state | |
 | Windows | Mac | SP5, SP7: any change to C2's 2 s load timeout | |
 | Windows | Mac | W2: phase 1 results on 4 platforms | |
 | Windows | Mac | `_KNOWN_FAILURES` for `gstplayer`, `android`, `mediafoundation`, and `sdl3` on 4 platforms | |

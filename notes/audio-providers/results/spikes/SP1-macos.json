@@ -1,0 +1,358 @@
+{
+  "sdl3_predecode": false,
+  "rows": [
+    {
+      "file": "notaudio.flac",
+      "provider": "sdl3",
+      "load_ms": 0.24,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioSDL3: ...lac': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.mp3",
+      "provider": "sdl3",
+      "load_ms": 0.1,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioSDL3: ...mp3': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.ogg",
+      "provider": "sdl3",
+      "load_ms": 0.07,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioSDL3: ...ogg': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.wav",
+      "provider": "sdl3",
+      "load_ms": 0.06,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioSDL3: ...wav': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "damaged.flac",
+      "provider": "sdl3",
+      "load_ms": 0.05,
+      "native_loaded": true,
+      "length": 10.0,
+      "load_warnings": [],
+      "events": [
+        [
+          "on_stop",
+          0.0
+        ],
+        [
+          "on_play",
+          0.0
+        ],
+        [
+          "on_stop",
+          0.096
+        ]
+      ],
+      "max_pos": 0.0,
+      "stopped_after_s": 0.108,
+      "play_warnings": [],
+      "outcome": "stops_early"
+    },
+    {
+      "file": "damaged.mp3",
+      "provider": "sdl3",
+      "load_ms": 0.3,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioSDL3: ...mp3': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "damaged.ogg",
+      "provider": "sdl3",
+      "load_ms": 0.51,
+      "native_loaded": true,
+      "length": 0,
+      "load_warnings": [],
+      "events": [
+        [
+          "on_stop",
+          0.0
+        ]
+      ],
+      "max_pos": 0.0,
+      "stopped_after_s": 0.301,
+      "play_warnings": [
+        "o-providers/fixtures/damaged.ogg: b'stb_vorbis_seek: VORBIS_seek_without_length'"
+      ],
+      "outcome": "play_fails"
+    },
+    {
+      "file": "damaged.wav",
+      "provider": "sdl3",
+      "load_ms": 0.63,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioSDL3: ...wav': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.aac",
+      "provider": "avplayer",
+      "load_ms": 20.95,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioAvplayer: ...kivy-audio-notes/notes/audio-providers/fixtures/notaudio.aac"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.aiff",
+      "provider": "avplayer",
+      "load_ms": 5.74,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioAvplayer: ...ivy-audio-notes/notes/audio-providers/fixtures/notaudio.aiff"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.caf",
+      "provider": "avplayer",
+      "load_ms": 0.25,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioAvplayer: ...kivy-audio-notes/notes/audio-providers/fixtures/notaudio.caf"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.flac",
+      "provider": "avplayer",
+      "load_ms": 0.18,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioAvplayer: ...ivy-audio-notes/notes/audio-providers/fixtures/notaudio.flac"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.m4a",
+      "provider": "avplayer",
+      "load_ms": 0.17,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioAvplayer: ...kivy-audio-notes/notes/audio-providers/fixtures/notaudio.m4a"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.mp3",
+      "provider": "avplayer",
+      "load_ms": 11.19,
+      "native_loaded": true,
+      "length": 0.026,
+      "load_warnings": [],
+      "events": [
+        [
+          "on_play",
+          0.018
+        ],
+        [
+          "on_stop",
+          0.22
+        ]
+      ],
+      "max_pos": 0.026,
+      "stopped_after_s": 0.222,
+      "play_warnings": [],
+      "outcome": "stops_early"
+    },
+    {
+      "file": "notaudio.wav",
+      "provider": "avplayer",
+      "load_ms": 1.15,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioAvplayer: ...kivy-audio-notes/notes/audio-providers/fixtures/notaudio.wav"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "damaged.aac",
+      "provider": "avplayer",
+      "load_ms": 1.01,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioAvplayer: .../kivy-audio-notes/notes/audio-providers/fixtures/damaged.aac"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "damaged.aiff",
+      "provider": "avplayer",
+      "load_ms": 7.05,
+      "native_loaded": true,
+      "length": 10.0,
+      "load_warnings": [],
+      "events": [
+        [
+          "on_play",
+          0.01
+        ],
+        [
+          "on_stop",
+          0.837
+        ]
+      ],
+      "max_pos": 0.746,
+      "stopped_after_s": 0.844,
+      "play_warnings": [],
+      "outcome": "stops_early"
+    },
+    {
+      "file": "damaged.caf",
+      "provider": "avplayer",
+      "load_ms": 7.93,
+      "native_loaded": true,
+      "length": 10.0,
+      "load_warnings": [],
+      "events": [
+        [
+          "on_play",
+          0.011
+        ],
+        [
+          "on_stop",
+          0.851
+        ]
+      ],
+      "max_pos": 0.751,
+      "stopped_after_s": 0.854,
+      "play_warnings": [],
+      "outcome": "stops_early"
+    },
+    {
+      "file": "damaged.flac",
+      "provider": "avplayer",
+      "load_ms": 61.02,
+      "native_loaded": true,
+      "length": 10.0,
+      "load_warnings": [],
+      "events": [],
+      "max_pos": 0.0,
+      "stopped_after_s": 0.304,
+      "play_warnings": [
+        "s/Developer/kivyPRs/kivy-audio-notes/notes/audio-providers/fixtures/damaged.flac"
+      ],
+      "outcome": "play_fails"
+    },
+    {
+      "file": "damaged.m4a",
+      "provider": "avplayer",
+      "load_ms": 9.93,
+      "native_loaded": true,
+      "length": 10.0,
+      "load_warnings": [],
+      "events": [
+        [
+          "on_play",
+          0.018
+        ],
+        [
+          "on_stop",
+          2.77
+        ]
+      ],
+      "max_pos": 2.683,
+      "stopped_after_s": 2.77,
+      "play_warnings": [],
+      "outcome": "plays"
+    },
+    {
+      "file": "damaged.mp3",
+      "provider": "avplayer",
+      "load_ms": 1.34,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioAvplayer: .../kivy-audio-notes/notes/audio-providers/fixtures/damaged.mp3"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "damaged.wav",
+      "provider": "avplayer",
+      "load_ms": 8.06,
+      "native_loaded": true,
+      "length": 0.683,
+      "load_warnings": [],
+      "events": [
+        [
+          "on_play",
+          0.011
+        ],
+        [
+          "on_stop",
+          0.839
+        ]
+      ],
+      "max_pos": 0.683,
+      "stopped_after_s": 0.846,
+      "play_warnings": [],
+      "outcome": "stops_early"
+    }
+  ],
+  "timing_ms": {
+    "sdl3": {
+      "short1.flac": 0.06,
+      "short1.mp3": 0.11,
+      "short1.ogg": 0.45,
+      "short1.wav": 0.04,
+      "tone10.flac": 0.07,
+      "tone10.mp3": 0.27,
+      "tone10.ogg": 0.4,
+      "tone10.wav": 0.11
+    },
+    "avplayer": {
+      "short1.aac": 8.74,
+      "short1.aiff": 7.18,
+      "short1.caf": 7.23,
+      "short1.flac": 8.03,
+      "short1.m4a": 8.24,
+      "short1.mp3": 7.58,
+      "short1.wav": 7.31,
+      "tone10.aac": 8.33,
+      "tone10.aiff": 6.99,
+      "tone10.caf": 7.29,
+      "tone10.flac": 8.49,
+      "tone10.m4a": 8.24,
+      "tone10.mp3": 7.2,
+      "tone10.wav": 7.26
+    }
+  }
+}
