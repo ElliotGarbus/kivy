@@ -100,8 +100,12 @@ android`. So:
 Kivy 2.x: `kivy_options['audio']` was `gstplayer, pygame, ffpyplayer,
 sdl2, avplayer`, without `android`, so the Android provider never loaded
 unless the app set `KIVY_AUDIO`; kivy-ios's template sets
-`KIVY_AUDIO=sdl2`. Android and iOS played everything through SDL2, and on
-macOS SDL2 came before AVFoundation.
+`KIVY_AUDIO=sdl2`. iOS played everything through SDL2, and so did Android
+apps without ffpyplayer; Android apps that bundled ffpyplayer's recipe
+(often for video) played everything through ffpyplayer, which came before
+`sdl2`. On macOS SDL2 came before AVFoundation. In 3.0 the option is
+`audio_output`, so kivy-ios's `KIVY_AUDIO=sdl2` no longer has any effect
+(a small kivy-ios cleanup: drop it, or set `KIVY_AUDIO_OUTPUT`).
 
 New order: `sdl3`, then the platform's secondary (`avplayer`,
 `mediafoundation`, `android`), then `gstplayer` where its runtime exists,

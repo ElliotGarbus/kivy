@@ -15,13 +15,18 @@ verified on a device; SP8 measures them.
 - Kivy 2.x: `kivy_options['audio']` was `gstplayer, pygame, ffpyplayer,
   sdl2, avplayer`. `android` wasn't in it, so `core_register_libs()` never
   loaded the Android provider unless the app set `KIVY_AUDIO`. kivy-ios's
-  app template sets `KIVY_AUDIO=sdl2`. Both mobile platforms played
-  everything through SDL2.
+  app template sets `KIVY_AUDIO=sdl2`. iOS played everything through SDL2,
+  and so did Android apps without ffpyplayer; Android apps that bundled
+  ffpyplayer's recipe played everything through ffpyplayer, which came
+  before `sdl2`.
 - Kivy 3.0 master: `PROVIDER_CONFIGS['audio_output']` is `gstplayer,
   ffpyplayer, sdl3, avplayer, android`, and that list, not the append order
   in `audio_output/__init__.py`, is the order providers register in. So
-  `sdl3` is first on Android and iOS for what it decodes. `android` gets
-  m4a, aac, 3gp, MIDI and `content://`; `avplayer` gets m4a, aac, caf, aiff.
+  `sdl3` is first on Android and iOS for what it decodes (ffpyplayer would
+  come before it, but its mobile recipes don't build against SDL3; see
+  CONTRACTS C1). `android` gets m4a, aac, 3gp, MIDI and `content://`;
+  `avplayer` gets m4a, aac, caf, aiff. kivy-ios's `KIVY_AUDIO=sdl2` has no
+  effect in 3.0, which reads `KIVY_AUDIO_OUTPUT`.
 
 ## Android: `sdl3` versus `android` (MediaPlayer, later Media3)
 

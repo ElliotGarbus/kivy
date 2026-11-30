@@ -133,6 +133,12 @@ Record each change to `CONTRACTS.md` here with the date and the commit.
     like every provider (M2, checked by W4d; `pitch` through `atempo`).
     S1's changes become interim, C8 includes it with `_KNOWN_FAILURES`
     until M2, and C7 lists its `pitch` behavior. Still last in C1.
+- 2026-11-30: C1 notes that on iOS and Android ffpyplayer needs a build
+  tool recipe that builds against SDL3 (today's kivy-ios and
+  python-for-android recipes use SDL2) and explicit selection; M2 and W4d
+  are desktop only. Corrected the 2.x history: Android apps that bundled
+  ffpyplayer played all audio through it (M1 migration note). kivy-ios's
+  `KIVY_AUDIO=sdl2` has no effect in 3.0.
 
 ## Open questions
 

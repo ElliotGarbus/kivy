@@ -314,8 +314,13 @@ Code:
      GStreamer or ffpyplayer installed (desktop), wav/mp3/ogg/flac move
      from them to `sdl3`, and the native provider comes before both.
      Against Kivy 2.x: macOS mp3/wav already played
-     through SDL2 ahead of AVFoundation; Android and iOS played everything
-     through SDL2, and now m4a/aac play through the native provider. Also
+     through SDL2 ahead of AVFoundation; iOS played everything through
+     SDL2 (kivy-ios's `main.m` sets `KIVY_AUDIO=sdl2`), and so did Android
+     apps without ffpyplayer; now m4a/aac play through the native provider.
+     Android apps that bundled ffpyplayer (often for video) had all their
+     audio played by it, since 2.x listed it ahead of `sdl2` and it claims
+     every FFmpeg format; in 3.0 they get `sdl3` unless they select
+     ffpyplayer (CONTRACTS C1, mobile note). Also
      correct #9533's sentence that tracker formats aren't supported (they
      play on builds whose SDL3_mixer has `XMP`, per the W1 report).
 4. **Tests** (`kivy/tests/test_audio_provider.py`):

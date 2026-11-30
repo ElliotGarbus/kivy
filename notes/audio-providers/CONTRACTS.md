@@ -30,7 +30,7 @@ Names used below:
 
 `sdl3` first on every platform, then the platform's native provider, then
 `gstplayer` where its runtime is importable, then `ffpyplayer` where the app
-installed it (pip package; desktop only):
+installed it (pip package on desktop; on mobile, see below):
 
 | Platform | Order |
 |---|---|
@@ -42,6 +42,13 @@ installed it (pip package; desktop only):
 
 - `ffpyplayer` last: a last resort for what nothing else claims. It stays
   after `gstplayer`, as today.
+- On iOS and Android, ffpyplayer is used only if the app's build tool
+  (buildozer/python-for-android, kivyforge, kivy-ios) provides an
+  ffpyplayer recipe that builds against Kivy 3.0's SDL3, and the app
+  selects it explicitly (`audio_output_provider='ffpyplayer'` or
+  `KIVY_AUDIO_OUTPUT`). The kivy-ios (ffpyplayer 4.3.5) and
+  python-for-android (4.5.1) recipes currently build against SDL2, and
+  ffpyplayer's `setup.py` requires SDL2. M2 and W4d cover desktop only.
 
 - How the order is set: `core_register_libs()` imports providers in the
   order of `kivy.kivy_options['audio_output']`, which is
