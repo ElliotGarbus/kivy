@@ -44,8 +44,8 @@ upstream PR.
 | S4 `sdl3` contract | Mac | `audio-sdl3-contract` | waits for #9533 |
 | M2 `ffpyplayer` contract (only if ffpyplayer is kept) | Mac | `audio-ffpyplayer-contract` | waits for the keep decision |
 | M6 Apple streaming | Mac | `audio-avplayer-streaming` | not started |
-| W1 SDL3 formats per platform, O2 measurement | Windows | `audio-provider-notes` | not started |
-| W-SP1 spike: bad files on Windows, Linux, Pi, Android | Windows | `audio-provider-notes` | not started |
+| W1 SDL3 formats per platform, O2 measurement | Windows | `audio-provider-notes` | in progress: Windows (with and without GStreamer) and WSL2 done (`results/win-w1/`, `win-w1-gst/`, `wsl2-w1/`) |
+| W-SP1 spike: bad files on Windows, Linux, Pi, Android | Windows | `audio-provider-notes` | in progress: Windows and WSL2 done (`results/win-wsp1/`, `wsl2-wsp1/`) |
 | SP5 spike: Media Foundation audio-only engine | Windows | scratch | not started |
 | SP6 spike: GStreamer gapless loop | Windows | scratch | not started |
 | SP7 spike: Media3 load wait across threads | Windows | scratch | not started |

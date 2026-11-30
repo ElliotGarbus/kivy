@@ -1,0 +1,348 @@
+[
+  {
+    "type": "info",
+    "platform": "linux",
+    "gstreamer": "1.28.2",
+    "init": [
+      "ok",
+      null
+    ],
+    "init_ms": 15.4
+  },
+  {
+    "type": "file",
+    "file": "damaged.aac",
+    "run": "cold",
+    "load_ms": 10.6,
+    "error_ms": 42.9,
+    "error": "Could not determine type of stream."
+  },
+  {
+    "type": "file",
+    "file": "damaged.aac",
+    "run": "warm",
+    "load_ms": 4.7,
+    "error_ms": 24.6,
+    "error": "Could not determine type of stream."
+  },
+  {
+    "type": "file",
+    "file": "damaged.flac",
+    "run": "cold",
+    "load_ms": 4.7,
+    "error_ms": 40.2,
+    "error": "No valid frames decoded before end of stream"
+  },
+  {
+    "type": "file",
+    "file": "damaged.flac",
+    "run": "warm",
+    "load_ms": 6.2,
+    "error_ms": 30.7,
+    "error": "No valid frames decoded before end of stream"
+  },
+  {
+    "type": "file",
+    "file": "damaged.m4a",
+    "run": "cold",
+    "load_ms": 5.6,
+    "error_ms": 186.0,
+    "error": "No valid frames decoded before end of stream"
+  },
+  {
+    "type": "file",
+    "file": "damaged.m4a",
+    "run": "warm",
+    "load_ms": 6.8,
+    "error_ms": 106.6,
+    "error": "No valid frames decoded before end of stream"
+  },
+  {
+    "type": "file",
+    "file": "damaged.mp3",
+    "run": "cold",
+    "load_ms": 5.7,
+    "error_ms": 34.4,
+    "error": "Could not determine type of stream."
+  },
+  {
+    "type": "file",
+    "file": "damaged.mp3",
+    "run": "warm",
+    "load_ms": 4.8,
+    "error_ms": 28.9,
+    "error": "Could not determine type of stream."
+  },
+  {
+    "type": "file",
+    "file": "damaged.ogg",
+    "run": "cold",
+    "load_ms": 3.9,
+    "error_ms": 35.4,
+    "error": "No valid frames decoded before end of stream"
+  },
+  {
+    "type": "file",
+    "file": "damaged.ogg",
+    "run": "warm",
+    "load_ms": 6.1,
+    "error_ms": 42.5,
+    "error": "No valid frames decoded before end of stream"
+  },
+  {
+    "type": "file",
+    "file": "damaged.opus",
+    "run": "cold",
+    "load_ms": 5.8,
+    "error_ms": 42.4,
+    "error": "No valid frames decoded before end of stream"
+  },
+  {
+    "type": "file",
+    "file": "damaged.opus",
+    "run": "warm",
+    "load_ms": 6.6,
+    "error_ms": 46.9,
+    "error": "No valid frames decoded before end of stream"
+  },
+  {
+    "type": "file",
+    "file": "damaged.wav",
+    "run": "cold",
+    "load_ms": 5.9,
+    "preroll_ms": 23.0,
+    "duration": 0.683
+  },
+  {
+    "type": "file",
+    "file": "damaged.wav",
+    "run": "warm",
+    "load_ms": 6.2,
+    "preroll_ms": 21.2,
+    "duration": 0.683
+  },
+  {
+    "type": "file",
+    "file": "notaudio.aac",
+    "run": "cold",
+    "load_ms": 5.3,
+    "error_ms": 30.0,
+    "error": "Could not determine type of stream."
+  },
+  {
+    "type": "file",
+    "file": "notaudio.aac",
+    "run": "warm",
+    "load_ms": 6.1,
+    "error_ms": 32.5,
+    "error": "Could not determine type of stream."
+  },
+  {
+    "type": "file",
+    "file": "notaudio.flac",
+    "run": "cold",
+    "load_ms": 5.1,
+    "error_ms": 24.8,
+    "error": "Could not determine type of stream."
+  },
+  {
+    "type": "file",
+    "file": "notaudio.flac",
+    "run": "warm",
+    "load_ms": 4.3,
+    "error_ms": 28.3,
+    "error": "Could not determine type of stream."
+  },
+  {
+    "type": "file",
+    "file": "notaudio.m4a",
+    "run": "cold",
+    "load_ms": 4.2,
+    "error_ms": 28.3,
+    "error": "Could not determine type of stream."
+  },
+  {
+    "type": "file",
+    "file": "notaudio.m4a",
+    "run": "warm",
+    "load_ms": 6.2,
+    "error_ms": 34.6,
+    "error": "Could not determine type of stream."
+  },
+  {
+    "type": "file",
+    "file": "notaudio.mp3",
+    "run": "cold",
+    "load_ms": 5.1,
+    "error_ms": 31.5,
+    "error": "Could not determine type of stream."
+  },
+  {
+    "type": "file",
+    "file": "notaudio.mp3",
+    "run": "warm",
+    "load_ms": 5.6,
+    "error_ms": 32.1,
+    "error": "Could not determine type of stream."
+  },
+  {
+    "type": "file",
+    "file": "notaudio.ogg",
+    "run": "cold",
+    "load_ms": 6.4,
+    "error_ms": 28.3,
+    "error": "Could not determine type of stream."
+  },
+  {
+    "type": "file",
+    "file": "notaudio.ogg",
+    "run": "warm",
+    "load_ms": 4.6,
+    "error_ms": 26.6,
+    "error": "Could not determine type of stream."
+  },
+  {
+    "type": "file",
+    "file": "notaudio.opus",
+    "run": "cold",
+    "load_ms": 4.8,
+    "error_ms": 27.2,
+    "error": "Could not determine type of stream."
+  },
+  {
+    "type": "file",
+    "file": "notaudio.opus",
+    "run": "warm",
+    "load_ms": 6.8,
+    "error_ms": 30.6,
+    "error": "Could not determine type of stream."
+  },
+  {
+    "type": "file",
+    "file": "notaudio.wav",
+    "run": "cold",
+    "load_ms": 4.4,
+    "error_ms": 28.6,
+    "error": "Could not determine type of stream."
+  },
+  {
+    "type": "file",
+    "file": "notaudio.wav",
+    "run": "warm",
+    "load_ms": 6.1,
+    "error_ms": 32.2,
+    "error": "Could not determine type of stream."
+  },
+  {
+    "type": "file",
+    "file": "short1.aac",
+    "run": "cold",
+    "load_ms": 4.7,
+    "preroll_ms": 17.4,
+    "duration": -1.0
+  },
+  {
+    "type": "file",
+    "file": "short1.aac",
+    "run": "warm",
+    "load_ms": 4.1,
+    "preroll_ms": 16.8,
+    "duration": -1.0
+  },
+  {
+    "type": "file",
+    "file": "short1.flac",
+    "run": "cold",
+    "load_ms": 6.1,
+    "preroll_ms": 27.6,
+    "duration": 1.0
+  },
+  {
+    "type": "file",
+    "file": "short1.flac",
+    "run": "warm",
+    "load_ms": 5.4,
+    "preroll_ms": 24.6,
+    "duration": 1.0
+  },
+  {
+    "type": "file",
+    "file": "short1.m4a",
+    "run": "cold",
+    "load_ms": 4.7,
+    "preroll_ms": 21.7,
+    "duration": 1.0
+  },
+  {
+    "type": "file",
+    "file": "short1.m4a",
+    "run": "warm",
+    "load_ms": 5.3,
+    "preroll_ms": 20.2,
+    "duration": 1.0
+  },
+  {
+    "type": "file",
+    "file": "short1.mp3",
+    "run": "cold",
+    "load_ms": 6.0,
+    "preroll_ms": 25.2,
+    "duration": 1.0
+  },
+  {
+    "type": "file",
+    "file": "short1.mp3",
+    "run": "warm",
+    "load_ms": 6.3,
+    "preroll_ms": 23.3,
+    "duration": 1.0
+  },
+  {
+    "type": "file",
+    "file": "short1.ogg",
+    "run": "cold",
+    "load_ms": 4.3,
+    "preroll_ms": 23.5,
+    "duration": 1.0
+  },
+  {
+    "type": "file",
+    "file": "short1.ogg",
+    "run": "warm",
+    "load_ms": 5.8,
+    "preroll_ms": 25.1,
+    "duration": 1.0
+  },
+  {
+    "type": "file",
+    "file": "short1.opus",
+    "run": "cold",
+    "load_ms": 5.0,
+    "preroll_ms": 26.2,
+    "duration": 1.0
+  },
+  {
+    "type": "file",
+    "file": "short1.opus",
+    "run": "warm",
+    "load_ms": 5.4,
+    "preroll_ms": 28.8,
+    "duration": 1.0
+  },
+  {
+    "type": "file",
+    "file": "short1.wav",
+    "run": "cold",
+    "load_ms": 5.5,
+    "preroll_ms": 20.3,
+    "duration": 1.0
+  },
+  {
+    "type": "file",
+    "file": "short1.wav",
+    "run": "warm",
+    "load_ms": 4.7,
+    "preroll_ms": 19.7,
+    "duration": 1.0
+  }
+]
