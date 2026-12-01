@@ -176,13 +176,13 @@ Like `on_error` for video ([#9528](https://github.com/kivy/kivy/pull/9528)):
      (playback fails, decoding fails partway through, a stream drops).
      A provider has been chosen by then, so there's no fallback, the
      same as video's `on_error`.
-   - **Providers that only learn about a failure asynchronously** (GStreamer
-     today, possibly Media3) either confirm the file opens before `load()`
-     returns (for example, preroll with a timeout for local files) or
-     stay last in the order for their extensions, so a later `on_error`
-     still means every provider failed. A URL goes only to its scheme's
-     owner on that platform (one provider; no fallback), so it doesn't
-     have this problem.
+   - **Providers that only learn about a failure asynchronously**
+     (GStreamer, Media Foundation, Media3, ffpyplayer) confirm a local
+     file opens before `load()` returns (preroll or metadata, with a 2 s
+     timeout; decided for GStreamer 2026-11-30 after W-SP1). A URL goes
+     only to its scheme's owner on that platform (one provider; no
+     fallback), so it returns at once and reports failures through
+     `on_error`.
 2. **End of stream**: `on_eos` for all providers
    ([#2156](https://github.com/kivy/kivy/issues/2156),
    [#8609](https://github.com/kivy/kivy/pull/8609), open since Feb 2024);

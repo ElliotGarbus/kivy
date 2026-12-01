@@ -73,10 +73,10 @@ else waits for the decision).
 |---|---|---|---|
 | Mac | Windows | M0: fixtures and `format_probe.py` pushed (run: `cd notes/audio-providers/tools && python format_probe.py --label w1`, with `PYTHONPATH` set to the Kivy build under test; results go to `results/<platform>-w1/probe.json`) | 2026-11-30 |
 | Mac | Windows | S1 branch pushed (API usable for local merges) | |
-| Windows | Mac | W1: SDL3 decoder sets and AIFF `length` per platform (O2). Ready in `results/W1.md` (all 4 platforms): `AIFF` `length` is -0.001 with SDL3_mixer 3.2.0 (every desktop and iOS pin) and right with 3.2.4 (Android); fixed upstream in 3.2.2 | |
-| Windows | Mac | W-SP1: bad-file behavior per provider (O4, with SP1). Use the outcome categories and the table format of `results/spikes/SP1.md`; `spikes/SP1/sp1_badfiles.py` shows how to read each provider's native load state. Ready 2026-11-30 in `results/spikes/W-SP1.md`: Windows, WSL2, Android, plus `mediafoundation` from SP5. Its "Proposed changes" section is meant to be combined with SP1's for C2, C3, C7, C8 test 11 and O4; main point: C3 case 2 by wall time from `play()`, not `get_pos()` or `length > 0`. Pi 5 added 2026-11-30: same as WSL2 | |
+| Windows | Mac | W1: SDL3 decoder sets and AIFF `length` per platform (O2). Ready in `results/W1.md` (all 4 platforms): `AIFF` `length` is -0.001 with SDL3_mixer 3.2.0 (every desktop and iOS pin) and right with 3.2.4 (Android); fixed upstream in 3.2.2 | 2026-11-30 (M1 step 4, W2 step 5) |
+| Windows | Mac | W-SP1: bad-file behavior per provider (O4, with SP1). Use the outcome categories and the table format of `results/spikes/SP1.md`; `spikes/SP1/sp1_badfiles.py` shows how to read each provider's native load state. Ready 2026-11-30 in `results/spikes/W-SP1.md`: Windows, WSL2, Android, plus `mediafoundation` from SP5. Its "Proposed changes" section is meant to be combined with SP1's for C2, C3, C7, C8 test 11 and O4; main point: C3 case 2 by wall time from `play()`, not `get_pos()` or `length > 0`. Pi 5 added 2026-11-30: same as WSL2 | 2026-11-30 |
 | Windows | Mac | SP5, SP7: any change to C2's 2 s load timeout. SP5: no change (Media Foundation metadata within 140 ms, errors within 16 ms) | |
-| Windows | Mac | SDL3_mixer for M1/S4 (`results/W1.md`): (1) pin at least 3.2.2 in `tools/build_{linux,macos,ios}_dependencies.sh` and `kivy_deps.sdl3` before mapping `AIFF` (O2); (2) the libFLAC decoder drops the last ~85 ms (one FLAC block) of `short1.flac` on Windows and Linux (loopback-confirmed); dr_flac (Android) doesn't. Build with `SDLMIXER_FLAC_LIBFLAC=OFF`, or report upstream | |
+| Windows | Mac | SDL3_mixer for M1/S4 (`results/W1.md`): (1) pin at least 3.2.2 in `tools/build_{linux,macos,ios}_dependencies.sh` and `kivy_deps.sdl3` before mapping `AIFF` (O2); (2) the libFLAC decoder drops the last ~85 ms (one FLAC block) of `short1.flac` on Windows and Linux (loopback-confirmed); dr_flac (Android) doesn't. Build with `SDLMIXER_FLAC_LIBFLAC=OFF`, or report upstream | 2026-11-30 (M1 step 4, W2 step 5) |
 | Windows | Mac | W2: phase 1 results on 4 platforms | |
 | Windows | Mac | `_KNOWN_FAILURES` for `gstplayer`, `android`, `mediafoundation`, and `sdl3` on 4 platforms | |
 | Windows | Mac | W4c: `sdl3` contract results on 4 platforms | |
@@ -182,6 +182,14 @@ Record each change to `CONTRACTS.md` here with the date and the commit.
   would flag real short sounds). C7: `length` never negative. C8: contract
   tests for the rule, test 7's permanent `avplayer` mp3 entry, test 11
   defined. No `predecode=True`. S1, S3, S4, W3 and W4b updated.
+- 2026-11-30: C2: every provider confirms before returning for local
+  files; `gstplayer` waits for preroll or an error (2 s, after the runtime
+  is ready), so it no longer returns early (W-SP1: errors within 186 ms,
+  good files cost 20-105 ms). Only URL owners return at once. C3, C7 and
+  C8 follow (test 7: every provider raises; `ASYNC_LOAD_PROVIDERS` gone).
+  W4a steps 1 and 7 updated. SDL3_mixer: pin 3.2.4 and build with dr_flac
+  instead of libFLAC on Linux and the Pi (M1 step 4); Windows through a
+  kivy-deps PR (W2 step 5); Apple already uses dr_flac.
 
 ## Open questions
 

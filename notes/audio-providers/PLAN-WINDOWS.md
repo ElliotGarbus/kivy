@@ -218,6 +218,13 @@ When the Mac pushes `origin/audio-sdl3-first`:
    decoder in the Android build, otherwise to `SoundAndroidPlayer`.
    Record which.
 4. Save to `results/<platform>-w2/` and report in `README.md`.
+5. `kivy_deps.sdl3` (decided 2026-11-30; can start before M1 is pushed):
+   open a PR on kivy/kivy-deps that builds SDL3_mixer 3.2.4 with
+   `SDLMIXER_FLAC_LIBFLAC=OFF` and `SDLMIXER_FLAC_DRFLAC=ON`, matching
+   M1's Linux build (AIFF `length` right from 3.2.2; libFLAC drops the
+   last ~85 ms, W1). Once released, rerun W1's AIFF and `short1.flac`
+   checks on Windows, and hand the new version to the Mac (`README.md`)
+   so M1 bumps the `kivy_deps.sdl3`/`sdl3_dev` pins.
 
 ## W3. Phase 3: `mediafoundation` audio provider
 
@@ -320,9 +327,8 @@ Verify:
   count (`psutil.Process().num_handles()`) back near its starting value.
 - `format_probe.py` on Windows without GStreamer: m4a/aac/wma go to
   `SoundMediaFoundation` and play to the end; `notaudio.m4a` falls back
-  (with GStreamer installed, to `gstplayer`, which returns early, so its
-  failure arrives as `on_error`; without it, `None` and the aggregated
-  warning).
+  (with GStreamer installed, to `gstplayer`, which also rejects it at load
+  after W4a; without it, `None` and the aggregated warning).
 - The shared suite (`test_audio_behavior.py`) passes for
   `mediafoundation` with a local merge of S1 and S2.
 - Windows CI (`test_windows_python.yml`) builds the module; tests skip
@@ -336,12 +342,21 @@ Branch `audio-gstplayer-contract`. `kivy/core/audio_output/audio_gstplayer.py`
 was rewritten on the runtime-loaded core in #9540; this finishes the
 contract.
 
-1. **Load failure**: `gstplayer` is the last candidate everywhere (C1), so
-   it may return before GStreamer has opened the file (C2). Missing runtime,
-   missing plugin and open errors that arrive later go through
-   `_do_error()` instead of `_fail()`'s log-only path. When the runtime is
-   already known to be missing at `load()` (`init_status()[0] ==
-   'error'`), raise `SoundLoadError` instead.
+1. **Load failure** (C2, decided 2026-11-30): for a local file, `load()`
+   confirms before returning. It waits for preroll (`async-done`) or a
+   bus error, with a 2 s timeout, and raises `SoundLoadError` with the
+   GStreamer error text on error or timeout, after tearing the pipeline
+   down. W-SP1 measured every bad file except `damaged.wav` erroring
+   within 186 ms, and preroll at 90-105 ms on Windows, 42-49 ms on the Pi
+   and 20-30 ms on WSL2. This also removes master's stuck-`'play'` bug
+   (W-SP1: an error seen before `play()` left `state` at `'play'` with no
+   player). Runtime: missing (`init_status()[0] == 'error'`) raises at
+   once; still initializing (`init_start()` running) is waited for first,
+   and the 2 s starts once it's ready. Measure a cold init on Windows
+   (first run, registry scan) and bound that wait (for example 10 s,
+   raising with "GStreamer didn't finish initializing"). Errors after
+   preroll, and every URL error (W6), go through `_do_error()` instead of
+   `_fail()`'s log-only path.
 2. **End of stream**: EOS with `loop` off calls `_do_eos()`.
 3. **Gapless loop**: today EOS seeks back to 0, which leaves a gap. Use
    the method SP6 chose; add the needed message type to `pop_messages()`
@@ -352,10 +367,11 @@ contract.
    changes with speed.
 6. **Restart** (C4): `play()` while playing or paused calls `self.stop()`
    and seeks to 0 before `PLAYING`.
-7. **Load-failure test** (C8 test 7): `gstplayer` is in
-   `ASYNC_LOAD_PROVIDERS`, so for `notaudio.<ext>` construction returns
-   and one `on_error` follows. Check the delay W-SP1 measured fits the
-   test's 5 s.
+7. **Load-failure tests** (C8 tests 7 and 11): `notaudio.<ext>` and
+   `damaged.<ext>` (except wav) raise `SoundLoadError` from
+   `cls(source=...)`; `length` is set when `load()` returns for every
+   `short1` file. Record the `load()` time for `short1.*` on each
+   platform in the PR.
 8. **Lifecycle** (C9): `unload()` unschedules `_poll`, sets the pipeline to
    `NULL` and releases it, discards messages still queued for it, then
    calls `super()`. Messages delivered after that go through

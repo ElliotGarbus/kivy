@@ -329,7 +329,25 @@ Code:
      ffpyplayer (CONTRACTS C1, mobile note). Also
      correct #9533's sentence that tracker formats aren't supported (they
      play on builds whose SDL3_mixer has `XMP`, per the W1 report).
-4. **Tests** (`kivy/tests/test_audio_provider.py`):
+4. **SDL3_mixer version and FLAC decoder** (W1; decided 2026-11-30), as
+   a separate commit in this PR:
+   - Pin SDL3_mixer 3.2.4 (Android's version; AIFF `length` is right from
+     3.2.2) in `tools/build_{linux,macos,ios}_dependencies.sh`
+     (`*__SDL3_MIXER__VERSION`, 3.2.0 today).
+   - Linux and Pi (`build_linux_dependencies.sh`, CMake): add
+     `-DSDLMIXER_FLAC_LIBFLAC="OFF"` and `-DSDLMIXER_FLAC_DRFLAC="ON"`,
+     since libFLAC drops the last ~85 ms of a FLAC file (W1; dr_flac
+     doesn't). The Apple builds use SDL_mixer's Xcode project, which
+     already builds dr_flac (`DECODER_FLAC_DRFLAC`) and no AIFF decoder;
+     no flag needed there.
+   - Windows gets SDL3_mixer from `kivy_deps.sdl3` (built in
+     kivy/kivy-deps): the Windows machine opens that PR (W2) and this PR
+     bumps the `kivy_deps.sdl3`/`sdl3_dev` pins in `pyproject.toml` once
+     it's released. Until then, Windows keeps 3.2.0 with libFLAC: AIFF
+     stays unmapped there (O2), and the truncation is noted in the PR.
+   - Rebuild `KIVY_DEPS_ROOT` on the Mac, rerun the probe; on Linux the
+     decoder list must show `DRFLAC`, not `FLAC`.
+5. **Tests** (`kivy/tests/test_audio_provider.py`):
    - `PROVIDER_CONFIGS['audio_output']` equals the list in step 1.
    - Registration follows that list: call `core_register_libs()` with a
      patched `kivy.kivy_options['audio_output']` and fake modules listed

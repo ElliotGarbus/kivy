@@ -100,20 +100,20 @@ Provider side:
   file also raises when a local file loads with no audio frames: `sdl3`
   when the frame count is exactly 0 (`damaged.ogg`, S4), `android` when
   `getDuration()` is unknown after `prepare()` (`damaged.opus`, W4b).
-- A provider that only learns about a failure asynchronously (GStreamer,
-  Media Foundation, Media3) does one of the following:
-  - **Confirms before returning**: waits in `load()` for "metadata loaded"
-    or "error" for a local file, with a timeout of 2 s, and raises on error
-    or timeout. Required for `mediafoundation` (`gstplayer` is behind it
-    on Windows). `android`'s Media3 backend also confirms for local files, so
-    it behaves like the `MediaPlayer` backend (`prepare()` is synchronous):
-    `length` is known when `load()` returns and a bad file gives `None`.
-  - **Is the last candidate**: it may return, and report a later failure
-    through `on_error` (C3). Allowed for `gstplayer` (`ffpyplayer`, the
-    only provider after it, then only gets files `gstplayer` doesn't claim
-    or rejects at once, such as when its runtime is missing), and for every
-    URL, since a URL has exactly one owner (C6). `ffpyplayer` confirms
-    before returning for local files (M2).
+- Local files: every provider confirms before returning. One that only
+  learns about a failure asynchronously (GStreamer, Media Foundation,
+  Media3, ffpyplayer) waits in `load()` for "metadata loaded" (GStreamer:
+  preroll, `async-done`) or "error", with a timeout of 2 s, and raises on
+  error or timeout. So for a local file `length` is known when `load()`
+  returns, and a bad file falls back or gives `None`, on every provider.
+  Decided 2026-11-30 for `gstplayer` (W-SP1): every bad file except
+  `damaged.wav` errors within 186 ms, and a good file costs the preroll
+  wait, about 90-105 ms on Windows, 42-49 ms on the Pi and 20-30 ms on
+  WSL2 (comparable to `mediafoundation`'s 36-60 ms and `android`'s
+  45-57 ms).
+- URLs: the owner (C6) returns at once and reports a later failure through
+  `on_error` (C3); a URL has exactly one owner, so there's nothing to fall
+  back to.
 - Providers never log a load failure at warning or error level themselves.
   Use `Logger.debug`; `SoundLoader` does the user-facing warning.
 
@@ -178,9 +178,9 @@ def _do_error(self, error):
     dispatching on_stop, then dispatches on_error.'''
 ```
 
-- `on_error` is never dispatched for a failure inside `SoundLoader.load()`
-  by a provider that confirms before returning. That path returns `None`
-  (C2). The last candidate may dispatch it later (C2).
+- `on_error` is never dispatched for a local file that fails to load: that
+  path falls back or returns `None` (C2). A URL's owner reports a failure
+  to open through `on_error` (C2).
 - A provider calls `_do_error` at most once per failure, and never after
   `unload()` (C9).
 - No handler bound: the failure is only logged, nothing is raised.
@@ -349,7 +349,7 @@ def schemes():
 |---|---|
 | `volume` | 0 to 1, applied while playing and before play |
 | `pitch` | Speed factor. Document per provider what happens to pitch: `sdl3` and `gstplayer` change speed and pitch together; `avplayer`, `mediafoundation` and Media3 change speed and keep pitch; `MediaPlayer` changes speed and keeps pitch (`PlaybackParams.setSpeed`, API 23+); `ffpyplayer` (if kept) changes speed and keeps pitch (`atempo`, M2). Values outside a framework's range are clamped (for example `AVAudioPlayer` 0.5 to 2), logged at debug |
-| `length` | Seconds, exact to 50 ms for the fixtures (C8), as soon as `load()` returns for providers that confirm before returning. Providers allowed to return early (C2) report 0 until known. Never negative: unknown is 0 (SDL3_mixer 3.2.0's AIFF decoder and `android` on `damaged.opus` give -0.001 on master). 0 for live streams, and if the format has no duration (raw ADTS `.aac` is about 1 s off on Apple; record such cases in the provider's docstring) |
+| `length` | Seconds, exact to 50 ms for the fixtures (C8), as soon as `load()` returns for a local file (C2). For a URL, 0 until known. Never negative: unknown is 0 (SDL3_mixer 3.2.0's AIFF decoder and `android` on `damaged.opus` give -0.001 on master). 0 for live streams, and if the format has no duration (raw ADTS `.aac` is about 1 s off on Apple; record such cases in the provider's docstring) |
 | `get_pos()` | Seconds while playing or paused, 0 when stopped |
 | `seek(s)` | Works while playing and while paused. While stopped, providers may ignore it (unchanged from today; documented). Ignored for live streams (debug log) |
 | `loop` | C4 |
@@ -371,9 +371,10 @@ restored `SoundLoader._classes`. Never skipped. Covers:
 - C2: fallback order; one aggregated warning naming every candidate;
   `None` versus strict-mode raise; "no provider plays" warning; the
   `audio_output_provider=` preference (tried first, then fallback without
-  retrying it; unknown and incompatible names; strict mode); an
-  asynchronous last candidate returns a `Sound` and its later failure
-  dispatches `on_error`, not a warning from `SoundLoader`; `on_source`
+  retrying it; unknown and incompatible names; strict mode); a fake
+  asynchronous provider that confirms before returning: an error or the
+  2 s timeout raises and falls back; a URL owner returns a `Sound` and its
+  later failure dispatches `on_error`, not a warning from `SoundLoader`; `on_source`
   after construction dispatches `on_error`. A provider whose `load()`
   schedules a Clock interval and then raises during construction: its
   `unload()` runs once, the interval is cancelled, the exception reaches
@@ -420,7 +421,7 @@ restored `SoundLoader._classes`. Never skipped. Covers:
 - Tests, with tolerances for polling providers (end-of-sound events within
   0.3 s of `length`):
   1. Load returns a `Sound`; `length` is within 50 ms of 1.0 (`aac` within
-     1.1 s, see C7; early-returning providers: once known, within 2 s).
+     1.1 s, see C7).
   2. `play()`: `state == 'play'`, one `on_play`. Reaching the end: one
      `on_eos`, then one `on_stop`, `state == 'stop'`.
   3. `loop = True` for 2.5 s: no events per pass, `get_pos()` wraps;
@@ -430,13 +431,8 @@ restored `SoundLoader._classes`. Never skipped. Covers:
      with one `on_eos`.
   5. `seek(0.5)` while playing and while paused: `get_pos()` within 0.1 s.
   6. `volume` and `pitch` set before and during play: no error.
-  7. `notaudio.<ext>`:
-     - providers that confirm before returning: `cls(source=...)` raises
-       `SoundLoadError`;
-     - providers allowed to return early (`ASYNC_LOAD_PROVIDERS =
-       {'gstplayer'}` at the top of the file, matching C2): construction
-       returns; within 5 s, one `on_error`, `state == 'stop'`, no
-       `on_stop`, and no `on_eos`.
+  7. `notaudio.<ext>`: `cls(source=...)` raises `SoundLoadError`, on every
+     provider (C2: all confirm before returning for local files).
      - `AVAudioPlayer` accepts random bytes with a false MP3 frame sync
        (26 ms of noise, SP1): a permanent `_KNOWN_FAILURES` entry
        `('avplayer', '*', 'mp3', 'test_notaudio')`, with that reason.
