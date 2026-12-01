@@ -51,7 +51,7 @@ upstream PR.
 | SP7 spike: Media3 load wait across threads | Windows | scratch | done 2026-11-30 (`results/spikes/SP7.md`) |
 | SP8 spike: mobile audio measurements, Android half | Windows | `audio-provider-notes` (results only) | not started |
 | W2 phase 1 checks | Windows | none | waits for M1 |
-| W3 `mediafoundation` (phase 3) | Windows | `audio-mediafoundation` | not started |
+| W3 `mediafoundation` (phase 3) | Windows | `audio-mediafoundation` | draft PR [#9567](https://github.com/kivy/kivy/pull/9567) 2026-11-30, rebase when S1 merges (`results/W3.md`) |
 | W4a `gstplayer` contract | Windows | `audio-gstplayer-contract` | not started |
 | W4b `android` (`MediaPlayer`) contract | Windows | `audio-android-contract` | not started |
 | W4c `sdl3` contract checks | Windows | none | waits for S4 |
