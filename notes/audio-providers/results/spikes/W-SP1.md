@@ -13,9 +13,10 @@ Scripts: `spikes/W-SP1/wsp1_badfiles.py` (SP1's script for `sdl3`,
 2). Raw results: `results/spikes/W-SP1-{win,wsl2,android}.json`,
 `results/{win,wsl2}-wsp1/gst_timing.json`, `results/spikes/SP5-timing.json`.
 
-Status: Windows, WSL2 and Android done. Pi 5 not run yet (needs its
-password); it uses the same SDL3_mixer 3.2.0 and libFLAC/libvorbis
-decoders as WSL2, so the same `sdl3` results are expected; unverified.
+Status: done on Windows, WSL2 and Android; ready for the Mac to combine
+with SP1. The Pi 5 run comes later as a check: it uses the same
+SDL3_mixer 3.2.0, libFLAC/libvorbis decoders and GStreamer as WSL2, so the
+same results are expected (unverified).
 
 ## Native load state
 
