@@ -1,0 +1,110 @@
+[
+  {
+    "file": "short1.m4a",
+    "extension": true,
+    "create_ms": 10.2,
+    "ready": "error",
+    "wait_ms": 2212.7,
+    "metadata_ms": null,
+    "error_ms": 2213.0,
+    "error": "SRC_NOT_SUPPORTED 0xC00D36FA",
+    "ready_state": 0,
+    "events_ms": {
+      "loadstart": 7.1,
+      "metadata": null,
+      "canplay": null,
+      "playing": null,
+      "ended": null,
+      "error": 2213.0,
+      "seeked": null
+    },
+    "play_hr": "0x00000000",
+    "ended_after_s": null,
+    "playing_ms": null,
+    "max_pos": 0.0,
+    "play_error": "SRC_NOT_SUPPORTED 0xC00D36FA",
+    "ready_state_after_play": 0,
+    "events_after_play_ms": {
+      "loadstart": 7.1,
+      "metadata": null,
+      "canplay": null,
+      "playing": null,
+      "ended": null,
+      "error": 2213.0,
+      "seeked": null
+    },
+    "close_ms": 219.8
+  },
+  {
+    "file": "short1.wav",
+    "extension": true,
+    "create_ms": 6.6,
+    "ready": "error",
+    "wait_ms": 2202.7,
+    "metadata_ms": null,
+    "error_ms": 2202.8,
+    "error": "SRC_NOT_SUPPORTED 0xC00D36FA",
+    "ready_state": 0,
+    "events_ms": {
+      "loadstart": 5.2,
+      "metadata": null,
+      "canplay": null,
+      "playing": null,
+      "ended": null,
+      "error": 2202.8,
+      "seeked": null
+    },
+    "play_hr": "0x00000000",
+    "ended_after_s": null,
+    "playing_ms": null,
+    "max_pos": 0.0,
+    "play_error": "SRC_NOT_SUPPORTED 0xC00D36FA",
+    "ready_state_after_play": 0,
+    "events_after_play_ms": {
+      "loadstart": 5.2,
+      "metadata": null,
+      "canplay": null,
+      "playing": null,
+      "ended": null,
+      "error": 2202.8,
+      "seeked": null
+    },
+    "close_ms": 224.5
+  },
+  {
+    "file": "notaudio.m4a",
+    "extension": true,
+    "create_ms": 9.4,
+    "ready": "error",
+    "wait_ms": 121.8,
+    "metadata_ms": null,
+    "error_ms": 121.9,
+    "error": "SRC_NOT_SUPPORTED 0xC00D36C4",
+    "ready_state": 0,
+    "events_ms": {
+      "loadstart": 5.3,
+      "metadata": null,
+      "canplay": null,
+      "playing": null,
+      "ended": null,
+      "error": 121.9,
+      "seeked": null
+    },
+    "play_hr": "0x00000000",
+    "ended_after_s": null,
+    "playing_ms": null,
+    "max_pos": 0.0,
+    "play_error": "SRC_NOT_SUPPORTED 0xC00D36C4",
+    "ready_state_after_play": 0,
+    "events_after_play_ms": {
+      "loadstart": 5.3,
+      "metadata": null,
+      "canplay": null,
+      "playing": null,
+      "ended": null,
+      "error": 121.9,
+      "seeked": null
+    },
+    "close_ms": 3.6
+  }
+]

@@ -12,7 +12,7 @@ extension copied from `video_mediafoundation_implem.cpp`, and a C API;
 wrapper inside a Kivy app; the ctypes DLL makes the same calls on the same
 thread (Kivy's main thread, inside a running `App` for `sp5.py kivy`), so
 COM and threading are the same. Raw results:
-`results/spikes/SP5-{formats,timing,loop,rate,kivy,wma}.json`. Loop and
+`results/spikes/SP5-{formats,timing,loop,rate,kivy,wma,nodevice}.json`. Loop and
 pitch were measured with a WASAPI loopback capture (`soundcard`) of the
 default output.
 
@@ -121,8 +121,24 @@ pitch is kept, as C7 says for `mediafoundation`.
 
 ## 6. No audio device
 
-Not run yet: it needs the output device disabled in Sound settings
-(`sp5.py nodevice`).
+Every output device set to "Don't allow" in Sound settings, then
+`sp5.py nodevice` with a 10 s wait:
+
+| File | Engine creation | Load result | After `Play()` | `Shutdown` |
+|---|---|---|---|---|
+| short1.m4a | 10 ms, `S_OK` | `ERROR` after 2213 ms, `SRC_NOT_SUPPORTED` with `HRESULT` 0xC00D36FA (`MF_E_NO_AUDIO_PLAYBACK_DEVICE`) | `S_OK`, no events, position 0 | 220 ms |
+| short1.wav | 7 ms, `S_OK` | `ERROR` after 2203 ms, same `HRESULT` | the same | 225 ms |
+| notaudio.m4a | 9 ms, `S_OK` | `ERROR` after 122 ms, 0xC00D36C4 (unsupported file) | the same | 4 ms |
+
+The engine is created without complaint and reports the missing device
+only after about 2.2 s, never `LOADEDMETADATA`. A first run with the 2 s
+wait timed out at 2.01 s for both files with no event. So under C2 a
+`mediafoundation` load with no output device always ends in the timeout:
+`load()` raises and `SoundLoader` falls back, which is the right outcome
+(nothing can play). Only the message differs ("timed out" instead of "no
+audio device"). No change to C2. A bad file is still recognized quickly
+(122 ms, though slower than the 9 ms with a device). `Shutdown` after the
+device error takes about 220 ms.
 
 ## Changes to W3's design
 
@@ -135,6 +151,9 @@ Not run yet: it needs the output device disabled in Sound settings
 - Confirm-before-return (C2): wait for `LOADEDMETADATA` or `ERROR`; 2 s is
   plenty. `missing` and `notaudio` files fail fast with
   `SRC_NOT_SUPPORTED`; put the `HRESULT` in the `SoundLoadError` message.
+  With no output device the load times out (section 6); the timeout's
+  `SoundLoadError` message should mention a missing audio device as a
+  possible cause.
 - Case 2 (C3): `ENDED` with `Play()` less than about 10 % of `length` ago
   is `on_error`, not `on_eos`.
 - `loop` through `SetLoop`; document the priming gap for compressed

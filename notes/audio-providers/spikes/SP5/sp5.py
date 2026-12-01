@@ -258,11 +258,17 @@ def mode_rate():
 
 
 def mode_nodevice():
-    for name in ("short1.m4a", "short1.wav"):
-        p, row = open_ready(fixture(name))
-        if p.h and row.get("ready") == "metadata":
+    for name in ("short1.m4a", "short1.wav", "notaudio.m4a"):
+        p, row = open_ready(fixture(name), timeout=10000)
+        if p.h:
+            row["ready_state"] = dll.sp5_ready_state(p.h)
+            row["events_ms"] = {k: p.ev(k) for k in EV}
             play_to_end(p, row, 3)
-        p.close()
+            row["ready_state_after_play"] = dll.sp5_ready_state(p.h)
+            row["events_after_play_ms"] = {k: p.ev(k) for k in EV}
+            t0 = now()
+            p.close()
+            row["close_ms"] = round((now() - t0) * 1e3, 1)
         emit(row)
 
 
