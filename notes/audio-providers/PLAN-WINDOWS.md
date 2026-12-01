@@ -276,6 +276,9 @@ Design:
   - Poll `isEOS()`/`hasError()` from a Clock event while playing, as
     `video_mediafoundation.pyx` does (`_update`, around line 369): EOS
     with `loop` off calls `_do_eos()`; an error calls `_do_error()`.
+    `damaged.flac`/`.m4a` end 6 ms after `Play()` (W-SP1); the base
+    `_do_eos()` turns that into `on_error` (C3, "Damaged data"), as long
+    as `seek()` calls `self._mark_start()`.
   - `play()` (C4): when playing or paused, `self.stop()` first; always
     `seek(0)` before `Play()`, since `IMFMediaEngine::Play` continues from
     the current position.
@@ -385,7 +388,12 @@ work for device checks.
 
 1. `load()`: wrap `prepare()`'s `JavaException` (and the `content://`
    context error) in `SoundLoadError`; release the `MediaPlayer` created
-   before the failure.
+   before the failure. Also raise when `getDuration()` is unknown (-1)
+   after `prepare()` for a local file (`damaged.opus`, C2); check first
+   that no good fixture gives -1. `length` is never negative (C7).
+   `seek()` calls `self._mark_start()`, so the base `_do_eos()` turns
+   W-SP1's "ends at once" files (aac, flac, m4a, ogg) into `on_error`
+   (C3, "Damaged data").
 2. `pause()`/`resume()`: `MediaPlayer.pause()`/`start()`.
 3. `play()` and `stop()` (C4). Today `play()` calls `start()`, which
    continues from the current position, and `stop()` never calls
@@ -396,7 +404,9 @@ work for device checks.
      can start again), then `super().stop()`.
 4. End of sound: the existing `OnCompletionListener` calls `_do_eos()`
    when not looping, through `self._post()` (the listener runs on a Java
-   thread).
+   thread). Exactly one terminal event per end: master dispatches
+   `on_stop` three times for `damaged.ogg` and twice for `damaged.opus`
+   (W-SP1); ignore completions and errors once `state` is `'stop'`.
 5. Loop: `setLooping(True)` instead of restarting on completion; measure
    the gap.
 6. Errors after load: an `OnErrorListener` calls `_do_error()` through

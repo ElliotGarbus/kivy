@@ -32,7 +32,7 @@ upstream PR.
 | Step | Owner | Branch / PR | Status |
 |---|---|---|---|
 | M0 fixtures and probe | Mac | `audio-provider-notes` | done 2026-11-30 (`results/macosx-m0/`) |
-| SP1 spike: bad files in `sdl3`/`avplayer` | Mac | `audio-provider-notes` | done 2026-11-30, macOS and iPhone (`results/spikes/SP1.md`); contract changes wait for W-SP1 |
+| SP1 spike: bad files in `sdl3`/`avplayer` | Mac | `audio-provider-notes` | done 2026-11-30, macOS and iPhone (`results/spikes/SP1.md`); O4 closed with W-SP1 |
 | SP2 spike: raising from `on_source` | Mac | scratch | done 2026-11-30 (`results/spikes/SP2.md`) |
 | SP3 spike: `AVAudioPlayer.play()` off the main thread | Mac | scratch | done 2026-11-30 (`results/spikes/SP3.md`); O3 closed |
 | SP4 spike: `AVPlayer` streams through rubicon-objc | Mac | scratch | done 2026-11-30 (`results/spikes/SP4.md`); M6 updated |
@@ -171,12 +171,22 @@ Record each change to `CONTRACTS.md` here with the date and the commit.
   text, iOS session category. `spikes/SP4/stream_server.py` serves test
   streams (MP3, HLS on demand and live, drop switch) without ffmpeg;
   `ios-check` gained the `sp4` scenario.
+- 2026-11-30: O4 closed (SP1 and W-SP1, six platforms). C2: `load()`
+  raises when the framework's open fails; it isn't required to decode the
+  data; `sdl3` also raises on a frame count of 0 and `android` on an
+  unknown duration. C3: new "Damaged data" section: native `play()`
+  failure and "ended at once" give `on_error`; the base `_do_eos()`
+  applies the rule by wall time since the last `play()`/`resume()`/seek
+  mark, against `(length - position) / pitch`, only when `length > 0`
+  (W-SP1 proposed a 0.2 s rule for unknown `length` too; dropped, since it
+  would flag real short sounds). C7: `length` never negative. C8: contract
+  tests for the rule, test 7's permanent `avplayer` mp3 entry, test 11
+  defined. No `predecode=True`. S1, S3, S4, W3 and W4b updated.
 
 ## Open questions
 
-In `CONTRACTS.md`: O4 (files with a valid header and damaged data; SP1 has
-answered for macOS and iOS, W-SP1 answers for the rest before S1 starts).
-O1, O2 and O3 are decided (above; O1 revised 2026-11-25, O3 by SP3).
+None open in `CONTRACTS.md`: O1-O4 are decided (above; O1 revised
+2026-11-25, O3 by SP3, O4 by SP1 and W-SP1).
 
 Spike SP8 (`MOBILE-AUDIO.md`) measures latency, concurrent sounds, loop
 gaps and background behavior on the Android phone and the iPhone. It

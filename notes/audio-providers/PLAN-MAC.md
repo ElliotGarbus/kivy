@@ -368,6 +368,11 @@ overlay.
      `on_source` calls `unload()` and re-raises (any exception) during
      construction, and calls `_do_error` after (C2, SP2). `SoundLoader`
      collects failures as `str(e)`, never exception objects.
+   - Damaged data (C3, O4): base `play()` and `resume()` set the start
+     mark (`time.monotonic()` and `get_pos()`), `_mark_start()` lets
+     providers re-mark after a seek, and `_do_eos()` applies the
+     "ended at once" rule, calling `_do_error` instead of dispatching
+     `on_eos`/`on_stop` (and not looping) when it matches.
    - C4 transitions in the base: `stop()` returns without dispatching when
      `state` is `'stop'`; `play()` sets `'play'` and dispatches `on_play`.
      Check every provider on master against the C4 rule (`play()` calls
@@ -453,8 +458,8 @@ failure". Mention that it supersedes #8609 and answers #2156.
 
 Branch `audio-behavior-tests`, stacked locally on S1 until S1 merges.
 
-1. Copy `fixtures/short1.*`, `fixtures/notaudio.*` and (if SP1 keeps a
-   test for them) `fixtures/damaged.*` into
+1. Copy `fixtures/short1.*`, `fixtures/notaudio.*` and
+   `fixtures/damaged.*` (test 11) into
    `kivy/tests/audio_fixtures/` (check `MANIFEST.in`/`pyproject.toml` so
    they ship with the tests like other test data).
 2. Write `kivy/tests/test_audio_behavior.py` as specified in C8
@@ -481,13 +486,20 @@ file). Shared code: the Windows machine verifies it on Windows, Linux, the
 Pi and Android (W4).
 
 1. `load()`: raise `SoundLoadError` with `SDL_GetError()` when
-   `MIX_LoadAudio` returns NULL; log at debug, not warning.
+   `MIX_LoadAudio` returns NULL; log at debug, not warning. Also raise
+   when the audio's frame count is exactly 0 (`damaged.ogg` with
+   libvorbis and stb_vorbis, C2); an unknown count (negative, such as
+   SDL3_mixer 3.2.0's AIFF) isn't an error, and `length` reports 0 for it
+   (C7). Streaming load stays (`predecode=False`, O4).
 2. `pause()`/`resume()`: `MIX_PauseTrack`/`MIX_ResumeTrack`; `get_pos()`
    while paused; `_check_play` must not treat a paused track as finished
    (`MIX_TrackPaused`).
 3. End of sound: where `_check_play` currently calls `stop()` for a
    finished, non-looping sound, call `_do_eos()`.
-4. `play()` failure (`MIX_PlayTrack` false): `_do_error`.
+4. `play()` failure (`MIX_PlayTrack` false, libFLAC's "Seeking of FLAC
+   stream failed"): `_do_error` instead of `super().play()` (C3 case 1).
+   `seek()` calls `self._mark_start()`; the dr_flac case (track ends at
+   once) then reaches `on_error` through the base `_do_eos()`.
 5. Restart (C4): `play()` from `'pause'` stops the paused track and plays
    from 0 (not `MIX_ResumeTrack`), dispatching `on_stop`, then `on_play`.
 6. Lifecycle (C9): `unload()` unschedules `_check_play`, clears the track's
@@ -512,7 +524,10 @@ Branch `audio-avplayer-contract`, from `upstream/master` after #9530 merges
 2. `pause()`/`resume()`: `pause` and `play` on the player.
 3. End of sound: the delegate's `audioPlayerDidFinishPlaying:successfully:`
    calls `_do_eos()` when not looping; `successfully == NO` and
-   `audioPlayerDecodeErrorDidOccur:error:` call `_do_error`.
+   `audioPlayerDecodeErrorDidOccur:error:` call `_do_error`. `play`
+   returning NO (`damaged.flac`, SP1) calls `_do_error` (C3 case 1); with
+   the queue (step 5) the block posts it through `self._post()`. `seek()`
+   calls `self._mark_start()`.
 4. iOS session category: when `avplayer` plays before SDL3 has opened its
    device, set the same category SDL would (Playback with mixing and
    ducking, or `KIVY_AUDIO_CATEGORY`), through `AVAudioSession`, so an app

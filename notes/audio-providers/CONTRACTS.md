@@ -91,6 +91,15 @@ Provider side:
   opened or decoded. The message names the cause (missing file, no decoder,
   the framework's error text); `SoundLoader` adds the provider name and the
   source.
+- What "can't be opened" covers (O4, SP1 and W-SP1): the framework's open
+  or load fails, which catches every file that isn't audio at all (on
+  every provider, `avplayer` with `.mp3` excepted). `load()` isn't
+  required to decode the audio data, so some files with a valid header
+  and damaged data load and fail later (C3, "Damaged data") and some play
+  as noise. A provider whose decoder always knows the length of a good
+  file also raises when a local file loads with no audio frames: `sdl3`
+  when the frame count is exactly 0 (`damaged.ogg`, S4), `android` when
+  `getDuration()` is unknown after `prepare()` (`damaged.opus`, W4b).
 - A provider that only learns about a failure asynchronously (GStreamer,
   Media Foundation, Media3) does one of the following:
   - **Confirms before returning**: waits in `load()` for "metadata loaded"
@@ -179,6 +188,37 @@ def _do_error(self, error):
   failed: `state` stays 'play'. The drop is reported when the platform
   gives up (AVFoundation: about 25 s after the buffer ran out, SP4). A
   provider adds its own timeout only if its platform never gives up.
+
+### Damaged data (O4)
+
+A file that loads can still fail in three ways (SP1, W-SP1):
+
+1. **`play()` fails natively** (`sdl3` flac with libFLAC and ogg with
+   stb_vorbis, `avplayer` flac): the provider calls `_do_error` with the
+   framework's message instead of `super().play()`, so `on_play` isn't
+   dispatched and `state` stays 'stop'.
+2. **Playback ends at once, having played nothing** (`sdl3` flac with
+   dr_flac, `android` aac/flac/m4a/ogg, `mediafoundation` flac and m4a).
+   The base `_do_eos()` (S1) detects it, so every provider gets the same
+   rule: if `length > 0` and the time spent playing since the last start
+   mark is under 10 % of `(length - position at the mark) / pitch`, it
+   calls `_do_error('Playback of <source> ended after <t> s of <length>
+   s; the audio data may be damaged')` instead of dispatching
+   `on_eos`/`on_stop`, and doesn't loop. The base `play()` and `resume()`
+   set the mark (time and `get_pos()`); providers call
+   `self._mark_start()` after a seek. Wall time is the measure, not
+   `get_pos()` (`mediafoundation` jumps it to the end on such an end).
+   With `length` unknown (0) the rule doesn't apply: a real sound
+   shorter than any threshold would be reported as an error. Those files
+   are caught at load where the provider can (C2).
+3. **The framework plays the damaged data as audio** (`damaged.wav` on
+   every provider that opens it; `avplayer` aiff, caf, m4a and
+   `notaudio.mp3`): noise, then a normal end. Indistinguishable from a
+   real file; nothing to detect.
+
+A provider dispatches exactly one terminal event per end (`on_error`, or
+`on_eos` then `on_stop`); `android` on master dispatches `on_stop` two or
+three times for some damaged files (W4b).
 
 ## C4. State transitions, end of stream
 
@@ -309,7 +349,7 @@ def schemes():
 |---|---|
 | `volume` | 0 to 1, applied while playing and before play |
 | `pitch` | Speed factor. Document per provider what happens to pitch: `sdl3` and `gstplayer` change speed and pitch together; `avplayer`, `mediafoundation` and Media3 change speed and keep pitch; `MediaPlayer` changes speed and keeps pitch (`PlaybackParams.setSpeed`, API 23+); `ffpyplayer` (if kept) changes speed and keeps pitch (`atempo`, M2). Values outside a framework's range are clamped (for example `AVAudioPlayer` 0.5 to 2), logged at debug |
-| `length` | Seconds, exact to 50 ms for the fixtures (C8), as soon as `load()` returns for providers that confirm before returning. Providers allowed to return early (C2) report 0 until known. 0 for live streams, and if the format has no duration (raw ADTS `.aac` is about 1 s off on Apple; record such cases in the provider's docstring) |
+| `length` | Seconds, exact to 50 ms for the fixtures (C8), as soon as `load()` returns for providers that confirm before returning. Providers allowed to return early (C2) report 0 until known. Never negative: unknown is 0 (SDL3_mixer 3.2.0's AIFF decoder and `android` on `damaged.opus` give -0.001 on master). 0 for live streams, and if the format has no duration (raw ADTS `.aac` is about 1 s off on Apple; record such cases in the provider's docstring) |
 | `get_pos()` | Seconds while playing or paused, 0 when stopped |
 | `seek(s)` | Works while playing and while paused. While stopped, providers may ignore it (unchanged from today; documented). Ignored for live streams (debug log) |
 | `loop` | C4 |
@@ -342,6 +382,13 @@ restored `SoundLoader._classes`. Never skipped. Covers:
   same way.
 - C3, C4: every row of the C4 table with a fake provider: events, their
   order, and `state`.
+- C3, "Damaged data", with a fake provider and a patched clock: a natural
+  end 0.05 s after `play()` with `length` 10 gives `on_error` (no
+  `on_eos`, no `on_stop`, no loop restart with `loop = True`); the same
+  end after `seek(9.95)` and `_mark_start()` gives `on_eos`, then
+  `on_stop`; with `length` 0 it gives `on_eos`; `pitch` 2 halves the
+  expected time; `pause()` then `resume()` re-marks from the current
+  position.
 - C6: each `file://` case from C6 under patched platforms; URL owner
   selection, including Windows `http` going to the first declaring
   provider and the preference overriding it; no fallback among URL
@@ -390,6 +437,9 @@ restored `SoundLoader._classes`. Never skipped. Covers:
        {'gstplayer'}` at the top of the file, matching C2): construction
        returns; within 5 s, one `on_error`, `state == 'stop'`, no
        `on_stop`, and no `on_eos`.
+     - `AVAudioPlayer` accepts random bytes with a false MP3 frame sync
+       (26 ms of noise, SP1): a permanent `_KNOWN_FAILURES` entry
+       `('avplayer', '*', 'mp3', 'test_notaudio')`, with that reason.
   8. Setting `source` of a loaded, stopped sound to `notaudio.<ext>`: one
      `on_error`, `state == 'stop'`, no `on_stop`, and `play()` afterwards
      does nothing. (On a playing sound, `on_source` unloads first, which
@@ -404,7 +454,14 @@ restored `SoundLoader._classes`. Never skipped. Covers:
       playing sound: exactly one `on_stop`, then `state == 'stop'`. 50
       cycles of construct, `play()`, `unload()`: no exception, and no
       event after each `unload()`.
-  11. `damaged.<ext>`: defined after SP1 (O4).
+  11. `damaged.<ext>` (O4): construct; if `SoundLoadError`, pass. Otherwise
+      `play()` and wait up to `length + 2` s (12 s if `length` is 0):
+      `state == 'stop'` at the end (no hang) and exactly one terminal
+      event, either `on_error` alone or `on_eos` then `on_stop`. For the
+      files C3 lists under "Damaged data" cases 1 and 2 on that provider
+      and platform, `on_error` is required (a table of
+      `(provider, platform, ext)` in the test, from SP1 and W-SP1). Files
+      played as noise (case 3) only need the single terminal event.
 - Known failures: `_KNOWN_FAILURES` at the top of the file is a set of
   `(provider, platform, ext, test)` tuples, where `platform` and `ext` may
   be `'*'`; for example `('gstplayer', 'win', '*', 'test_loop')`. A match
@@ -503,14 +560,16 @@ Decide these before the PR named next to each merges.
   Linux build does. W1 checks `length` for `short1.aiff` on each platform.
   If `length` is wrong, don't map `AIFF` in `sdl3` (the secondary plays
   it), and note the upstream bug in the M1 PR.
-- **O4. Files with a valid header and damaged data (before S1 starts).**
-  `sdl3` decodes during playback (`predecode=False`), and other frameworks
-  may read only the header when opening, so C2's "`load()` raises" may only
-  hold for files that aren't audio at all. SP1 (Mac) and W-SP1 (Windows)
-  record what each provider does with `damaged.<ext>`. Then decide: is it
-  enough that `notaudio` falls back and `damaged` ends in `on_error` (or
-  plays to an early end), or should some providers check more at load (for
-  example, `predecode=True` for short files)? Update C2 and C8 test 11.
+- **O4. Files with a valid header and damaged data. Decided 2026-11-30
+  (SP1, W-SP1, all six platforms):** `notaudio` fails at load and falls
+  back everywhere (`avplayer` `.mp3` excepted). `damaged` files are
+  handled after load: `on_error` when `play()` fails natively or playback
+  ends at once (C3, "Damaged data", measured by wall time in the base
+  `_do_eos()`), a normal end when the framework plays them as noise.
+  Load-time checks only where they're free: `sdl3` raises on a frame
+  count of 0, `android` on an unknown duration (C2). No `predecode=True`:
+  it would only move the dr_flac case to load time, and keeps whole
+  decoded files in memory. C8 test 11 is defined.
 - **O3. `AVAudioPlayer.play()` off the main thread. Decided 2026-11-30
   (SP3):** ship it. `prepareToPlay`, `play`, `pause` and `resume` run on
   one serial `NSOperationQueue`; Kivy's thread blocks about 0.3 ms instead
