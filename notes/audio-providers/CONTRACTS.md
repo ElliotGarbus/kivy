@@ -429,9 +429,14 @@ restored `SoundLoader._classes`. Never skipped. Covers:
   claims. Each test constructs the provider class directly
   (`cls(source=path)`), so a failing provider can't fall back to another.
   `ffpyplayer` is included wherever it's installed (CI installs it through
-  the `media` extra), with `_KNOWN_FAILURES` entries until M2 removes them.
+  the `full` extra on Linux with Python below 3.14). Until M2 it's one
+  `_KNOWN_CRASHES` entry (below): master's provider segfaults the test
+  process after a few dozen tests (S2).
 - Skipped per provider when `KIVY_TEST_AUDIO=0` or when the provider can't
-  open an audio device (detect once per provider; skip with the reason).
+  play: detected once per provider by playing each `short1` it claims
+  until one advances `get_pos()` within 1 s; if none does, every test of
+  that provider is skipped with the reasons. A provider that plays some
+  formats and not others isn't skipped; the tests report those formats.
   CI must still run the contract tests above; S2 checks the skip count on
   each CI job so a whole provider doesn't silently disappear.
 - Tests, with tolerances for polling providers (end-of-sound events within
@@ -445,7 +450,9 @@ restored `SoundLoader._classes`. Never skipped. Covers:
   4. `pause()` at 0.3 s: `state == 'pause'`, `get_pos()` stays within
      50 ms for 0.3 s; `resume()`: position advances; reaches the end
      with one `on_eos`.
-  5. `seek(0.5)` while playing and while paused: `get_pos()` within 0.1 s.
+  5. `seek(0.5)` while playing and while paused: `get_pos()` within 0.1 s,
+     allowing up to 0.15 s (playing) or 0.3 s (paused) for providers that
+     seek asynchronously.
   6. `volume` and `pitch` set before and during play: no error.
   7. `notaudio.<ext>`: `cls(source=...)` raises `SoundLoadError`, on every
      provider (C2: all confirm before returning for local files).
@@ -474,16 +481,29 @@ restored `SoundLoader._classes`. Never skipped. Covers:
       and platform, `on_error` is required (a table of
       `(provider, platform, ext)` in the test, from SP1 and W-SP1). Files
       played as noise (case 3) only need the single terminal event.
+- Test functions (the `test` key below): 1 `test_load`; 2
+  `test_play_to_end`; 3 `test_loop`; 4 `test_pause`; 5
+  `test_seek_playing`, `test_seek_paused`; 6 `test_volume_pitch`; 7
+  `test_notaudio`; 8 `test_source_notaudio`; 9 `test_restart`,
+  `test_restart_from_pause`, `test_stop_when_stopped`; 10
+  `test_unload_playing`, `test_unload_loaded`,
+  `test_source_change_stopped`, `test_source_change_playing`,
+  `test_unload_cycles`; 11 `test_damaged`. Test ids are
+  `<test>[<provider>-<ext>]`.
 - Known failures: `_KNOWN_FAILURES` at the top of the file is a set of
-  `(provider, platform, ext, test)` tuples, where `platform` and `ext` may
-  be `'*'`; for example `('gstplayer', 'win', '*', 'test_loop')`. A match
-  is marked `xfail(strict=True)`, so a fix that makes it pass fails the run
-  until the entry is removed. Each provider PR removes its own entries.
-  That set is the only shared line both machines edit; rebase conflicts
-  there are expected and trivial.
-- The suite drives the Kivy clock with the `kivy_clock` fixture pattern
-  already used in `kivy/tests/test_audio.py`, polling with a deadline
-  rather than fixed sleeps.
+  `(provider, platform, ext, test)` tuples, where `platform`, `ext` and
+  `test` may be `'*'`; for example `('gstplayer', 'win', '*',
+  'test_loop')`. A match is marked `xfail(strict=True)`, so a fix that
+  makes it pass fails the run until the entry is removed. Each provider PR
+  removes its own entries. `_KNOWN_CRASHES`, in the same format, lists
+  cases that crash the process; they're marked `xfail(run=False)`
+  (reported, never run), so remove an entry by running the case by hand
+  with the fix. These two sets are the only lines both machines edit;
+  rebase conflicts there are expected and trivial.
+- The suite uses the `kivy_clock` fixture (`kivy/tests/fixtures.py`) and
+  polls with a deadline rather than fixed sleeps. On macOS and iOS each
+  poll also runs the main CFRunLoop briefly, since AVFoundation delivers
+  delegate callbacks there and a test has no window to run it.
 
 ## C9. Lifecycle and native cleanup
 
