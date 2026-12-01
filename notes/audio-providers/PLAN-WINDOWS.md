@@ -424,7 +424,11 @@ work for device checks.
    `on_stop` three times for `damaged.ogg` and twice for `damaged.opus`
    (W-SP1); ignore completions and errors once `state` is `'stop'`.
 5. Loop: `setLooping(True)` instead of restarting on completion; measure
-   the gap.
+   the gap at the loop point (loopback or `AudioRecord`, as SP6 did for
+   GStreamer) for wav, mp3, m4a and ogg. The result decides which sources
+   W5 sends to Media3. Also record what a `damaged.*` file that ends at
+   once does with `loop` on: `setLooping` gives no completion per pass,
+   so the base damaged-data rule can't see it (C3).
 6. Errors after load: an `OnErrorListener` calls `_do_error()` through
    `self._post()`, with `what`/`extra` decoded to text.
 7. `pitch`: `PlaybackParams().setSpeed()` on API 23+ (keeps pitch);
@@ -468,6 +472,32 @@ Design:
   isn't a MIDI or ringtone format (`mid xmf mxmf rtttl rtx ota imy`), and
   `MediaPlayer` otherwise. No app needs a new dependency to keep today's
   audio; MIDI keeps working.
+- **Open: which sources go to Media3 (decide after W4b step 5).** SP7
+  measured, on a Pixel 8a: a Media3 load takes about 0.2 s (`MediaPlayer`
+  about 0.05 s), and an app holds at most 40 loaded Media3 sounds (one
+  `AudioTrack` each, shared with video players); the 41st fails with
+  `ERROR_CODE_AUDIO_TRACK_INIT_FAILED` after 330-530 ms. Two options:
+  1. Media3 for every source when present; on `AUDIO_TRACK_INIT_FAILED`
+     at load, use the `MediaPlayer` backend for that sound (debug log).
+     SP7's proposal.
+  2. Media3 only for `http(s)` URLs (HLS, DASH; W6); `MediaPlayer` for
+     local files and `content://`.
+  Option 2 is simpler and avoids the limit and the load cost; it gives up
+  Media3's gapless `REPEAT_MODE_ONE` for local files. Choose 2 if W4b
+  step 5 finds `MediaPlayer.setLooping` gapless enough, otherwise 1.
+  Record the choice and the W4b numbers in `README.md`.
+- From SP7, either way: wait on Kivy's thread with
+  `threading.Event.wait(2)` (it releases the GIL; a Python busy-wait made
+  each load take 1.5 s); wait for `STATE_READY`, not only the duration,
+  so decoder and `AudioTrack` failures come before `load()` returns; map
+  `C.TIME_UNSET` to `length` 0 and update it on `onTimelineChanged`
+  (ADTS `.aac`); put `getErrorCodeName()` in the `SoundLoadError`
+  message; the `Player.Listener` overrides `invoke()` to dispatch by
+  method name (about 30 methods, 14 called per load and play), and
+  `equals`/`hashCode` must work for `removeListener`. Docs: Media3 1.11.1
+  needs `compile_sdk = 36`; the `android` provider docstring and the
+  packaging guide state the load time and the 40-sound limit (if option
+  1), and that short effects belong on `sdl3`.
 - Threading as in the Media3 video provider (its plan's D2): the player is
   created and called on the Android UI thread
   (`kivy.mobile._platform.android.run_on_ui_thread`), state is read back
