@@ -1,0 +1,961 @@
+[
+  {
+    "type": "info",
+    "platform": "macosx",
+    "python": "3.14.7",
+    "kivy": "3.0.0.dev0",
+    "available_providers": [
+      "sdl3",
+      "avplayer"
+    ],
+    "extensions": {
+      "sdl3": [
+        "flac",
+        "mp3",
+        "oga",
+        "ogg",
+        "wav"
+      ],
+      "avplayer": [
+        "aac",
+        "adts",
+        "aif",
+        "aifc",
+        "aiff",
+        "au",
+        "caf",
+        "m4a",
+        "mp3",
+        "mp4",
+        "sd2",
+        "snd",
+        "wav"
+      ]
+    },
+    "unrecognized_decoders": []
+  },
+  {
+    "type": "default",
+    "file": "damaged.aac",
+    "provider": "avplayer"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.aac",
+    "provider": "avplayer",
+    "nominal": null,
+    "load_ms": 1.3,
+    "constructed": true,
+    "length": 0,
+    "events": [],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "default",
+    "file": "damaged.aiff",
+    "provider": "avplayer"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.aiff",
+    "provider": "avplayer",
+    "nominal": null,
+    "load_ms": 2.9,
+    "constructed": true,
+    "length": 10.0,
+    "events": [
+      [
+        "on_play",
+        0.021,
+        []
+      ],
+      [
+        "on_stop",
+        0.818,
+        []
+      ]
+    ],
+    "max_pos": 0.75,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "damaged.caf",
+    "provider": "avplayer"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.caf",
+    "provider": "avplayer",
+    "nominal": null,
+    "load_ms": 2.4,
+    "constructed": true,
+    "length": 10.0,
+    "events": [
+      [
+        "on_play",
+        0.013,
+        []
+      ],
+      [
+        "on_stop",
+        0.805,
+        []
+      ]
+    ],
+    "max_pos": 0.746,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "damaged.flac",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.flac",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 0.2,
+    "constructed": true,
+    "length": 10.0,
+    "events": [
+      [
+        "on_stop",
+        0.0,
+        []
+      ],
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        0.092,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "damaged.m4a",
+    "provider": "avplayer"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.m4a",
+    "provider": "avplayer",
+    "nominal": null,
+    "load_ms": 3.3,
+    "constructed": true,
+    "length": 10.0,
+    "events": [
+      [
+        "on_play",
+        0.013,
+        []
+      ],
+      [
+        "on_stop",
+        2.673,
+        []
+      ]
+    ],
+    "max_pos": 2.613,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "damaged.mp3",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.mp3",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 0.4,
+    "constructed": true,
+    "length": 0,
+    "events": [
+      [
+        "on_stop",
+        0.0,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "provider",
+    "file": "damaged.mp3",
+    "provider": "avplayer",
+    "nominal": null,
+    "load_ms": 9.9,
+    "constructed": true,
+    "length": 0,
+    "events": [],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "default",
+    "file": "damaged.ogg",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.ogg",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 1.4,
+    "constructed": true,
+    "length": 0,
+    "events": [
+      [
+        "on_stop",
+        0.0,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "damaged.opus",
+    "provider": null
+  },
+  {
+    "type": "default",
+    "file": "damaged.wav",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.wav",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 0.3,
+    "constructed": true,
+    "length": 0,
+    "events": [
+      [
+        "on_stop",
+        0.0,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "provider",
+    "file": "damaged.wav",
+    "provider": "avplayer",
+    "nominal": null,
+    "load_ms": 6.5,
+    "constructed": true,
+    "length": 0.683,
+    "events": [
+      [
+        "on_play",
+        0.02,
+        []
+      ],
+      [
+        "on_stop",
+        0.81,
+        []
+      ]
+    ],
+    "max_pos": 0.683,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "notaudio.aac",
+    "provider": "avplayer"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.aac",
+    "provider": "avplayer",
+    "nominal": null,
+    "load_ms": 2.2,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "default",
+    "file": "notaudio.aiff",
+    "provider": "avplayer"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.aiff",
+    "provider": "avplayer",
+    "nominal": null,
+    "load_ms": 1.7,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "default",
+    "file": "notaudio.caf",
+    "provider": "avplayer"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.caf",
+    "provider": "avplayer",
+    "nominal": null,
+    "load_ms": 1.3,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "default",
+    "file": "notaudio.flac",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.flac",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 0.1,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "default",
+    "file": "notaudio.m4a",
+    "provider": "avplayer"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.m4a",
+    "provider": "avplayer",
+    "nominal": null,
+    "load_ms": 1.3,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "default",
+    "file": "notaudio.mp3",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.mp3",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 0.1,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.mp3",
+    "provider": "avplayer",
+    "nominal": null,
+    "load_ms": 1.5,
+    "constructed": true,
+    "length": 0.026
+  },
+  {
+    "type": "default",
+    "file": "notaudio.ogg",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.ogg",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 0.1,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "default",
+    "file": "notaudio.opus",
+    "provider": null
+  },
+  {
+    "type": "default",
+    "file": "notaudio.wav",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.wav",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 0.1,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.wav",
+    "provider": "avplayer",
+    "nominal": null,
+    "load_ms": 1.3,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "default",
+    "file": "short1.aac",
+    "provider": "avplayer"
+  },
+  {
+    "type": "provider",
+    "file": "short1.aac",
+    "provider": "avplayer",
+    "nominal": 1.0,
+    "load_ms": 1.2,
+    "constructed": true,
+    "length": 1.039,
+    "events": [
+      [
+        "on_play",
+        0.016,
+        []
+      ],
+      [
+        "on_stop",
+        1.172,
+        []
+      ]
+    ],
+    "max_pos": 1.045,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "short1.aiff",
+    "provider": "avplayer"
+  },
+  {
+    "type": "provider",
+    "file": "short1.aiff",
+    "provider": "avplayer",
+    "nominal": 1.0,
+    "load_ms": 3.0,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.01,
+        []
+      ],
+      [
+        "on_stop",
+        1.112,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "short1.caf",
+    "provider": "avplayer"
+  },
+  {
+    "type": "provider",
+    "file": "short1.caf",
+    "provider": "avplayer",
+    "nominal": 1.0,
+    "load_ms": 2.5,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.011,
+        []
+      ],
+      [
+        "on_stop",
+        1.116,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "short1.flac",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "short1.flac",
+    "provider": "sdl3",
+    "nominal": 1.0,
+    "load_ms": 0.2,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_stop",
+        0.0,
+        []
+      ],
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        1.089,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "short1.m4a",
+    "provider": "avplayer"
+  },
+  {
+    "type": "provider",
+    "file": "short1.m4a",
+    "provider": "avplayer",
+    "nominal": 1.0,
+    "load_ms": 2.8,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.016,
+        []
+      ],
+      [
+        "on_stop",
+        1.118,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "short1.mp3",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "short1.mp3",
+    "provider": "sdl3",
+    "nominal": 1.0,
+    "load_ms": 0.2,
+    "constructed": true,
+    "length": 1.032,
+    "events": [
+      [
+        "on_stop",
+        0.0,
+        []
+      ],
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        1.082,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "provider",
+    "file": "short1.mp3",
+    "provider": "avplayer",
+    "nominal": 1.0,
+    "load_ms": 6.4,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.019,
+        []
+      ],
+      [
+        "on_stop",
+        1.122,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "short1.ogg",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "short1.ogg",
+    "provider": "sdl3",
+    "nominal": 1.0,
+    "load_ms": 0.8,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_stop",
+        0.0,
+        []
+      ],
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        1.085,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "short1.opus",
+    "provider": null
+  },
+  {
+    "type": "default",
+    "file": "short1.wav",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "short1.wav",
+    "provider": "sdl3",
+    "nominal": 1.0,
+    "load_ms": 0.2,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_stop",
+        0.0,
+        []
+      ],
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        1.093,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "provider",
+    "file": "short1.wav",
+    "provider": "avplayer",
+    "nominal": 1.0,
+    "load_ms": 6.1,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.015,
+        []
+      ],
+      [
+        "on_stop",
+        1.123,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "tone10.aac",
+    "provider": "avplayer"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.aac",
+    "provider": "avplayer",
+    "nominal": 10.0,
+    "load_ms": 3.3,
+    "constructed": true,
+    "length": 14.65
+  },
+  {
+    "type": "default",
+    "file": "tone10.aiff",
+    "provider": "avplayer"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.aiff",
+    "provider": "avplayer",
+    "nominal": 10.0,
+    "load_ms": 1.9,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "default",
+    "file": "tone10.caf",
+    "provider": "avplayer"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.caf",
+    "provider": "avplayer",
+    "nominal": 10.0,
+    "load_ms": 1.8,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "default",
+    "file": "tone10.flac",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.flac",
+    "provider": "sdl3",
+    "nominal": 10.0,
+    "load_ms": 0.1,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "default",
+    "file": "tone10.m4a",
+    "provider": "avplayer"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.m4a",
+    "provider": "avplayer",
+    "nominal": 10.0,
+    "load_ms": 1.8,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "default",
+    "file": "tone10.mp3",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.mp3",
+    "provider": "sdl3",
+    "nominal": 10.0,
+    "load_ms": 0.3,
+    "constructed": true,
+    "length": 10.032
+  },
+  {
+    "type": "provider",
+    "file": "tone10.mp3",
+    "provider": "avplayer",
+    "nominal": 10.0,
+    "load_ms": 1.6,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "default",
+    "file": "tone10.ogg",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.ogg",
+    "provider": "sdl3",
+    "nominal": 10.0,
+    "load_ms": 0.5,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "default",
+    "file": "tone10.opus",
+    "provider": null
+  },
+  {
+    "type": "default",
+    "file": "tone10.wav",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.wav",
+    "provider": "sdl3",
+    "nominal": 10.0,
+    "load_ms": 0.2,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "provider",
+    "file": "tone10.wav",
+    "provider": "avplayer",
+    "nominal": 10.0,
+    "load_ms": 1.5,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "warnings",
+    "messages": [
+      "AudioSDL3: Unable to load b'/Users/elliotgarbus/Developer/kivyPRs/kivy-audio-notes/notes/audio-providers/fixtures/damaged.mp3': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/Users/elliotgarbus/Developer/kivyPRs/kivy-audio-notes/notes/audio-providers/fixtures/damaged.mp3': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to play /Users/elliotgarbus/Developer/kivyPRs/kivy-audio-notes/notes/audio-providers/fixtures/damaged.ogg: b'stb_vorbis_seek: VORBIS_seek_without_length'",
+      "Audio: Unable to find a loader for </Users/elliotgarbus/Developer/kivyPRs/kivy-audio-notes/notes/audio-providers/fixtures/damaged.opus>",
+      "AudioSDL3: Unable to load b'/Users/elliotgarbus/Developer/kivyPRs/kivy-audio-notes/notes/audio-providers/fixtures/damaged.wav': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/Users/elliotgarbus/Developer/kivyPRs/kivy-audio-notes/notes/audio-providers/fixtures/damaged.wav': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/Users/elliotgarbus/Developer/kivyPRs/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.flac': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/Users/elliotgarbus/Developer/kivyPRs/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.flac': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/Users/elliotgarbus/Developer/kivyPRs/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.mp3': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/Users/elliotgarbus/Developer/kivyPRs/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.mp3': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/Users/elliotgarbus/Developer/kivyPRs/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.ogg': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/Users/elliotgarbus/Developer/kivyPRs/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.ogg': b'Audio data is in unknown/unsupported/corrupt format'",
+      "Audio: Unable to find a loader for </Users/elliotgarbus/Developer/kivyPRs/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.opus>",
+      "AudioSDL3: Unable to load b'/Users/elliotgarbus/Developer/kivyPRs/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.wav': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/Users/elliotgarbus/Developer/kivyPRs/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.wav': b'Audio data is in unknown/unsupported/corrupt format'",
+      "Audio: Unable to find a loader for </Users/elliotgarbus/Developer/kivyPRs/kivy-audio-notes/notes/audio-providers/fixtures/short1.opus>",
+      "Audio: Unable to find a loader for </Users/elliotgarbus/Developer/kivyPRs/kivy-audio-notes/notes/audio-providers/fixtures/tone10.opus>"
+    ]
+  }
+]
