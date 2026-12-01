@@ -17,7 +17,7 @@ TIMEOUT=${TIMEOUT:-900}
 
 cd "$(dirname "$0")"
 NOTES=$(cd .. && pwd)
-rm -rf src/fixtures
+rm -rf src/fixtures src/mode.txt
 cp -r "$NOTES/fixtures" src/fixtures
 cp "$NOTES/tools/format_probe.py" "$NOTES/tools/sdl3_decoders.py" "$NOTES/spikes/W-SP1/wsp1_badfiles.py" src/
 
@@ -31,9 +31,11 @@ kivyforge build -p android --debug --abi "$ABI"
 adb install -r -g audio-check-android/app/build/outputs/apk/debug/app-debug.apk
 adb shell am force-stop "$PKG"
 adb logcat -c
-adb logcat -v time > "$OUT/logcat.txt" &
+"$ADB" -s "$SERIAL" logcat -v time > "$OUT/logcat.txt" &
 LOGCAT=$!
-trap 'kill $LOGCAT 2>/dev/null || true' EXIT
+# In Git Bash, kill stops only the MSYS wrapper; adb.exe keeps running.
+WINPID=$(cat /proc/$LOGCAT/winpid 2>/dev/null || true)
+trap 'kill $LOGCAT 2>/dev/null; [ -n "$WINPID" ] && taskkill //F //PID "$WINPID" > /dev/null 2>&1 || true' EXIT
 adb shell am start -n "$PKG/$ACTIVITY" > /dev/null
 
 start=$(date +%s)

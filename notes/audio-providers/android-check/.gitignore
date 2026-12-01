@@ -7,4 +7,6 @@ src/fixtures/
 src/format_probe.py
 src/sdl3_decoders.py
 src/wsp1_badfiles.py
+src/sp7.py
+src/mode.txt
 *.log

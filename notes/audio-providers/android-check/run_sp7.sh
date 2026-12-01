@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Build, install and run the SP7 Media3 spike on one device, then save
+# logcat, sp7.json and the device name under results/<SERIAL>-sp7/.
+#
+#   ./run_sp7.sh SERIAL [ABI]      (ABI: arm64_v8a, the default, or x86_64)
+#
+# Run `python make_wheels.py PATH_TO_KIVY_CHECKOUT` and
+# `kivyforge lock -p android` first.
+set -euo pipefail
+
+SERIAL=$1
+ABI=${2:-arm64_v8a}
+ADB=${ADB:-/c/Android/Sdk/platform-tools/adb.exe}
+PKG=org.kivyforge.audiocheck
+ACTIVITY=org.kivy.android.PythonActivity
+TIMEOUT=${TIMEOUT:-300}
+
+cd "$(dirname "$0")"
+NOTES=$(cd .. && pwd)
+rm -rf src/fixtures
+cp -r "$NOTES/fixtures" src/fixtures
+cp "$NOTES/spikes/SP7/sp7.py" src/
+echo sp7 > src/mode.txt
+
+OUT=results/$SERIAL-sp7
+rm -rf "$OUT"
+mkdir -p "$OUT"
+# Git Bash rewrites arguments that look like POSIX paths (/data/...).
+adb() { MSYS_NO_PATHCONV=1 "$ADB" -s "$SERIAL" "$@"; }
+
+kivyforge build -p android --debug --abi "$ABI"
+rm -f src/mode.txt
+adb install -r -g audio-check-android/app/build/outputs/apk/debug/app-debug.apk
+adb shell am force-stop "$PKG"
+adb logcat -c
+"$ADB" -s "$SERIAL" logcat -v threadtime > "$OUT/logcat.txt" &
+LOGCAT=$!
+# In Git Bash, kill stops only the MSYS wrapper; adb.exe keeps running.
+WINPID=$(cat /proc/$LOGCAT/winpid 2>/dev/null || true)
+trap 'kill $LOGCAT 2>/dev/null; [ -n "$WINPID" ] && taskkill //F //PID "$WINPID" > /dev/null 2>&1 || true' EXIT
+adb shell am start -n "$PKG/$ACTIVITY" > /dev/null
+
+start=$(date +%s)
+until grep -qE 'ACHECK (DONE|FAIL)' "$OUT/logcat.txt"; do
+    if [ $(( $(date +%s) - start )) -gt "$TIMEOUT" ]; then
+        echo "timed out after ${TIMEOUT}s"
+        break
+    fi
+    sleep 2
+done
+
+echo "$(adb shell getprop ro.product.model | tr -d '\r'), API $(adb shell getprop ro.build.version.sdk | tr -d '\r')" > "$OUT/device.txt"
+grep -oE '(SP7|ACHECK)[ -].*' "$OUT/logcat.txt" | cut -c1-300 || true
+DIR=$(grep -oE 'ACHECK DONE .*' "$OUT/logcat.txt" | awk '{print $3}' | tr -d '\r' || true)
+if [ -n "$DIR" ]; then
+    adb exec-out run-as "$PKG" cat "$DIR/sp7.json" > "$OUT/sp7.json"
+    echo "results in $OUT"
+fi

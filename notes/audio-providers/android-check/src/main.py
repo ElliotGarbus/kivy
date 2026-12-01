@@ -1,4 +1,4 @@
-"""Device check for the audio providers on Android (W1, W-SP1).
+"""Device check for the audio providers on Android (W1, W-SP1, SP7).
 
 Records the SDL3 decoders (``sdl3_decoders.decoders()``), then runs
 ``format_probe.run_probe()`` and ``wsp1_badfiles.run()`` on the bundled
@@ -6,6 +6,9 @@ fixtures (run_check.sh copies the three scripts and ``fixtures/`` here
 before the build). They log ``APROBE`` and ``WSP1`` lines and write JSON files to the
 app's data directory; this logs ``ACHECK DONE <dir>`` (or ``ACHECK FAIL``)
 at the end, and run_check.sh pulls the files with ``run-as``.
+
+With ``mode.txt`` containing ``sp7`` (run_sp7.sh writes it), it runs the
+SP7 Media3 spike instead and writes ``sp7.json``.
 """
 
 import asyncio
@@ -17,6 +20,12 @@ from kivy.uix.label import Label
 
 HERE = Path(__file__).resolve().parent
 FIXTURES = HERE / "fixtures"
+MODE_FILE = HERE / "mode.txt"
+MODE = MODE_FILE.read_text().strip() if MODE_FILE.exists() else "w1"
+
+if MODE == "sp7":
+    import sp7
+    sp7.run_context(FIXTURES, "import")
 
 
 def log(*parts):
@@ -28,10 +37,35 @@ def log(*parts):
 class AudioCheckApp(App):
     def build(self):
         self.status = Label(text="audio check running")
+        if MODE == "sp7":
+            sp7.run_context(FIXTURES, "build")
         return self.status
 
     def on_start(self):
+        if MODE == "sp7":
+            sp7.run_context(FIXTURES, "on_start")
+            asyncio.get_event_loop().create_task(self.check_sp7())
+            return
         asyncio.get_event_loop().create_task(self.check())
+
+    async def check_sp7(self):
+        out = Path(self.user_data_dir)
+        try:
+            await asyncio.sleep(0.5)
+            sp7.run_context(FIXTURES, "task")
+            sp7.run_timing(FIXTURES)
+            sp7.run_repeat(FIXTURES, "task-spin", spin=True)
+            sp7.run_play(FIXTURES)
+            sp7.run_many(FIXTURES)
+            await asyncio.sleep(3)
+            sp7.run_repeat(FIXTURES, "task-late")
+            sp7.run_mediaplayer(FIXTURES)
+            sp7.write(out / "sp7.json")
+            log("DONE", out)
+            self.status.text = "done"
+        except Exception:
+            log("FAIL", traceback.format_exc().replace("\n", " | "))
+            self.status.text = "failed"
 
     async def check(self):
         out = Path(self.user_data_dir)
