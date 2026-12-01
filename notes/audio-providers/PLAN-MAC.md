@@ -620,7 +620,9 @@ PR title: "SDL3 audio: pause, on_eos and errors through on_error".
 Pushed 2026-12-01 (`ffd888dab`, worktree `kivy-audio-s4`). Branched from
 S2 (`audio-behavior-tests`), not master: it needs S1's API and removes
 `sdl3` from S2's `_KNOWN_FAILURES`, so its PR stacks on #9572. PR not
-opened.
+opened. Rebased the same day onto S2's CI entries (`74ecc4ad9`); it keeps
+S2's `sdl3` aiff `test_load` entries for `linux` and `win`, since S4
+doesn't change AIFF's length.
 
 - Steps 1-6 as planned. Also: `load()` raises `SoundLoadError` when the
   audio device can't be opened (the device now opens at the first load,
