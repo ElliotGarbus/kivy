@@ -175,6 +175,10 @@ def _do_error(self, error):
 - A provider calls `_do_error` at most once per failure, and never after
   `unload()` (C9).
 - No handler bound: the failure is only logged, nothing is raised.
+- A stream that stalls (buffer empty, the platform still retrying) hasn't
+  failed: `state` stays 'play'. The drop is reported when the platform
+  gives up (AVFoundation: about 25 s after the buffer ran out, SP4). A
+  provider adds its own timeout only if its platform never gives up.
 
 ## C4. State transitions, end of stream
 

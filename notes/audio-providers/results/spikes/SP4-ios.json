@@ -1,0 +1,642 @@
+{
+  "platform": "ios",
+  "cases": {
+    "mp3_vod": {
+      "url": "http://10.168.168.191:8765/tone60.mp3",
+      "transitions": [
+        {
+          "status": "unknown",
+          "tcs": "waiting",
+          "waiting": "WhileEvaluatingBufferingRateReason",
+          "rate": 1.0,
+          "duration": null,
+          "error": null,
+          "player_error": null,
+          "t": 0.01,
+          "pos": 0.0
+        },
+        {
+          "status": "ready",
+          "tcs": "playing",
+          "waiting": null,
+          "rate": 1.0,
+          "duration": 60.024,
+          "error": null,
+          "player_error": null,
+          "t": 0.22,
+          "pos": 0.0
+        },
+        {
+          "status": "ready",
+          "tcs": "paused",
+          "waiting": null,
+          "rate": 0.0,
+          "duration": 60.024,
+          "error": null,
+          "player_error": null,
+          "t": 2.23,
+          "pos": 1.948
+        },
+        {
+          "status": "ready",
+          "tcs": "waiting",
+          "waiting": "WhileEvaluatingBufferingRateReason",
+          "rate": 1.0,
+          "duration": 60.024,
+          "error": null,
+          "player_error": null,
+          "t": 3.25,
+          "pos": 1.948
+        },
+        {
+          "status": "ready",
+          "tcs": "playing",
+          "waiting": null,
+          "rate": 1.0,
+          "duration": 60.024,
+          "error": null,
+          "player_error": null,
+          "t": 3.35,
+          "pos": 2.026
+        },
+        {
+          "status": "ready",
+          "tcs": "paused",
+          "waiting": null,
+          "rate": 0.0,
+          "duration": 60.024,
+          "error": null,
+          "player_error": null,
+          "t": 7.58,
+          "pos": 60.036
+        }
+      ],
+      "events": [
+        {
+          "t": 7.51,
+          "event": "DidPlayToEndTime",
+          "detail": null,
+          "thread": "main"
+        }
+      ],
+      "block_threads": [
+        "main"
+      ],
+      "ms_to_playing": 203,
+      "pos_after_2s": 1.947,
+      "pos_drift_while_paused": 0.0,
+      "pos_after_resume_1s": 2.931,
+      "end_notification": true,
+      "s_from_seek_to_end": 3.33,
+      "pos_at_end": 60.036
+    },
+    "hls_vod": {
+      "url": "http://10.168.168.191:8765/vod/index.m3u8",
+      "transitions": [
+        {
+          "status": "unknown",
+          "tcs": "waiting",
+          "waiting": "WhileEvaluatingBufferingRateReason",
+          "rate": 1.0,
+          "duration": null,
+          "error": null,
+          "player_error": null,
+          "t": 0.01,
+          "pos": 0.0
+        },
+        {
+          "status": "unknown",
+          "tcs": "waiting",
+          "waiting": "ToMinimizeStallsReason",
+          "rate": 1.0,
+          "duration": null,
+          "error": null,
+          "player_error": null,
+          "t": 0.11,
+          "pos": 0.0
+        },
+        {
+          "status": "unknown",
+          "tcs": "waiting",
+          "waiting": "ToMinimizeStallsReason",
+          "rate": 1.0,
+          "duration": 60.15,
+          "error": null,
+          "player_error": null,
+          "t": 0.21,
+          "pos": 0.0
+        },
+        {
+          "status": "ready",
+          "tcs": "playing",
+          "waiting": null,
+          "rate": 1.0,
+          "duration": 60.15,
+          "error": null,
+          "player_error": null,
+          "t": 0.31,
+          "pos": 0.0
+        },
+        {
+          "status": "ready",
+          "tcs": "paused",
+          "waiting": null,
+          "rate": 0.0,
+          "duration": 60.15,
+          "error": null,
+          "player_error": null,
+          "t": 2.33,
+          "pos": 2.012
+        },
+        {
+          "status": "ready",
+          "tcs": "waiting",
+          "waiting": "WhileEvaluatingBufferingRateReason",
+          "rate": 1.0,
+          "duration": 60.15,
+          "error": null,
+          "player_error": null,
+          "t": 3.34,
+          "pos": 2.013
+        },
+        {
+          "status": "ready",
+          "tcs": "playing",
+          "waiting": null,
+          "rate": 1.0,
+          "duration": 60.15,
+          "error": null,
+          "player_error": null,
+          "t": 3.44,
+          "pos": 2.094
+        },
+        {
+          "status": "ready",
+          "tcs": "paused",
+          "waiting": null,
+          "rate": 0.0,
+          "duration": 60.15,
+          "error": null,
+          "player_error": null,
+          "t": 8.58,
+          "pos": 60.02
+        }
+      ],
+      "events": [
+        {
+          "t": 8.58,
+          "event": "DidPlayToEndTime",
+          "detail": null,
+          "thread": "main"
+        }
+      ],
+      "block_threads": [
+        "main"
+      ],
+      "ms_to_playing": 304,
+      "pos_after_2s": 2.012,
+      "pos_drift_while_paused": 0.001,
+      "pos_after_resume_1s": 3.002,
+      "end_notification": true,
+      "s_from_seek_to_end": 4.34,
+      "pos_at_end": 60.02
+    },
+    "hls_live_drop": {
+      "url": "http://10.168.168.191:8765/live/index.m3u8",
+      "transitions": [
+        {
+          "status": "unknown",
+          "tcs": "waiting",
+          "waiting": "WhileEvaluatingBufferingRateReason",
+          "rate": 1.0,
+          "duration": null,
+          "error": null,
+          "player_error": null,
+          "t": 0.01,
+          "pos": 0.0
+        },
+        {
+          "status": "unknown",
+          "tcs": "waiting",
+          "waiting": "ToMinimizeStallsReason",
+          "rate": 1.0,
+          "duration": null,
+          "error": null,
+          "player_error": null,
+          "t": 0.11,
+          "pos": 2.005
+        },
+        {
+          "status": "ready",
+          "tcs": "playing",
+          "waiting": null,
+          "rate": 1.0,
+          "duration": null,
+          "error": null,
+          "player_error": null,
+          "t": 0.21,
+          "pos": 2.005
+        },
+        {
+          "status": "ready",
+          "tcs": "waiting",
+          "waiting": "ToMinimizeStallsReason",
+          "rate": 1.0,
+          "duration": null,
+          "error": null,
+          "player_error": null,
+          "t": 12.25,
+          "pos": 13.904
+        },
+        {
+          "status": "ready",
+          "tcs": "paused",
+          "waiting": null,
+          "rate": 0.0,
+          "duration": null,
+          "error": null,
+          "player_error": null,
+          "t": 37.1,
+          "pos": 13.904
+        },
+        {
+          "status": "ready",
+          "tcs": "waiting",
+          "waiting": "WhileEvaluatingBufferingRateReason",
+          "rate": 1.0,
+          "duration": null,
+          "error": null,
+          "player_error": null,
+          "t": 52.57,
+          "pos": 13.904
+        },
+        {
+          "status": "ready",
+          "tcs": "waiting",
+          "waiting": "ToMinimizeStallsReason",
+          "rate": 1.0,
+          "duration": null,
+          "error": null,
+          "player_error": null,
+          "t": 52.67,
+          "pos": 13.904
+        }
+      ],
+      "events": [
+        {
+          "t": 6.32,
+          "event": "NewErrorLogEntry",
+          "detail": "-1005 The network connection was lost.",
+          "thread": "main"
+        },
+        {
+          "t": 7.37,
+          "event": "NewErrorLogEntry",
+          "detail": "-1005 The network connection was lost.",
+          "thread": "main"
+        },
+        {
+          "t": 9.45,
+          "event": "NewErrorLogEntry",
+          "detail": "-1005 The network connection was lost.",
+          "thread": "main"
+        },
+        {
+          "t": 12.22,
+          "event": "PlaybackStalled",
+          "detail": null,
+          "thread": "main"
+        },
+        {
+          "t": 12.59,
+          "event": "NewErrorLogEntry",
+          "detail": "-1005 The network connection was lost.",
+          "thread": "main"
+        },
+        {
+          "t": 16.72,
+          "event": "NewErrorLogEntry",
+          "detail": "-1005 The network connection was lost.",
+          "thread": "main"
+        },
+        {
+          "t": 21.79,
+          "event": "NewErrorLogEntry",
+          "detail": "-1005 The network connection was lost.",
+          "thread": "main"
+        },
+        {
+          "t": 26.85,
+          "event": "NewErrorLogEntry",
+          "detail": "-1005 The network connection was lost.",
+          "thread": "main"
+        },
+        {
+          "t": 31.99,
+          "event": "NewErrorLogEntry",
+          "detail": "-1005 The network connection was lost.",
+          "thread": "main"
+        },
+        {
+          "t": 37.1,
+          "event": "FailedToPlayToEndTime",
+          "detail": {
+            "domain": "NSURLErrorDomain",
+            "code": -1005,
+            "description": "The network connection was lost.",
+            "underlying": "NSURLErrorDomain -1005: The network connection was lost."
+          },
+          "thread": "main"
+        }
+      ],
+      "block_threads": [
+        "main"
+      ],
+      "ms_to_playing": 204,
+      "pos_at_start": 2.005,
+      "duration": null,
+      "seekable_ranges": 1,
+      "pos_before_drop": 5.971,
+      "s_from_drop_to_last_poll": 40.07,
+      "after_restore": {
+        "status": "ready",
+        "tcs": "paused",
+        "waiting": null,
+        "rate": 0.0,
+        "duration": null,
+        "error": null,
+        "player_error": null
+      },
+      "play_after_restore": false,
+      "pos_after_replay": 13.904
+    },
+    "mp3_drop": {
+      "url": "http://10.168.168.191:8765/tone60.mp3",
+      "transitions": [
+        {
+          "status": "unknown",
+          "tcs": "waiting",
+          "waiting": "WhileEvaluatingBufferingRateReason",
+          "rate": 1.0,
+          "duration": null,
+          "error": null,
+          "player_error": null,
+          "t": 0.01,
+          "pos": 0.0
+        },
+        {
+          "status": "ready",
+          "tcs": "playing",
+          "waiting": null,
+          "rate": 1.0,
+          "duration": 60.024,
+          "error": null,
+          "player_error": null,
+          "t": 0.31,
+          "pos": 0.0
+        }
+      ],
+      "events": [],
+      "block_threads": [],
+      "ms_to_playing": 305,
+      "pos_at_start": 0.0,
+      "duration": 60.024,
+      "seekable_ranges": 1,
+      "pos_before_drop": 4.029,
+      "s_from_drop_to_last_poll": 20.07,
+      "after_restore": {
+        "status": "ready",
+        "tcs": "playing",
+        "waiting": null,
+        "rate": 1.0,
+        "duration": 60.024,
+        "error": null,
+        "player_error": null
+      },
+      "play_after_restore": true,
+      "pos_after_replay": 32.217
+    },
+    "refused": {
+      "url": "http://127.0.0.1:9/x.mp3",
+      "transitions": [
+        {
+          "status": "unknown",
+          "tcs": "waiting",
+          "waiting": "WhileEvaluatingBufferingRateReason",
+          "rate": 1.0,
+          "duration": null,
+          "error": null,
+          "player_error": null,
+          "t": 0.01,
+          "pos": 0.0
+        },
+        {
+          "status": "failed",
+          "tcs": "waiting",
+          "waiting": "WhileEvaluatingBufferingRateReason",
+          "rate": 0.0,
+          "duration": null,
+          "error": {
+            "domain": "NSURLErrorDomain",
+            "code": -1004,
+            "description": "Could not connect to the server.",
+            "underlying": "NSOSStatusErrorDomain -1004: The operation couldn\u2019t be completed. (OSStatus error -1004.)"
+          },
+          "player_error": null,
+          "t": 0.12,
+          "pos": 0.0
+        }
+      ],
+      "events": [],
+      "block_threads": [],
+      "failed": true,
+      "s_to_failed": 0.12
+    },
+    "http_404": {
+      "url": "http://10.168.168.191:8765/missing.mp3",
+      "transitions": [
+        {
+          "status": "unknown",
+          "tcs": "waiting",
+          "waiting": "WhileEvaluatingBufferingRateReason",
+          "rate": 1.0,
+          "duration": null,
+          "error": null,
+          "player_error": null,
+          "t": 0.0,
+          "pos": 0.0
+        },
+        {
+          "status": "failed",
+          "tcs": "waiting",
+          "waiting": "WhileEvaluatingBufferingRateReason",
+          "rate": 0.0,
+          "duration": null,
+          "error": {
+            "domain": "NSURLErrorDomain",
+            "code": -1100,
+            "description": "The requested URL was not found on this server.",
+            "underlying": "NSOSStatusErrorDomain -12938: The operation couldn\u2019t be completed. (OSStatus error -12938.)"
+          },
+          "player_error": null,
+          "t": 0.1,
+          "pos": 0.0
+        }
+      ],
+      "events": [],
+      "block_threads": [],
+      "failed": true,
+      "s_to_failed": 0.1
+    },
+    "http_named_host": {
+      "url": "http://no-such-host.invalid/a.mp3",
+      "transitions": [
+        {
+          "status": "unknown",
+          "tcs": "waiting",
+          "waiting": "WhileEvaluatingBufferingRateReason",
+          "rate": 1.0,
+          "duration": null,
+          "error": null,
+          "player_error": null,
+          "t": 0.0,
+          "pos": 0.0
+        },
+        {
+          "status": "failed",
+          "tcs": "waiting",
+          "waiting": "WhileEvaluatingBufferingRateReason",
+          "rate": 0.0,
+          "duration": null,
+          "error": {
+            "domain": "NSURLErrorDomain",
+            "code": -1003,
+            "description": "A server with the specified hostname could not be found.",
+            "underlying": "NSOSStatusErrorDomain -1003: The operation couldn\u2019t be completed. (OSStatus error -1003.)"
+          },
+          "player_error": null,
+          "t": 0.31,
+          "pos": 0.0
+        }
+      ],
+      "events": [],
+      "block_threads": [],
+      "failed": true,
+      "s_to_failed": 0.31
+    },
+    "http_real_host": {
+      "url": "http://example.com/a.mp3",
+      "transitions": [
+        {
+          "status": "unknown",
+          "tcs": "waiting",
+          "waiting": "WhileEvaluatingBufferingRateReason",
+          "rate": 1.0,
+          "duration": null,
+          "error": null,
+          "player_error": null,
+          "t": 0.01,
+          "pos": 0.0
+        },
+        {
+          "status": "failed",
+          "tcs": "waiting",
+          "waiting": "WhileEvaluatingBufferingRateReason",
+          "rate": 0.0,
+          "duration": null,
+          "error": {
+            "domain": "NSURLErrorDomain",
+            "code": -1100,
+            "description": "The requested URL was not found on this server.",
+            "underlying": "NSOSStatusErrorDomain -12938: The operation couldn\u2019t be completed. (OSStatus error -12938.)"
+          },
+          "player_error": null,
+          "t": 0.31,
+          "pos": 0.0
+        }
+      ],
+      "events": [],
+      "block_threads": [],
+      "failed": true,
+      "s_to_failed": 0.3
+    },
+    "https_unknown_host": {
+      "url": "https://no-such-host.invalid/a.mp3",
+      "transitions": [
+        {
+          "status": "unknown",
+          "tcs": "waiting",
+          "waiting": "WhileEvaluatingBufferingRateReason",
+          "rate": 1.0,
+          "duration": null,
+          "error": null,
+          "player_error": null,
+          "t": 0.01,
+          "pos": 0.0
+        },
+        {
+          "status": "failed",
+          "tcs": "waiting",
+          "waiting": "WhileEvaluatingBufferingRateReason",
+          "rate": 0.0,
+          "duration": null,
+          "error": {
+            "domain": "NSURLErrorDomain",
+            "code": -1003,
+            "description": "A server with the specified hostname could not be found.",
+            "underlying": "NSOSStatusErrorDomain -1003: The operation couldn\u2019t be completed. (OSStatus error -1003.)"
+          },
+          "player_error": null,
+          "t": 0.11,
+          "pos": 0.0
+        }
+      ],
+      "events": [],
+      "block_threads": [],
+      "failed": true,
+      "s_to_failed": 0.1
+    },
+    "removed_observer": {
+      "url": "http://10.168.168.191:8765/tone60.mp3",
+      "transitions": [
+        {
+          "status": "unknown",
+          "tcs": "waiting",
+          "waiting": "WhileEvaluatingBufferingRateReason",
+          "rate": 1.0,
+          "duration": null,
+          "error": null,
+          "player_error": null,
+          "t": 0.01,
+          "pos": 0.0
+        },
+        {
+          "status": "ready",
+          "tcs": "playing",
+          "waiting": null,
+          "rate": 1.0,
+          "duration": 60.024,
+          "error": null,
+          "player_error": null,
+          "t": 0.21,
+          "pos": 0.0
+        },
+        {
+          "status": "ready",
+          "tcs": "paused",
+          "waiting": null,
+          "rate": 0.0,
+          "duration": 60.024,
+          "error": null,
+          "player_error": null,
+          "t": 3.54,
+          "pos": 60.036
+        }
+      ],
+      "events": [],
+      "block_threads": [],
+      "events_after_removal": 0,
+      "pos": 60.036
+    }
+  }
+}

@@ -6,3 +6,4 @@ src/sp3_offmain.py
 audio-check-ios/
 pylock.ios.toml
 src/scenario.txt
+src/sp4_streams.py

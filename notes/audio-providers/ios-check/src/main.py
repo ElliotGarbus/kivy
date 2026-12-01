@@ -6,9 +6,12 @@ the run:
 - ``probe``: ``format_probe.run_probe`` over the fixtures.
 - ``sp1``: ``sp1_badfiles`` (bad files in sdl3 and avplayer).
 - ``sp3``: ``sp3_offmain`` (AVAudioPlayer off Kivy's thread).
+- ``sp4 <base-url> [case,...]``: ``sp4_streams`` (AVPlayer streams from
+  ``stream_server.py`` on the Mac), plus the audio session category
+  before and after.
 
 ``prepare.sh`` copies the scripts and fixtures into ``src/``. Results are
-printed as the scripts' JSON lines (``APROBE``, ``SP1``, ``SP3``); the app
+printed as the scripts' JSON lines (``APROBE``, ``SP1``, ``SP3``, ``SP4``); the app
 exits when done so ``kivyforge run`` returns.
 """
 
@@ -19,7 +22,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 HERE = Path(__file__).parent
-SCENARIO = (HERE / "scenario.txt").read_text().strip()
+SCENARIO, _, ARG = (HERE / "scenario.txt").read_text().strip().partition(" ")
 FIX = HERE / "fixtures"
 OUT = Path(tempfile.gettempdir())
 os.environ.setdefault("KIVY_NO_ARGS", "1")
@@ -27,6 +30,17 @@ os.environ.setdefault("KIVY_NO_ARGS", "1")
 from kivy.app import App  # noqa: E402
 from kivy.clock import Clock  # noqa: E402
 from kivy.uix.label import Label  # noqa: E402
+
+
+def session():
+    from rubicon.objc import ObjCClass
+    s = ObjCClass("AVAudioSession").sharedInstance()
+
+    def get(name):
+        v = getattr(s, name)
+        return v() if callable(v) else v
+    return {"category": str(get("category")), "mode": str(get("mode")),
+            "options": int(get("categoryOptions"))}
 
 
 async def run_scenario():
@@ -41,6 +55,13 @@ async def run_scenario():
     elif SCENARIO == "sp3":
         import sp3_offmain
         await sp3_offmain.run_sp3(FIX, OUT / "sp3.json")
+    elif SCENARIO == "sp4":
+        import sp4_streams
+        print("CHECK session before", session(), flush=True)
+        base, _, cases = ARG.partition(" ")
+        await sp4_streams.run_sp4(base, OUT / "sp4.json",
+                                  set(cases.split(",")) if cases else None)
+        print("CHECK session after", session(), flush=True)
     else:
         print("CHECK unknown scenario", SCENARIO, flush=True)
 

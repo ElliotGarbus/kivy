@@ -518,12 +518,12 @@ declares its scheme (C6). Only the owner is tried, and it returns from
 |---|---|---|---|
 | `mediafoundation` | `http`, `https` | `http`, `https` on Windows | the source resolver opens progressive HTTP; check HLS on Windows 11 and document what works |
 | `gstplayer` | `http`, `https`, `rtsp` | all three on Linux and the Pi; `rtsp` on Windows | playbin3 opens them already; HLS/DASH through the same `http(s)` URLs. On Windows it plays `http(s)` only when the app asks for it (`audio_output_provider='gstplayer'`) or reorders `KIVY_AUDIO_OUTPUT` |
+| `android` | `content`, `http`, `https` | all three on Android | `http(s)` on the Media3 backend only; HLS/DASH need the app's `media3-exoplayer-hls`/`-dash` modules. Without Media3, `schemes()` returns `('content',)` and `http(s)` has no owner (warning, `None`) |
 
 `ffpyplayer` declares `http`, `https` and `rtsp` from S1 on, but comes
 last, so it owns a scheme only where nothing else declares it, or when the
 app selects it. If it's kept, M2 makes its URL loads return early and
 report failures through `on_error`, like every owner.
-| `android` | `content`, `http`, `https` | all three on Android | `http(s)` on the Media3 backend only; HLS/DASH need the app's `media3-exoplayer-hls`/`-dash` modules. Without Media3, `schemes()` returns `('content',)` and `http(s)` has no owner (warning, `None`) |
 
 - Windows tests: an `http` MP3 goes to `mediafoundation` with GStreamer
   installed; the same URL with `audio_output_provider='gstplayer'` goes to
@@ -533,9 +533,20 @@ report failures through `on_error`, like every owner.
 
 - `length` is 0 for live streams; `seek` is ignored on live streams (log at
   debug).
+- Server gone mid-play (C3): a stall isn't an error; record per provider
+  whether and when the platform gives up on a live stream, and report
+  that through `on_error`. If a platform never gives up, add a timeout
+  and say so in the provider's docstring. Also record the error text for
+  a refused connection, a 404 and an unknown host. On the Mac, SP4 found
+  AVFoundation fails about 25 s after the buffer runs out
+  (`results/spikes/SP4.md`).
 - Test with the streams in `notes/video-providers/stream-check/` (the Pi 5
-  stream server, HTTP MP3/AAC, HLS audio-only), on Windows, WSL2, the Pi
-  and Android. Results to `results/<platform>-w6/`.
+  stream server, HTTP MP3/AAC, HLS audio-only) and
+  `spikes/SP4/stream_server.py` (progressive MP3, HLS on demand and live,
+  404, a `/drop` switch; needs numpy and soundfile, and uses the committed
+  `spikes/SP4/work/tone60.aac` and `.mp3`, since only the Mac can encode
+  the AAC), on Windows, WSL2, the Pi and Android.
+  Results to `results/<platform>-w6/`.
 - Docs: add rows to the schemes table in the `audio_output` module
   docstring (the Mac's M6 adds Apple's).
 

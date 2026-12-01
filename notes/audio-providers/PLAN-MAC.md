@@ -173,6 +173,9 @@ Time box: one day. Moved out of S3, step 5.
 
 Time box: one day.
 
+Done 2026-11-30: `results/spikes/SP4.md`. The streams came from
+`spikes/SP4/stream_server.py` on the Mac (the Pi server wasn't running).
+
 1. In a scratch script with a Kivy `App`, open an HTTP MP3 and an
    audio-only HLS stream (from `notes/video-providers/stream-check/` on
    `video-provider-notes`) with `AVPlayer` through rubicon-objc.
@@ -639,14 +642,23 @@ provider for URL sources:
    (C6). `load()` picks the `AVAudioPlayer` path for local files and an
    `AVPlayer` path for URLs. As the URL's owner it returns immediately
    (C2) and reports failures through `on_error`.
-2. The `AVPlayer` path polls from the Clock (no KVO), or uses
-   notifications where SP4 found them reliable. Every property and call:
+2. The `AVPlayer` path uses both polling and notifications (SP4, no KVO):
+   a 0.1 s Clock interval polls `currentItem.status` only while loading,
+   until it leaves `unknown` (load errors such as refused, 404, DNS and ATS
+   only show there), then is unscheduled (C9). `DidPlayToEndTime` and
+   `FailedToPlayToEndTime` observers cover the rest; polling alone misses
+   a dropped stream (`status` stays `readyToPlay`). Rubicon details from
+   SP4: register a ctypes `CMTime` for the encoding `{?=qiIq}` and convert
+   with CoreMedia's `CMTimeGetSeconds` (NaN means indefinite); get the
+   notification names with `objc_const`; wrap the block's argument in
+   `ObjCInstance()` (it arrives as a raw `objc_id`); call properties that
+   come back as bound methods. Every property and call:
 
    | Kivy | `AVPlayer` |
    |---|---|
-   | ready / failed | `currentItem.status` (`readyToPlay`, `failed`) |
+   | ready / failed | `currentItem.status` (`readyToPlay`, `failed`), polled while loading |
    | `length` | `currentItem.duration` in seconds; 0 while unknown and for live streams (duration indefinite) |
-   | `get_pos()` | `currentTime()`; 0 when stopped |
+   | `get_pos()` | `currentTime()`; 0 when stopped. For live streams this is the stream's timeline, not 0 at the start (document it) |
    | `play()` | `seekToTime:` zero (C4 restart), then `play`, then set `rate` to the `pitch` value |
    | `pause()` / `resume()` | `pause` / `play` plus `rate = pitch` |
    | `stop()` | `pause`, `seekToTime:` zero |
@@ -655,21 +667,41 @@ provider for URL sources:
    | `pitch` | `rate` while playing; set `currentItem.audioTimePitchAlgorithm = AVAudioTimePitchAlgorithmSpectral` so pitch is kept, as on the `AVAudioPlayer` path. Clamp to 0.5-2.0 for consistency with it |
    | end of item | `AVPlayerItemDidPlayToEndTimeNotification` (or `currentTime >= duration` when polling): `loop` False calls `_do_eos()`; `loop` True seeks to zero and plays (document the gap; `AVPlayerLooper` needs `AVQueuePlayer` and is a follow-up). Live streams never end; a dropped live stream is an error |
 
-3. Errors: `currentItem.error` and `AVPlayerItemFailedToPlayToEndTime` call
-   `_do_error` with the error's description (follow the wording of #9555,
-   which names the cause for video). A ready stream that stalls
-   (`AVPlayerItemPlaybackStalled`) is not an error unless it fails.
-4. Lifecycle (C9): `unload()` removes every notification observer token,
+3. Errors: `currentItem.error` (while loading) and
+   `AVPlayerItemFailedToPlayToEndTime` (its `...ErrorKey`) call
+   `_do_error` with the error's `localizedDescription` (follow the wording
+   of #9555, which names the cause for video). For AVFoundationErrorDomain
+   -11800, whose description is generic, append `localizedFailureReason`;
+   an underlying -1022 becomes "plain http:// blocked by App Transport
+   Security; use https:// or allow it in the app's Info.plist
+   (NSAllowsArbitraryLoadsForMedia)". A ready stream that stalls
+   (`PlaybackStalled`, `NewErrorLogEntry`) is not an error unless it
+   fails; log those at debug. AVFoundation turns a stall into
+   `FailedToPlayToEndTime` by itself (about 25 s after the buffer ran out
+   in SP4). After a failure the item is dead: the next `play()` builds a
+   new `AVPlayerItem` from the URL (`replaceCurrentItemWithPlayerItem:`)
+   and re-adds the observers.
+   Platform notes for the docs: the unbundled Python on macOS refuses
+   plain `http://` to named hosts (ATS); `https://`, `localhost` and IP
+   addresses work. The iPhone test app wasn't blocked; recheck with a
+   release build.
+4. iOS: the session category from S3 step 4 is set before the first
+   `AVPlayer` play too (SP4 found `SoloAmbient` when SDL3 hadn't opened
+   its device).
+5. Lifecycle (C9): `unload()` removes every notification observer token,
    unschedules the poll, pauses, calls `replaceCurrentItemWithPlayerItem:`
    with `None`, drops the player, then calls `super()`. Callbacks go
    through `self._post()`. 50 cycles against a local HTTP server: no
    observer left registered (count the tokens) and no event after
    `unload()`.
-5. Test with the stream list from `notes/video-providers/stream-check/` on
-   the `video-provider-notes` branch (HTTP MP3/AAC, HLS audio-only, and a
-   live stream), on macOS and the iPhone: every row of the table above,
-   plus the S2 behavior tests that apply to streams.
-6. Docs: which schemes each platform's provider opens (C6's owner table in
+6. Test with `spikes/SP4/stream_server.py` (progressive MP3, HLS on
+   demand and live, 404, `/drop` or `--auto-drop`; on the iPhone use the
+   Mac's LAN address) and the public streams in
+   `notes/video-providers/stream-check/` on the `video-provider-notes`
+   branch, on macOS and the iPhone: every row of the table above, the
+   SP4 cases (refused, 404, unknown host, plain HTTP, live drop, `play()`
+   after a failure), plus the S2 behavior tests that apply to streams.
+7. Docs: which schemes each platform's provider opens (C6's owner table in
    the module docstring, filled in by both machines' phase 6 PRs).
 
 PR title: "avplayer audio: play http and https streams".

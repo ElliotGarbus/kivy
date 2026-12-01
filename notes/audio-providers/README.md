@@ -35,7 +35,7 @@ upstream PR.
 | SP1 spike: bad files in `sdl3`/`avplayer` | Mac | `audio-provider-notes` | done 2026-11-30, macOS and iPhone (`results/spikes/SP1.md`); contract changes wait for W-SP1 |
 | SP2 spike: raising from `on_source` | Mac | scratch | done 2026-11-30 (`results/spikes/SP2.md`) |
 | SP3 spike: `AVAudioPlayer.play()` off the main thread | Mac | scratch | done 2026-11-30 (`results/spikes/SP3.md`); O3 closed |
-| SP4 spike: `AVPlayer` streams through rubicon-objc | Mac | scratch | not started |
+| SP4 spike: `AVPlayer` streams through rubicon-objc | Mac | scratch | done 2026-11-30 (`results/spikes/SP4.md`); M6 updated |
 | SP8 spike: mobile audio measurements, iPhone half | Mac | `audio-provider-notes` (results only) | not started |
 | M1 `sdl3` first (phase 1) | Mac | `audio-sdl3-first` | worktree created |
 | S1 contracts in `Sound`/`SoundLoader` | Mac | `audio-sound-contracts` | not started |
@@ -162,6 +162,15 @@ Record each change to `CONTRACTS.md` here with the date and the commit.
   Kivy-side state (S3 step 5). `ios-check/` created (`prepare.sh` copies
   the fixtures, scripts and wheels; `src/scenario.txt` picks `probe`,
   `sp1` or `sp3`).
+- 2026-11-30: SP4 (`results/spikes/SP4.md`). C3: a stalled stream hasn't
+  failed; the drop is reported when the platform gives up, and a provider
+  adds its own timeout only if its platform never does (W6: check what
+  Media Foundation, GStreamer and Media3 do when the server goes away
+  mid-play). M6: status polled only while loading, end and mid-play
+  failure through notifications, a new item after a failure, ATS error
+  text, iOS session category. `spikes/SP4/stream_server.py` serves test
+  streams (MP3, HLS on demand and live, drop switch) without ffmpeg;
+  `ios-check` gained the `sp4` scenario.
 
 ## Open questions
 
