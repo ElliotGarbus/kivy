@@ -44,10 +44,10 @@ upstream PR.
 | S4 `sdl3` contract | Mac | `audio-sdl3-contract` | waits for #9533 |
 | M2 `ffpyplayer` contract (only if ffpyplayer is kept) | Mac | `audio-ffpyplayer-contract` | waits for the keep decision |
 | M6 Apple streaming | Mac | `audio-avplayer-streaming` | not started |
-| W1 SDL3 formats per platform, O2 measurement | Windows | `audio-provider-notes` | in progress: Windows, WSL2 and Android done (`results/W1.md`); Pi 5 pending |
-| W-SP1 spike: bad files on Windows, Linux, Pi, Android | Windows | `audio-provider-notes` | done 2026-11-30, Windows, WSL2 and Android (`results/spikes/W-SP1.md`); O4 can be settled. Pi 5 follows as a check (same decoders as WSL2) |
+| W1 SDL3 formats per platform, O2 measurement | Windows | `audio-provider-notes` | done 2026-11-30, Windows, WSL2, Pi 5 and Android (`results/W1.md`) |
+| W-SP1 spike: bad files on Windows, Linux, Pi, Android | Windows | `audio-provider-notes` | done 2026-11-30, Windows, WSL2, Pi 5 and Android (`results/spikes/W-SP1.md`); O4 can be settled |
 | SP5 spike: Media Foundation audio-only engine | Windows | scratch | in progress: questions 1-5 answered (`results/spikes/SP5.md`); no-device case pending |
-| SP6 spike: GStreamer gapless loop | Windows | scratch | not started |
+| SP6 spike: GStreamer gapless loop | Windows | scratch | in progress: Windows measured (`results/spikes/SP6-win.json`); WSL2 and Pi 5 next |
 | SP7 spike: Media3 load wait across threads | Windows | scratch | not started |
 | SP8 spike: mobile audio measurements, Android half | Windows | `audio-provider-notes` (results only) | not started |
 | W2 phase 1 checks | Windows | none | waits for M1 |
@@ -73,8 +73,8 @@ else waits for the decision).
 |---|---|---|---|
 | Mac | Windows | M0: fixtures and `format_probe.py` pushed (run: `cd notes/audio-providers/tools && python format_probe.py --label w1`, with `PYTHONPATH` set to the Kivy build under test; results go to `results/<platform>-w1/probe.json`) | 2026-11-30 |
 | Mac | Windows | S1 branch pushed (API usable for local merges) | |
-| Windows | Mac | W1: SDL3 decoder sets and AIFF `length` per platform (O2). Ready in `results/W1.md` (Pi 5 to follow): `AIFF` `length` is -0.001 with SDL3_mixer 3.2.0 (every desktop and iOS pin) and right with 3.2.4 (Android); fixed upstream in 3.2.2 | |
-| Windows | Mac | W-SP1: bad-file behavior per provider (O4, with SP1). Use the outcome categories and the table format of `results/spikes/SP1.md`; `spikes/SP1/sp1_badfiles.py` shows how to read each provider's native load state. Ready 2026-11-30 in `results/spikes/W-SP1.md`: Windows, WSL2, Android, plus `mediafoundation` from SP5. Its "Proposed changes" section is meant to be combined with SP1's for C2, C3, C7, C8 test 11 and O4; main point: C3 case 2 by wall time from `play()`, not `get_pos()` or `length > 0`. The Pi 5 run will be added later as a check and is not expected to change anything | |
+| Windows | Mac | W1: SDL3 decoder sets and AIFF `length` per platform (O2). Ready in `results/W1.md` (all 4 platforms): `AIFF` `length` is -0.001 with SDL3_mixer 3.2.0 (every desktop and iOS pin) and right with 3.2.4 (Android); fixed upstream in 3.2.2 | |
+| Windows | Mac | W-SP1: bad-file behavior per provider (O4, with SP1). Use the outcome categories and the table format of `results/spikes/SP1.md`; `spikes/SP1/sp1_badfiles.py` shows how to read each provider's native load state. Ready 2026-11-30 in `results/spikes/W-SP1.md`: Windows, WSL2, Android, plus `mediafoundation` from SP5. Its "Proposed changes" section is meant to be combined with SP1's for C2, C3, C7, C8 test 11 and O4; main point: C3 case 2 by wall time from `play()`, not `get_pos()` or `length > 0`. Pi 5 added 2026-11-30: same as WSL2 | |
 | Windows | Mac | SP5, SP7: any change to C2's 2 s load timeout. SP5: no change (Media Foundation metadata within 140 ms, errors within 16 ms) | |
 | Windows | Mac | SDL3_mixer for M1/S4 (`results/W1.md`): (1) pin at least 3.2.2 in `tools/build_{linux,macos,ios}_dependencies.sh` and `kivy_deps.sdl3` before mapping `AIFF` (O2); (2) the libFLAC decoder drops the last ~85 ms (one FLAC block) of `short1.flac` on Windows and Linux (loopback-confirmed); dr_flac (Android) doesn't. Build with `SDLMIXER_FLAC_LIBFLAC=OFF`, or report upstream | |
 | Windows | Mac | W2: phase 1 results on 4 platforms | |

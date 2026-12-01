@@ -1,0 +1,366 @@
+{
+  "platform": "linux",
+  "label": "pi5",
+  "providers": [
+    "sdl3",
+    "gstplayer"
+  ],
+  "rows": [
+    {
+      "file": "notaudio.aiff",
+      "provider": "sdl3",
+      "load_ms": 0.52,
+      "load_warnings": [
+        "...-run/audio/fixtures/notaudio.aiff': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.flac",
+      "provider": "sdl3",
+      "load_ms": 0.32,
+      "load_warnings": [
+        "...-run/audio/fixtures/notaudio.flac': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.mp3",
+      "provider": "sdl3",
+      "load_ms": 0.27,
+      "load_warnings": [
+        "...1-run/audio/fixtures/notaudio.mp3': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.ogg",
+      "provider": "sdl3",
+      "load_ms": 0.24,
+      "load_warnings": [
+        "...1-run/audio/fixtures/notaudio.ogg': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.wav",
+      "provider": "sdl3",
+      "load_ms": 0.23,
+      "load_warnings": [
+        "...1-run/audio/fixtures/notaudio.wav': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "damaged.aiff",
+      "provider": "sdl3",
+      "load_ms": 0.5,
+      "load_warnings": [
+        "...1-run/audio/fixtures/damaged.aiff': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "damaged.flac",
+      "provider": "sdl3",
+      "load_ms": 0.27,
+      "load_warnings": [],
+      "native_loaded": true,
+      "length": 10.0,
+      "events": [
+        [
+          "on_stop",
+          0.0
+        ]
+      ],
+      "max_pos": 0.0,
+      "stopped_after_s": 0.305,
+      "final_state": "stop",
+      "play_warnings": [
+        "...w1-run/audio/fixtures/damaged.flac: b'Seeking of FLAC stream failed: libFLAC seek failed.'"
+      ],
+      "later_warnings": [],
+      "outcome": "play_fails"
+    },
+    {
+      "file": "damaged.mp3",
+      "provider": "sdl3",
+      "load_ms": 0.49,
+      "load_warnings": [
+        "...w1-run/audio/fixtures/damaged.mp3': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "damaged.ogg",
+      "provider": "sdl3",
+      "load_ms": 0.46,
+      "load_warnings": [],
+      "native_loaded": true,
+      "length": 0,
+      "events": [
+        [
+          "on_stop",
+          0.0
+        ],
+        [
+          "on_play",
+          0.0
+        ],
+        [
+          "on_stop",
+          0.098
+        ]
+      ],
+      "max_pos": 0.0,
+      "stopped_after_s": 0.103,
+      "final_state": "stop",
+      "play_warnings": [],
+      "later_warnings": [],
+      "outcome": "stops_early"
+    },
+    {
+      "file": "damaged.wav",
+      "provider": "sdl3",
+      "load_ms": 0.48,
+      "load_warnings": [
+        "...w1-run/audio/fixtures/damaged.wav': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.aac",
+      "provider": "gstplayer",
+      "load_ms": 0.41,
+      "async_ms": 40.3,
+      "async_error": "Could not determine type of stream.",
+      "load_warnings": [
+        "...me/edgarbus/audio-w1-run/audio/fixtures/notaudio.aac>: Could not determine type of stream."
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.flac",
+      "provider": "gstplayer",
+      "load_ms": 1.22,
+      "async_ms": 3.8,
+      "async_error": "Could not determine type of stream.",
+      "load_warnings": [
+        "...e/edgarbus/audio-w1-run/audio/fixtures/notaudio.flac>: Could not determine type of stream."
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.m4a",
+      "provider": "gstplayer",
+      "load_ms": 0.63,
+      "async_ms": 3.1,
+      "async_error": "Could not determine type of stream.",
+      "load_warnings": [
+        "...me/edgarbus/audio-w1-run/audio/fixtures/notaudio.m4a>: Could not determine type of stream."
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.mp3",
+      "provider": "gstplayer",
+      "load_ms": 0.6,
+      "async_ms": 3.1,
+      "async_error": "Could not determine type of stream.",
+      "load_warnings": [
+        "...me/edgarbus/audio-w1-run/audio/fixtures/notaudio.mp3>: Could not determine type of stream."
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.ogg",
+      "provider": "gstplayer",
+      "load_ms": 0.65,
+      "async_ms": 3.4,
+      "async_error": "Could not determine type of stream.",
+      "load_warnings": [
+        "...me/edgarbus/audio-w1-run/audio/fixtures/notaudio.ogg>: Could not determine type of stream."
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.opus",
+      "provider": "gstplayer",
+      "load_ms": 0.69,
+      "async_ms": 3.2,
+      "async_error": "Could not determine type of stream.",
+      "load_warnings": [
+        "...e/edgarbus/audio-w1-run/audio/fixtures/notaudio.opus>: Could not determine type of stream."
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.wav",
+      "provider": "gstplayer",
+      "load_ms": 0.7,
+      "async_ms": 3.2,
+      "async_error": "Could not determine type of stream.",
+      "load_warnings": [
+        "...me/edgarbus/audio-w1-run/audio/fixtures/notaudio.wav>: Could not determine type of stream."
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "damaged.aac",
+      "provider": "gstplayer",
+      "load_ms": 0.66,
+      "async_ms": 3.2,
+      "async_error": "Could not determine type of stream.",
+      "load_warnings": [
+        "...ome/edgarbus/audio-w1-run/audio/fixtures/damaged.aac>: Could not determine type of stream."
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "damaged.flac",
+      "provider": "gstplayer",
+      "load_ms": 0.74,
+      "async_ms": 58.0,
+      "async_error": "No valid frames decoded before end of stream",
+      "load_warnings": [
+        "...us/audio-w1-run/audio/fixtures/damaged.flac>: No valid frames decoded before end of stream"
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "damaged.m4a",
+      "provider": "gstplayer",
+      "load_ms": 1.18,
+      "async_ms": 102.6,
+      "async_error": "No valid frames decoded before end of stream",
+      "load_warnings": [
+        "...bus/audio-w1-run/audio/fixtures/damaged.m4a>: No valid frames decoded before end of stream"
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "damaged.mp3",
+      "provider": "gstplayer",
+      "load_ms": 0.99,
+      "async_ms": 3.9,
+      "async_error": "Could not determine type of stream.",
+      "load_warnings": [
+        "...ome/edgarbus/audio-w1-run/audio/fixtures/damaged.mp3>: Could not determine type of stream."
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "damaged.ogg",
+      "provider": "gstplayer",
+      "load_ms": 1.0,
+      "async_ms": 31.4,
+      "async_error": "No valid frames decoded before end of stream",
+      "load_warnings": [
+        "...bus/audio-w1-run/audio/fixtures/damaged.ogg>: No valid frames decoded before end of stream"
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "damaged.opus",
+      "provider": "gstplayer",
+      "load_ms": 1.05,
+      "async_ms": 31.3,
+      "async_error": "No valid frames decoded before end of stream",
+      "load_warnings": [
+        "...us/audio-w1-run/audio/fixtures/damaged.opus>: No valid frames decoded before end of stream"
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "damaged.wav",
+      "provider": "gstplayer",
+      "load_ms": 1.06,
+      "async_ms": 47.7,
+      "load_warnings": [],
+      "native_loaded": true,
+      "length": 0.683,
+      "events": [
+        [
+          "on_play",
+          0.0
+        ],
+        [
+          "on_stop",
+          0.711
+        ]
+      ],
+      "max_pos": 0.683,
+      "stopped_after_s": 0.719,
+      "final_state": "stop",
+      "play_warnings": [],
+      "later_warnings": [],
+      "outcome": "stops_early"
+    }
+  ],
+  "timing_ms": {
+    "sdl3": {
+      "short1.aiff": 0.16,
+      "short1.flac": 0.09,
+      "short1.mp3": 0.19,
+      "short1.ogg": 0.25,
+      "short1.wav": 0.05,
+      "tone10.aiff": 0.38,
+      "tone10.flac": 0.15,
+      "tone10.mp3": 0.51,
+      "tone10.ogg": 0.29,
+      "tone10.wav": 0.29
+    },
+    "gstplayer": {
+      "short1.aac": 1.07,
+      "short1.aac preroll": 47.4,
+      "short1.flac": 1.06,
+      "short1.flac preroll": 47.6,
+      "short1.m4a": 1.08,
+      "short1.m4a preroll": 47.8,
+      "short1.mp3": 1.07,
+      "short1.mp3 preroll": 47.8,
+      "short1.ogg": 1.06,
+      "short1.ogg preroll": 47.7,
+      "short1.opus": 1.07,
+      "short1.opus preroll": 47.9,
+      "short1.wav": 1.07,
+      "short1.wav preroll": 46.2,
+      "tone10.aac": 1.09,
+      "tone10.aac preroll": 47.7,
+      "tone10.flac": 1.07,
+      "tone10.flac preroll": 47.5,
+      "tone10.m4a": 1.02,
+      "tone10.m4a preroll": 47.5,
+      "tone10.mp3": 1.04,
+      "tone10.mp3 preroll": 48.3,
+      "tone10.ogg": 1.06,
+      "tone10.ogg preroll": 47.5,
+      "tone10.opus": 1.07,
+      "tone10.opus preroll": 49.3,
+      "tone10.wav": 1.06,
+      "tone10.wav preroll": 45.6
+    }
+  },
+  "gstreamer": "1.26.2"
+}

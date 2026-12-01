@@ -2,7 +2,8 @@
 
 Date: 2026-11-30. Kivy `upstream/master` `96f3c0646`, the same builds as
 W1 (`results/W1.md`): Windows 11 (SDL3_mixer 3.2.0, GStreamer wheels
-1.28.9), WSL2 Ubuntu 26.04 (SDL3_mixer 3.2.0, GStreamer 1.28.2), Android
+1.28.9), WSL2 Ubuntu 26.04 (SDL3_mixer 3.2.0, GStreamer 1.28.2), Pi 5
+(SDL3_mixer 3.2.0, GStreamer 1.26.2), Android
 on a Pixel 8a, API 37 (SDL3_mixer 3.2.4, master's `audio_android.py`).
 `mediafoundation` rows come from SP5's scratch engine (`IMFMediaEngine`,
 audio only; `results/spikes/SP5.md`), since the provider doesn't exist
@@ -10,13 +11,12 @@ yet.
 
 Scripts: `spikes/W-SP1/wsp1_badfiles.py` (SP1's script for `sdl3`,
 `gstplayer` and `android`) and `spikes/W-SP1/gst_error_timing.py` (step
-2). Raw results: `results/spikes/W-SP1-{win,wsl2,android}.json`,
-`results/{win,wsl2}-wsp1/gst_timing.json`, `results/spikes/SP5-timing.json`.
+2). Raw results: `results/spikes/W-SP1-{win,wsl2,pi5,android}.json`,
+`results/{win,wsl2,pi5}-wsp1/gst_timing.json`,
+`results/spikes/SP5-timing.json`.
 
-Status: done on Windows, WSL2 and Android; ready for the Mac to combine
-with SP1. The Pi 5 run comes later as a check: it uses the same
-SDL3_mixer 3.2.0, libFLAC/libvorbis decoders and GStreamer as WSL2, so the
-same results are expected (unverified).
+Status: done on Windows, WSL2, the Pi 5 and Android. The Pi gives the same
+outcome for every file and provider as WSL2.
 
 ## Native load state
 
@@ -40,14 +40,14 @@ bug below for master).
 |---|---|---|---|---|---|---|
 | sdl3 | all | notaudio.aiff/flac/mp3/ogg/wav | load_fails | 0 | | "Audio data is in unknown/unsupported/corrupt format" |
 | sdl3 | all | damaged.aiff, damaged.mp3, damaged.wav | load_fails | 0 | | |
-| sdl3 | Windows, WSL2 | damaged.flac | play_fails | 10.0 | 0 s | libFLAC: `MIX_PlayTrack` fails, "Seeking of FLAC stream failed: libFLAC seek failed." |
+| sdl3 | Windows, WSL2, Pi 5 | damaged.flac | play_fails | 10.0 | 0 s | libFLAC: `MIX_PlayTrack` fails, "Seeking of FLAC stream failed: libFLAC seek failed." |
 | sdl3 | Android | damaged.flac | stops_early | 10.0 | 0 s | dr_flac: ends 0.13 s after `play()`, only `on_stop` (as macOS) |
-| sdl3 | Windows, WSL2 | damaged.ogg | stops_early | 0 | 0 s | libvorbis: loads with `length` 0, ends 0.04-0.1 s after `play()` |
+| sdl3 | Windows, WSL2, Pi 5 | damaged.ogg | stops_early | 0 | 0 s | libvorbis: loads with `length` 0, ends 0.04-0.1 s after `play()` |
 | sdl3 | Android | damaged.ogg | play_fails | 0 | 0 s | stb_vorbis: "VORBIS_seek_without_length" (as macOS) |
-| gstplayer | Windows, WSL2 | notaudio.aac/flac/m4a/mp3/ogg/opus/wav | load_fails | 0 | | "Could not determine type of stream." Windows 3-5 ms (aac 75 ms cold), WSL2 25-65 ms |
-| gstplayer | Windows, WSL2 | damaged.aac, damaged.mp3 | load_fails | 0 | | "Could not determine type of stream." 3-43 ms |
-| gstplayer | Windows, WSL2 | damaged.flac/m4a/ogg/opus | load_fails | 0 | | "No valid frames decoded before end of stream." Windows 82-130 ms, WSL2 28-186 ms |
-| gstplayer | Windows, WSL2 | damaged.wav | stops_early | 0.683 | 0.68 s | prerolls; plays the 64 KiB of random bytes as PCM, then a normal end |
+| gstplayer | Windows, WSL2, Pi 5 | notaudio.aac/flac/m4a/mp3/ogg/opus/wav | load_fails | 0 | | "Could not determine type of stream." Windows and Pi 3-5 ms (aac 40-75 ms cold), WSL2 25-65 ms |
+| gstplayer | Windows, WSL2, Pi 5 | damaged.aac, damaged.mp3 | load_fails | 0 | | "Could not determine type of stream." 3-43 ms |
+| gstplayer | Windows, WSL2, Pi 5 | damaged.flac/m4a/ogg/opus | load_fails | 0 | | "No valid frames decoded before end of stream." Windows 82-130 ms, Pi 31-108 ms, WSL2 28-186 ms |
+| gstplayer | Windows, WSL2, Pi 5 | damaged.wav | stops_early | 0.683 | 0.68 s | prerolls; plays the 64 KiB of random bytes as PCM, then a normal end |
 | android | Android | notaudio.aac/flac/m4a/mp3/ogg/opus/wav | load_fails | | | `prepare()` raises `JavaException` "Prepare failed.: status=0x1" (28-58 ms); master lets it escape `load()` |
 | android | Android | damaged.mp3 | load_fails | | | same |
 | android | Android | damaged.aac | stops_early | 0.021 | 0 s | ends 0.14 s after `play()` |
@@ -61,10 +61,11 @@ bug below for master).
 | mediafoundation | Windows | damaged.flac, damaged.m4a | stops_early | 10.0, 10.048 | 0 s | metadata loads; `ENDED` 6 ms after `Play()` and `currentTime` jumps to the duration |
 | mediafoundation | Windows | damaged.wav | stops_early | 0.683 | 0.68 s | noise, then a normal end |
 
-Load times, median of 20 (`--timing`): `sdl3` 0.15-1.1 ms on Windows and
-Android, 3.5-21 ms on WSL2 (files on `/mnt/c`). `gstplayer` `load()` 1 ms
-(Windows) and 5 ms (WSL2), then preroll 82-107 ms on Windows (145 ms for
-the first ogg) and 17-32 ms on WSL2. `android` 45-57 ms.
+Load times, median of 20 (`--timing`): `sdl3` 0.15-1.1 ms on Windows,
+the Pi and Android, 3.5-21 ms on WSL2 (files on `/mnt/c`). `gstplayer`
+`load()` 1 ms (Windows, Pi) and 5 ms (WSL2), then preroll 82-107 ms on
+Windows (145 ms for the first ogg), 42-49 ms on the Pi and 17-32 ms on
+WSL2. `android` 45-57 ms.
 `mediafoundation` 36-60 ms to metadata (57 ms cold).
 
 ## Master `gstplayer` bug (for W4a)
@@ -74,7 +75,7 @@ read: `_get_length()` polls the bus for up to 1 s), `_fail()` tears the
 player down while `state` is `'stop'`. A later `play()` sets `state` to
 `'play'` with no player, and `_update()` returns early forever because
 `_error` is set: no `on_stop`, `state` stays `'play'`. W1's probe hit
-this for `damaged.flac/m4a/mp3/ogg/opus` on Windows and WSL2 (5 s
+this for `damaged.flac/m4a/mp3/ogg/opus` on Windows, WSL2 and the Pi (5 s
 timeout). C2's confirm-before-return removes the path (`load()` raises),
 and W4a's C4 table makes `play()` after an error a no-op.
 
@@ -130,4 +131,4 @@ C2's 2 s timeout. The cost is the wait for preroll on good files: about
 - C8 test 11 (`damaged`): as SP1 proposes; no `_KNOWN_FAILURES` needed for
   `gstplayer`. Files played as noise (`damaged.wav` everywhere) need only
   an end with one terminal event.
-- O4: answered for every platform except the Pi (expected as WSL2).
+- O4: answered for every platform (with SP1).

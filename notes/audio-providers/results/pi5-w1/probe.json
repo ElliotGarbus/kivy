@@ -1,0 +1,1295 @@
+[
+  {
+    "type": "info",
+    "platform": "linux",
+    "python": "3.13.5",
+    "kivy": "3.0.0.dev0",
+    "available_providers": [
+      "gstplayer",
+      "sdl3"
+    ],
+    "extensions": {
+      "gstplayer": [
+        "aac",
+        "flac",
+        "m4a",
+        "mp3",
+        "mp4",
+        "oga",
+        "ogg",
+        "opus",
+        "wav",
+        "webm"
+      ],
+      "sdl3": [
+        "aif",
+        "aiff",
+        "au",
+        "flac",
+        "mp3",
+        "ogg",
+        "voc",
+        "wav",
+        "wv"
+      ]
+    },
+    "unrecognized_decoders": [
+      "b'FLAC'",
+      "b'GME'",
+      "b'OPUS'",
+      "b'XMP'"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "damaged.aac",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.aac",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 0.1,
+    "constructed": true,
+    "length": 0,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "play",
+    "timed_out": true,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "damaged.aiff",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.aiff",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 0.5,
+    "constructed": true,
+    "length": 0,
+    "events": [
+      [
+        "on_stop",
+        0.0,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "damaged.caf",
+    "provider": null
+  },
+  {
+    "type": "default",
+    "file": "damaged.flac",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.flac",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 1.0,
+    "constructed": true,
+    "length": 0,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "play",
+    "timed_out": true,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "provider",
+    "file": "damaged.flac",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 1.1,
+    "constructed": true,
+    "length": 10.0,
+    "events": [
+      [
+        "on_stop",
+        0.0,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "damaged.m4a",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.m4a",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 0.9,
+    "constructed": true,
+    "length": 0,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        1.771,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "damaged.mp3",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.mp3",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 0.8,
+    "constructed": true,
+    "length": 0,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "play",
+    "timed_out": true,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "provider",
+    "file": "damaged.mp3",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 0.6,
+    "constructed": true,
+    "length": 0,
+    "events": [
+      [
+        "on_stop",
+        0.0,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "damaged.ogg",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.ogg",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 0.9,
+    "constructed": true,
+    "length": 0,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "play",
+    "timed_out": true,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "provider",
+    "file": "damaged.ogg",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 0.8,
+    "constructed": true,
+    "length": 0,
+    "events": [
+      [
+        "on_stop",
+        0.0,
+        []
+      ],
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        0.097,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "damaged.opus",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.opus",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 1.0,
+    "constructed": true,
+    "length": 0,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "play",
+    "timed_out": true,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "damaged.wav",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.wav",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 1.1,
+    "constructed": true,
+    "length": 0.683,
+    "events": [
+      [
+        "on_play",
+        0.001,
+        []
+      ],
+      [
+        "on_stop",
+        0.736,
+        []
+      ]
+    ],
+    "max_pos": 0.683,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "provider",
+    "file": "damaged.wav",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 0.8,
+    "constructed": true,
+    "length": 0,
+    "events": [
+      [
+        "on_stop",
+        0.0,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "notaudio.aac",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.aac",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 0.9,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "default",
+    "file": "notaudio.aiff",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.aiff",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 0.3,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "default",
+    "file": "notaudio.caf",
+    "provider": null
+  },
+  {
+    "type": "default",
+    "file": "notaudio.flac",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.flac",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 0.9,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.flac",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 0.4,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "default",
+    "file": "notaudio.m4a",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.m4a",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 0.9,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "default",
+    "file": "notaudio.mp3",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.mp3",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 0.9,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.mp3",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 0.4,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "default",
+    "file": "notaudio.ogg",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.ogg",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 0.9,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.ogg",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 0.4,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "default",
+    "file": "notaudio.opus",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.opus",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 0.8,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "default",
+    "file": "notaudio.wav",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.wav",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 0.8,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.wav",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 0.3,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "default",
+    "file": "short1.aac",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "short1.aac",
+    "provider": "gstplayer",
+    "nominal": 1.0,
+    "load_ms": 0.8,
+    "constructed": true,
+    "length": 1.045,
+    "events": [
+      [
+        "on_play",
+        0.001,
+        []
+      ],
+      [
+        "on_stop",
+        1.103,
+        []
+      ]
+    ],
+    "max_pos": 1.045,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "short1.aiff",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "short1.aiff",
+    "provider": "sdl3",
+    "nominal": 1.0,
+    "load_ms": 0.5,
+    "constructed": true,
+    "length": -0.001,
+    "events": [
+      [
+        "on_stop",
+        0.0,
+        []
+      ],
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        1.09,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "short1.caf",
+    "provider": null
+  },
+  {
+    "type": "default",
+    "file": "short1.flac",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "short1.flac",
+    "provider": "gstplayer",
+    "nominal": 1.0,
+    "load_ms": 1.1,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.001,
+        []
+      ],
+      [
+        "on_stop",
+        1.036,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "provider",
+    "file": "short1.flac",
+    "provider": "sdl3",
+    "nominal": 1.0,
+    "load_ms": 0.3,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_stop",
+        0.0,
+        []
+      ],
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        0.99,
+        []
+      ]
+    ],
+    "max_pos": 0.914,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "short1.m4a",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "short1.m4a",
+    "provider": "gstplayer",
+    "nominal": 1.0,
+    "load_ms": 0.9,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.001,
+        []
+      ],
+      [
+        "on_stop",
+        1.036,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "short1.mp3",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "short1.mp3",
+    "provider": "gstplayer",
+    "nominal": 1.0,
+    "load_ms": 1.4,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.001,
+        []
+      ],
+      [
+        "on_stop",
+        1.036,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "provider",
+    "file": "short1.mp3",
+    "provider": "sdl3",
+    "nominal": 1.0,
+    "load_ms": 0.6,
+    "constructed": true,
+    "length": 1.032,
+    "events": [
+      [
+        "on_stop",
+        0.0,
+        []
+      ],
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        1.09,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "short1.ogg",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "short1.ogg",
+    "provider": "gstplayer",
+    "nominal": 1.0,
+    "load_ms": 1.0,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.001,
+        []
+      ],
+      [
+        "on_stop",
+        1.036,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "provider",
+    "file": "short1.ogg",
+    "provider": "sdl3",
+    "nominal": 1.0,
+    "load_ms": 0.6,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_stop",
+        0.0,
+        []
+      ],
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        1.086,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "short1.opus",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "short1.opus",
+    "provider": "gstplayer",
+    "nominal": 1.0,
+    "load_ms": 0.9,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.001,
+        []
+      ],
+      [
+        "on_stop",
+        1.035,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "short1.wav",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "short1.wav",
+    "provider": "gstplayer",
+    "nominal": 1.0,
+    "load_ms": 1.1,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.001,
+        []
+      ],
+      [
+        "on_stop",
+        1.036,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "provider",
+    "file": "short1.wav",
+    "provider": "sdl3",
+    "nominal": 1.0,
+    "load_ms": 0.3,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_stop",
+        0.0,
+        []
+      ],
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        1.088,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "tone10.aac",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.aac",
+    "provider": "gstplayer",
+    "nominal": 10.0,
+    "load_ms": 0.9,
+    "constructed": true,
+    "length": 13.816
+  },
+  {
+    "type": "default",
+    "file": "tone10.aiff",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.aiff",
+    "provider": "sdl3",
+    "nominal": 10.0,
+    "load_ms": 0.7,
+    "constructed": true,
+    "length": -0.001
+  },
+  {
+    "type": "default",
+    "file": "tone10.caf",
+    "provider": null
+  },
+  {
+    "type": "default",
+    "file": "tone10.flac",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.flac",
+    "provider": "gstplayer",
+    "nominal": 10.0,
+    "load_ms": 1.1,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "provider",
+    "file": "tone10.flac",
+    "provider": "sdl3",
+    "nominal": 10.0,
+    "load_ms": 0.3,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "default",
+    "file": "tone10.m4a",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.m4a",
+    "provider": "gstplayer",
+    "nominal": 10.0,
+    "load_ms": 0.8,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "default",
+    "file": "tone10.mp3",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.mp3",
+    "provider": "gstplayer",
+    "nominal": 10.0,
+    "load_ms": 0.9,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "provider",
+    "file": "tone10.mp3",
+    "provider": "sdl3",
+    "nominal": 10.0,
+    "load_ms": 0.7,
+    "constructed": true,
+    "length": 10.032
+  },
+  {
+    "type": "default",
+    "file": "tone10.ogg",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.ogg",
+    "provider": "gstplayer",
+    "nominal": 10.0,
+    "load_ms": 0.8,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "provider",
+    "file": "tone10.ogg",
+    "provider": "sdl3",
+    "nominal": 10.0,
+    "load_ms": 0.5,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "default",
+    "file": "tone10.opus",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.opus",
+    "provider": "gstplayer",
+    "nominal": 10.0,
+    "load_ms": 1.1,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "default",
+    "file": "tone10.wav",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.wav",
+    "provider": "gstplayer",
+    "nominal": 10.0,
+    "load_ms": 0.8,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "provider",
+    "file": "tone10.wav",
+    "provider": "sdl3",
+    "nominal": 10.0,
+    "load_ms": 0.6,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "warnings",
+    "messages": [
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "AudioGstplayer: </home/edgarbus/audio-w1-run/audio/fixtures/damaged.aac>: Could not determine type of stream.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "AudioSDL3: Unable to load b'/home/edgarbus/audio-w1-run/audio/fixtures/damaged.aiff': b'Audio data is in unknown/unsupported/corrupt format'",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "AudioSDL3: Unable to load b'/home/edgarbus/audio-w1-run/audio/fixtures/damaged.aiff': b'Audio data is in unknown/unsupported/corrupt format'",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "Audio: Unable to find a loader for </home/edgarbus/audio-w1-run/audio/fixtures/damaged.caf>",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "AudioGstplayer: </home/edgarbus/audio-w1-run/audio/fixtures/damaged.flac>: No valid frames decoded before end of stream",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "AudioSDL3: Unable to play /home/edgarbus/audio-w1-run/audio/fixtures/damaged.flac: b'Seeking of FLAC stream failed: libFLAC seek failed.'",
+      "AudioGstplayer: </home/edgarbus/audio-w1-run/audio/fixtures/damaged.m4a>: No valid frames decoded before end of stream",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "AudioGstplayer: </home/edgarbus/audio-w1-run/audio/fixtures/damaged.mp3>: Could not determine type of stream.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "AudioSDL3: Unable to load b'/home/edgarbus/audio-w1-run/audio/fixtures/damaged.mp3': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioGstplayer: </home/edgarbus/audio-w1-run/audio/fixtures/damaged.ogg>: No valid frames decoded before end of stream",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "AudioGstplayer: </home/edgarbus/audio-w1-run/audio/fixtures/damaged.opus>: No valid frames decoded before end of stream",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "AudioSDL3: Unable to load b'/home/edgarbus/audio-w1-run/audio/fixtures/damaged.wav': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioGstplayer: </home/edgarbus/audio-w1-run/audio/fixtures/notaudio.aac>: Could not determine type of stream.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "AudioSDL3: Unable to load b'/home/edgarbus/audio-w1-run/audio/fixtures/notaudio.aiff': b'Audio data is in unknown/unsupported/corrupt format'",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "AudioSDL3: Unable to load b'/home/edgarbus/audio-w1-run/audio/fixtures/notaudio.aiff': b'Audio data is in unknown/unsupported/corrupt format'",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "Audio: Unable to find a loader for </home/edgarbus/audio-w1-run/audio/fixtures/notaudio.caf>",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "AudioGstplayer: </home/edgarbus/audio-w1-run/audio/fixtures/notaudio.flac>: Could not determine type of stream.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "AudioSDL3: Unable to load b'/home/edgarbus/audio-w1-run/audio/fixtures/notaudio.flac': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioGstplayer: </home/edgarbus/audio-w1-run/audio/fixtures/notaudio.m4a>: Could not determine type of stream.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "AudioGstplayer: </home/edgarbus/audio-w1-run/audio/fixtures/notaudio.mp3>: Could not determine type of stream.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "AudioSDL3: Unable to load b'/home/edgarbus/audio-w1-run/audio/fixtures/notaudio.mp3': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioGstplayer: </home/edgarbus/audio-w1-run/audio/fixtures/notaudio.ogg>: Could not determine type of stream.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "AudioSDL3: Unable to load b'/home/edgarbus/audio-w1-run/audio/fixtures/notaudio.ogg': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioGstplayer: </home/edgarbus/audio-w1-run/audio/fixtures/notaudio.opus>: Could not determine type of stream.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "AudioGstplayer: </home/edgarbus/audio-w1-run/audio/fixtures/notaudio.wav>: Could not determine type of stream.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "AudioSDL3: Unable to load b'/home/edgarbus/audio-w1-run/audio/fixtures/notaudio.wav': b'Audio data is in unknown/unsupported/corrupt format'",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "Audio: Unable to find a loader for </home/edgarbus/audio-w1-run/audio/fixtures/short1.caf>",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "Audio: Unable to find a loader for </home/edgarbus/audio-w1-run/audio/fixtures/tone10.caf>",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.",
+      "SoundSDL3: Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format."
+    ]
+  }
+]
