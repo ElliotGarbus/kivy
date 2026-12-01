@@ -399,9 +399,16 @@ Done 2026-11-30:
   dependencies with only SDL3_mixer 3.2.4 rebuilt (macOS target 12.0,
   iOS 15.0): `kivy-deps-m1/` and `ios-build/deps-m1/`. CI's Xcode
   accepts the scripts' targets; not an M1 change.
-- Still to do in the PR: #9533's migration sentence that tracker formats
-  aren't supported needs correcting once #9533 merges (they play on
-  Windows and Linux through `XMP`).
+- Rebased 2026-12-01 onto master with #9533 (`dd485a3bf`, `e084ac90e`,
+  force-pushed). Conflict in `audio_sdl3.pyx`: #9533's `_AUDIO_CATEGORIES`
+  and `mix_init_library()` kept, M1's decoder table on top. In
+  `migration.rst`, M1's subsection moved into #9533's Audio section (one
+  Audio heading), and #9533's sentence corrected: `sdl3` doesn't play
+  MIDI (Android's `android` provider does); tracker formats play through
+  `sdl3` on Windows and Linux (libxmp), not on macOS, iOS or Android.
+  Rebuilt; 40 tests pass; macOS probe (`results/macosx-m1-rebased/`)
+  routes every fixture as before, and `sdl3` no longer dispatches the
+  spurious `on_stop` before `on_play` (#9533).
 - If SDL3 moves to official binaries or an in-repo build: nothing in M1's
   code depends on it (decoder names and the AIFF version are read at
   runtime). Linux has no official binaries, so its build keeps M1's
