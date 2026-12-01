@@ -1,0 +1,56 @@
+"""Device check for the audio providers on Android (W1, W-SP1).
+
+Records the SDL3 decoders (``sdl3_decoders.decoders()``), then runs
+``format_probe.run_probe()`` and ``wsp1_badfiles.run()`` on the bundled
+fixtures (run_check.sh copies the three scripts and ``fixtures/`` here
+before the build). They log ``APROBE`` and ``WSP1`` lines and write JSON files to the
+app's data directory; this logs ``ACHECK DONE <dir>`` (or ``ACHECK FAIL``)
+at the end, and run_check.sh pulls the files with ``run-as``.
+"""
+
+import asyncio
+import traceback
+from pathlib import Path
+
+from kivy.app import App
+from kivy.uix.label import Label
+
+HERE = Path(__file__).resolve().parent
+FIXTURES = HERE / "fixtures"
+
+
+def log(*parts):
+    # One string: Android's stdout redirect logs each write() as its own
+    # logcat line, and print() writes every argument separately.
+    print(" ".join(["ACHECK"] + [str(part) for part in parts]), flush=True)
+
+
+class AudioCheckApp(App):
+    def build(self):
+        self.status = Label(text="audio check running")
+        return self.status
+
+    def on_start(self):
+        asyncio.get_event_loop().create_task(self.check())
+
+    async def check(self):
+        out = Path(self.user_data_dir)
+        try:
+            import json
+            from format_probe import run_probe
+            from sdl3_decoders import decoders
+            from wsp1_badfiles import run as run_wsp1
+            (out / "sdl3_decoders.json").write_text(
+                json.dumps(decoders(), indent=2) + "\n")
+            await run_probe(FIXTURES, out / "probe.json", label="w1")
+            await run_wsp1(FIXTURES, out / "wsp1.json", timing_too=True,
+                           label="android")
+            log("DONE", out)
+            self.status.text = "done"
+        except Exception:
+            log("FAIL", traceback.format_exc().replace("\n", " | "))
+            self.status.text = "failed"
+
+
+if __name__ == "__main__":
+    asyncio.run(AudioCheckApp().async_run(async_lib="asyncio"))

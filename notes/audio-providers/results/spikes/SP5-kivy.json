@@ -1,0 +1,91 @@
+[
+  {
+    "com": "before kivy window",
+    "coinit_sta": "0x00000000",
+    "apt_type": -1,
+    "apt_qualifier": -1,
+    "thread": "MainThread"
+  },
+  {
+    "com": "in running app",
+    "coinit_sta": "0x00000001",
+    "apt_type": 3,
+    "apt_qualifier": 0,
+    "thread": "MainThread"
+  },
+  {
+    "file": "short1.m4a",
+    "extension": true,
+    "create_ms": 7.6,
+    "ready": "metadata",
+    "wait_ms": 56.9,
+    "metadata_ms": 57.1,
+    "error_ms": null,
+    "error": null,
+    "duration": 1.045,
+    "has_audio": true,
+    "coinit_by_engine": "0x00000001",
+    "ended_after_s": 1.079,
+    "context": "kivy"
+  },
+  {
+    "file": "short1.aac",
+    "extension": true,
+    "create_ms": 3.5,
+    "ready": "metadata",
+    "wait_ms": 40.5,
+    "metadata_ms": 40.6,
+    "error_ms": null,
+    "error": null,
+    "duration": 1.093,
+    "has_audio": true,
+    "coinit_by_engine": "0x00000001",
+    "ended_after_s": 1.08,
+    "context": "kivy"
+  },
+  {
+    "file": "short1.wma",
+    "extension": true,
+    "create_ms": 2.8,
+    "ready": "metadata",
+    "wait_ms": 82.4,
+    "metadata_ms": 82.4,
+    "error_ms": null,
+    "error": null,
+    "duration": 1.034,
+    "has_audio": true,
+    "coinit_by_engine": "0x00000001",
+    "ended_after_s": 1.062,
+    "context": "kivy"
+  },
+  {
+    "file": "notaudio.m4a",
+    "extension": true,
+    "create_ms": 2.9,
+    "ready": "error",
+    "wait_ms": 37.9,
+    "metadata_ms": null,
+    "error_ms": 37.9,
+    "error": "SRC_NOT_SUPPORTED 0xC00D36C4",
+    "coinit_by_engine": "0x00000001",
+    "context": "kivy"
+  },
+  {
+    "cycles": 50,
+    "handles_start_1_10_25_50_after1s": [
+      932,
+      988,
+      1006,
+      1006,
+      931,
+      923
+    ]
+  },
+  {
+    "com": "after app stopped",
+    "coinit_sta": "0x00000001",
+    "apt_type": 3,
+    "apt_qualifier": 0,
+    "thread": "MainThread"
+  }
+]

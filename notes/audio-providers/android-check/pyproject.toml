@@ -1,0 +1,32 @@
+[project]
+name = "audio-check"
+version = "0.1.0"
+description = "Device check for Kivy 3 audio providers (W1, W-SP1)"
+requires-python = ">=3.14"
+dependencies = [
+    # The wheels in wheels/ are the published dev202611071844 build with a
+    # Kivy checkout's kivy/core/audio_output/*.py overlaid (make_wheels.py),
+    # under the same name.
+    "kivy==3.0.0.dev202611071844",
+    "pyjnius",
+]
+
+[tool.kivy]
+display_name = "Audio Check"
+app_dir = "src"
+entry_point = "main"
+orientation = ["portrait"]
+
+[tool.kivy.android]
+schema_version = 1
+package = "org.kivyforge.audiocheck"
+min_sdk = 24
+target_sdk = 35
+kivy_generation = 3
+abis = ["arm64_v8a", "x86_64"]
+extra_index_urls = ["https://elliotgarbus.github.io/kivy-mobile-wheels/simple/"]
+find_links = ["wheels"]
+exclude = ["kivy-garden", "docutils", "pygments"]
+
+[tool.kivy.android.python]
+version = "3.14.6"

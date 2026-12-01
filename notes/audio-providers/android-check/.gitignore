@@ -1,0 +1,10 @@
+wheels/
+base-wheels/
+audio-check-android/
+pylock.android.toml
+results/
+src/fixtures/
+src/format_probe.py
+src/sdl3_decoders.py
+src/wsp1_badfiles.py
+*.log

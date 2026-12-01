@@ -1,0 +1,22 @@
+{
+  "platform": "linux",
+  "sdl": "3.4.0",
+  "sdl_mixer": "3.2.0",
+  "decoders": [
+    "WAV",
+    "VORBIS",
+    "STBVORBIS",
+    "OPUS",
+    "FLAC",
+    "DRFLAC",
+    "WAVPACK",
+    "GME",
+    "XMP",
+    "VOC",
+    "AIFF",
+    "AU",
+    "DRMP3",
+    "SINEWAVE",
+    "RAW"
+  ]
+}

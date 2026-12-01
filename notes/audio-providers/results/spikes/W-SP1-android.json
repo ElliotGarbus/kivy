@@ -1,0 +1,400 @@
+{
+  "platform": "android",
+  "label": "android",
+  "providers": [
+    "sdl3",
+    "android"
+  ],
+  "rows": [
+    {
+      "file": "notaudio.aiff",
+      "provider": "sdl3",
+      "load_ms": 1.25,
+      "load_warnings": [
+        "...bundle/app/fixtures/notaudio.aiff': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.flac",
+      "provider": "sdl3",
+      "load_ms": 0.55,
+      "load_warnings": [
+        "...bundle/app/fixtures/notaudio.flac': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.mp3",
+      "provider": "sdl3",
+      "load_ms": 0.55,
+      "load_warnings": [
+        "..._bundle/app/fixtures/notaudio.mp3': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.ogg",
+      "provider": "sdl3",
+      "load_ms": 0.48,
+      "load_warnings": [
+        "..._bundle/app/fixtures/notaudio.ogg': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.wav",
+      "provider": "sdl3",
+      "load_ms": 0.47,
+      "load_warnings": [
+        "..._bundle/app/fixtures/notaudio.wav': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "damaged.aiff",
+      "provider": "sdl3",
+      "load_ms": 0.66,
+      "load_warnings": [
+        "..._bundle/app/fixtures/damaged.aiff': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "damaged.flac",
+      "provider": "sdl3",
+      "load_ms": 0.4,
+      "load_warnings": [],
+      "native_loaded": true,
+      "length": 10.0,
+      "events": [
+        [
+          "on_stop",
+          0.0
+        ],
+        [
+          "on_play",
+          0.0
+        ],
+        [
+          "on_stop",
+          0.126
+        ]
+      ],
+      "max_pos": 0.0,
+      "stopped_after_s": 0.127,
+      "final_state": "stop",
+      "play_warnings": [],
+      "later_warnings": [],
+      "outcome": "stops_early"
+    },
+    {
+      "file": "damaged.mp3",
+      "provider": "sdl3",
+      "load_ms": 2.31,
+      "load_warnings": [
+        "...n_bundle/app/fixtures/damaged.mp3': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "damaged.ogg",
+      "provider": "sdl3",
+      "load_ms": 4.73,
+      "load_warnings": [],
+      "native_loaded": true,
+      "length": 0,
+      "events": [
+        [
+          "on_stop",
+          0.0
+        ]
+      ],
+      "max_pos": 0.0,
+      "stopped_after_s": 0.311,
+      "final_state": "stop",
+      "play_warnings": [
+        "...es/_python_bundle/app/fixtures/damaged.ogg: b'stb_vorbis_seek: VORBIS_seek_without_length'"
+      ],
+      "later_warnings": [],
+      "outcome": "play_fails"
+    },
+    {
+      "file": "damaged.wav",
+      "provider": "sdl3",
+      "load_ms": 3.28,
+      "load_warnings": [
+        "...n_bundle/app/fixtures/damaged.wav': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.aac",
+      "provider": "android",
+      "load_ms": 35.23,
+      "load_error": "JavaException('JVM exception occurred: java.io.IOException: Prepare failed.: status=0x1')",
+      "load_warnings": [],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.flac",
+      "provider": "android",
+      "load_ms": 21.99,
+      "load_error": "JavaException('JVM exception occurred: java.io.IOException: Prepare failed.: status=0x1')",
+      "load_warnings": [],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.m4a",
+      "provider": "android",
+      "load_ms": 28.86,
+      "load_error": "JavaException('JVM exception occurred: java.io.IOException: Prepare failed.: status=0x1')",
+      "load_warnings": [],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.mp3",
+      "provider": "android",
+      "load_ms": 21.52,
+      "load_error": "JavaException('JVM exception occurred: java.io.IOException: Prepare failed.: status=0x1')",
+      "load_warnings": [],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.ogg",
+      "provider": "android",
+      "load_ms": 31.39,
+      "load_error": "JavaException('JVM exception occurred: java.io.IOException: Prepare failed.: status=0x1')",
+      "load_warnings": [],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.opus",
+      "provider": "android",
+      "load_ms": 31.26,
+      "load_error": "JavaException('JVM exception occurred: java.io.IOException: Prepare failed.: status=0x1')",
+      "load_warnings": [],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.wav",
+      "provider": "android",
+      "load_ms": 35.64,
+      "load_error": "JavaException('JVM exception occurred: java.io.IOException: Prepare failed.: status=0x1')",
+      "load_warnings": [],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "damaged.aac",
+      "provider": "android",
+      "load_ms": 45.85,
+      "load_warnings": [],
+      "native_loaded": true,
+      "length": 0.021,
+      "events": [
+        [
+          "on_play",
+          0.005
+        ],
+        [
+          "on_stop",
+          0.138
+        ]
+      ],
+      "max_pos": 0.0,
+      "stopped_after_s": 0.143,
+      "final_state": "stop",
+      "play_warnings": [],
+      "later_warnings": [],
+      "outcome": "stops_early"
+    },
+    {
+      "file": "damaged.flac",
+      "provider": "android",
+      "load_ms": 57.69,
+      "load_warnings": [],
+      "native_loaded": true,
+      "length": 10.0,
+      "events": [
+        [
+          "on_play",
+          0.002
+        ],
+        [
+          "on_stop",
+          0.117
+        ]
+      ],
+      "max_pos": 0.0,
+      "stopped_after_s": 0.124,
+      "final_state": "stop",
+      "play_warnings": [],
+      "later_warnings": [],
+      "outcome": "stops_early"
+    },
+    {
+      "file": "damaged.m4a",
+      "provider": "android",
+      "load_ms": 52.63,
+      "load_warnings": [],
+      "native_loaded": true,
+      "length": 10.048,
+      "events": [
+        [
+          "on_play",
+          0.002
+        ],
+        [
+          "on_stop",
+          0.631
+        ]
+      ],
+      "max_pos": 0.0,
+      "stopped_after_s": 0.637,
+      "final_state": "stop",
+      "play_warnings": [],
+      "later_warnings": [],
+      "outcome": "stops_early"
+    },
+    {
+      "file": "damaged.mp3",
+      "provider": "android",
+      "load_ms": 31.62,
+      "load_error": "JavaException('JVM exception occurred: java.io.IOException: Prepare failed.: status=0x1')",
+      "load_warnings": [],
+      "native_loaded": false,
+      "outcome": "load_fails"
+    },
+    {
+      "file": "damaged.ogg",
+      "provider": "android",
+      "load_ms": 43.34,
+      "load_warnings": [],
+      "native_loaded": true,
+      "length": 6.436,
+      "events": [
+        [
+          "on_play",
+          0.002
+        ],
+        [
+          "on_stop",
+          0.065
+        ],
+        [
+          "on_stop",
+          0.067
+        ],
+        [
+          "on_stop",
+          0.071
+        ]
+      ],
+      "max_pos": 0.0,
+      "stopped_after_s": 0.075,
+      "final_state": "stop",
+      "play_warnings": [],
+      "later_warnings": [],
+      "outcome": "stops_early",
+      "cleanup_error": "JavaException('JVM exception occurred: java.lang.IllegalStateException')"
+    },
+    {
+      "file": "damaged.opus",
+      "provider": "android",
+      "load_ms": 29.47,
+      "load_warnings": [],
+      "native_loaded": true,
+      "length": -0.001,
+      "events": [
+        [
+          "on_play",
+          0.002
+        ],
+        [
+          "on_stop",
+          0.06
+        ],
+        [
+          "on_stop",
+          0.063
+        ]
+      ],
+      "max_pos": 0.0,
+      "stopped_after_s": 0.064,
+      "final_state": "stop",
+      "play_warnings": [],
+      "later_warnings": [],
+      "outcome": "stops_early",
+      "cleanup_error": "JavaException('JVM exception occurred: java.lang.IllegalStateException')"
+    },
+    {
+      "file": "damaged.wav",
+      "provider": "android",
+      "load_ms": 34.77,
+      "load_warnings": [],
+      "native_loaded": true,
+      "length": 10.0,
+      "events": [
+        [
+          "on_play",
+          0.002
+        ],
+        [
+          "on_stop",
+          0.965
+        ]
+      ],
+      "max_pos": 0.683,
+      "stopped_after_s": 0.973,
+      "final_state": "stop",
+      "play_warnings": [],
+      "later_warnings": [],
+      "outcome": "stops_early"
+    }
+  ],
+  "timing_ms": {
+    "sdl3": {
+      "short1.aiff": 0.29,
+      "short1.flac": 0.18,
+      "short1.mp3": 0.27,
+      "short1.ogg": 1.0,
+      "short1.wav": 0.18,
+      "tone10.aiff": 1.06,
+      "tone10.flac": 0.19,
+      "tone10.mp3": 0.29,
+      "tone10.ogg": 0.71,
+      "tone10.wav": 0.2
+    },
+    "android": {
+      "short1.aac": 45.34,
+      "short1.flac": 53.31,
+      "short1.m4a": 47.9,
+      "short1.mp3": 49.98,
+      "short1.ogg": 52.49,
+      "short1.opus": 49.97,
+      "short1.wav": 52.34,
+      "tone10.aac": 51.41,
+      "tone10.flac": 52.84,
+      "tone10.m4a": 53.25,
+      "tone10.mp3": 50.59,
+      "tone10.ogg": 57.09,
+      "tone10.opus": 52.93,
+      "tone10.wav": 57.11
+    }
+  }
+}
