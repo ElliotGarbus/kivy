@@ -1,0 +1,680 @@
+[
+  {
+    "type": "info",
+    "platform": "linux",
+    "gstreamer": "1.28.2",
+    "init": [
+      "ok",
+      null
+    ]
+  },
+  {
+    "file": "short1.wav",
+    "method": "segment",
+    "rate": 1.0,
+    "seconds": 5.5,
+    "duration": 1.0,
+    "events": {
+      "segment-done": 7,
+      "eos": 0,
+      "stream-start": 0
+    },
+    "uri_loop_count": 0,
+    "seek_ok": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "seek_call_ms": [
+      0.37,
+      0.44,
+      0.29,
+      0.74,
+      0.34,
+      0.36,
+      0.48
+    ],
+    "errors": [],
+    "pos_end": 0.0,
+    "loop_gaps_ms": [],
+    "loud_span_ms": 5319.5
+  },
+  {
+    "file": "short1.ogg",
+    "method": "segment",
+    "rate": 1.0,
+    "seconds": 5.5,
+    "duration": 1.0,
+    "events": {
+      "segment-done": 6,
+      "eos": 0,
+      "stream-start": 0
+    },
+    "uri_loop_count": 0,
+    "seek_ok": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "seek_call_ms": [
+      0.11,
+      0.09,
+      0.11,
+      0.09,
+      0.09,
+      0.09
+    ],
+    "errors": [],
+    "pos_end": 0.0,
+    "loop_gaps_ms": [],
+    "loud_span_ms": 5139.5
+  },
+  {
+    "file": "short1.flac",
+    "method": "segment",
+    "rate": 1.0,
+    "seconds": 5.5,
+    "duration": 1.0,
+    "events": {
+      "segment-done": 7,
+      "eos": 0,
+      "stream-start": 0
+    },
+    "uri_loop_count": 0,
+    "seek_ok": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "seek_call_ms": [
+      0.14,
+      0.19,
+      0.1,
+      0.11,
+      0.1,
+      0.08,
+      0.1
+    ],
+    "errors": [],
+    "pos_end": 0.0,
+    "loop_gaps_ms": [],
+    "loud_span_ms": 5139.5
+  },
+  {
+    "file": "short1.mp3",
+    "method": "segment",
+    "rate": 1.0,
+    "seconds": 5.5,
+    "duration": 1.0,
+    "events": {
+      "segment-done": 6,
+      "eos": 0,
+      "stream-start": 0
+    },
+    "uri_loop_count": 0,
+    "seek_ok": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "seek_call_ms": [
+      0.1,
+      0.2,
+      0.2,
+      0.23,
+      0.1,
+      0.12
+    ],
+    "errors": [],
+    "pos_end": 0.0,
+    "loop_gaps_ms": [
+      32.0,
+      32.0,
+      32.0,
+      32.0
+    ],
+    "loud_span_ms": 5127.5
+  },
+  {
+    "file": "short1.m4a",
+    "method": "segment",
+    "rate": 1.0,
+    "seconds": 5.5,
+    "duration": 1.0,
+    "events": {
+      "segment-done": 6,
+      "eos": 0,
+      "stream-start": 0
+    },
+    "uri_loop_count": 0,
+    "seek_ok": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "seek_call_ms": [
+      0.09,
+      0.11,
+      0.09,
+      0.11,
+      0.11,
+      0.11
+    ],
+    "errors": [],
+    "pos_end": 0.0,
+    "loop_gaps_ms": [
+      45.0,
+      45.0,
+      45.0,
+      45.0,
+      45.0
+    ],
+    "loud_span_ms": 5319.5
+  },
+  {
+    "file": "tone10.wav",
+    "method": "segment",
+    "rate": 1.0,
+    "seconds": 22,
+    "duration": 10.0,
+    "events": {
+      "segment-done": 2,
+      "eos": 0,
+      "stream-start": 0
+    },
+    "uri_loop_count": 0,
+    "seek_ok": [
+      true,
+      true
+    ],
+    "seek_call_ms": [
+      0.35,
+      0.29
+    ],
+    "errors": [],
+    "pos_end": 1.508,
+    "loop_gaps_ms": [],
+    "loud_span_ms": 21640.0
+  },
+  {
+    "file": "tone10.ogg",
+    "method": "segment",
+    "rate": 1.0,
+    "seconds": 22,
+    "duration": 10.0,
+    "events": {
+      "segment-done": 2,
+      "eos": 0,
+      "stream-start": 0
+    },
+    "uri_loop_count": 0,
+    "seek_ok": [
+      true,
+      true
+    ],
+    "seek_call_ms": [
+      0.09,
+      0.12
+    ],
+    "errors": [],
+    "pos_end": 1.837,
+    "loop_gaps_ms": [],
+    "loud_span_ms": 21820.0
+  },
+  {
+    "file": "short1.wav",
+    "method": "eos",
+    "rate": 1.0,
+    "seconds": 5.5,
+    "duration": 1.0,
+    "events": {
+      "segment-done": 0,
+      "eos": 5,
+      "stream-start": 1
+    },
+    "uri_loop_count": 0,
+    "seek_ok": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "seek_call_ms": [],
+    "errors": [],
+    "pos_end": 0.397,
+    "loop_gaps_ms": [
+      90.0,
+      269.5,
+      269.5,
+      269.5,
+      269.5
+    ],
+    "loud_span_ms": 5319.5
+  },
+  {
+    "file": "short1.ogg",
+    "method": "eos",
+    "rate": 1.0,
+    "seconds": 5.5,
+    "duration": 1.0,
+    "events": {
+      "segment-done": 0,
+      "eos": 4,
+      "stream-start": 1
+    },
+    "uri_loop_count": 0,
+    "seek_ok": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "seek_call_ms": [],
+    "errors": [],
+    "pos_end": 0.872,
+    "loop_gaps_ms": [
+      89.5,
+      269.5,
+      269.5,
+      269.5
+    ],
+    "loud_span_ms": 5139.5
+  },
+  {
+    "file": "short1.flac",
+    "method": "eos",
+    "rate": 1.0,
+    "seconds": 5.5,
+    "duration": 1.0,
+    "events": {
+      "segment-done": 0,
+      "eos": 4,
+      "stream-start": 1
+    },
+    "uri_loop_count": 0,
+    "seek_ok": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "seek_call_ms": [],
+    "errors": [],
+    "pos_end": 0.936,
+    "loop_gaps_ms": [
+      89.5,
+      179.5,
+      179.0,
+      179.5
+    ],
+    "loud_span_ms": 5076.5
+  },
+  {
+    "file": "short1.mp3",
+    "method": "eos",
+    "rate": 1.0,
+    "seconds": 5.5,
+    "duration": 1.0,
+    "events": {
+      "segment-done": 0,
+      "eos": 4,
+      "stream-start": 1
+    },
+    "uri_loop_count": 0,
+    "seek_ok": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "seek_call_ms": [],
+    "errors": [],
+    "pos_end": 0.846,
+    "loop_gaps_ms": [
+      89.5,
+      269.5,
+      269.5,
+      269.5
+    ],
+    "loud_span_ms": 5055.0
+  },
+  {
+    "file": "short1.m4a",
+    "method": "eos",
+    "rate": 1.0,
+    "seconds": 5.5,
+    "duration": 1.0,
+    "events": {
+      "segment-done": 0,
+      "eos": 4,
+      "stream-start": 1
+    },
+    "uri_loop_count": 0,
+    "seek_ok": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "seek_call_ms": [],
+    "errors": [],
+    "pos_end": 0.909,
+    "loop_gaps_ms": [
+      89.5,
+      269.5,
+      179.5,
+      269.5
+    ],
+    "loud_span_ms": 5041.5
+  },
+  {
+    "file": "tone10.wav",
+    "method": "eos",
+    "rate": 1.0,
+    "seconds": 22,
+    "duration": 10.0,
+    "events": {
+      "segment-done": 0,
+      "eos": 2,
+      "stream-start": 1
+    },
+    "uri_loop_count": 0,
+    "seek_ok": [
+      true,
+      true
+    ],
+    "seek_call_ms": [],
+    "errors": [],
+    "pos_end": 1.336,
+    "loop_gaps_ms": [
+      269.5,
+      269.5
+    ],
+    "loud_span_ms": 21640.0
+  },
+  {
+    "file": "tone10.ogg",
+    "method": "eos",
+    "rate": 1.0,
+    "seconds": 22,
+    "duration": 10.0,
+    "events": {
+      "segment-done": 0,
+      "eos": 2,
+      "stream-start": 1
+    },
+    "uri_loop_count": 0,
+    "seek_ok": [
+      true,
+      true
+    ],
+    "seek_call_ms": [],
+    "errors": [],
+    "pos_end": 1.278,
+    "loop_gaps_ms": [
+      269.5,
+      269.5
+    ],
+    "loud_span_ms": 21640.0
+  },
+  {
+    "file": "short1.wav",
+    "method": "uri",
+    "rate": 1.0,
+    "seconds": 5.5,
+    "duration": 1.0,
+    "events": {
+      "segment-done": 0,
+      "eos": 0,
+      "stream-start": 6
+    },
+    "uri_loop_count": 6,
+    "seek_ok": [],
+    "seek_call_ms": [],
+    "errors": [],
+    "pos_end": 0.0,
+    "loop_gaps_ms": [],
+    "loud_span_ms": 5139.5
+  },
+  {
+    "file": "short1.ogg",
+    "method": "uri",
+    "rate": 1.0,
+    "seconds": 5.5,
+    "duration": 1.0,
+    "events": {
+      "segment-done": 0,
+      "eos": 0,
+      "stream-start": 6
+    },
+    "uri_loop_count": 6,
+    "seek_ok": [],
+    "seek_call_ms": [],
+    "errors": [],
+    "pos_end": 0.0,
+    "loop_gaps_ms": [],
+    "loud_span_ms": 5139.5
+  },
+  {
+    "file": "short1.flac",
+    "method": "uri",
+    "rate": 1.0,
+    "seconds": 5.5,
+    "duration": 1.0,
+    "events": {
+      "segment-done": 0,
+      "eos": 0,
+      "stream-start": 7
+    },
+    "uri_loop_count": 8,
+    "seek_ok": [],
+    "seek_call_ms": [],
+    "errors": [],
+    "pos_end": 0.0,
+    "loop_gaps_ms": [],
+    "loud_span_ms": 5319.5
+  },
+  {
+    "file": "short1.mp3",
+    "method": "uri",
+    "rate": 1.0,
+    "seconds": 5.5,
+    "duration": 1.0,
+    "events": {
+      "segment-done": 0,
+      "eos": 0,
+      "stream-start": 6
+    },
+    "uri_loop_count": 6,
+    "seek_ok": [],
+    "seek_call_ms": [],
+    "errors": [],
+    "pos_end": 0.0,
+    "loop_gaps_ms": [],
+    "loud_span_ms": 5139.5
+  },
+  {
+    "file": "short1.m4a",
+    "method": "uri",
+    "rate": 1.0,
+    "seconds": 5.5,
+    "duration": 1.0,
+    "events": {
+      "segment-done": 0,
+      "eos": 0,
+      "stream-start": 6
+    },
+    "uri_loop_count": 6,
+    "seek_ok": [],
+    "seek_call_ms": [],
+    "errors": [],
+    "pos_end": 0.0,
+    "loop_gaps_ms": [],
+    "loud_span_ms": 5139.5
+  },
+  {
+    "file": "tone10.wav",
+    "method": "uri",
+    "rate": 1.0,
+    "seconds": 22,
+    "duration": 10.0,
+    "events": {
+      "segment-done": 0,
+      "eos": 0,
+      "stream-start": 3
+    },
+    "uri_loop_count": 2,
+    "seek_ok": [],
+    "seek_call_ms": [],
+    "errors": [],
+    "pos_end": 1.506,
+    "loop_gaps_ms": [],
+    "loud_span_ms": 21640.0
+  },
+  {
+    "file": "tone10.ogg",
+    "method": "uri",
+    "rate": 1.0,
+    "seconds": 22,
+    "duration": 10.0,
+    "events": {
+      "segment-done": 0,
+      "eos": 0,
+      "stream-start": 3
+    },
+    "uri_loop_count": 2,
+    "seek_ok": [],
+    "seek_call_ms": [],
+    "errors": [],
+    "pos_end": 1.622,
+    "loop_gaps_ms": [],
+    "loud_span_ms": 21640.0
+  },
+  {
+    "file": "tone10.wav",
+    "method": "uri",
+    "rate": 1.5,
+    "seconds": 15,
+    "duration": 10.0,
+    "events": {
+      "segment-done": 0,
+      "eos": 0,
+      "stream-start": 1
+    },
+    "uri_loop_count": 1,
+    "seek_ok": [
+      true
+    ],
+    "seek_call_ms": [],
+    "errors": [],
+    "pos_end": 7.886,
+    "loop_gaps_ms": [],
+    "loud_span_ms": 14639.5,
+    "peak_hz_first_pass": 660.0,
+    "peak_hz_second_pass": 439.9,
+    "wrong_rate_ms_after_wrap": 1020.0
+  },
+  {
+    "file": "tone10.ogg",
+    "method": "uri",
+    "rate": 1.5,
+    "seconds": 15,
+    "duration": 10.0,
+    "events": {
+      "segment-done": 0,
+      "eos": 0,
+      "stream-start": 2
+    },
+    "uri_loop_count": 2,
+    "seek_ok": [
+      true,
+      true
+    ],
+    "seek_call_ms": [],
+    "errors": [],
+    "pos_end": 0.262,
+    "loop_gaps_ms": [
+      1.0
+    ],
+    "loud_span_ms": 14820.0,
+    "peak_hz_first_pass": 660.2,
+    "peak_hz_second_pass": 440.1,
+    "wrong_rate_ms_after_wrap": 1020.0
+  },
+  {
+    "file": "tone10.wav",
+    "method": "segment",
+    "rate": 1.5,
+    "seconds": 15,
+    "duration": 10.0,
+    "events": {
+      "segment-done": 2,
+      "eos": 0,
+      "stream-start": 0
+    },
+    "uri_loop_count": 0,
+    "seek_ok": [
+      true,
+      true
+    ],
+    "seek_call_ms": [
+      0.37,
+      0.68
+    ],
+    "errors": [],
+    "pos_end": 2.183,
+    "loop_gaps_ms": [],
+    "loud_span_ms": 14819.5,
+    "peak_hz_first_pass": 660.0,
+    "peak_hz_second_pass": 660.0,
+    "wrong_rate_ms_after_wrap": 20.0
+  },
+  {
+    "file": "tone10.ogg",
+    "method": "segment",
+    "rate": 1.5,
+    "seconds": 15,
+    "duration": 10.0,
+    "events": {
+      "segment-done": 2,
+      "eos": 0,
+      "stream-start": 0
+    },
+    "uri_loop_count": 0,
+    "seek_ok": [
+      true,
+      true
+    ],
+    "seek_call_ms": [
+      0.1,
+      0.07
+    ],
+    "errors": [],
+    "pos_end": 2.06,
+    "loop_gaps_ms": [
+      1.0
+    ],
+    "loud_span_ms": 14820.0,
+    "peak_hz_first_pass": 660.2,
+    "peak_hz_second_pass": 660.0,
+    "wrong_rate_ms_after_wrap": 20.0
+  }
+]

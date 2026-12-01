@@ -47,7 +47,7 @@ upstream PR.
 | W1 SDL3 formats per platform, O2 measurement | Windows | `audio-provider-notes` | done 2026-11-30, Windows, WSL2, Pi 5 and Android (`results/W1.md`) |
 | W-SP1 spike: bad files on Windows, Linux, Pi, Android | Windows | `audio-provider-notes` | done 2026-11-30, Windows, WSL2, Pi 5 and Android (`results/spikes/W-SP1.md`); O4 can be settled |
 | SP5 spike: Media Foundation audio-only engine | Windows | scratch | in progress: questions 1-5 answered (`results/spikes/SP5.md`); no-device case pending |
-| SP6 spike: GStreamer gapless loop | Windows | scratch | in progress: Windows measured (`results/spikes/SP6-win.json`); WSL2 and Pi 5 next |
+| SP6 spike: GStreamer gapless loop | Windows | scratch | in progress: Windows and WSL2 measured, draft answer in `results/spikes/SP6.md`; Pi 5 next |
 | SP7 spike: Media3 load wait across threads | Windows | scratch | not started |
 | SP8 spike: mobile audio measurements, Android half | Windows | `audio-provider-notes` (results only) | not started |
 | W2 phase 1 checks | Windows | none | waits for M1 |
