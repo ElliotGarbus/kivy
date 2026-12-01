@@ -217,6 +217,12 @@ When the Mac pushes `origin/audio-sdl3-first`:
    #9565 (merged 2026-11-30); it goes to `SoundSDL3` if W1 found an Opus
    decoder in the Android build, otherwise to `SoundAndroidPlayer`.
    Record which.
+   AIFF (M1): `SoundSDL3` claims `aiff`/`aif` only when `MIX_Version()`
+   is 3.2.2 or newer. Linux and the Pi build 3.2.4 (`aiff` to `sdl3`, with
+   `length` 1.0); Windows on `kivy_deps.sdl3` 0.1.0 has 3.2.0, so `aiff`
+   goes to `gstplayer` or nothing until step 5's release. Linux and the
+   Pi: the decoder list shows `DRFLAC` and no `FLAC`, and `short1.flac`
+   plays its last 85 ms.
 4. Save to `results/<platform>-w2/` and report in `README.md`.
 5. `kivy_deps.sdl3` (decided 2026-11-30; can start before M1 is pushed):
    open a PR on kivy/kivy-deps that builds SDL3_mixer 3.2.4 with

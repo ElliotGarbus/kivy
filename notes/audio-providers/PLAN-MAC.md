@@ -369,6 +369,29 @@ Verify:
   and the O2 AIFF measurement) is in `README.md`; apply O2's rule and
   update the migration note with the results.
 
+Done 2026-11-30 (except the iOS probe):
+
+- O2 applied in code, not per platform: `SoundSDL3` claims `aiff` only
+  when `MIX_Version()` is at least 3.2.2 (`AIFF_MIN_MIXER_VERSION`), so
+  Windows keeps it unmapped until `kivy_deps.sdl3` ships 3.2.4, with no
+  further change here. The Apple builds have no AIFF decoder at all.
+- XMP and GME lists checked against libxmp 4.7.0 and game-music-emu
+  0.6.4 (SDL3_mixer 3.2.4's submodules): every listed extension has a
+  loader; `vgz` dropped, since SDL3_mixer builds GME without zlib.
+- macOS probe (`results/macosx-m1/`): log line `audio_sdl3,
+  audio_avplayer`; default picks as expected. Apple's SDL3_mixer 3.2.4
+  decoders: `WAV STBVORBIS DRFLAC DRMP3 SINEWAVE RAW`.
+- Local builds: master's dependency scripts fail with this Mac's Xcode
+  (macOS target 10.15 and SDL_mixer's iOS target 11.0 are below its
+  minimums, 12.0 and 15.0). The M1 builds used a copy of the existing
+  dependencies with only SDL3_mixer 3.2.4 rebuilt (macOS target 12.0,
+  iOS 15.0): `kivy-deps-m1/` and `ios-build/deps-m1/`. CI's Xcode
+  accepts the scripts' targets; not an M1 change.
+- Still to do in the PR: #9533's migration sentence that tracker formats
+  aren't supported needs correcting once #9533 merges (they play on
+  Windows and Linux through `XMP`); bump `kivy_deps.sdl3` pins after W2
+  step 5's release.
+
 PR title: "Audio: try the sdl3 provider first on every platform".
 
 ## S1. Contracts in `Sound` and `SoundLoader`
