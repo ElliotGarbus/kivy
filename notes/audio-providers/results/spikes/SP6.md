@@ -3,10 +3,10 @@
 Date: 2026-11-30. Kivy `upstream/master` `96f3c0646` plus the scratch
 commit `f75ea4159` (local branch `scratch/sp6-gst-loop`, not pushed):
 Windows 11 (GStreamer wheels 1.28.9), WSL2 Ubuntu 26.04 (GStreamer 1.28.2,
-WSLg PulseAudio), Pi 5 (GStreamer 1.26.2, PipeWire; pending).
+WSLg PulseAudio), Pi 5 (Raspberry Pi OS, GStreamer 1.26.2, PipeWire).
 
 Script: `spikes/SP6/sp6_loop.py`; raw results
-`results/spikes/SP6-{win,wsl2}.json`. It drives `GstPlayer` (audio only,
+`results/spikes/SP6-{win,wsl2,pi5}.json`. It drives `GstPlayer` (audio only,
 playbin3) as the provider would, polling the bus every 1/30 s like Kivy's
 Clock, and records the default output with a loopback capture (WASAPI on
 Windows, the sink's monitor on Linux). A gap is a silent run of at least
@@ -56,15 +56,15 @@ Master's way, for comparison: a flushing seek to 0 on EOS.
 
 | File | Master (seek on EOS) | Segment seek | `about-to-finish` |
 |---|---|---|---|
-| short1.wav | Windows 10-20 ms, WSL2 90-270 ms | none | none |
-| short1.ogg | 9.5-19.5 ms, 90-270 ms | none | none |
-| short1.flac | 9.5-19.5 ms, 90-180 ms | none | none |
-| short1.mp3 | 9.5-19.5 ms, 90-270 ms | 32 ms (both) | none |
-| short1.m4a | 9.5-19.5 ms, 90-270 ms | 45 ms (both) | none |
-| tone10.wav | 10-20 ms, 270 ms | none | none |
-| tone10.ogg | 20-30 ms, 270 ms | none | none |
+| short1.wav | Windows 10-20 ms, WSL2 90-270 ms, Pi 43-110 ms | none | none |
+| short1.ogg | 9.5-19.5 ms, 90-270 ms, 30-97 ms | none | none |
+| short1.flac | 9.5-19.5 ms, 90-180 ms, 33-99 ms | none | none |
+| short1.mp3 | 9.5-19.5 ms, 90-270 ms, 33-99 ms | 31.5-32 ms (all three) | none |
+| short1.m4a | 9.5-19.5 ms, 90-270 ms, 34-101 ms | 45 ms (all three) | none |
+| tone10.wav | 10-20 ms, 270 ms, 69 ms | none | none |
+| tone10.ogg | 20-30 ms, 270 ms, 26.5-81 ms | none | none |
 
-Windows and WSL2 agree for both new methods. The segment seek's mp3 and
+Windows, WSL2 and the Pi agree for both new methods. The segment seek's mp3 and
 m4a gaps are the encoder delay and padding: GStreamer trims them
 (LAME/iTunes gapless info) at the start of a stream, but a segment seek
 back to 0 replays them. `about-to-finish` starts a new stream each time,
@@ -72,7 +72,8 @@ so it is trimmed every time.
 
 ## `pitch` (rate seek, C7)
 
-`tone10` (440 Hz) at rate 1.5, 15 s, FFT peak of each pass:
+`tone10` (440 Hz) at rate 1.5, 15 s, FFT peak of each pass (the same on
+all three platforms):
 
 | Method | First pass | After the wrap |
 |---|---|---|
