@@ -38,7 +38,7 @@ upstream PR.
 | SP4 spike: `AVPlayer` streams through rubicon-objc | Mac | scratch | done 2026-11-30 (`results/spikes/SP4.md`); M6 updated |
 | SP8 spike: mobile audio measurements, iPhone half | Mac | `audio-provider-notes` (results only) | not started |
 | M1 `sdl3` first (phase 1) | Mac | `audio-sdl3-first` | worktree created |
-| S1 contracts in `Sound`/`SoundLoader` | Mac | `audio-sound-contracts` | not started |
+| S1 contracts in `Sound`/`SoundLoader` | Mac | `audio-sound-contracts` | API and contract tests pushed 2026-11-30 (`95f21fd82`); `migration.rst` entry next |
 | S2 shared behavior suite | Mac | `audio-behavior-tests` | not started |
 | S3 `avplayer` contract | Mac | `audio-avplayer-contract` | waits for #9530 |
 | S4 `sdl3` contract | Mac | `audio-sdl3-contract` | waits for #9533 |
@@ -72,10 +72,10 @@ else waits for the decision).
 | From | To | What | Done |
 |---|---|---|---|
 | Mac | Windows | M0: fixtures and `format_probe.py` pushed (run: `cd notes/audio-providers/tools && python format_probe.py --label w1`, with `PYTHONPATH` set to the Kivy build under test; results go to `results/<platform>-w1/probe.json`) | 2026-11-30 |
-| Mac | Windows | S1 branch pushed (API usable for local merges) | |
+| Mac | Windows | S1 branch pushed (API usable for local merges). Merge with `git fetch origin && git merge origin/audio-sound-contracts`. Provider-facing API is in the `Sound` docstring ("Implementing a provider"): `SoundLoadError`, `schemes()`, `pause()`/`resume()` calling `super()`, `_do_eos()`, `_do_error()`, `_mark_start()` after a seek, `_ended_early()` for providers that restart a loop themselves, `_post()`, `super().unload()`. Contract tests: `kivy/tests/test_audio_contracts.py`; remove your provider from `_NOT_RAISING_YET` there when its `load()` raises `SoundLoadError` | 2026-11-30 (`95f21fd82`) |
 | Windows | Mac | W1: SDL3 decoder sets and AIFF `length` per platform (O2). Ready in `results/W1.md` (all 4 platforms): `AIFF` `length` is -0.001 with SDL3_mixer 3.2.0 (every desktop and iOS pin) and right with 3.2.4 (Android); fixed upstream in 3.2.2 | 2026-11-30 (M1 step 4, W2 step 5) |
 | Windows | Mac | W-SP1: bad-file behavior per provider (O4, with SP1). Use the outcome categories and the table format of `results/spikes/SP1.md`; `spikes/SP1/sp1_badfiles.py` shows how to read each provider's native load state. Ready 2026-11-30 in `results/spikes/W-SP1.md`: Windows, WSL2, Android, plus `mediafoundation` from SP5. Its "Proposed changes" section is meant to be combined with SP1's for C2, C3, C7, C8 test 11 and O4; main point: C3 case 2 by wall time from `play()`, not `get_pos()` or `length > 0`. Pi 5 added 2026-11-30: same as WSL2 | 2026-11-30 |
-| Windows | Mac | SP5, SP7: any change to C2's 2 s load timeout. SP5: no change (Media Foundation metadata within 140 ms, errors within 16 ms; with no output device the error comes after about 2.2 s, so the load times out and falls back, which is the right outcome) | |
+| Windows | Mac | SP5, SP7: any change to C2's 2 s load timeout. SP5: no change (Media Foundation metadata within 140 ms, errors within 16 ms; with no output device the error comes after about 2.2 s, so the load times out and falls back, which is the right outcome). SP5 done; SP7 still open | SP5: 2026-11-30 |
 | Windows | Mac | SDL3_mixer for M1/S4 (`results/W1.md`): (1) pin at least 3.2.2 in `tools/build_{linux,macos,ios}_dependencies.sh` and `kivy_deps.sdl3` before mapping `AIFF` (O2); (2) the libFLAC decoder drops the last ~85 ms (one FLAC block) of `short1.flac` on Windows and Linux (loopback-confirmed); dr_flac (Android) doesn't. Build with `SDLMIXER_FLAC_LIBFLAC=OFF`, or report upstream | 2026-11-30 (M1 step 4, W2 step 5) |
 | Windows | Mac | W2: phase 1 results on 4 platforms | |
 | Windows | Mac | `_KNOWN_FAILURES` for `gstplayer`, `android`, `mediafoundation`, and `sdl3` on 4 platforms | |
@@ -190,6 +190,17 @@ Record each change to `CONTRACTS.md` here with the date and the commit.
   W4a steps 1 and 7 updated. SDL3_mixer: pin 3.2.4 and build with dr_flac
   instead of libFLAC on Linux and the Pi (M1 step 4); Windows through a
   kivy-deps PR (W2 step 5); Apple already uses dr_flac.
+- 2026-11-30: from implementing S1 (`audio-sound-contracts`). C5: the base
+  `pause()` warns once and leaves `state` for any provider that doesn't
+  override it (all of master's), replacing the `ffpyplayer`-only interim;
+  `ffpyplayer`'s `stop()` no longer sets `state` itself. C3: the damaged
+  message is `Playback ended after <t> s of <expected> s; the audio data
+  may be damaged` (the log adds provider and source); a provider that
+  restarts a loop itself checks `_ended_early()` first; natively looping
+  frameworks get no end per pass, so each provider step records what a
+  damaged file does with `loop` on. C8: `_NOT_RAISING_YET` in
+  `test_audio_contracts.py` lists providers whose `load()` doesn't raise
+  `SoundLoadError` yet.
 
 ## Open questions
 

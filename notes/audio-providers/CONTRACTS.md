@@ -202,11 +202,19 @@ A file that loads can still fail in three ways (SP1, W-SP1):
    The base `_do_eos()` (S1) detects it, so every provider gets the same
    rule: if `length > 0` and the time spent playing since the last start
    mark is under 10 % of `(length - position at the mark) / pitch`, it
-   calls `_do_error('Playback of <source> ended after <t> s of <length>
-   s; the audio data may be damaged')` instead of dispatching
-   `on_eos`/`on_stop`, and doesn't loop. The base `play()` and `resume()`
-   set the mark (time and `get_pos()`); providers call
-   `self._mark_start()` after a seek. Wall time is the measure, not
+   calls `_do_error('Playback ended after <t> s of <expected> s; the
+   audio data may be damaged')` instead of dispatching
+   `on_eos`/`on_stop` (the log line adds the provider and the source:
+   `Audio: <provider>: <message> (<source>)`), and doesn't loop. The base
+   `play()` and `resume()` set the mark (time and `get_pos()`); providers
+   call `self._mark_start()` after a seek. A provider that restarts a
+   looping sound itself checks `self._ended_early()` at the end of each
+   pass: it restarts (and calls `_mark_start()`) only when that returns
+   `None`, otherwise it calls `_do_eos()`, which reports the error. A
+   framework that loops natively (`MIX_PlayTrack` loops, `MediaPlayer.
+   setLooping`, `AVAudioPlayer.numberOfLoops`) reports no end per pass;
+   each provider step checks what such a file does with `loop` on and
+   records it. Wall time is the measure, not
    `get_pos()` (`mediafoundation` jumps it to the end on such an end).
    With `length` unknown (0) the rule doesn't apply: a real sound
    shorter than any threshold would be reported as an error. Those files
@@ -280,6 +288,12 @@ def resume(self):
   `play`, `IMFMediaEngine::Pause`/`Play`, GStreamer `PAUSED`/`PLAYING`,
   `MediaPlayer.pause`/`start`, ExoPlayer `pause`/`play`), then call
   `super()`.
+- A provider that doesn't override `pause()` (every provider on master,
+  until its contract step) can't pause: the base `pause()` logs once per
+  provider at warning level (`Audio: the <name> provider does not support
+  pause() yet`) and leaves `state` at `'play'`, so `state` never says
+  `'pause'` while the sound plays on. `resume()` then has nothing to do.
+  (S1; this replaces the `ffpyplayer`-only interim override.)
 - No new events. Apps bind `state`.
 - While paused: `get_pos()` returns the paused position, `seek()` moves it,
   `volume` and `pitch` changes apply on resume at the latest.
@@ -400,6 +414,8 @@ restored `SoundLoader._classes`. Never skipped. Covers:
 - Real providers, where no device is needed: each provider's `load()`
   raises `SoundLoadError` for a missing file (`sdl3` only if its mixer
   opens; S2 checks whether `SDL_AUDIO_DRIVER=dummy` makes it open on CI).
+  Providers that don't raise it yet are in `_NOT_RAISING_YET` in the test
+  file (`xfail(strict=True)`); each provider's step removes its entry.
 
 ### Behavior tests (audio device): `kivy/tests/test_audio_behavior.py` (S2)
 
@@ -524,7 +540,10 @@ M2 replaces both:
 
 - `pause()` and `resume()`: log once at warning level and leave `state`
   unchanged. Without this, the base methods would report `'pause'` while
-  the audio keeps playing.
+  the audio keeps playing. S1 does this in the base for every provider
+  that doesn't override `pause()` (C5), so `ffpyplayer` needs no override.
+- `stop()` no longer sets `state` before `super().stop()`; with the base
+  rule (silent when already `'stop'`) it would never dispatch `on_stop`.
 - `schemes()` returns `('http', 'https', 'rtsp')`, so URLs it plays today
   can still reach it when the app selects it (C6 routes URLs by owner, not
   extension).
