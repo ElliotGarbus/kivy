@@ -91,6 +91,12 @@ the gap the method avoids.
 
 ## Answer: the method W4a uses
 
+Decided 2026-11-30: both, chosen by `pitch` as below, in two commits:
+first the segment seek (needed in any case, for `pitch != 1`), then the
+`about-to-finish` path for `pitch == 1`. If review objects to the C
+callback on GStreamer's thread, the second commit is dropped and the
+encoder-padding gap is documented for all `pitch` values.
+
 Both meet the target (under 10 ms) for `tone10.wav` and `tone10.ogg`.
 They differ in what else they handle:
 
@@ -110,6 +116,9 @@ segment seek leaves 45 ms. So W4a uses both:
   Document the encoder-padding gap for compressed formats at `pitch != 1`.
 - `on_pitch` and `on_loop` switch between them; `segment-done` with
   `loop` off and EOS both end in `_do_eos()`.
+- `loop` turned off after `about-to-finish` has fired: the next pass is
+  already queued, so the provider stops at the next `stream-start`
+  (test it).
 
 If one method is preferred for simplicity, the segment seek is the one
 that needs no new threading, at the cost of the m4a/mp3 gap.
