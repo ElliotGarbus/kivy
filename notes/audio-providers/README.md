@@ -38,7 +38,7 @@ upstream PR.
 | SP4 spike: `AVPlayer` streams through rubicon-objc | Mac | scratch | done 2026-11-30 (`results/spikes/SP4.md`); M6 updated |
 | SP8 spike: mobile audio measurements, iPhone half | Mac | `audio-provider-notes` (results only) | not started |
 | M1 `sdl3` first (phase 1) | Mac | `audio-sdl3-first` | worktree created |
-| S1 contracts in `Sound`/`SoundLoader` | Mac | `audio-sound-contracts` | API and contract tests pushed 2026-11-30 (`95f21fd82`); `migration.rst` entry next |
+| S1 contracts in `Sound`/`SoundLoader` | Mac | `audio-sound-contracts` | pushed 2026-11-30 (`95f21fd82` API and contract tests, `dc73f274f` migration notes); PR not opened yet |
 | S2 shared behavior suite | Mac | `audio-behavior-tests` | not started |
 | S3 `avplayer` contract | Mac | `audio-avplayer-contract` | waits for #9530 |
 | S4 `sdl3` contract | Mac | `audio-sdl3-contract` | waits for #9533 |
