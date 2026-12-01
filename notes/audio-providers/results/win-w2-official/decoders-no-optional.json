@@ -1,0 +1,20 @@
+{
+  "platform": "win",
+  "sdl": "3.4.20",
+  "sdl_mixer": "3.2.4",
+  "decoders": [
+    "WAV",
+    "STBVORBIS",
+    "DRFLAC",
+    "VOC",
+    "AIFF",
+    "AU",
+    "DRMP3",
+    "SINEWAVE",
+    "RAW"
+  ],
+  "loaded": [
+    "C:\\Users\\ellio\\PycharmProjects\\KivyPRs-audio-master\\.venv\\share\\sdl3\\bin\\SDL3.dll",
+    "C:\\Users\\ellio\\PycharmProjects\\KivyPRs-audio-master\\.venv\\share\\sdl3\\bin\\SDL3_mixer.dll"
+  ]
+}

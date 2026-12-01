@@ -1,0 +1,37 @@
+{
+  "platform": "win",
+  "sdl": "3.4.2",
+  "sdl_mixer": "3.2.0",
+  "decoders": [
+    "WAV",
+    "VORBIS",
+    "STBVORBIS",
+    "OPUS",
+    "FLAC",
+    "DRFLAC",
+    "WAVPACK",
+    "GME",
+    "XMP",
+    "VOC",
+    "AIFF",
+    "AU",
+    "MPG123",
+    "DRMP3",
+    "SINEWAVE",
+    "RAW"
+  ],
+  "loaded": [
+    "C:\\Users\\ellio\\PycharmProjects\\KivyPRs-audio-master\\.venv\\Lib\\site-packages\\gstreamer_plugins_libs\\bin\\FLAC-8.dll",
+    "C:\\Users\\ellio\\PycharmProjects\\KivyPRs-audio-master\\.venv\\Lib\\site-packages\\gstreamer_plugins_libs\\bin\\ogg-0.dll",
+    "C:\\Users\\ellio\\PycharmProjects\\KivyPRs-audio-master\\.venv\\Lib\\site-packages\\gstreamer_plugins_libs\\bin\\opus-0.dll",
+    "C:\\Users\\ellio\\PycharmProjects\\KivyPRs-audio-master\\.venv\\Lib\\site-packages\\gstreamer_plugins_libs\\bin\\vorbis-0.dll",
+    "C:\\Users\\ellio\\PycharmProjects\\KivyPRs-audio-master\\.venv\\Lib\\site-packages\\gstreamer_plugins_libs\\bin\\vorbisfile-3.dll",
+    "C:\\Users\\ellio\\PycharmProjects\\KivyPRs-audio-master\\.venv\\share\\sdl3\\bin\\SDL3.dll",
+    "C:\\Users\\ellio\\PycharmProjects\\KivyPRs-audio-master\\.venv\\share\\sdl3\\bin\\SDL3_mixer.dll",
+    "C:\\Users\\ellio\\PycharmProjects\\KivyPRs-audio-master\\.venv\\share\\sdl3\\bin\\gme.dll",
+    "C:\\Users\\ellio\\PycharmProjects\\KivyPRs-audio-master\\.venv\\share\\sdl3\\bin\\libxmp.dll",
+    "C:\\Users\\ellio\\PycharmProjects\\KivyPRs-audio-master\\.venv\\share\\sdl3\\bin\\mpg123-0.dll",
+    "C:\\Users\\ellio\\PycharmProjects\\KivyPRs-audio-master\\.venv\\share\\sdl3\\bin\\opusfile-0.dll",
+    "C:\\Users\\ellio\\PycharmProjects\\KivyPRs-audio-master\\.venv\\share\\sdl3\\bin\\wavpackdll.dll"
+  ]
+}

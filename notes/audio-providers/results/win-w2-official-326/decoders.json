@@ -1,0 +1,30 @@
+{
+  "platform": "win",
+  "sdl": "3.4.20",
+  "sdl_mixer": "3.2.6",
+  "decoders": [
+    "WAV",
+    "STBVORBIS",
+    "OPUS",
+    "DRFLAC",
+    "WAVPACK",
+    "GME",
+    "XMP",
+    "VOC",
+    "AIFF",
+    "AU",
+    "DRMP3",
+    "SINEWAVE",
+    "RAW"
+  ],
+  "loaded": [
+    "C:\\Users\\ellio\\PycharmProjects\\KivyPRs-audio-master\\.venv\\share\\sdl3\\bin\\SDL3.dll",
+    "C:\\Users\\ellio\\PycharmProjects\\KivyPRs-audio-master\\.venv\\share\\sdl3\\bin\\SDL3_mixer.dll",
+    "C:\\Users\\ellio\\PycharmProjects\\KivyPRs-audio-master\\.venv\\share\\sdl3\\bin\\libgme.dll",
+    "C:\\Users\\ellio\\PycharmProjects\\KivyPRs-audio-master\\.venv\\share\\sdl3\\bin\\libogg-0.dll",
+    "C:\\Users\\ellio\\PycharmProjects\\KivyPRs-audio-master\\.venv\\share\\sdl3\\bin\\libopus-0.dll",
+    "C:\\Users\\ellio\\PycharmProjects\\KivyPRs-audio-master\\.venv\\share\\sdl3\\bin\\libopusfile-0.dll",
+    "C:\\Users\\ellio\\PycharmProjects\\KivyPRs-audio-master\\.venv\\share\\sdl3\\bin\\libwavpack-1.dll",
+    "C:\\Users\\ellio\\PycharmProjects\\KivyPRs-audio-master\\.venv\\share\\sdl3\\bin\\libxmp.dll"
+  ]
+}
