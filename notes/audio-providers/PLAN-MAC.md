@@ -545,9 +545,14 @@ Branch `audio-behavior-tests`, stacked locally on S1 until S1 merges.
 
 PR title: "Audio: one behavior test suite for every audio provider".
 
-Pushed 2026-11-30 (`994cbc92a`, worktree `kivy-audio-behavior`, stacked
-on S1; PR not opened):
+Pushed 2026-11-30, rebased 2026-12-01 with S1 onto master after #9533
+(`ec3ac529b`, worktree `kivy-audio-behavior`, stacked on S1; PR not
+opened):
 
+- After the rebase, `sdl3` `test_loop` XPASSed on all four formats
+  (#9533's gapless loop, one `on_play`); its entry is removed. macOS:
+  98 passed, 82 xfailed; `sdl3` on the dummy driver 44 passed, 28
+  xfailed.
 - 18 test functions (C8 lists them) over each provider's claimed
   fixtures. macOS: `sdl3` (wav, flac, mp3, ogg) and `avplayer` (wav, mp3,
   aiff, m4a, aac, caf): 94 passed, 86 xfailed, twice, no XPASS; 3.3 min.
