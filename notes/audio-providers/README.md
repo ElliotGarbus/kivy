@@ -37,7 +37,7 @@ upstream PR.
 | SP3 spike: `AVAudioPlayer.play()` off the main thread | Mac | scratch | done 2026-11-30 (`results/spikes/SP3.md`); O3 closed |
 | SP4 spike: `AVPlayer` streams through rubicon-objc | Mac | scratch | done 2026-11-30 (`results/spikes/SP4.md`); M6 updated |
 | SP8 spike: mobile audio measurements, iPhone half | Mac | `audio-provider-notes` (results only) | not started |
-| M1 `sdl3` first (phase 1) | Mac | `audio-sdl3-first` | pushed 2026-11-30 (`f40d45f44` order, decoder table, docs, tests; `fa973504d` SDL3_mixer 3.2.4 and dr_flac); macOS verified (`results/macosx-m1/`); iOS probe pending (phone locked); PR not opened |
+| M1 `sdl3` first (phase 1) | Mac | `audio-sdl3-first` | pushed 2026-11-30 (`f40d45f44` order, decoder table, docs, tests; `fa973504d` SDL3_mixer 3.2.4 and dr_flac); macOS and iPhone verified (`results/macosx-m1/`, `results/ios-m1/`; on iOS master's `avplayer` can't load, since pyobjus has no cp315 iOS wheel: needs #9530); PR not opened |
 | S1 contracts in `Sound`/`SoundLoader` | Mac | `audio-sound-contracts` | pushed 2026-11-30 (`95f21fd82` API and contract tests, `dc73f274f` migration notes); PR not opened yet |
 | S2 shared behavior suite | Mac | `audio-behavior-tests` | not started |
 | S3 `avplayer` contract | Mac | `audio-avplayer-contract` | waits for #9530 |

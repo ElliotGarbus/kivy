@@ -371,7 +371,17 @@ Verify:
   and the O2 AIFF measurement) is in `README.md`; apply O2's rule and
   update the migration note with the results.
 
-Done 2026-11-30 (except the iOS probe):
+Done 2026-11-30:
+
+- iOS probe (`results/ios-m1/`, iPhone, Python 3.15, SDL3_mixer 3.2.4):
+  `Audio_output: Providers: audio_sdl3 (audio_avplayer, audio_ffpyplayer
+  ignored)`; wav/flac/mp3/ogg on `SoundSDL3`, the same decoders as
+  macOS. `avplayer` doesn't load: master's provider imports pyobjus,
+  PyPI's iOS pyobjus wheels stop at cp314, and kivyforge builds iOS apps
+  only on Python 3.15+ (python.org's iOS frameworks). So on master an
+  iOS app built with kivyforge plays no m4a/aac/caf/aiff. Not caused by
+  M1; #9530 (rubicon-objc) fixes it, and S3 builds on it. Mention in the
+  #9530 thread.
 
 - O2 applied in code, not per platform: `SoundSDL3` claims `aiff` only
   when `MIX_Version()` is at least 3.2.2 (`AIFF_MIN_MIXER_VERSION`), so
