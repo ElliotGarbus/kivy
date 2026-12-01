@@ -7,6 +7,7 @@ requires-python = ">=3.14"
 dependencies = [
     "kivy==3.0.0.dev0",
     "rubicon-objc==0.6.0",
+    "pytest",  # the "behavior" scenario
 ]
 
 [tool.kivy]
@@ -29,7 +30,6 @@ exclude = [
     "idna",
     "urllib3",
     "docutils",
-    "pygments",
 ]
 
 [tool.kivy.ios.icons]

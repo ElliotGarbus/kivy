@@ -41,7 +41,7 @@ upstream PR.
 | S1 contracts in `Sound`/`SoundLoader` | Mac | `audio-sound-contracts`, draft PR [#9571](https://github.com/kivy/kivy/pull/9571) | pushed 2026-11-30; rebased 2026-12-01 onto master with #9533 (`199b80551` API and contract tests, `6027234ca` migration notes, now subsections of #9533's Audio section; 104 passed, 2 xfailed); PR not opened yet |
 | S2 shared behavior suite | Mac | `audio-behavior-tests`, draft PR [#9572](https://github.com/kivy/kivy/pull/9572) (stacked on #9571) | pushed 2026-11-30, rebased 2026-12-01 (`ec3ac529b`, stacked on S1; `sdl3` `test_loop` entry removed, fixed by #9533); macOS: 98 passed, 82 xfailed (`sdl3`, `avplayer`); `ffpyplayer` in `_KNOWN_CRASHES` until M2; waits for the Windows machine's `_KNOWN_FAILURES`; PR not opened |
 | S3 `avplayer` contract | Mac | `audio-avplayer-contract` | waits for #9530 |
-| S4 `sdl3` contract | Mac | `audio-sdl3-contract` | started 2026-12-01 (#9533 merged; S1 merged locally) |
+| S4 `sdl3` contract | Mac | `audio-sdl3-contract` (stacked on S2) | pushed 2026-12-01 (`ffd888dab`); macOS: behavior suite 126 passed, 54 xfailed (all `avplayer`); fixes a loop freeze on master (damaged FLAC with `loop` on locks SDL_mixer); iPhone run pending; PR not opened |
 | M2 `ffpyplayer` contract (only if ffpyplayer is kept) | Mac | `audio-ffpyplayer-contract` | waits for the keep decision |
 | M6 Apple streaming | Mac | `audio-avplayer-streaming` | not started |
 | W1 SDL3 formats per platform, O2 measurement | Windows | `audio-provider-notes` | done 2026-11-30, Windows, WSL2, Pi 5 and Android (`results/W1.md`) |
@@ -74,6 +74,7 @@ else waits for the decision).
 | Mac | Windows | M0: fixtures and `format_probe.py` pushed (run: `cd notes/audio-providers/tools && python format_probe.py --label w1`, with `PYTHONPATH` set to the Kivy build under test; results go to `results/<platform>-w1/probe.json`) | 2026-11-30 |
 | Mac | Windows | S1 branch pushed (API usable for local merges). Merge with `git fetch origin && git merge origin/audio-sound-contracts`. Provider-facing API is in the `Sound` docstring ("Implementing a provider"): `SoundLoadError`, `schemes()`, `pause()`/`resume()` calling `super()`, `_do_eos()`, `_do_error()`, `_mark_start()` after a seek, `_ended_early()` for providers that restart a loop themselves, `_post()`, `super().unload()`. Contract tests: `kivy/tests/test_audio_contracts.py`; remove your provider from `_NOT_RAISING_YET` there when its `load()` raises `SoundLoadError` | 2026-11-30 (`95f21fd82`) |
 | Mac | Windows | M1 pushed: `origin/audio-sdl3-first`, ready for W2. Linux builds need `tools/build_linux_dependencies.sh` rerun (SDL3_mixer 3.2.4, dr_flac). See W2 step 3 for the AIFF rule. W2 step 5 changed: no kivy-deps PR; check the official SDL3_mixer 3.2.4 Windows zip instead | 2026-11-30 (`fa973504d`) |
+| Mac | Windows | S4 pushed for W4c: `origin/audio-sdl3-contract` (includes S1 and S2; use it instead of S2 for `sdl3`). Run `test_audio_behavior.py -k sdl3`, `test_audio.py` and `test_audio_contracts.py` on Windows (`kivy_deps.sdl3` 0.1.0 and the official 3.2.4 DLLs), WSL2, the Pi and Android; report failures. Check on Windows with 0.1.0 that `damaged.flac` (libFLAC) gives `on_error` from `play()`, with `loop` off and on. Looping now restarts from the stopped callback (PLAN-MAC S4): listen for a gap on one platform | 2026-12-01 |
 | Mac | Windows | S1 and S2 rebased onto master with #9533 and force-pushed (`6027234ca`, `ec3ac529b`). Reset or re-merge before the `_KNOWN_FAILURES` run; `sdl3` `test_loop` now passes on macOS and its entry is gone, so report it if it fails on your platforms | 2026-12-01 |
 | Mac | Windows | M1 rebased onto master with #9533 and force-pushed (`e084ac90e`). For the rest of W2 (WSL2, Pi, Android): `git fetch origin && git reset --hard origin/audio-sdl3-first` (or re-merge it) and rebuild; #9533's `sdl3` changes (gapless loop, no spurious `on_stop`) are now in it | 2026-12-01 |
 | Mac | Windows | S2 pushed: `origin/audio-behavior-tests` (includes S1; merge it instead of S1 for test runs). Run `python -m pytest kivy/tests/test_audio_behavior.py -rs -q --junitxml=<file>` on Windows (with W3's branch merged too, for `mediafoundation`), WSL2 and the Pi, and the same checks on Android; post the failing test ids (`<test>[<provider>-<ext>]`) per platform, or the `_KNOWN_FAILURES` lines, here. The `sdl3` entries use `'*'` from macOS: report any XPASS. Format and test names: CONTRACTS C8. A case that crashes the process goes in `_KNOWN_CRASHES` | 2026-11-30 (`994cbc92a`) |
@@ -226,6 +227,12 @@ Record each change to `CONTRACTS.md` here with the date and the commit.
   `ffpyplayer` is one `_KNOWN_CRASHES` entry until M2 (master's provider
   segfaults the test process); M2 gains the measured baseline and a
   mono-PCM item.
+
+- 2026-12-01: from implementing S4. C3: `sdl3` with `loop` on and a file
+  whose frames don't decode gives `on_error` (master freezes: SDL_mixer's
+  endless loop spins on the audio thread). `sdl3` loops by restarting the
+  track from its stopped callback, not with SDL_mixer's loop count. C2:
+  `sdl3`'s `load()` also raises when the audio device can't be opened.
 
 ## Open questions
 

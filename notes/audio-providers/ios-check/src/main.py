@@ -9,6 +9,9 @@ the run:
 - ``sp4 <base-url> [case,...]``: ``sp4_streams`` (AVPlayer streams from
   ``stream_server.py`` on the Mac), plus the audio session category
   before and after.
+- ``behavior [-k expression]``: pytest on the wheel's
+  ``kivy/tests/test_audio_behavior.py`` (S2), in the app; the summary and
+  a ``BEHAVIOR exit <code>`` line go to the run log.
 
 ``prepare.sh`` copies the scripts and fixtures into ``src/``. Results are
 printed as the scripts' JSON lines (``APROBE``, ``SP1``, ``SP3``, ``SP4``); the app
@@ -43,6 +46,21 @@ def session():
             "options": int(get("categoryOptions"))}
 
 
+def run_behavior(arg):
+    # Blocks Kivy's loop while it runs; the tests use their own Clock
+    # (kivy_clock fixture) and pump the main CFRunLoop while waiting.
+    import sys
+    import pytest
+    import kivy.tests
+    sys.dont_write_bytecode = True  # the app bundle is read-only
+    tests = Path(kivy.tests.__file__).parent
+    args = [str(tests / "test_audio_behavior.py"), "-p", "no:cacheprovider",
+            "-rsxX", "-v", "--color=no"]
+    if arg:
+        args += arg.split(" ", 1)
+    print("BEHAVIOR exit", int(pytest.main(args)), flush=True)
+
+
 async def run_scenario():
     if SCENARIO == "probe":
         import format_probe
@@ -62,6 +80,8 @@ async def run_scenario():
         await sp4_streams.run_sp4(base, OUT / "sp4.json",
                                   set(cases.split(",")) if cases else None)
         print("CHECK session after", session(), flush=True)
+    elif SCENARIO == "behavior":
+        run_behavior(ARG)
     else:
         print("CHECK unknown scenario", SCENARIO, flush=True)
 

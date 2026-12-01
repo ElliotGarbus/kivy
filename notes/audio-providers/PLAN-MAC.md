@@ -617,6 +617,48 @@ Pi and Android (W4).
 
 PR title: "SDL3 audio: pause, on_eos and errors through on_error".
 
+Pushed 2026-12-01 (`ffd888dab`, worktree `kivy-audio-s4`). Branched from
+S2 (`audio-behavior-tests`), not master: it needs S1's API and removes
+`sdl3` from S2's `_KNOWN_FAILURES`, so its PR stacks on #9572. PR not
+opened.
+
+- Steps 1-6 as planned. Also: `load()` raises `SoundLoadError` when the
+  audio device can't be opened (the device now opens at the first load,
+  not in `__init__`), so `SoundLoader` falls back: with
+  `SDL_AUDIO_DRIVER=nonexistent`, `short1.wav` loads through `avplayer`.
+  `unload()` destroys the track as well as the audio (the track is
+  created per load), so there's no stopped-callback to clear.
+- **Loop freeze, found here, present on master since #9533:** with
+  `loop` on, `damaged.flac` (dr_flac: opens, no frame decodes) locks up
+  the app. SDL_mixer's mixer callback retries an endless loop forever
+  when the decoder returns nothing (`SDL_mixer.c`, end-of-audio path),
+  holding the track's stream lock, so Kivy's next `MIX_TrackPlaying`
+  blocks for good. Reproduced with ctypes on SDL3_mixer 3.2.0 and 3.2.4
+  (`/tmp/mix_loop_hang.py`, not kept); the other damaged fixtures don't
+  load. Same mechanism as SDL_mixer #917 (TiMidity MIDI, open, unfixed).
+  Fix: no `MIX_PROP_PLAY_LOOPS_NUMBER`; a raw callback (audio thread,
+  only when frames decode) sets a "produced" flag, and the stopped
+  callback restarts the track (allowed there, no gap) only when the
+  pass produced audio. A first attempt that enabled loops from the
+  Clock poll broke #9533's no-Clock loop test; the raw callback can't
+  change the track itself (undefined behavior per the header). New
+  regression test in `test_audio.py`. C3's "what a damaged file does
+  with loop on" for `sdl3`: `on_error` after 0.1 s.
+- Loop gap, `short1` wav/flac/mp3/ogg, 5 passes, mean period between
+  wraps: 1.000 s within 0.1 ms, the same as #9533's native loops (same
+  script on S2's build).
+- 50 construct/play/unload cycles: 0 live `_SDL3AudioTrack` after `gc`.
+- macOS: `test_audio_behavior.py` 126 passed, 54 xfailed (all
+  `avplayer`); `sdl3` on `SDL_AUDIO_DRIVER=dummy` 76 passed (behavior
+  plus `test_audio.py`); contract, provider and `test_audio.py` 106
+  passed, 1 xfailed (`avplayer` missing file).
+- Not testable on the Mac: libFLAC's "play fails natively" (C3 case 1)
+  needs Windows' `kivy_deps.sdl3` 0.1.0 (W4c).
+- iPhone: `ios-check` has a `behavior` scenario (pytest on the wheel's
+  suite, in the app; `prepare.sh <wheelhouse> behavior -k sdl3`). Wheels
+  built (`ios-build/wheelhouse-s4-*`, M1's iOS deps, SDL3_mixer 3.2.4);
+  run pending.
+
 ## S3. `avplayer` meets the contracts
 
 Branch `audio-avplayer-contract`, from `upstream/master` after #9530 merges
