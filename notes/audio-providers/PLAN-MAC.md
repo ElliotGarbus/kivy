@@ -58,11 +58,13 @@ both machines implement.
 - iOS device runs use the iPhone 18 Pro Max, UDID
   `00008160-0001192601A0000A`. kivyforge can't pass environment variables to
   the app, so a test app reads its scenario from a file in `src/`. The
-  check app is `notes/audio-providers/ios-check/` (created in M1, copied
-  from `scratch/ios-9533/`):
+  check app is `notes/audio-providers/ios-check/` (created for SP1;
+  `src/scenario.txt` picks `probe`, `sp1` or `sp3`; the scripts print JSON
+  lines, which the run log captures, since the app can only write to its
+  own container):
   ```sh
   cd ~/Developer/kivyPRs/kivy-audio-notes/notes/audio-providers/ios-check
-  cp ../../../../ios-build/wheelhouse-<short-name>-*/kivy-*.whl wheels/
+  ./prepare.sh ../../../../ios-build/wheelhouse-<short-name> probe
   # set the kivy== pin in pyproject.toml to the wheels' version
   KF=~/Developer/kivyforge/.venv/bin/kivyforge   # not on PATH
   $KF lock -p ios
@@ -339,11 +341,9 @@ Verify:
   `avplayer`): wav/flac/mp3/ogg on `SoundSDL3`, m4a/aac/caf/aiff on
   `SoundAvplayer`. Log line to check: `Audio_output: Providers:
   audio_sdl3, audio_avplayer`.
-- iOS: create `notes/audio-providers/ios-check/` from `scratch/ios-9533/`
-  (rename the project, bundle id `org.kivy.audio-check`). Its `main.py`
-  copies `format_probe.py` and the fixtures into `src/` at prepare time
-  and calls `run_probe()`. Run it on the device and save the log and JSON
-  to `results/ios-m1/`.
+- iOS: run `ios-check` with the `probe` scenario on the branch's wheels
+  (Environment) and save the `APROBE` lines from the run log to
+  `results/ios-m1/`.
 - Before merging: the W1 report (Windows, Linux, Pi, Android decoder sets
   and the O2 AIFF measurement) is in `README.md`; apply O2's rule and
   update the migration note with the results.
@@ -515,7 +515,23 @@ Branch `audio-avplayer-contract`, from `upstream/master` after #9530 merges
    ducking, or `KIVY_AUDIO_CATEGORY`), through `AVAudioSession`, so an app
    that only plays m4a/aac isn't left in SoloAmbient. Reuse #9533's
    category table rather than a second copy.
-5. `play()` off the main thread, or not, as SP3 decided.
+5. Off the main thread (SP3, `results/spikes/SP3.md`): `prepareToPlay`,
+   `play`, `pause` and `resume` run on one serial `NSOperationQueue`
+   (`maxConcurrentOperationCount = 1`) through rubicon's
+   `addOperationWithBlock:`. Rules:
+   - Coalesce: each `Sound` keeps one desired state (play from 0, pause,
+     resume, stop, seek target, volume, rate) and at most one queued block,
+     which applies the latest desired state when it runs. A new command
+     updates the desired state; it doesn't enqueue another block.
+   - Kivy-side truth: `state` (C4) changes at once on Kivy's thread;
+     `get_pos()` returns a pending seek target until the block has applied
+     it.
+   - `unload()` (C9) enqueues the final stop and release; the block checks
+     the generation it captured.
+   - Read `isPlaying` as a call (`player.isPlaying()`): rubicon returns it
+     as a bound method.
+   Test: S2's suite, plus SP3's stress (1,000 random operations) as a
+   behavior test with a smaller count (200), on macOS and in `ios-check`.
 6. `pitch` (C7): set `enableRate = True` on the player before
    `prepareToPlay` (`AVAudioPlayer` ignores `rate` otherwise), set `rate`
    from `pitch` at load, and update it in `on_pitch`. Clamp to 0.5-2.0

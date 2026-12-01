@@ -1,0 +1,230 @@
+{
+  "platform": "macosx",
+  "machine": "arm64",
+  "kivy": "3.0.0.dev0",
+  "measure": [
+    {
+      "mode": "main",
+      "file": "short1.wav",
+      "load_ms_median": 0.45,
+      "play_call_ms_first": 57.59,
+      "play_call_ms_median": 13.3,
+      "play_call_ms_max": 57.59,
+      "start_ms_median": 56.5,
+      "started": 5,
+      "runs": 5
+    },
+    {
+      "mode": "main",
+      "file": "short1.m4a",
+      "load_ms_median": 1.15,
+      "play_call_ms_first": 18.13,
+      "play_call_ms_median": 21.47,
+      "play_call_ms_max": 22.26,
+      "start_ms_median": 64.0,
+      "started": 5,
+      "runs": 5
+    },
+    {
+      "mode": "main",
+      "file": "short1.mp3",
+      "load_ms_median": 0.9,
+      "play_call_ms_first": 10.35,
+      "play_call_ms_median": 11.2,
+      "play_call_ms_max": 12.03,
+      "start_ms_median": 54.3,
+      "started": 5,
+      "runs": 5
+    },
+    {
+      "mode": "main",
+      "file": "tone10.m4a",
+      "load_ms_median": 1.11,
+      "play_call_ms_first": 22.2,
+      "play_call_ms_median": 21.95,
+      "play_call_ms_max": 22.35,
+      "start_ms_median": 64.7,
+      "started": 5,
+      "runs": 5
+    },
+    {
+      "mode": "main",
+      "file": "tone10.caf",
+      "load_ms_median": 0.78,
+      "play_call_ms_first": 12.68,
+      "play_call_ms_median": 12.05,
+      "play_call_ms_max": 12.68,
+      "start_ms_median": 54.4,
+      "started": 5,
+      "runs": 5
+    },
+    {
+      "mode": "prepared",
+      "file": "short1.wav",
+      "load_ms_median": 6.89,
+      "play_call_ms_first": 16.1,
+      "play_call_ms_median": 16.23,
+      "play_call_ms_max": 17.3,
+      "start_ms_median": 59.0,
+      "started": 5,
+      "runs": 5
+    },
+    {
+      "mode": "prepared",
+      "file": "short1.m4a",
+      "load_ms_median": 9.37,
+      "play_call_ms_first": 12.9,
+      "play_call_ms_median": 13.41,
+      "play_call_ms_max": 14.27,
+      "start_ms_median": 56.2,
+      "started": 5,
+      "runs": 5
+    },
+    {
+      "mode": "prepared",
+      "file": "short1.mp3",
+      "load_ms_median": 7.62,
+      "play_call_ms_first": 15.03,
+      "play_call_ms_median": 15.03,
+      "play_call_ms_max": 15.21,
+      "start_ms_median": 57.4,
+      "started": 5,
+      "runs": 5
+    },
+    {
+      "mode": "prepared",
+      "file": "tone10.m4a",
+      "load_ms_median": 9.48,
+      "play_call_ms_first": 13.75,
+      "play_call_ms_median": 13.75,
+      "play_call_ms_max": 14.02,
+      "start_ms_median": 56.4,
+      "started": 5,
+      "runs": 5
+    },
+    {
+      "mode": "prepared",
+      "file": "tone10.caf",
+      "load_ms_median": 7.35,
+      "play_call_ms_first": 14.98,
+      "play_call_ms_median": 16.04,
+      "play_call_ms_max": 17.15,
+      "start_ms_median": 58.8,
+      "started": 5,
+      "runs": 5
+    },
+    {
+      "mode": "queue",
+      "file": "short1.wav",
+      "load_ms_median": 0.94,
+      "play_call_ms_first": 0.37,
+      "play_call_ms_median": 0.32,
+      "play_call_ms_max": 0.37,
+      "start_ms_median": 53.9,
+      "started": 5,
+      "runs": 5
+    },
+    {
+      "mode": "queue",
+      "file": "short1.m4a",
+      "load_ms_median": 1.2,
+      "play_call_ms_first": 0.28,
+      "play_call_ms_median": 0.27,
+      "play_call_ms_max": 0.32,
+      "start_ms_median": 63.3,
+      "started": 5,
+      "runs": 5
+    },
+    {
+      "mode": "queue",
+      "file": "short1.mp3",
+      "load_ms_median": 0.92,
+      "play_call_ms_first": 0.29,
+      "play_call_ms_median": 0.29,
+      "play_call_ms_max": 0.3,
+      "start_ms_median": 53.2,
+      "started": 5,
+      "runs": 5
+    },
+    {
+      "mode": "queue",
+      "file": "tone10.m4a",
+      "load_ms_median": 1.06,
+      "play_call_ms_first": 0.2,
+      "play_call_ms_median": 0.29,
+      "play_call_ms_max": 0.32,
+      "start_ms_median": 63.5,
+      "started": 5,
+      "runs": 5
+    },
+    {
+      "mode": "queue",
+      "file": "tone10.caf",
+      "load_ms_median": 0.74,
+      "play_call_ms_first": 0.36,
+      "play_call_ms_median": 0.28,
+      "play_call_ms_max": 0.36,
+      "start_ms_median": 55.5,
+      "started": 5,
+      "runs": 5
+    }
+  ],
+  "stress": {
+    "natural_end_callbacks": 1,
+    "ops": {
+      "play": 147,
+      "pause": 144,
+      "resume": 164,
+      "stop": 137,
+      "seek": 150,
+      "volume": 133,
+      "rate": 125
+    },
+    "seconds": 9.46,
+    "backlog_at_final_stop": 147,
+    "queue_drained": true,
+    "drain_s": 1.21,
+    "op_ms": {
+      "set_volume": {
+        "n": 134,
+        "median": 0.02,
+        "max": 0.11
+      },
+      "seek": {
+        "n": 150,
+        "median": 0.03,
+        "max": 21.35
+      },
+      "stop": {
+        "n": 138,
+        "median": 0.1,
+        "max": 11.18
+      },
+      "play": {
+        "n": 148,
+        "median": 20.16,
+        "max": 26.4
+      },
+      "pause": {
+        "n": 51,
+        "median": 31.84,
+        "max": 36.1
+      },
+      "set_rate": {
+        "n": 126,
+        "median": 0.03,
+        "max": 0.16
+      },
+      "resume": {
+        "n": 26,
+        "median": 10.71,
+        "max": 11.09
+      }
+    },
+    "playing_after_final_stop": false,
+    "kivy_state": "stop",
+    "finished_callbacks": 1,
+    "stale_callbacks": 0,
+    "max_enqueue_ms": 3.636
+  }
+}

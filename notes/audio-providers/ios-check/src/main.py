@@ -1,0 +1,67 @@
+"""On-device audio checks for the audio provider plan (iOS).
+
+kivyforge can't pass environment variables, so ``scenario.txt`` selects
+the run:
+
+- ``probe``: ``format_probe.run_probe`` over the fixtures.
+- ``sp1``: ``sp1_badfiles`` (bad files in sdl3 and avplayer).
+- ``sp3``: ``sp3_offmain`` (AVAudioPlayer off Kivy's thread).
+
+``prepare.sh`` copies the scripts and fixtures into ``src/``. Results are
+printed as the scripts' JSON lines (``APROBE``, ``SP1``, ``SP3``); the app
+exits when done so ``kivyforge run`` returns.
+"""
+
+import asyncio
+import os
+import tempfile
+from pathlib import Path
+from types import SimpleNamespace
+
+HERE = Path(__file__).parent
+SCENARIO = (HERE / "scenario.txt").read_text().strip()
+FIX = HERE / "fixtures"
+OUT = Path(tempfile.gettempdir())
+os.environ.setdefault("KIVY_NO_ARGS", "1")
+
+from kivy.app import App  # noqa: E402
+from kivy.clock import Clock  # noqa: E402
+from kivy.uix.label import Label  # noqa: E402
+
+
+async def run_scenario():
+    if SCENARIO == "probe":
+        import format_probe
+        await format_probe.run_probe(FIX, OUT / "probe.json")
+    elif SCENARIO == "sp1":
+        import sp1_badfiles
+        sp1_badfiles.FIX = FIX
+        await sp1_badfiles.run(SimpleNamespace(timing=True,
+                                               out=str(OUT / "sp1.json")))
+    elif SCENARIO == "sp3":
+        import sp3_offmain
+        await sp3_offmain.run_sp3(FIX, OUT / "sp3.json")
+    else:
+        print("CHECK unknown scenario", SCENARIO, flush=True)
+
+
+class AudioCheckApp(App):
+    def build(self):
+        return Label(text=f"audio check: {SCENARIO}")
+
+    def on_start(self):
+        async def go():
+            try:
+                print("CHECK start", SCENARIO, flush=True)
+                await run_scenario()
+            except Exception as e:
+                print("CHECK error", repr(e), flush=True)
+                raise
+            finally:
+                print("CHECK done", flush=True)
+                Clock.schedule_once(lambda dt: os._exit(0), 1.0)
+        asyncio.get_event_loop().create_task(go())
+
+
+if __name__ == "__main__":
+    asyncio.run(AudioCheckApp().async_run(async_lib="asyncio"))

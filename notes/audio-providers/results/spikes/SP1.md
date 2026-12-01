@@ -11,10 +11,11 @@ Script: `spikes/SP1/sp1_badfiles.py`. Raw results:
 `SP1-macos-predecode.json`; the general probe on the same build:
 `results/macosx-sp1-master-rubicon/probe.json`.
 
-Status: macOS done. The iPhone half (same script through `ios-check`)
-isn't run yet: it needs iOS wheels of this scratch build and the phone
-connected. iOS uses the same SDL3_mixer decoders (WAV, STBVORBIS, DRFLAC,
-DRMP3) and AVFoundation, so the same results are expected; unverified.
+Status: done on macOS and the iPhone 18 Pro Max (iPhone19,3, Python 3.15,
+iOS wheels of the same scratch build, through `ios-check`, streaming only).
+The iPhone gives the same outcome and `length` for all 22 file/provider
+pairs (`results/spikes/SP1-ios.json`); only the noise durations differ
+slightly (0.63 s against 0.75 s for `damaged.aiff`/`caf`).
 
 ## Question
 

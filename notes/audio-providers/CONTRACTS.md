@@ -507,7 +507,11 @@ Decide these before the PR named next to each merges.
   enough that `notaudio` falls back and `damaged` ends in `on_error` (or
   plays to an early end), or should some providers check more at load (for
   example, `predecode=True` for short files)? Update C2 and C8 test 11.
-- **O3. `AVAudioPlayer.play()` off the main thread (before S3 starts).**
-  Apple doesn't document `AVAudioPlayer` as thread-safe. SP3 measures
-  whether calling `play()` on a serial dispatch queue is reliable before
-  shipping it.
+- **O3. `AVAudioPlayer.play()` off the main thread. Decided 2026-11-30
+  (SP3):** ship it. `prepareToPlay`, `play`, `pause` and `resume` run on
+  one serial `NSOperationQueue`; Kivy's thread blocks about 0.3 ms instead
+  of 11-86 ms, start latency is unchanged, and 1,000 random operations ran
+  without a crash or stale delegate callback on macOS and the iPhone.
+  Commands are coalesced (one desired state and at most one queued block
+  per player) and `state` and the pending seek position are kept on the
+  Kivy side (S3 step 5).

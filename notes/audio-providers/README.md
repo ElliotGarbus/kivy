@@ -32,9 +32,9 @@ upstream PR.
 | Step | Owner | Branch / PR | Status |
 |---|---|---|---|
 | M0 fixtures and probe | Mac | `audio-provider-notes` | done 2026-11-30 (`results/macosx-m0/`) |
-| SP1 spike: bad files in `sdl3`/`avplayer` | Mac | `audio-provider-notes` | macOS done 2026-11-30 (`results/spikes/SP1.md`); iPhone half pending |
+| SP1 spike: bad files in `sdl3`/`avplayer` | Mac | `audio-provider-notes` | done 2026-11-30, macOS and iPhone (`results/spikes/SP1.md`); contract changes wait for W-SP1 |
 | SP2 spike: raising from `on_source` | Mac | scratch | done 2026-11-30 (`results/spikes/SP2.md`) |
-| SP3 spike: `AVAudioPlayer.play()` off the main thread | Mac | scratch | not started |
+| SP3 spike: `AVAudioPlayer.play()` off the main thread | Mac | scratch | done 2026-11-30 (`results/spikes/SP3.md`); O3 closed |
 | SP4 spike: `AVPlayer` streams through rubicon-objc | Mac | scratch | not started |
 | SP8 spike: mobile audio measurements, iPhone half | Mac | `audio-provider-notes` (results only) | not started |
 | M1 `sdl3` first (phase 1) | Mac | `audio-sdl3-first` | worktree created |
@@ -156,12 +156,17 @@ Record each change to `CONTRACTS.md` here with the date and the commit.
   strong reference). W4a: `gstplayer`'s 1/30 s tick keeps a dropped sound
   and its pipeline alive on master. W2's opus note corrected to API 21+
   (#9565's title says Android 10+; the code gates on API 21).
+- 2026-11-30: SP1 iPhone half: identical to macOS. SP3: O3 closed, ship
+  `AVAudioPlayer` calls on a serial queue with coalesced commands and
+  Kivy-side state (S3 step 5). `ios-check/` created (`prepare.sh` copies
+  the fixtures, scripts and wheels; `src/scenario.txt` picks `probe`,
+  `sp1` or `sp3`).
 
 ## Open questions
 
-In `CONTRACTS.md`: O4 (files with a valid header and damaged data; SP1 and
-W-SP1 answer it before S1 starts) and O3 (`AVAudioPlayer.play()` off the
-main thread; SP3). O1 and O2 are decided (above; O1 revised 2026-11-25).
+In `CONTRACTS.md`: O4 (files with a valid header and damaged data; SP1 has
+answered for macOS and iOS, W-SP1 answers for the rest before S1 starts).
+O1, O2 and O3 are decided (above; O1 revised 2026-11-25, O3 by SP3).
 
 Spike SP8 (`MOBILE-AUDIO.md`) measures latency, concurrent sounds, loop
 gaps and background behavior on the Android phone and the iPhone. It

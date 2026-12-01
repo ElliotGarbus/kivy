@@ -1,0 +1,332 @@
+{
+  "platform": "ios",
+  "device": "iPhone 18 Pro Max (iPhone19,3)",
+  "sdl3_predecode": false,
+  "rows": [
+    {
+      "file": "notaudio.flac",
+      "provider": "sdl3",
+      "load_ms": 0.86,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioSDL3: ...lac': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.mp3",
+      "provider": "sdl3",
+      "load_ms": 0.43,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioSDL3: ...mp3': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.ogg",
+      "provider": "sdl3",
+      "load_ms": 0.26,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioSDL3: ...ogg': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.wav",
+      "provider": "sdl3",
+      "load_ms": 0.26,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioSDL3: ...wav': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "damaged.flac",
+      "provider": "sdl3",
+      "load_ms": 0.64,
+      "native_loaded": true,
+      "length": 10.0,
+      "load_warnings": [],
+      "events": [
+        [
+          "on_stop",
+          0.0
+        ],
+        [
+          "on_play",
+          0.0
+        ],
+        [
+          "on_stop",
+          0.105
+        ]
+      ],
+      "max_pos": 0.0,
+      "stopped_after_s": 0.114,
+      "play_warnings": [],
+      "outcome": "stops_early"
+    },
+    {
+      "file": "damaged.mp3",
+      "provider": "sdl3",
+      "load_ms": 0.74,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioSDL3: ...mp3': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "damaged.ogg",
+      "provider": "sdl3",
+      "load_ms": 1.27,
+      "native_loaded": true,
+      "length": 0,
+      "load_warnings": [],
+      "events": [
+        [
+          "on_stop",
+          0.0
+        ]
+      ],
+      "max_pos": 0.0,
+      "stopped_after_s": 0.3,
+      "play_warnings": [
+        "eck.app/app/fixtures/damaged.ogg: b'stb_vorbis_seek: VORBIS_seek_without_length'"
+      ],
+      "outcome": "play_fails"
+    },
+    {
+      "file": "damaged.wav",
+      "provider": "sdl3",
+      "load_ms": 4.96,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioSDL3: ...wav': b'Audio data is in unknown/unsupported/corrupt format'"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.aac",
+      "provider": "avplayer",
+      "load_ms": 40.72,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioAvplayer: ...-B48C-3DF08F36109A/audio-check.app/app/fixtures/notaudio.aac"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.aiff",
+      "provider": "avplayer",
+      "load_ms": 0.4,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioAvplayer: ...B48C-3DF08F36109A/audio-check.app/app/fixtures/notaudio.aiff"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.caf",
+      "provider": "avplayer",
+      "load_ms": 0.22,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioAvplayer: ...-B48C-3DF08F36109A/audio-check.app/app/fixtures/notaudio.caf"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.flac",
+      "provider": "avplayer",
+      "load_ms": 0.12,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioAvplayer: ...B48C-3DF08F36109A/audio-check.app/app/fixtures/notaudio.flac"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.m4a",
+      "provider": "avplayer",
+      "load_ms": 0.27,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioAvplayer: ...-B48C-3DF08F36109A/audio-check.app/app/fixtures/notaudio.m4a"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "notaudio.mp3",
+      "provider": "avplayer",
+      "load_ms": 14.87,
+      "native_loaded": true,
+      "length": 0.026,
+      "load_warnings": [],
+      "events": [
+        [
+          "on_play",
+          0.021
+        ],
+        [
+          "on_stop",
+          0.106
+        ]
+      ],
+      "max_pos": 0.0,
+      "stopped_after_s": 0.107,
+      "play_warnings": [],
+      "outcome": "stops_early"
+    },
+    {
+      "file": "notaudio.wav",
+      "provider": "avplayer",
+      "load_ms": 0.29,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioAvplayer: ...-B48C-3DF08F36109A/audio-check.app/app/fixtures/notaudio.wav"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "damaged.aac",
+      "provider": "avplayer",
+      "load_ms": 1.7,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioAvplayer: ...A-B48C-3DF08F36109A/audio-check.app/app/fixtures/damaged.aac"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "damaged.aiff",
+      "provider": "avplayer",
+      "load_ms": 8.26,
+      "native_loaded": true,
+      "length": 10.0,
+      "load_warnings": [],
+      "events": [
+        [
+          "on_play",
+          0.011
+        ],
+        [
+          "on_stop",
+          0.739
+        ]
+      ],
+      "max_pos": 0.631,
+      "stopped_after_s": 0.748,
+      "play_warnings": [],
+      "outcome": "stops_early"
+    },
+    {
+      "file": "damaged.caf",
+      "provider": "avplayer",
+      "load_ms": 13.05,
+      "native_loaded": true,
+      "length": 10.0,
+      "load_warnings": [],
+      "events": [
+        [
+          "on_play",
+          0.017
+        ],
+        [
+          "on_stop",
+          0.752
+        ]
+      ],
+      "max_pos": 0.632,
+      "stopped_after_s": 0.753,
+      "play_warnings": [],
+      "outcome": "stops_early"
+    },
+    {
+      "file": "damaged.flac",
+      "provider": "avplayer",
+      "load_ms": 18.64,
+      "native_loaded": true,
+      "length": 10.0,
+      "load_warnings": [],
+      "events": [],
+      "max_pos": 0.0,
+      "stopped_after_s": 0.31,
+      "play_warnings": [
+        "n/8EE4CD8D-B54B-4C9A-B48C-3DF08F36109A/audio-check.app/app/fixtures/damaged.flac"
+      ],
+      "outcome": "play_fails"
+    },
+    {
+      "file": "damaged.m4a",
+      "provider": "avplayer",
+      "load_ms": 29.17,
+      "native_loaded": true,
+      "length": 10.0,
+      "load_warnings": [],
+      "events": [
+        [
+          "on_play",
+          0.034
+        ],
+        [
+          "on_stop",
+          2.735
+        ]
+      ],
+      "max_pos": 2.592,
+      "stopped_after_s": 2.745,
+      "play_warnings": [],
+      "outcome": "plays"
+    },
+    {
+      "file": "damaged.mp3",
+      "provider": "avplayer",
+      "load_ms": 4.29,
+      "native_loaded": false,
+      "length": 0,
+      "load_warnings": [
+        "AudioAvplayer: ...A-B48C-3DF08F36109A/audio-check.app/app/fixtures/damaged.mp3"
+      ],
+      "outcome": "load_fails"
+    },
+    {
+      "file": "damaged.wav",
+      "provider": "avplayer",
+      "load_ms": 9.29,
+      "native_loaded": true,
+      "length": 0.683,
+      "load_warnings": [],
+      "events": [
+        [
+          "on_play",
+          0.026
+        ],
+        [
+          "on_stop",
+          0.761
+        ]
+      ],
+      "max_pos": 0.633,
+      "stopped_after_s": 0.763,
+      "play_warnings": [],
+      "outcome": "stops_early"
+    }
+  ]
+}
