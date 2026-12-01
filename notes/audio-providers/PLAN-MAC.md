@@ -340,11 +340,13 @@ Code:
      doesn't). The Apple builds use SDL_mixer's Xcode project, which
      already builds dr_flac (`DECODER_FLAC_DRFLAC`) and no AIFF decoder;
      no flag needed there.
-   - Windows gets SDL3_mixer from `kivy_deps.sdl3` (built in
-     kivy/kivy-deps): the Windows machine opens that PR (W2) and this PR
-     bumps the `kivy_deps.sdl3`/`sdl3_dev` pins in `pyproject.toml` once
-     it's released. Until then, Windows keeps 3.2.0 with libFLAC: AIFF
-     stays unmapped there (O2), and the truncation is noted in the PR.
+   - Windows gets SDL3_mixer from `kivy_deps.sdl3` 0.1.0 (3.2.0,
+     libFLAC) today. Revised 2026-11-30: no kivy-deps PR; the official
+     3.2.4 Windows binaries already have dr_flac and the AIFF fix, and
+     the maintainer is considering supplying SDL3 from official binaries
+     (W2 step 5 checks them). Until that lands, AIFF stays unmapped on
+     Windows by the version check (no code change needed when it does),
+     and the FLAC truncation is noted in the PR.
    - Rebuild `KIVY_DEPS_ROOT` on the Mac, rerun the probe; on Linux the
      decoder list must show `DRFLAC`, not `FLAC`.
 5. **Tests** (`kivy/tests/test_audio_provider.py`):
@@ -389,8 +391,14 @@ Done 2026-11-30 (except the iOS probe):
   accepts the scripts' targets; not an M1 change.
 - Still to do in the PR: #9533's migration sentence that tracker formats
   aren't supported needs correcting once #9533 merges (they play on
-  Windows and Linux through `XMP`); bump `kivy_deps.sdl3` pins after W2
-  step 5's release.
+  Windows and Linux through `XMP`).
+- If SDL3 moves to official binaries or an in-repo build: nothing in M1's
+  code depends on it (decoder names and the AIFF version are read at
+  runtime). Linux has no official binaries, so its build keeps M1's
+  dr_flac flags wherever it moves. The macOS `.dmg` xcframework is
+  presumably the same Xcode-project build as ours; check its decoders,
+  and whether its iOS slices would avoid the local deployment-target
+  failures above.
 
 PR title: "Audio: try the sdl3 provider first on every platform".
 

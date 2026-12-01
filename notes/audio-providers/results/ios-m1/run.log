@@ -1,0 +1,17 @@
+Collecting artifacts for ios_16_0_arm64_iphoneos ...
+Generated audio-check-ios
+xcodebuild build (device) ...
+Installing on device Elliot’s iPhone (0F7D0110-FDC1-5CB2-8880-8D1E626C7C0F) ...
+Launching org.kivy.audio-check ...
+ERROR: The application failed to launch. (com.apple.dt.CoreDeviceError error 10002 (0x2712))
+       BundleIdentifier = org.kivy.audio-check
+       ----------------------------------------
+           The request to open "org.kivy.audio-check" failed. (FBSOpenApplicationServiceErrorDomain error 1 (0x01))
+           BSErrorCodeDescription = RequestDenied
+           FBSOpenApplicationRequestID = 0x3fcd
+           NSLocalizedFailureReason = The request was denied by service delegate (SBMainWorkspace) for reason: Locked ("Unable to launch org.kivy.audio-check because the device was not, or could not be, unlocked").
+       ----------------------------------------
+               The operation couldn’t be completed. Unable to launch org.kivy.audio-check because the device was not, or could not be, unlocked. (FBSOpenApplicationErrorDomain error 7 (0x07))
+               BSErrorCodeDescription = Locked
+               NSLocalizedFailureReason = Unable to launch org.kivy.audio-check because the device was not, or could not be, unlocked.
+Error: command failed (1): xcrun devicectl device process launch --console --device 0F7D0110-FDC1-5CB2-8880-8D1E626C7C0F org.kivy.audio-check

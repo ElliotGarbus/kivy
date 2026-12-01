@@ -220,17 +220,34 @@ When the Mac pushes `origin/audio-sdl3-first`:
    AIFF (M1): `SoundSDL3` claims `aiff`/`aif` only when `MIX_Version()`
    is 3.2.2 or newer. Linux and the Pi build 3.2.4 (`aiff` to `sdl3`, with
    `length` 1.0); Windows on `kivy_deps.sdl3` 0.1.0 has 3.2.0, so `aiff`
-   goes to `gstplayer` or nothing until step 5's release. Linux and the
+   goes to `gstplayer` or nothing until Windows gets a 3.2.4 mixer (step
+   5). Linux and the
    Pi: the decoder list shows `DRFLAC` and no `FLAC`, and `short1.flac`
    plays its last 85 ms.
 4. Save to `results/<platform>-w2/` and report in `README.md`.
-5. `kivy_deps.sdl3` (decided 2026-11-30; can start before M1 is pushed):
-   open a PR on kivy/kivy-deps that builds SDL3_mixer 3.2.4 with
-   `SDLMIXER_FLAC_LIBFLAC=OFF` and `SDLMIXER_FLAC_DRFLAC=ON`, matching
-   M1's Linux build (AIFF `length` right from 3.2.2; libFLAC drops the
-   last ~85 ms, W1). Once released, rerun W1's AIFF and `short1.flac`
-   checks on Windows, and hand the new version to the Mac (`README.md`)
-   so M1 bumps the `kivy_deps.sdl3`/`sdl3_dev` pins.
+5. Official SDL3_mixer 3.2.4 on Windows (decided 2026-11-30, replaces
+   the kivy-deps PR; the maintainer is considering supplying SDL3 from
+   the official release binaries instead of `kivy_deps.sdl3`). The
+   official `SDL3_mixer-3.2.4-win32-x64.zip` is already what M1 wants:
+   3.2.4 (AIFF `length` right) with dr_flac and no libFLAC. Its
+   `SDL3_mixer.dll` has WAV, STBVORBIS, DRFLAC, DRMP3, AIFF, AU, VOC,
+   TIMIDITY; OPUS, WAVPACK, XMP and GME load from `optional/`
+   (`libopus-0.dll`, `libopusfile-0.dll`, `libogg-0.dll`,
+   `libwavpack-1.dll`, `libxmp.dll`, `libgme.dll`). Check on Windows:
+   - Put `SDL3_mixer.dll` and the `optional/` DLLs where Kivy loads SDL3
+     from (in place of `kivy_deps.sdl3` 0.1.0's mixer; keep a copy of
+     the old one), against the official `SDL3-3.4.x` DLL if the mixer
+     needs a newer SDL3.
+   - Rerun W1: decoder list (do the optional decoders appear when their
+     DLLs are present, and disappear when they aren't?), `short1.aiff`
+     `length` 1.0 and `aiff` routed to `sdl3`, `short1.flac` plays its
+     last 85 ms, `short1.mp3` `length` (dr_mp3: 1.032 instead of
+     mpg123's 1.0), ogg through stb_vorbis, opus and a tracker file if
+     at hand. Save to `results/win-w2-official/`.
+   - Report in `README.md`, including which optional DLLs a wheel must
+     ship to keep opus, wv, tracker and game-music formats. How the
+     wheel gets them is part of the maintainer's SDL3 packaging change,
+     not of this plan.
 
 ## W3. Phase 3: `mediafoundation` audio provider
 
