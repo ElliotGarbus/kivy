@@ -18,7 +18,7 @@ git -C "$KIVY" archive --format=tar -o "$P/kivy.tar" "$REF"
 mkdir -p "$P/audio/spikes"
 cp -r "$NOTES/fixtures" "$NOTES/tools" "$P/audio/"
 cp -r "$NOTES/spikes/W-SP1" "$P/audio/spikes/"
-cp pi_w1.sh "$P/"
+tr -d '\r' < pi_w1.sh > "$P/pi_w1.sh"
 echo "payload: $(du -sh "$P" | cut -f1), Kivy $REF $(git -C "$KIVY" rev-parse --short "$REF")"
 
 tar -cf - -C "$P" . | /c/Windows/System32/OpenSSH/ssh.exe -o HostKeyAlias=raspberrypi.local "$HOST" \
