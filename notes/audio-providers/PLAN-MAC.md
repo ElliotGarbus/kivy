@@ -619,8 +619,8 @@ PR title: "SDL3 audio: pause, on_eos and errors through on_error".
 
 Pushed 2026-12-01 (`ffd888dab`, worktree `kivy-audio-s4`). Branched from
 S2 (`audio-behavior-tests`), not master: it needs S1's API and removes
-`sdl3` from S2's `_KNOWN_FAILURES`, so its PR stacks on #9572. PR not
-opened. Rebased the same day onto S2's CI entries (`74ecc4ad9`); it keeps
+`sdl3` from S2's `_KNOWN_FAILURES`, so its PR stacks on #9572: draft PR
+[#9573](https://github.com/kivy/kivy/pull/9573), opened 2026-12-01. Rebased the same day onto S2's CI entries (`74ecc4ad9`); it keeps
 S2's `sdl3` aiff `test_load` entries for `linux` and `win`, since S4
 doesn't change AIFF's length.
 
@@ -658,8 +658,11 @@ doesn't change AIFF's length.
   needs Windows' `kivy_deps.sdl3` 0.1.0 (W4c).
 - iPhone: `ios-check` has a `behavior` scenario (pytest on the wheel's
   suite, in the app; `prepare.sh <wheelhouse> behavior -k sdl3`). Wheels
-  built (`ios-build/wheelhouse-s4-*`, M1's iOS deps, SDL3_mixer 3.2.4);
-  run pending.
+  built (`ios-build/wheelhouse-s4-*`, M1's iOS deps, SDL3_mixer 3.2.4)
+  from `ffd888dab`; the rebase onto `74ecc4ad9` changed only Linux,
+  Windows and `gstplayer` entries. iPhone (iOS 27.2.1), 2026-12-01: 72
+  passed, all 18 tests in wav, flac, mp3 and ogg, no skips
+  (`results/ios-s4/behavior.log`).
 
 ## S3. `avplayer` meets the contracts
 

@@ -1,0 +1,118 @@
+Collecting artifacts for ios_16_0_arm64_iphoneos ...
+Generated audio-check-ios
+xcodebuild build (device) ...
+Installing on device Elliot’s iPhone (0F7D0110-FDC1-5CB2-8880-8D1E626C7C0F) ...
+Launching org.kivy.audio-check ...
+Launched application with org.kivy.audio-check bundle identifier.
+Waiting for the application to terminate…
+[INFO   ] [Logger      ] Record log in /private/var/mobile/Containers/Data/Application/17A2281C-277B-48CA-8E3A-CBED03C6E48E/Documents/.kivy/logs/kivy_26-12-01_0.txt
+[INFO   ] [Kivy        ] v3.0.0.dev0
+[INFO   ] [Kivy        ] Installed at "/private/var/containers/Bundle/Application/2C456905-3A1A-437E-8683-9B6B473FF76B/audio-check.app/pip-deps/kivy/__init__.py"
+[INFO   ] [Python      ] v3.15.0 (tags/v3.15.0-dirty:d220409, Oct  9 2026, 11:48:14) [Clang 21.0.0 (clang-2100.1.1.101)]
+[INFO   ] [Python      ] Interpreter at "/private/var/containers/Bundle/Application/2C456905-3A1A-437E-8683-9B6B473FF76B/audio-check.app/audio-check"
+[INFO   ] [Logger      ] Purge log fired. Processing...
+[INFO   ] [Logger      ] Purge finished!
+[INFO   ] [Factory     ] 200 symbols loaded
+[INFO   ] [Image       ] Providers: img_tex, img_imageio, img_dds, img_sdl3, img_thorvg_svg (img_pil, img_ffpyplayer ignored)
+[INFO   ] [Text        ] Providers: text_sdl3 (text_pil ignored)
+[DEBUG  ] [Using selector] KqueueSelector
+[INFO   ] [Window      ] Provider: sdl3
+2026-12-01 16:28:30.820 audio-check[73025:15336618] EGLMetalANGLE: Initialized EGL display with version 1.5.
+2026-12-01 16:28:30.821 audio-check[73025:15336618] Successfully initialized EGL context.
+[INFO   ] [GL          ] Using the "OpenGL ES 2" graphics system
+[INFO   ] [GL          ] Backend used <angle>
+[INFO   ] [GL          ] OpenGL version <b'OpenGL ES 3.0.0 (ANGLE 2.1.24600 git hash: 8304737811a7)'>
+[INFO   ] [GL          ] OpenGL vendor <b'Google Inc. (Apple)'>
+[INFO   ] [GL          ] OpenGL renderer <b'ANGLE (Apple, ANGLE Metal Renderer: Apple A20 Pro GPU, Version 27.2.1 (Build 24B156))'>
+[INFO   ] [GL          ] OpenGL parsed version: 3, 0
+[INFO   ] [GL          ] Shading version <b'OpenGL ES GLSL ES 3.00 (ANGLE 2.1.24600 git hash: 8304737811a7)'>
+[INFO   ] [GL          ] Texture max size <16384>
+[INFO   ] [GL          ] Texture max units <16>
+CHECK start behavior
+[INFO   ] [Window      ] auto add sdl3 input provider
+[INFO   ] [Window      ] virtual keyboard not allowed, single mode, not docked
+[INFO   ] [Base        ] Start application main loop
+============================= test session starts ==============================
+platform ios -- Python 3.15.0, pytest-9.2.0, pluggy-1.7.0 -- /private/var/containers/Bundle/Application/2C456905-3A1A-437E-8683-9B6B473FF76B/audio-check.app/audio-check
+rootdir: /private/var/containers/Bundle/Application/2C456905-3A1A-437E-8683-9B6B473FF76B/audio-check.app/pip-deps/kivy/tests
+configfile: pytest.ini
+collecting ... collected 72 items                                                             
+
+pip-deps/kivy/tests/test_audio_behavior.py::test_load[sdl3-wav] PASSED   [  1%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_load[sdl3-flac] PASSED  [  2%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_load[sdl3-mp3] PASSED   [  4%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_load[sdl3-ogg] PASSED   [  5%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_play_to_end[sdl3-wav] PASSED [  6%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_play_to_end[sdl3-flac] PASSED [  8%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_play_to_end[sdl3-mp3] PASSED [  9%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_play_to_end[sdl3-ogg] PASSED [ 11%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_loop[sdl3-wav] PASSED   [ 12%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_loop[sdl3-flac] PASSED  [ 13%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_loop[sdl3-mp3] PASSED   [ 15%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_loop[sdl3-ogg] PASSED   [ 16%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_pause[sdl3-wav] PASSED  [ 18%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_pause[sdl3-flac] PASSED [ 19%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_pause[sdl3-mp3] PASSED  [ 20%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_pause[sdl3-ogg] PASSED  [ 22%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_seek_playing[sdl3-wav] PASSED [ 23%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_seek_playing[sdl3-flac] PASSED [ 25%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_seek_playing[sdl3-mp3] PASSED [ 26%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_seek_playing[sdl3-ogg] PASSED [ 27%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_seek_paused[sdl3-wav] PASSED [ 29%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_seek_paused[sdl3-flac] PASSED [ 30%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_seek_paused[sdl3-mp3] PASSED [ 31%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_seek_paused[sdl3-ogg] PASSED [ 33%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_volume_pitch[sdl3-wav] PASSED [ 34%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_volume_pitch[sdl3-flac] PASSED [ 36%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_volume_pitch[sdl3-mp3] PASSED [ 37%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_volume_pitch[sdl3-ogg] PASSED [ 38%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_notaudio[sdl3-wav] PASSED [ 40%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_notaudio[sdl3-flac] PASSED [ 41%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_notaudio[sdl3-mp3] PASSED [ 43%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_notaudio[sdl3-ogg] PASSED [ 44%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_notaudio[sdl3-wav] PASSED [ 45%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_notaudio[sdl3-flac] PASSED [ 47%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_notaudio[sdl3-mp3] PASSED [ 48%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_notaudio[sdl3-ogg] PASSED [ 50%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_restart[sdl3-wav] PASSED [ 51%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_restart[sdl3-flac] PASSED [ 52%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_restart[sdl3-mp3] PASSED [ 54%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_restart[sdl3-ogg] PASSED [ 55%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_restart_from_pause[sdl3-wav] PASSED [ 56%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_restart_from_pause[sdl3-flac] PASSED [ 58%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_restart_from_pause[sdl3-mp3] PASSED [ 59%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_restart_from_pause[sdl3-ogg] PASSED [ 61%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_stop_when_stopped[sdl3-wav] PASSED [ 62%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_stop_when_stopped[sdl3-flac] PASSED [ 63%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_stop_when_stopped[sdl3-mp3] PASSED [ 65%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_stop_when_stopped[sdl3-ogg] PASSED [ 66%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_playing[sdl3-wav] PASSED [ 68%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_playing[sdl3-flac] PASSED [ 69%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_playing[sdl3-mp3] PASSED [ 70%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_playing[sdl3-ogg] PASSED [ 72%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_loaded[sdl3-wav] PASSED [ 73%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_loaded[sdl3-flac] PASSED [ 75%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_loaded[sdl3-mp3] PASSED [ 76%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_loaded[sdl3-ogg] PASSED [ 77%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_change_stopped[sdl3-wav] PASSED [ 79%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_change_stopped[sdl3-flac] PASSED [ 80%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_change_stopped[sdl3-mp3] PASSED [ 81%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_change_stopped[sdl3-ogg] PASSED [ 83%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_change_playing[sdl3-wav] PASSED [ 84%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_change_playing[sdl3-flac] PASSED [ 86%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_change_playing[sdl3-mp3] PASSED [ 87%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_change_playing[sdl3-ogg] PASSED [ 88%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_cycles[sdl3-wav] PASSED [ 90%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_cycles[sdl3-flac] PASSED [ 91%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_cycles[sdl3-mp3] PASSED [ 93%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_cycles[sdl3-ogg] PASSED [ 94%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_damaged[sdl3-wav] PASSED [ 95%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_damaged[sdl3-flac] PASSED[INFO   ] [GL          ] NPOT texture support is available
+ [ 97%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_damaged[sdl3-mp3] PASSED [ 98%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_damaged[sdl3-ogg] PASSED [100%]
+
+============================= 72 passed in 51.97s ==============================
+BEHAVIOR exit 0
+CHECK done
+The app terminated with the exit code 0.
