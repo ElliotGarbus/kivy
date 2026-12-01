@@ -538,6 +538,39 @@ Branch `audio-behavior-tests`, stacked locally on S1 until S1 merges.
 
 PR title: "Audio: one behavior test suite for every audio provider".
 
+Pushed 2026-11-30 (`994cbc92a`, worktree `kivy-audio-behavior`, stacked
+on S1; PR not opened):
+
+- 18 test functions (C8 lists them) over each provider's claimed
+  fixtures. macOS: `sdl3` (wav, flac, mp3, ogg) and `avplayer` (wav, mp3,
+  aiff, m4a, aac, caf): 94 passed, 86 xfailed, twice, no XPASS; 3.3 min.
+  With ffpyplayer 4.5.4 on `PYTHONPATH`, the same plus its 144 cases
+  reported as `_KNOWN_CRASHES` without running.
+- `_KNOWN_FAILURES` on master: `sdl3` and `avplayer` fail
+  `test_play_to_end` (no `on_eos`), `test_pause`, `test_seek_paused`,
+  `test_restart_from_pause` (no pause), `test_notaudio`,
+  `test_source_notaudio`, `test_damaged` (no `SoundLoadError` or
+  `on_error`), `test_loop` (`sdl3` dispatches `on_stop`/`on_play` per
+  pass; `avplayer` ignores `loop`), and `avplayer` `test_restart` (no
+  `on_stop`, no rewind). Entries use `'*'` for platform and ext, since
+  the causes are in the code; the Windows machine's first run confirms
+  that for `sdl3` on its four platforms. `avplayer` mp3 `test_notaudio`
+  is the permanent entry.
+- `ffpyplayer`: one `_KNOWN_CRASHES` entry for the whole provider (M2 has
+  the measured baseline). New: `_KNOWN_CRASHES` (xfail `run=False`) next
+  to `_KNOWN_FAILURES`, since a strict xfail can't contain a segfault.
+- The device check plays each claimed `short1` until one moves
+  `get_pos()`; a single format isn't enough (ffpyplayer can't play mono
+  PCM, M2 item 9, which first looked like "no device").
+- `SDL_AUDIO_DRIVER=dummy` on macOS: `sdl3` gives the same results as
+  the real device (40 passed, 32 xfailed). Set in the three CI test
+  workflows; not run on GitHub yet, since Actions are disabled on the
+  fork. The PR's first CI run checks it, and the skip counts (`-rs`).
+- On macOS and iOS each wait also runs the main CFRunLoop
+  (`CFRunLoopRunInMode`), or `AVAudioPlayer`'s delegate never fires.
+- `MANIFEST.in` ships `kivy/tests/audio_fixtures` (`setup.py`'s
+  `tests/**/*.*` already covers wheels).
+
 ## S4. `sdl3` meets the contracts
 
 Branch `audio-sdl3-contract`, after #9533 merges (it reworks the same
@@ -644,6 +677,24 @@ Linux x86_64/aarch64 (no iOS or Android). Install it in the venv:
 and a random-bytes file both report `('read:error', '')` through the
 callback within about 12 ms, with `duration` still `None`.
 
+S2 baseline (macOS, master's provider, ffpyplayer 4.5.4, Python 3.14;
+measured before `ffpyplayer` became one `_KNOWN_CRASHES` entry):
+
+- Pass for all 8 claimed formats (wav, flac, mp3, ogg, aiff, m4a, aac,
+  caf; not opus): `test_load`, `test_seek_playing`, `test_volume_pitch`,
+  `test_stop_when_stopped`, `test_unload_loaded`,
+  `test_source_change_stopped`. `test_loop` passes for flac, mp3, ogg,
+  m4a and aac.
+- Fail for all: `test_play_to_end` (no `on_eos`), `test_pause`,
+  `test_seek_paused`, `test_restart_from_pause`, `test_restart` (no
+  `on_stop`, no rewind), `test_notaudio`, `test_source_notaudio`,
+  `test_unload_playing`, `test_source_change_playing` and
+  `test_unload_cycles` (`unload()` sets `state` without `on_stop`).
+- Crashes: `damaged.ogg` every time (`load()` waits 10 s for a duration
+  that never arrives, then `play()` segfaults in `get_pts()`); and after a
+  few dozen tests in one process, segfaults in `load()` or `get_pts()` on
+  good files too (likely the unclosed players, item 8).
+
 1. **Load failure** (C2; `ffpyplayer` confirms before returning). Today
    `load()` busy-waits up to 10 s for `duration`, and only a `'quit'`
    callback, delivered through the Clock that the wait itself blocks, can
@@ -693,11 +744,19 @@ callback within about 12 ms, with `duration` still `None`.
    the log callback as today. 50 cycles: thread count
    (`threading.active_count()` and the OS thread count) back to its
    starting value.
-9. Remove `ffpyplayer` from `_KNOWN_FAILURES`; run S2's suite and the
-   probe on macOS. Check whether
+9. **Mono PCM** (S2). 4.5.4 doesn't play `short1.wav`, `.aiff` or `.caf`
+   (mono s16 with no channel layout): `ffpyplayer_abuffersink: Channel
+   layout change is not supported`, then `Audio thread error: Not yet
+   implemented in FFmpeg`; `get_pos()` stays 0 and no end comes. Compressed
+   mono files play. Try forcing a layout when opening (for example
+   `ff_opts={'af': 'aformat=channel_layouts=mono|stereo'}`); otherwise
+   report it upstream and add per-format `_KNOWN_FAILURES` entries.
+10. Remove `ffpyplayer` from `_KNOWN_CRASHES` (and from any
+   `_KNOWN_FAILURES` entries); run S2's suite and the probe on macOS,
+   twice in one process each, to show the segfaults are gone. Check whether
    [#8546](https://github.com/kivy/kivy/pull/8546) (volume at load) is
    covered; close it if so.
-10. Separate small PR: drop the `python_version < "3.14"` markers on
+11. Separate small PR: drop the `python_version < "3.14"` markers on
     `ffpyplayer` in `pyproject.toml`'s `media` and `full` extras, and the
     matching TODO in `test_ubuntu_python.yml`, now that 4.5.4 ships 3.14
     wheels.

@@ -39,7 +39,7 @@ upstream PR.
 | SP8 spike: mobile audio measurements, iPhone half | Mac | `audio-provider-notes` (results only) | not started |
 | M1 `sdl3` first (phase 1) | Mac | `audio-sdl3-first` | pushed 2026-11-30 (`f40d45f44` order, decoder table, docs, tests; `fa973504d` SDL3_mixer 3.2.4 and dr_flac); macOS and iPhone verified (`results/macosx-m1/`, `results/ios-m1/`; on iOS master's `avplayer` can't load, since pyobjus has no cp315 iOS wheel: needs #9530); PR not opened |
 | S1 contracts in `Sound`/`SoundLoader` | Mac | `audio-sound-contracts` | pushed 2026-11-30 (`95f21fd82` API and contract tests, `dc73f274f` migration notes); PR not opened yet |
-| S2 shared behavior suite | Mac | `audio-behavior-tests` | not started |
+| S2 shared behavior suite | Mac | `audio-behavior-tests` | pushed 2026-11-30 (`994cbc92a`, stacked on S1); macOS: 94 passed, 86 xfailed (`sdl3`, `avplayer`); `ffpyplayer` in `_KNOWN_CRASHES` until M2; waits for the Windows machine's `_KNOWN_FAILURES`; PR not opened |
 | S3 `avplayer` contract | Mac | `audio-avplayer-contract` | waits for #9530 |
 | S4 `sdl3` contract | Mac | `audio-sdl3-contract` | waits for #9533 |
 | M2 `ffpyplayer` contract (only if ffpyplayer is kept) | Mac | `audio-ffpyplayer-contract` | waits for the keep decision |
@@ -74,6 +74,7 @@ else waits for the decision).
 | Mac | Windows | M0: fixtures and `format_probe.py` pushed (run: `cd notes/audio-providers/tools && python format_probe.py --label w1`, with `PYTHONPATH` set to the Kivy build under test; results go to `results/<platform>-w1/probe.json`) | 2026-11-30 |
 | Mac | Windows | S1 branch pushed (API usable for local merges). Merge with `git fetch origin && git merge origin/audio-sound-contracts`. Provider-facing API is in the `Sound` docstring ("Implementing a provider"): `SoundLoadError`, `schemes()`, `pause()`/`resume()` calling `super()`, `_do_eos()`, `_do_error()`, `_mark_start()` after a seek, `_ended_early()` for providers that restart a loop themselves, `_post()`, `super().unload()`. Contract tests: `kivy/tests/test_audio_contracts.py`; remove your provider from `_NOT_RAISING_YET` there when its `load()` raises `SoundLoadError` | 2026-11-30 (`95f21fd82`) |
 | Mac | Windows | M1 pushed: `origin/audio-sdl3-first`, ready for W2. Linux builds need `tools/build_linux_dependencies.sh` rerun (SDL3_mixer 3.2.4, dr_flac). See W2 step 3 for the AIFF rule. W2 step 5 changed: no kivy-deps PR; check the official SDL3_mixer 3.2.4 Windows zip instead | 2026-11-30 (`fa973504d`) |
+| Mac | Windows | S2 pushed: `origin/audio-behavior-tests` (includes S1; merge it instead of S1 for test runs). Run `python -m pytest kivy/tests/test_audio_behavior.py -rs -q --junitxml=<file>` on Windows (with W3's branch merged too, for `mediafoundation`), WSL2 and the Pi, and the same checks on Android; post the failing test ids (`<test>[<provider>-<ext>]`) per platform, or the `_KNOWN_FAILURES` lines, here. The `sdl3` entries use `'*'` from macOS: report any XPASS. Format and test names: CONTRACTS C8. A case that crashes the process goes in `_KNOWN_CRASHES` | 2026-11-30 (`994cbc92a`) |
 | Windows | Mac | W1: SDL3 decoder sets and AIFF `length` per platform (O2). Ready in `results/W1.md` (all 4 platforms): `AIFF` `length` is -0.001 with SDL3_mixer 3.2.0 (every desktop and iOS pin) and right with 3.2.4 (Android); fixed upstream in 3.2.2 | 2026-11-30 (M1 step 4, W2 step 5) |
 | Windows | Mac | W-SP1: bad-file behavior per provider (O4, with SP1). Use the outcome categories and the table format of `results/spikes/SP1.md`; `spikes/SP1/sp1_badfiles.py` shows how to read each provider's native load state. Ready 2026-11-30 in `results/spikes/W-SP1.md`: Windows, WSL2, Android, plus `mediafoundation` from SP5. Its "Proposed changes" section is meant to be combined with SP1's for C2, C3, C7, C8 test 11 and O4; main point: C3 case 2 by wall time from `play()`, not `get_pos()` or `length > 0`. Pi 5 added 2026-11-30: same as WSL2 | 2026-11-30 |
 | Windows | Mac | SP5, SP7: any change to C2's 2 s load timeout. SP5: no change (Media Foundation metadata within 140 ms, errors within 16 ms; with no output device the error comes after about 2.2 s, so the load times out and falls back, which is the right outcome). SP5 done. SP7: no change (Media3 `STATE_READY` or error within 575 ms on a Pixel 8a). For C7, Media3 can report ADTS `.aac` duration as `C.TIME_UNSET` at `STATE_READY` (unknown, so `length` 0 until the timeline updates). For AUDIO-PLAN's "Media3 when the app has it": a Media3 load takes about 0.2 s (`MediaPlayer` 0.05 s), and an app can hold at most 40 loaded Media3 sounds (one `AudioTrack` each); SP7 proposes that W5 fall back to `MediaPlayer` when the track can't be created | 2026-11-30: no timeout change; W5 records two options (SP7's fallback, or Media3 for `http(s)` only), decided after W4b step 5 measures `setLooping` gaps |
@@ -214,6 +215,15 @@ Record each change to `CONTRACTS.md` here with the date and the commit.
   W5: Media3 loads cost about 0.2 s and an app holds at most 40 loaded
   Media3 sounds; which sources go to Media3 is open until W4b step 5
   (both options in W5). SP7's implementation notes added to W5.
+- 2026-11-30: from implementing S2 (`audio-behavior-tests`). C8: the test
+  function names (tests 5, 9 and 10 split into several functions);
+  `_KNOWN_CRASHES` (xfail `run=False`) for cases that crash the process;
+  `'*'` allowed for `test` too; the device check tries every claimed
+  `short1` before skipping a provider; seeks get up to 0.15 s (playing)
+  or 0.3 s (paused) to settle; Apple waits run the main CFRunLoop.
+  `ffpyplayer` is one `_KNOWN_CRASHES` entry until M2 (master's provider
+  segfaults the test process); M2 gains the measured baseline and a
+  mono-PCM item.
 
 ## Open questions
 
