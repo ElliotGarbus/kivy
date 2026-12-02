@@ -1,0 +1,5 @@
+....x................................................................... [ 80%]
+..................                                                       [100%]
+=========================== short test summary info ============================
+XFAIL kivy/tests/test_audio_behavior.py::test_load[sdl3-aiff] - listed in _KNOWN_FAILURES
+89 passed, 126 deselected, 1 xfailed in 63.55s (0:01:03)

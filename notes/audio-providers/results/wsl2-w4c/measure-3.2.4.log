@@ -1,0 +1,39 @@
+[[1;33mWARNING[0m] [Kivy        ] KIVY_DESKTOP_PATH_ID not set. If your application targets desktop platforms, set it to provide a user-friendly application name for directories. See https://kivy.org/doc/stable/guide/environment.html
+[[1;32mINFO[0m   ] [Logger      ] Record log in /home/elliot/.kivy/logs/kivy_26-12-01_27.txt
+[[1;32mINFO[0m   ] [Kivy        ] v3.0.0.dev0
+[[1;32mINFO[0m   ] [Kivy        ] Installed at "/home/elliot/kivy-w4c/kivy/__init__.py"
+[[1;32mINFO[0m   ] [Python      ] v3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]
+[[1;32mINFO[0m   ] [Python      ] Interpreter at "/home/elliot/kivy-s2-venv/bin/python"
+[[1;32mINFO[0m   ] [Logger      ] Purge log fired. Processing...
+[[1;32mINFO[0m   ] [Logger      ] Purge finished!
+[[1;32mINFO[0m   ] [AudioGstplayer] Using GStreamer 1.28.2
+[[1;32mINFO[0m   ] [Audio_output] Providers: audio_gstplayer, audio_sdl3 (audio_ffpyplayer ignored)
+[W][20:49:25.684850] pw.conf      | [          conf.c: 1182 try_load_conf()] can't load config client.conf: No such file or directory
+[E][20:49:25.685589] pw.conf      | [          conf.c: 1215 pw_conf_load_conf_for_context()] can't load config client.conf: No such file or directory
+[[1;33mWARNING[0m] [SoundSDL3   ] Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.
+[[1;33mWARNING[0m] [SoundSDL3   ] Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.
+[[1;33mWARNING[0m] [SoundSDL3   ] Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.
+W4C {"type": "info", "label": "wsl2-3.2.4", "platform": "linux", "extensions": ["aif", "aiff", "au", "flac", "mp3", "ogg", "voc", "wav", "wv"]}
+[[1;33mWARNING[0m] [SoundSDL3   ] Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.
+[[1;33mWARNING[0m] [SoundSDL3   ] Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.
+[[1;33mWARNING[0m] [SoundSDL3   ] Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.
+W4C {"type": "damaged", "file": "damaged.wav", "loop": false, "load_error": "Audio data is in unknown/unsupported/corrupt format"}
+W4C {"type": "damaged", "file": "damaged.wav", "loop": true, "load_error": "Audio data is in unknown/unsupported/corrupt format"}
+[[1;31mERROR[0m  ] [Audio       ] sdl3: Playback ended after 0.08 s of 10.00 s; the audio data may be damaged (/home/elliot/kivy-w4c/kivy/tests/audio_fixtures/damaged.flac)
+W4C {"type": "damaged", "file": "damaged.flac", "loop": false, "length": 10.0, "state": "stop", "events": [["on_play", 0.0], ["on_error", 0.085]]}
+[[1;31mERROR[0m  ] [Audio       ] sdl3: Playback ended after 0.09 s of 10.00 s; the audio data may be damaged (/home/elliot/kivy-w4c/kivy/tests/audio_fixtures/damaged.flac)
+W4C {"type": "damaged", "file": "damaged.flac", "loop": true, "length": 10.0, "state": "stop", "events": [["on_play", 0.0], ["on_error", 0.09]]}
+W4C {"type": "damaged", "file": "damaged.mp3", "loop": false, "load_error": "Audio data is in unknown/unsupported/corrupt format"}
+W4C {"type": "damaged", "file": "damaged.mp3", "loop": true, "load_error": "Audio data is in unknown/unsupported/corrupt format"}
+W4C {"type": "damaged", "file": "damaged.ogg", "loop": false, "load_error": "The file has no audio frames"}
+W4C {"type": "damaged", "file": "damaged.ogg", "loop": true, "load_error": "The file has no audio frames"}
+W4C {"type": "damaged", "file": "damaged.aiff", "loop": false, "load_error": "Audio data is in unknown/unsupported/corrupt format"}
+W4C {"type": "damaged", "file": "damaged.aiff", "loop": true, "load_error": "Audio data is in unknown/unsupported/corrupt format"}
+W4C {"type": "loop", "file": "tone10.wav", "pitch": 1.0, "seconds": 22, "length": 10.0, "state_at_end": "play", "events": [["on_play", 0.303], ["on_stop", 22.047]], "loop_gaps_ms": [], "loud_span_ms": 21692.0}
+W4C {"type": "loop", "file": "short1.wav", "pitch": 1.0, "seconds": 5.5, "length": 1.0, "state_at_end": "play", "events": [["on_play", 0.301], ["on_stop", 5.528]], "loop_gaps_ms": [], "loud_span_ms": 5186.0}
+W4C {"type": "loop", "file": "short1.ogg", "pitch": 1.0, "seconds": 5.5, "length": 1.0, "state_at_end": "play", "events": [["on_play", 0.301], ["on_stop", 5.528]], "loop_gaps_ms": [], "loud_span_ms": 5180.5}
+W4C {"type": "loop", "file": "short1.flac", "pitch": 1.0, "seconds": 5.5, "length": 1.0, "state_at_end": "play", "events": [["on_play", 0.301], ["on_stop", 5.528]], "loop_gaps_ms": [], "loud_span_ms": 5186.0}
+W4C {"type": "loop", "file": "short1.mp3", "pitch": 1.0, "seconds": 5.5, "length": 1.032, "state_at_end": "play", "events": [["on_play", 0.302], ["on_stop", 5.529]], "loop_gaps_ms": [], "loud_span_ms": 5186.0}
+W4C {"type": "loop", "file": "short1.opus", "pitch": 1.0, "seconds": 5.5, "length": 1.0, "state_at_end": "play", "events": [["on_play", 0.301], ["on_stop", 5.528]], "loop_gaps_ms": [1.0, 1.0, 1.0, 1.0, 1.0], "loud_span_ms": 5192.0}
+W4C {"type": "loop", "file": "tone10.wav", "pitch": 1.5, "seconds": 15, "length": 10.0, "state_at_end": "play", "events": [["on_play", 0.301], ["on_stop", 15.039]], "loop_gaps_ms": [], "loud_span_ms": 14680.5, "peak_hz_first_pass": 660.0, "peak_hz_second_pass": 660.0}
+W4C-DONE /mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/results/W4c-wsl2-3.2.4.json

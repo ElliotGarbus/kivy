@@ -1,0 +1,5 @@
+........................................................................ [ 81%]
+..............x.                                                         [100%]
+=========================== short test summary info ============================
+XFAIL kivy/tests/test_audio_contracts.py::test_real_provider_raises_for_a_missing_file[gstplayer] - does not raise SoundLoadError yet
+87 passed, 1 xfailed in 4.94s

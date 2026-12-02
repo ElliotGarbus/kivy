@@ -1,0 +1,240 @@
+[
+  {
+    "type": "info",
+    "label": "wsl2-3.2.0",
+    "platform": "linux",
+    "extensions": [
+      "aif",
+      "aiff",
+      "au",
+      "flac",
+      "mp3",
+      "ogg",
+      "voc",
+      "wav",
+      "wv"
+    ]
+  },
+  {
+    "type": "damaged",
+    "file": "damaged.wav",
+    "loop": false,
+    "load_error": "Audio data is in unknown/unsupported/corrupt format"
+  },
+  {
+    "type": "damaged",
+    "file": "damaged.wav",
+    "loop": true,
+    "load_error": "Audio data is in unknown/unsupported/corrupt format"
+  },
+  {
+    "type": "damaged",
+    "file": "damaged.flac",
+    "loop": false,
+    "length": 10.0,
+    "state": "stop",
+    "events": [
+      [
+        "on_error",
+        0.001
+      ]
+    ]
+  },
+  {
+    "type": "damaged",
+    "file": "damaged.flac",
+    "loop": true,
+    "length": 10.0,
+    "state": "stop",
+    "events": [
+      [
+        "on_error",
+        0.001
+      ]
+    ]
+  },
+  {
+    "type": "damaged",
+    "file": "damaged.mp3",
+    "loop": false,
+    "load_error": "Audio data is in unknown/unsupported/corrupt format"
+  },
+  {
+    "type": "damaged",
+    "file": "damaged.mp3",
+    "loop": true,
+    "load_error": "Audio data is in unknown/unsupported/corrupt format"
+  },
+  {
+    "type": "damaged",
+    "file": "damaged.ogg",
+    "loop": false,
+    "load_error": "The file has no audio frames"
+  },
+  {
+    "type": "damaged",
+    "file": "damaged.ogg",
+    "loop": true,
+    "load_error": "The file has no audio frames"
+  },
+  {
+    "type": "damaged",
+    "file": "damaged.aiff",
+    "loop": false,
+    "load_error": "Audio data is in unknown/unsupported/corrupt format"
+  },
+  {
+    "type": "damaged",
+    "file": "damaged.aiff",
+    "loop": true,
+    "load_error": "Audio data is in unknown/unsupported/corrupt format"
+  },
+  {
+    "type": "loop",
+    "file": "tone10.wav",
+    "pitch": 1.0,
+    "seconds": 22,
+    "length": 10.0,
+    "state_at_end": "play",
+    "events": [
+      [
+        "on_play",
+        0.302
+      ],
+      [
+        "on_stop",
+        22.079
+      ]
+    ],
+    "loop_gaps_ms": [],
+    "loud_span_ms": 21703.5
+  },
+  {
+    "type": "loop",
+    "file": "short1.wav",
+    "pitch": 1.0,
+    "seconds": 5.5,
+    "length": 1.0,
+    "state_at_end": "play",
+    "events": [
+      [
+        "on_play",
+        0.301
+      ],
+      [
+        "on_stop",
+        5.528
+      ]
+    ],
+    "loop_gaps_ms": [],
+    "loud_span_ms": 5186.0
+  },
+  {
+    "type": "loop",
+    "file": "short1.ogg",
+    "pitch": 1.0,
+    "seconds": 5.5,
+    "length": 1.0,
+    "state_at_end": "play",
+    "events": [
+      [
+        "on_play",
+        0.3
+      ],
+      [
+        "on_stop",
+        5.528
+      ]
+    ],
+    "loop_gaps_ms": [],
+    "loud_span_ms": 5180.5
+  },
+  {
+    "type": "loop",
+    "file": "short1.flac",
+    "pitch": 1.0,
+    "seconds": 5.5,
+    "length": 1.0,
+    "state_at_end": "play",
+    "events": [
+      [
+        "on_play",
+        0.301
+      ],
+      [
+        "on_stop",
+        5.528
+      ]
+    ],
+    "loop_gaps_ms": [],
+    "loud_span_ms": 5192.0
+  },
+  {
+    "type": "loop",
+    "file": "short1.mp3",
+    "pitch": 1.0,
+    "seconds": 5.5,
+    "length": 1.032,
+    "state_at_end": "play",
+    "events": [
+      [
+        "on_play",
+        0.3
+      ],
+      [
+        "on_stop",
+        5.528
+      ]
+    ],
+    "loop_gaps_ms": [],
+    "loud_span_ms": 5180.5
+  },
+  {
+    "type": "loop",
+    "file": "short1.opus",
+    "pitch": 1.0,
+    "seconds": 5.5,
+    "length": 1.0,
+    "state_at_end": "play",
+    "events": [
+      [
+        "on_play",
+        0.301
+      ],
+      [
+        "on_stop",
+        5.528
+      ]
+    ],
+    "loop_gaps_ms": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "loud_span_ms": 5192.0
+  },
+  {
+    "type": "loop",
+    "file": "tone10.wav",
+    "pitch": 1.5,
+    "seconds": 15,
+    "length": 10.0,
+    "state_at_end": "play",
+    "events": [
+      [
+        "on_play",
+        0.301
+      ],
+      [
+        "on_stop",
+        15.061
+      ]
+    ],
+    "loop_gaps_ms": [],
+    "loud_span_ms": 14680.5,
+    "peak_hz_first_pass": 660.0,
+    "peak_hz_second_pass": 660.0
+  }
+]

@@ -54,7 +54,7 @@ upstream PR.
 | W3 `mediafoundation` (phase 3) | Windows | `audio-mediafoundation` | draft PR [#9567](https://github.com/kivy/kivy/pull/9567) 2026-11-30; rebased onto master with #9533 and pitch-change fix 2026-12-01 (`c821b02dd`); passes S2; rebase again when S1 merges (`results/W3.md`) |
 | W4a `gstplayer` contract | Windows | `audio-gstplayer-contract` | draft PR [#9575](https://github.com/kivy/kivy/pull/9575) 2026-12-01 (`7bbc1e347`); passes S2 with no `gstplayer` entries on Windows, WSL2 and Pi 5, and S3's `test_random_operations`; loops by segment seek only (SP6's `about-to-finish` dropped); rebase when S1 merges (`results/W4a.md`) |
 | W4b `android` (`MediaPlayer`) contract | Windows | `audio-android-contract` | draft PR [#9576](https://github.com/kivy/kivy/pull/9576) 2026-12-01 (`7f24573cd`); on a Pixel 8a S2 fails only on `MediaPlayer`'s 0.23-0.33 s start latency (hand-off below), all pass with it allowed for; loops with two players (`setNextMediaPlayer`), gapless for wav/flac/mp3/ogg/m4a (`setLooping` loses 0.2-0.3 s); damaged loops give `on_error`; rebase when S1 merges (`results/W4b.md`) |
-| W4c `sdl3` contract checks | Windows | none | waits for S4 |
+| W4c `sdl3` contract checks | Windows | none | in progress: Windows (0.1.0 and official 3.2.4) and WSL2 (3.2.0 and 3.2.4) done in `results/W4c.md`; Pi and Android pending |
 | W4d `ffpyplayer` contract checks (only if kept) | Windows | none | waits for M2 |
 | W5 Media3 (phase 5) | Windows | `audio-android-media3` | not started; W4b's loop numbers favor option 2 (Media3 for `http(s)` only), to decide at W5 (`results/W4b.md`) |
 | W6 streaming | Windows | per provider | not started |

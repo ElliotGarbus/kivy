@@ -1,0 +1,8 @@
+....F................................................................... [ 80%]
+..................                                                       [100%]
+=================================== FAILURES ===================================
+_____________________________ test_load[sdl3-aiff] _____________________________
+[XPASS(strict)] listed in _KNOWN_FAILURES
+=========================== short test summary info ============================
+FAILED kivy/tests/test_audio_behavior.py::test_load[sdl3-aiff] - [XPASS(stric...
+1 failed, 89 passed, 126 deselected in 63.67s (0:01:03)
