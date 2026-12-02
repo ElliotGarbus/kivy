@@ -12,6 +12,9 @@ the run:
 - ``behavior [-k expression]``: pytest on the wheel's
   ``kivy/tests/test_audio_behavior.py`` (S2), in the app; the summary and
   a ``BEHAVIOR exit <code>`` line go to the run log.
+- ``session [category]``: the audio session category before and after an
+  ``avplayer`` sound plays first, with ``KIVY_AUDIO_CATEGORY`` set to
+  ``category`` (S3 step 4).
 
 ``prepare.sh`` copies the scripts and fixtures into ``src/``. Results are
 printed as the scripts' JSON lines (``APROBE``, ``SP1``, ``SP3``, ``SP4``); the app
@@ -61,6 +64,21 @@ def run_behavior(arg):
     print("BEHAVIOR exit", int(pytest.main(args)), flush=True)
 
 
+async def run_session(category):
+    # avplayer plays first (sdl3 hasn't opened its device): it should set
+    # the category sdl3 would.
+    from kivy.core.audio_output.audio_avplayer import SoundAvplayer
+    if category:
+        os.environ["KIVY_AUDIO_CATEGORY"] = category
+    print("CHECK session before", session(), flush=True)
+    sound = SoundAvplayer(source=str(FIX / "short1.m4a"), volume=0.1)
+    sound.play()
+    await asyncio.sleep(0.5)
+    print("CHECK session after", category or "(unset)", session(),
+          "state", sound.state, flush=True)
+    sound.unload()
+
+
 async def run_scenario():
     if SCENARIO == "probe":
         import format_probe
@@ -82,6 +100,8 @@ async def run_scenario():
         print("CHECK session after", session(), flush=True)
     elif SCENARIO == "behavior":
         run_behavior(ARG)
+    elif SCENARIO == "session":
+        await run_session(ARG)
     else:
         print("CHECK unknown scenario", SCENARIO, flush=True)
 

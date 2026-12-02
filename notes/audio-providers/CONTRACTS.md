@@ -488,8 +488,10 @@ restored `SoundLoader._classes`. Never skipped. Covers:
   `test_restart_from_pause`, `test_stop_when_stopped`; 10
   `test_unload_playing`, `test_unload_loaded`,
   `test_source_change_stopped`, `test_source_change_playing`,
-  `test_unload_cycles`; 11 `test_damaged`. Test ids are
-  `<test>[<provider>-<ext>]`.
+  `test_unload_cycles`; 11 `test_damaged`; 12 `test_random_operations`
+  (200 random playback commands 0-20 ms apart, then events pair up and a
+  final `play()` reaches the end with `on_play`, `on_eos`, `on_stop`).
+  Test ids are `<test>[<provider>-<ext>]`.
 - Known failures: `_KNOWN_FAILURES` at the top of the file is a set of
   `(provider, platform, ext, test)` tuples, where `platform`, `ext` and
   `test` may be `'*'`; for example `('gstplayer', 'win', '*',

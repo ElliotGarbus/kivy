@@ -1,0 +1,6 @@
+CHECK session before {'category': 'AVAudioSessionCategorySoloAmbient', 'mode': 'AVAudioSessionModeDefault', 'options': 0}
+CHECK session after (unset) {'category': 'AVAudioSessionCategoryPlayback', 'mode': 'AVAudioSessionModeDefault', 'options': 3} state play
+CHECK session before {'category': 'AVAudioSessionCategorySoloAmbient', 'mode': 'AVAudioSessionModeDefault', 'options': 0}
+CHECK session after ambient {'category': 'AVAudioSessionCategoryAmbient', 'mode': 'AVAudioSessionModeDefault', 'options': 1} state play
+CHECK session before {'category': 'AVAudioSessionCategorySoloAmbient', 'mode': 'AVAudioSessionModeDefault', 'options': 0}
+CHECK session after playback {'category': 'AVAudioSessionCategoryPlayback', 'mode': 'AVAudioSessionModeDefault', 'options': 3} state play

@@ -1,0 +1,182 @@
+Collecting artifacts for ios_16_0_arm64_iphoneos ...
+Generated audio-check-ios
+xcodebuild build (device) ...
+Installing on device Elliot’s iPhone (0F7D0110-FDC1-5CB2-8880-8D1E626C7C0F) ...
+Launching org.kivy.audio-check ...
+Launched application with org.kivy.audio-check bundle identifier.
+Waiting for the application to terminate…
+[INFO   ] [Logger      ] Record log in /private/var/mobile/Containers/Data/Application/768F579B-E07D-44BF-A4DD-E630949FEF9C/Documents/.kivy/logs/kivy_26-12-01_4.txt
+[INFO   ] [Kivy        ] v3.0.0.dev0
+[INFO   ] [Kivy        ] Installed at "/private/var/containers/Bundle/Application/5E8A1AA1-D228-49BD-BD37-30F42EE6E127/audio-check.app/pip-deps/kivy/__init__.py"
+[INFO   ] [Python      ] v3.15.0 (tags/v3.15.0-dirty:d220409, Oct  9 2026, 11:48:14) [Clang 21.0.0 (clang-2100.1.1.101)]
+[INFO   ] [Python      ] Interpreter at "/private/var/containers/Bundle/Application/5E8A1AA1-D228-49BD-BD37-30F42EE6E127/audio-check.app/audio-check"
+[INFO   ] [Logger      ] Purge log fired. Processing...
+[INFO   ] [Logger      ] Purge finished!
+[INFO   ] [Factory     ] 200 symbols loaded
+[INFO   ] [Image       ] Providers: img_tex, img_imageio, img_dds, img_sdl3, img_thorvg_svg (img_pil, img_ffpyplayer ignored)
+[INFO   ] [Text        ] Providers: text_sdl3 (text_pil ignored)
+[DEBUG  ] [Using selector] KqueueSelector
+[INFO   ] [Window      ] Provider: sdl3
+2026-12-01 17:12:29.024 audio-check[73286:15378637] EGLMetalANGLE: Initialized EGL display with version 1.5.
+2026-12-01 17:12:29.025 audio-check[73286:15378637] Successfully initialized EGL context.
+[INFO   ] [GL          ] Using the "OpenGL ES 2" graphics system
+[INFO   ] [GL          ] Backend used <angle>
+[INFO   ] [GL          ] OpenGL version <b'OpenGL ES 3.0.0 (ANGLE 2.1.24600 git hash: 8304737811a7)'>
+[INFO   ] [GL          ] OpenGL vendor <b'Google Inc. (Apple)'>
+[INFO   ] [GL          ] OpenGL renderer <b'ANGLE (Apple, ANGLE Metal Renderer: Apple A20 Pro GPU, Version 27.2.1 (Build 24B156))'>
+[INFO   ] [GL          ] OpenGL parsed version: 3, 0
+[INFO   ] [GL          ] Shading version <b'OpenGL ES GLSL ES 3.00 (ANGLE 2.1.24600 git hash: 8304737811a7)'>
+[INFO   ] [GL          ] Texture max size <16384>
+[INFO   ] [GL          ] Texture max units <16>
+CHECK start behavior
+[INFO   ] [Window      ] auto add sdl3 input provider
+[INFO   ] [Window      ] virtual keyboard not allowed, single mode, not docked
+[INFO   ] [Base        ] Start application main loop
+============================= test session starts ==============================
+platform ios -- Python 3.15.0, pytest-9.2.0, pluggy-1.7.0 -- /private/var/containers/Bundle/Application/5E8A1AA1-D228-49BD-BD37-30F42EE6E127/audio-check.app/audio-check
+rootdir: /private/var/containers/Bundle/Application/5E8A1AA1-D228-49BD-BD37-30F42EE6E127/audio-check.app/pip-deps/kivy/tests
+configfile: pytest.ini
+collecting ... collected 209 items / 76 deselected / 133 selected                             
+
+pip-deps/kivy/tests/test_audio_behavior.py::test_load[avplayer-wav] PASSED [  0%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_load[avplayer-flac] PASSED [  1%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_load[avplayer-mp3] PASSED [  2%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_load[avplayer-aiff] PASSED [  3%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_load[avplayer-m4a] PASSED [  3%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_load[avplayer-aac] PASSED [  4%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_load[avplayer-caf] PASSED [  5%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_play_to_end[avplayer-wav] PASSED [  6%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_play_to_end[avplayer-flac] PASSED [  6%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_play_to_end[avplayer-mp3] PASSED [  7%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_play_to_end[avplayer-aiff] PASSED [  8%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_play_to_end[avplayer-m4a] PASSED [  9%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_play_to_end[avplayer-aac] PASSED [  9%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_play_to_end[avplayer-caf] PASSED [ 10%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_loop[avplayer-wav] PASSED [ 11%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_loop[avplayer-flac] PASSED [ 12%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_loop[avplayer-mp3] PASSED [ 12%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_loop[avplayer-aiff] PASSED [ 13%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_loop[avplayer-m4a] PASSED [ 14%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_loop[avplayer-aac] PASSED [ 15%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_loop[avplayer-caf] PASSED [ 15%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_pause[avplayer-wav] PASSED [ 16%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_pause[avplayer-flac] PASSED [ 17%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_pause[avplayer-mp3] PASSED [ 18%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_pause[avplayer-aiff] PASSED [ 18%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_pause[avplayer-m4a] PASSED [ 19%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_pause[avplayer-aac] PASSED [ 20%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_pause[avplayer-caf] PASSED [ 21%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_seek_playing[avplayer-wav] PASSED [ 21%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_seek_playing[avplayer-flac] PASSED [ 22%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_seek_playing[avplayer-mp3] PASSED [ 23%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_seek_playing[avplayer-aiff] PASSED [ 24%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_seek_playing[avplayer-m4a] PASSED [ 24%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_seek_playing[avplayer-aac] PASSED [ 25%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_seek_playing[avplayer-caf] PASSED [ 26%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_seek_paused[avplayer-wav] PASSED [ 27%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_seek_paused[avplayer-flac] PASSED [ 27%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_seek_paused[avplayer-mp3] PASSED [ 28%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_seek_paused[avplayer-aiff] PASSED [ 29%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_seek_paused[avplayer-m4a] PASSED [ 30%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_seek_paused[avplayer-aac] PASSED [ 30%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_seek_paused[avplayer-caf] PASSED [ 31%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_volume_pitch[avplayer-wav] PASSED [ 32%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_volume_pitch[avplayer-flac] PASSED [ 33%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_volume_pitch[avplayer-mp3] PASSED [ 33%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_volume_pitch[avplayer-aiff] PASSED [ 34%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_volume_pitch[avplayer-m4a] PASSED [ 35%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_volume_pitch[avplayer-aac] PASSED [ 36%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_volume_pitch[avplayer-caf] PASSED [ 36%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_notaudio[avplayer-wav] PASSED [ 37%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_notaudio[avplayer-flac] PASSED [ 38%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_notaudio[avplayer-mp3] XFAIL [ 39%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_notaudio[avplayer-aiff] PASSED [ 39%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_notaudio[avplayer-m4a] PASSED [ 40%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_notaudio[avplayer-aac] PASSED [ 41%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_notaudio[avplayer-caf] PASSED [ 42%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_notaudio[avplayer-wav] PASSED [ 42%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_notaudio[avplayer-flac] PASSED [ 43%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_notaudio[avplayer-mp3] XFAIL [ 44%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_notaudio[avplayer-aiff] PASSED [ 45%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_notaudio[avplayer-m4a] PASSED [ 45%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_notaudio[avplayer-aac] PASSED [ 46%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_notaudio[avplayer-caf] PASSED [ 47%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_restart[avplayer-wav] PASSED [ 48%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_restart[avplayer-flac] PASSED [ 48%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_restart[avplayer-mp3] PASSED [ 49%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_restart[avplayer-aiff] PASSED [ 50%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_restart[avplayer-m4a] PASSED [ 51%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_restart[avplayer-aac] PASSED [ 51%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_restart[avplayer-caf] PASSED [ 52%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_restart_from_pause[avplayer-wav] PASSED [ 53%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_restart_from_pause[avplayer-flac] PASSED [ 54%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_restart_from_pause[avplayer-mp3] PASSED [ 54%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_restart_from_pause[avplayer-aiff] PASSED [ 55%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_restart_from_pause[avplayer-m4a] PASSED [ 56%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_restart_from_pause[avplayer-aac] PASSED [ 57%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_restart_from_pause[avplayer-caf] PASSED [ 57%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_stop_when_stopped[avplayer-wav] PASSED [ 58%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_stop_when_stopped[avplayer-flac] PASSED [ 59%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_stop_when_stopped[avplayer-mp3] PASSED [ 60%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_stop_when_stopped[avplayer-aiff] PASSED [ 60%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_stop_when_stopped[avplayer-m4a] PASSED [ 61%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_stop_when_stopped[avplayer-aac] PASSED [ 62%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_stop_when_stopped[avplayer-caf] PASSED [ 63%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_playing[avplayer-wav] PASSED [ 63%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_playing[avplayer-flac] PASSED [ 64%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_playing[avplayer-mp3] PASSED [ 65%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_playing[avplayer-aiff] PASSED [ 66%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_playing[avplayer-m4a] PASSED [ 66%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_playing[avplayer-aac] PASSED [ 67%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_playing[avplayer-caf] PASSED [ 68%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_loaded[avplayer-wav] PASSED [ 69%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_loaded[avplayer-flac] PASSED [ 69%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_loaded[avplayer-mp3] PASSED [ 70%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_loaded[avplayer-aiff] PASSED [ 71%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_loaded[avplayer-m4a] PASSED [ 72%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_loaded[avplayer-aac] PASSED [ 72%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_loaded[avplayer-caf] PASSED [ 73%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_change_stopped[avplayer-wav] PASSED [ 74%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_change_stopped[avplayer-flac] PASSED [ 75%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_change_stopped[avplayer-mp3] PASSED [ 75%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_change_stopped[avplayer-aiff] PASSED [ 76%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_change_stopped[avplayer-m4a] PASSED [ 77%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_change_stopped[avplayer-aac] PASSED [ 78%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_change_stopped[avplayer-caf] PASSED [ 78%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_change_playing[avplayer-wav] PASSED [ 79%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_change_playing[avplayer-flac] PASSED [ 80%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_change_playing[avplayer-mp3] PASSED [ 81%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_change_playing[avplayer-aiff] PASSED [ 81%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_change_playing[avplayer-m4a] PASSED [ 82%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_change_playing[avplayer-aac] PASSED [ 83%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_source_change_playing[avplayer-caf] PASSED [ 84%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_cycles[avplayer-wav] PASSED [ 84%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_cycles[avplayer-flac] PASSED [ 85%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_cycles[avplayer-mp3] PASSED [ 86%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_cycles[avplayer-aiff] PASSED [ 87%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_cycles[avplayer-m4a] PASSED [ 87%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_cycles[avplayer-aac] PASSED [ 88%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_unload_cycles[avplayer-caf] PASSED [ 89%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_random_operations[avplayer-wav] PASSED [ 90%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_random_operations[avplayer-flac] PASSED [ 90%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_random_operations[avplayer-mp3] PASSED [ 91%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_random_operations[avplayer-aiff] PASSED [ 92%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_random_operations[avplayer-m4a] PASSED [ 93%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_random_operations[avplayer-aac] PASSED [ 93%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_random_operations[avplayer-caf] PASSED [ 94%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_damaged[avplayer-wav] PASSED [ 95%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_damaged[avplayer-flac] PASSED [ 96%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_damaged[avplayer-mp3] PASSED [ 96%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_damaged[avplayer-aiff] PASSED [ 97%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_damaged[avplayer-m4a] PASSED [ 98%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_damaged[avplayer-aac] PASSED [ 99%]
+pip-deps/kivy/tests/test_audio_behavior.py::test_damaged[avplayer-caf] [INFO   ] [GL          ] NPOT texture support is available
+PASSED [100%]
+
+=========================== short test summary info ============================
+XFAIL pip-deps/kivy/tests/test_audio_behavior.py::test_notaudio[avplayer-mp3] - listed in _KNOWN_FAILURES
+XFAIL pip-deps/kivy/tests/test_audio_behavior.py::test_source_notaudio[avplayer-mp3] - listed in _KNOWN_FAILURES
+========== 131 passed, 76 deselected, 2 xfailed in 132.37s (0:02:12) ===========
+BEHAVIOR exit 0
+CHECK done
+The app terminated with the exit code 0.

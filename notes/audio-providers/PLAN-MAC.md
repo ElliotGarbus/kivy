@@ -720,6 +720,50 @@ Branch `audio-avplayer-contract`, from `upstream/master` after #9530 merges
 PR title: "avplayer audio: pause, pitch, on_eos, errors, and the iOS
 session category".
 
+Pushed 2026-12-01 (`c64df0ee2`, worktree `kivy-audio-s3`), draft PR
+[#9574](https://github.com/kivy/kivy/pull/9574). Branched from S2 with
+#9529 and #9530 cherry-picked (`28f3a9dec`, `888e75b68`; the `pitch`
+docstring conflict keeps S1's text); rebase as they merge.
+
+- Steps 1-9 as planned. `load()` also raises "No such file" first;
+  AVAudioPlayer's `NSError` is a bare OSStatus, so the message decodes the
+  four-character code (`typ?` unsupported file type, `fmt?`, `dta?`,
+  `wht?`, `perm`).
+- Queue (step 5): `_apply()` reads the desired state under a lock: target
+  (`play`/`pause`/`stop`), pending seek (with an id, so a seek arriving
+  mid-apply isn't lost), settings (volume, clamped rate, loops), and
+  `prepareToPlay` once per load. `play()` and `stop()` request a seek to
+  0; `pause()` requests a seek to the current position, so the reported
+  position holds (the native pause lands 30-50 ms later). An end from the
+  delegate is ignored while a transport command is pending (that command
+  decides). A failed `play` posts `on_error` only if no newer command
+  came.
+- Two rubicon-objc findings: (1) `addOperationWithBlock:` autoreleases
+  its operation on the calling thread; without an `autoreleasepool()`
+  around it, a thread that never drains a pool (tests, possibly Kivy's
+  loop) keeps every block, its closure and the `Sound` alive (20/20
+  leaked in a script, 0/20 with the pool; `alloc().init()` plus
+  `addExecutionBlock:` still leaked). (2) A weak `objc_property` can't be
+  set to `None` (0.6.0 calls `weakref.ref(None)`), so `unload()` doesn't
+  clear `delegate.sound`; a per-load token on the delegate drops stale
+  callbacks instead.
+- Step 4: the `KIVY_AUDIO_CATEGORY` table moved to
+  `kivy.core.audio_output._audio_category()` (category names; `sdl3`
+  encodes it for the hint). `avplayer` applies SDL's options per category
+  (`UpdateAudioSession()` in SDL 3.4.20) once per process, on the queue,
+  only while the session is still SoloAmbient.
+- New C8 test 12 `test_random_operations` in the shared suite (step 5's
+  stress), with `'*'` entries for `sdl3` (S2's provider) and `gstplayer`.
+- macOS: behavior suite 175 passed, 34 xfailed; `avplayer` 131 passed, 2
+  xfailed (`notaudio.mp3`, now also `test_source_notaudio`) on three
+  runs. Unit, contract, provider and `test_audio.py`: 136 passed, 1
+  xfailed. 50 cycles: every delegate freed.
+- iPhone (wheels `ios-build/wheelhouse-s3-*`, kivy-ios deps): `avplayer`
+  behavior 131 passed, 2 xfailed. Session after `avplayer` plays first
+  (`ios-check` `session` scenario): unset gives Playback, options 3;
+  `ambient` gives Ambient, 1; `playback` gives Playback, 3 (iOS adds mix
+  to duck). Results in `results/ios-s3/`.
+
 ## M2. `ffpyplayer` meets the contracts (only if it's kept)
 
 Runs only if the decision is to keep ffpyplayer; if it's removed, #9546
