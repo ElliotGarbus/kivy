@@ -268,6 +268,12 @@ Every transition, with the events it dispatches:
 - Turning `loop` off while playing lets the current pass finish, then
   `on_eos` and `on_stop`.
 - `on_stop` semantics match #9533 for `sdl3` and Kivy 2.x.
+- Timing: `on_play` and `state` change when `play()` is called. How long
+  the sound then takes to be heard, and how long after its end `on_eos`
+  comes, depend on the provider and the platform; the contract doesn't
+  bound them, and the docs (the `Sound` module docstring, S1) say only
+  that, with no measured figures in provider docstrings. (2026-12-02,
+  replacing S2's per-provider start latency.)
 
 ## C5. Pause
 
@@ -439,15 +445,19 @@ restored `SoundLoader._classes`. Never skipped. Covers:
   formats and not others isn't skipped; the tests report those formats.
   CI must still run the contract tests above; S2 checks the skip count on
   each CI job so a whole provider doesn't silently disappear.
-- Tests, with tolerances for polling providers (end-of-sound events within
-  0.3 s of `length`):
+- Tests. Start and end timing depend on the provider (C4), so the end
+  may come up to 0.3 s before `length` after `play()` and up to 1 s after
+  it (`EARLY_END`, `LATE_END`); no per-provider or CI-only tolerances. A
+  provider or device that needs more than 1 s gets a `_KNOWN_FAILURES`
+  entry saying so:
   1. Load returns a `Sound`; `length` is within 50 ms of 1.0 (`aac` within
      1.1 s, see C7).
   2. `play()`: `state == 'play'`, one `on_play`. Reaching the end: one
      `on_eos`, then one `on_stop`, `state == 'stop'`.
   3. `loop = True` for 2.5 s: no events per pass, `get_pos()` wraps;
      `stop()`: one `on_stop`, no `on_eos`.
-  4. `pause()` at 0.3 s: `state == 'pause'`, `get_pos()` stays within
+  4. `pause()` once `get_pos()` passes 0.2 s (however long playback took
+     to start): `state == 'pause'`, `get_pos()` stays within
      50 ms for 0.3 s; `resume()`: position advances; reaches the end
      with one `on_eos`.
   5. `seek(0.5)` while playing and while paused: `get_pos()` within 0.1 s,
