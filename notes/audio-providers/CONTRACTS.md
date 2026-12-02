@@ -216,6 +216,11 @@ A file that loads can still fail in three ways (SP1, W-SP1):
    each provider step checks what such a file does with `loop` on and
    records it. Wall time is the measure, not
    `get_pos()` (`mediafoundation` jumps it to the end on such an end).
+   It counts start and restart time as play time (C4: unbounded), so it
+   never reports a good sound, but a provider whose restart is slow
+   compared with the length may miss a damaged looping sound; the
+   docstring says so (S1 `ef82ec4a8`). `sdl3` doesn't depend on it for
+   loops: it repeats a pass only if the pass produced samples.
    With `length` unknown (0) the rule doesn't apply: a real sound
    shorter than any threshold would be reported as an error. Those files
    are caught at load where the provider can (C2).
@@ -454,7 +459,8 @@ restored `SoundLoader._classes`. Never skipped. Covers:
      1.1 s, see C7).
   2. `play()`: `state == 'play'`, one `on_play`. Reaching the end: one
      `on_eos`, then one `on_stop`, `state == 'stop'`.
-  3. `loop = True` for 2.5 s: no events per pass, `get_pos()` wraps;
+  3. `loop = True` for `LENGTH + LATE_END + 0.5` (2.5 s): no events per
+     pass, `get_pos()` wraps;
      `stop()`: one `on_stop`, no `on_eos`.
   4. `pause()` once `get_pos()` passes 0.2 s (however long playback took
      to start): `state == 'pause'`, `get_pos()` stays within

@@ -253,6 +253,11 @@ Record each change to `CONTRACTS.md` here with the date and the commit.
   end may come up to 0.3 s early and 1 s late (`EARLY_END`, `LATE_END`),
   test 4 pauses once `get_pos()` passes 0.2 s; S2's `_START_LATENCY` and
   the CI-only 0.6 s `END_TOLERANCE` are gone (S2 `200f54a2f`).
+- 2026-12-02: loop timing. C3: `_ended_early()` counts start and restart
+  time as play time, so slow restarts can miss a damaged looping sound
+  (never a false error); documented in its docstring (S1 `ef82ec4a8`). C8
+  test 3: the loop window is `LENGTH + LATE_END + 0.5` (S2 `ca4d98394`).
+  All cherry-picked to S2, S3, S4 and M6.
 
 ## Open questions
 
