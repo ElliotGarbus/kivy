@@ -33,6 +33,10 @@ find_links = ["wheels"]
 # pygments stays: pytest (S2) imports it.
 exclude = ["kivy-garden", "docutils"]
 
+[tool.kivy.android.permissions]
+# W4b records the loop gaps through the microphone.
+uses = ["RECORD_AUDIO"]
+
 [tool.kivy.android.gradle]
 # SP7 and W5; same version as the Media3 video provider's docs.
 dependencies = ["androidx.media3:media3-exoplayer:1.11.1"]

@@ -1,0 +1,119 @@
+[
+  {
+    "type": "info",
+    "sdk": 37,
+    "phases": [
+      "chain"
+    ]
+  },
+  {
+    "type": "volume",
+    "was": 17,
+    "max": 25
+  },
+  {
+    "type": "chain",
+    "file": "short1.wav",
+    "wraps_s": [
+      0.858,
+      1.719,
+      2.868,
+      3.768,
+      4.882
+    ],
+    "errors": [],
+    "mic_source": 9,
+    "mic_error": null,
+    "recording": "loop-chain-wav.wav"
+  },
+  {
+    "type": "chain",
+    "file": "short1.flac",
+    "wraps_s": [
+      0.621,
+      1.728,
+      2.62,
+      3.76,
+      4.645
+    ],
+    "errors": [],
+    "mic_source": 9,
+    "mic_error": null,
+    "recording": "loop-chain-flac.wav"
+  },
+  {
+    "type": "chain",
+    "file": "short1.mp3",
+    "wraps_s": [
+      0.721,
+      1.768,
+      2.769,
+      3.763,
+      4.77
+    ],
+    "errors": [],
+    "mic_source": 9,
+    "mic_error": null,
+    "recording": "loop-chain-mp3.wav"
+  },
+  {
+    "type": "chain",
+    "file": "short1.ogg",
+    "wraps_s": [
+      0.748,
+      1.764,
+      2.748,
+      3.753,
+      4.767
+    ],
+    "errors": [],
+    "mic_source": 9,
+    "mic_error": null,
+    "recording": "loop-chain-ogg.wav"
+  },
+  {
+    "type": "chain",
+    "file": "short1.opus",
+    "wraps_s": [
+      0.715,
+      1.707,
+      2.725,
+      3.729,
+      4.751
+    ],
+    "errors": [],
+    "mic_source": 9,
+    "mic_error": null,
+    "recording": "loop-chain-opus.wav"
+  },
+  {
+    "type": "chain",
+    "file": "short1.m4a",
+    "wraps_s": [
+      0.721,
+      1.757,
+      2.795,
+      3.793,
+      4.78
+    ],
+    "errors": [],
+    "mic_source": 9,
+    "mic_error": null,
+    "recording": "loop-chain-m4a.wav"
+  },
+  {
+    "type": "chain",
+    "file": "short1.aac",
+    "wraps_s": [
+      0.753,
+      2.001,
+      3.044,
+      4.044,
+      5.064
+    ],
+    "errors": [],
+    "mic_source": 9,
+    "mic_error": null,
+    "recording": "loop-chain-aac.wav"
+  }
+]

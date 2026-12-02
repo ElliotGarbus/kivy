@@ -10,7 +10,8 @@ at the end, and run_check.sh pulls the files with ``run-as``.
 With ``mode.txt`` containing ``sp7`` (run_sp7.sh writes it), it runs the
 SP7 Media3 spike instead and writes ``sp7.json``. With ``s2`` (run_s2.sh),
 it runs ``s2/test_audio_behavior.py`` with pytest inside the running app
-and writes ``behavior.xml`` and ``behavior.log``.
+and writes ``behavior.xml`` and ``behavior.log``. With ``w4b`` (run_w4b.sh),
+it runs ``w4b.run()`` and writes ``w4b.json``.
 """
 
 import asyncio
@@ -54,6 +55,9 @@ class AudioCheckApp(App):
         if MODE == "s2":
             asyncio.get_event_loop().create_task(self.check_s2())
             return
+        if MODE == "w4b":
+            asyncio.get_event_loop().create_task(self.check_w4b())
+            return
         asyncio.get_event_loop().create_task(self.check())
 
     async def check_s2(self):
@@ -72,6 +76,21 @@ class AudioCheckApp(App):
                     "--rootdir", str(s2),
                     "--junitxml", str(out / "behavior.xml")])
             log("S2 exit", int(code))
+            log("DONE", out)
+            self.status.text = "done"
+        except Exception:
+            log("FAIL", traceback.format_exc().replace("\n", " | "))
+            self.status.text = "failed"
+
+    async def check_w4b(self):
+        out = Path(self.user_data_dir)
+        try:
+            await asyncio.sleep(0.5)
+            import w4b
+            phases = HERE / "w4b_phases.txt"
+            phases = (phases.read_text().split() if phases.exists()
+                      else w4b.PHASES)
+            w4b.run(FIXTURES, out / "w4b.json", phases)
             log("DONE", out)
             self.status.text = "done"
         except Exception:

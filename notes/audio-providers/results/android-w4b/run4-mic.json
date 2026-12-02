@@ -1,0 +1,156 @@
+[
+  {
+    "recording": "loop-aac.wav",
+    "first_ms": 0.0,
+    "last_ms": 5499.5,
+    "level": 47,
+    "noise": null,
+    "gaps": [
+      [
+        2,
+        330.0
+      ],
+      [
+        333,
+        6.0
+      ],
+      [
+        343,
+        3.5
+      ],
+      [
+        352,
+        1.0
+      ],
+      [
+        391,
+        4.5
+      ],
+      [
+        401,
+        6.0
+      ],
+      [
+        408,
+        253.0
+      ],
+      [
+        1665,
+        41.0
+      ],
+      [
+        2710,
+        41.0
+      ],
+      [
+        3756,
+        40.5
+      ],
+      [
+        4801,
+        41.0
+      ]
+    ],
+    "length": 1.045
+  },
+  {
+    "recording": "loop-flac.wav",
+    "first_ms": 0.0,
+    "last_ms": 5499.5,
+    "level": 48,
+    "noise": null,
+    "gaps": [
+      [
+        2,
+        546.0
+      ]
+    ],
+    "length": 1.0
+  },
+  {
+    "recording": "loop-m4a.wav",
+    "first_ms": 0.0,
+    "last_ms": 5499.5,
+    "level": 52,
+    "noise": null,
+    "gaps": [
+      [
+        3,
+        632.0
+      ]
+    ],
+    "length": 1.045
+  },
+  {
+    "recording": "loop-mp3.wav",
+    "first_ms": 0.0,
+    "last_ms": 5499.5,
+    "level": 48,
+    "noise": null,
+    "gaps": [
+      [
+        2,
+        595.5
+      ]
+    ],
+    "length": 1.032
+  },
+  {
+    "recording": "loop-ogg.wav",
+    "first_ms": 0.0,
+    "last_ms": 5499.5,
+    "level": 49,
+    "noise": null,
+    "gaps": [
+      [
+        2,
+        612.5
+      ]
+    ],
+    "length": 1.0
+  },
+  {
+    "recording": "loop-opus.wav",
+    "first_ms": 0.0,
+    "last_ms": 5499.5,
+    "level": 49,
+    "noise": null,
+    "gaps": [
+      [
+        4,
+        575.0
+      ],
+      [
+        1580,
+        3.5
+      ],
+      [
+        2583,
+        3.5
+      ],
+      [
+        3586,
+        3.5
+      ],
+      [
+        4590,
+        3.5
+      ]
+    ],
+    "length": 1.0
+  },
+  {
+    "recording": "loop-wav.wav",
+    "first_ms": 0.0,
+    "last_ms": 5499.5,
+    "level": 48,
+    "noise": null,
+    "gaps": [
+      [
+        2,
+        584.0
+      ]
+    ],
+    "length": 1.0
+  }
+]

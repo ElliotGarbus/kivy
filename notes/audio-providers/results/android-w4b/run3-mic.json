@@ -1,0 +1,132 @@
+[
+  {
+    "recording": "loop-chain-aac.wav",
+    "first_ms": 0.0,
+    "last_ms": 5499.5,
+    "level": 48,
+    "noise": null,
+    "gaps": [
+      [
+        2,
+        632.5
+      ],
+      [
+        1639,
+        41.0
+      ],
+      [
+        2684,
+        40.5
+      ],
+      [
+        3730,
+        41.0
+      ],
+      [
+        4775,
+        41.0
+      ]
+    ],
+    "length": null
+  },
+  {
+    "recording": "loop-chain-flac.wav",
+    "first_ms": 0.0,
+    "last_ms": 5499.5,
+    "level": 49,
+    "noise": null,
+    "gaps": [
+      [
+        2,
+        529.5
+      ]
+    ],
+    "length": null
+  },
+  {
+    "recording": "loop-chain-m4a.wav",
+    "first_ms": 0.0,
+    "last_ms": 5499.5,
+    "level": 49,
+    "noise": null,
+    "gaps": [
+      [
+        2,
+        581.0
+      ]
+    ],
+    "length": null
+  },
+  {
+    "recording": "loop-chain-mp3.wav",
+    "first_ms": 0.0,
+    "last_ms": 5499.5,
+    "level": 49,
+    "noise": null,
+    "gaps": [
+      [
+        2,
+        583.0
+      ]
+    ],
+    "length": null
+  },
+  {
+    "recording": "loop-chain-ogg.wav",
+    "first_ms": 0.0,
+    "last_ms": 5499.5,
+    "level": 49,
+    "noise": null,
+    "gaps": [
+      [
+        2,
+        589.5
+      ]
+    ],
+    "length": null
+  },
+  {
+    "recording": "loop-chain-opus.wav",
+    "first_ms": 0.0,
+    "last_ms": 5499.5,
+    "level": 49,
+    "noise": null,
+    "gaps": [
+      [
+        2,
+        590.5
+      ],
+      [
+        1594,
+        3.0
+      ],
+      [
+        2598,
+        3.0
+      ],
+      [
+        3602,
+        3.0
+      ],
+      [
+        4606,
+        2.5
+      ]
+    ],
+    "length": null
+  },
+  {
+    "recording": "loop-chain-wav.wav",
+    "first_ms": 0.0,
+    "last_ms": 5499.5,
+    "level": 49,
+    "noise": null,
+    "gaps": [
+      [
+        2,
+        470.5
+      ]
+    ],
+    "length": null
+  }
+]

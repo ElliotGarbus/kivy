@@ -1,0 +1,173 @@
+............xxxxx....FFF............xxxxxFFFFFFF............xxxxx....... [ 33%]
+............xxxxx.......xxxxx...................xxxxx................... [ 66%]
+............................................................xxxxx....... [100%]
+=================================== FAILURES ===================================
+________________________ test_play_to_end[android-opus] ________________________
+
+audio = <test_audio_behavior._Harness object at 0x76eb4383b0>
+
+    def test_play_to_end(audio):
+        sound, events = audio.load()
+        sound.play()
+        started = time.monotonic()
+        assert sound.state == 'play'
+        assert events == ['on_play']
+        assert audio.wait_for(lambda: sound.state == 'stop',
+                              LENGTH + END_TOLERANCE + 1)
+>       assert time.monotonic() - started == pytest.approx(
+            LENGTH, abs=END_TOLERANCE)
+E       assert 1.3148304040078074 == 1.0 ± 0.3
+E         
+E         comparison failed
+E         Obtained: 1.3148304040078074
+E         Expected: 1.0 ± 0.3
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:290: AssertionError
+________________________ test_play_to_end[android-m4a] _________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e849de50>
+
+    def test_play_to_end(audio):
+        sound, events = audio.load()
+        sound.play()
+        started = time.monotonic()
+        assert sound.state == 'play'
+        assert events == ['on_play']
+        assert audio.wait_for(lambda: sound.state == 'stop',
+                              LENGTH + END_TOLERANCE + 1)
+>       assert time.monotonic() - started == pytest.approx(
+            LENGTH, abs=END_TOLERANCE)
+E       assert 1.3042130140820518 == 1.0 ± 0.3
+E         
+E         comparison failed
+E         Obtained: 1.3042130140820518
+E         Expected: 1.0 ± 0.3
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:290: AssertionError
+________________________ test_play_to_end[android-aac] _________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e849d2d0>
+
+    def test_play_to_end(audio):
+        sound, events = audio.load()
+        sound.play()
+        started = time.monotonic()
+        assert sound.state == 'play'
+        assert events == ['on_play']
+        assert audio.wait_for(lambda: sound.state == 'stop',
+                              LENGTH + END_TOLERANCE + 1)
+>       assert time.monotonic() - started == pytest.approx(
+            LENGTH, abs=END_TOLERANCE)
+E       assert 1.3639398199738935 == 1.0 ± 0.3
+E         
+E         comparison failed
+E         Obtained: 1.3639398199738935
+E         Expected: 1.0 ± 0.3
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:290: AssertionError
+___________________________ test_pause[android-wav] ____________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8593930>
+
+    def test_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.3)
+        sound.pause()
+        assert sound.state == 'pause'
+        paused_at = sound.get_pos()
+>       assert paused_at > 0.15
+E       assert 0.102 > 0.15
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:318: AssertionError
+___________________________ test_pause[android-flac] ___________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e870b770>
+
+    def test_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.3)
+        sound.pause()
+        assert sound.state == 'pause'
+        paused_at = sound.get_pos()
+>       assert paused_at > 0.15
+E       assert 0.093 > 0.15
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:318: AssertionError
+___________________________ test_pause[android-mp3] ____________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8592200>
+
+    def test_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.3)
+        sound.pause()
+        assert sound.state == 'pause'
+        paused_at = sound.get_pos()
+>       assert paused_at > 0.15
+E       assert 0.079 > 0.15
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:318: AssertionError
+___________________________ test_pause[android-ogg] ____________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e870bee0>
+
+    def test_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.3)
+        sound.pause()
+        assert sound.state == 'pause'
+        paused_at = sound.get_pos()
+>       assert paused_at > 0.15
+E       assert 0.088 > 0.15
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:318: AssertionError
+___________________________ test_pause[android-opus] ___________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e84951d0>
+
+    def test_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.3)
+        sound.pause()
+        assert sound.state == 'pause'
+        paused_at = sound.get_pos()
+>       assert paused_at > 0.15
+E       assert 0.116 > 0.15
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:318: AssertionError
+___________________________ test_pause[android-m4a] ____________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e870b9a0>
+
+    def test_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.3)
+        sound.pause()
+        assert sound.state == 'pause'
+        paused_at = sound.get_pos()
+>       assert paused_at > 0.15
+E       assert 0.077 > 0.15
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:318: AssertionError
+___________________________ test_pause[android-aac] ____________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8593310>
+
+    def test_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.3)
+        sound.pause()
+        assert sound.state == 'pause'
+        paused_at = sound.get_pos()
+>       assert paused_at > 0.15
+E       assert 0.048 > 0.15
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:318: AssertionError
+10 failed, 171 passed, 35 xfailed in 281.69s (0:04:41)

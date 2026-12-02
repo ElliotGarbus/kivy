@@ -1,0 +1,513 @@
+[
+  {
+    "type": "info",
+    "sdk": 37,
+    "phases": [
+      "warm",
+      "mic",
+      "loop"
+    ]
+  },
+  {
+    "type": "volume",
+    "was": 17,
+    "max": 25
+  },
+  {
+    "type": "latency",
+    "file": "short1.wav",
+    "config": "legacy_music",
+    "seek0": false,
+    "warm": null,
+    "prepare_ms": 23.4,
+    "start_call_ms": 0.8,
+    "first_pos_ms_and_pos": [
+      160.2,
+      3
+    ],
+    "pos_at_300ms": 145,
+    "completion_ms": 1254.7,
+    "duration_ms": 1000
+  },
+  {
+    "type": "latency",
+    "file": "short1.wav",
+    "config": "legacy_music",
+    "seek0": false,
+    "warm": 0.5,
+    "prepare_ms": 27.3,
+    "start_call_ms": 1.8,
+    "first_pos_ms_and_pos": [
+      33.7,
+      3
+    ],
+    "pos_at_300ms": 203,
+    "completion_ms": 1105.2,
+    "duration_ms": 1000
+  },
+  {
+    "type": "latency",
+    "file": "short1.flac",
+    "config": "legacy_music",
+    "seek0": false,
+    "warm": null,
+    "prepare_ms": 22.6,
+    "start_call_ms": 1.9,
+    "first_pos_ms_and_pos": [
+      169.6,
+      3
+    ],
+    "pos_at_300ms": 134,
+    "completion_ms": 1253.7,
+    "duration_ms": 1000
+  },
+  {
+    "type": "latency",
+    "file": "short1.flac",
+    "config": "legacy_music",
+    "seek0": false,
+    "warm": 0.5,
+    "prepare_ms": 25.1,
+    "start_call_ms": 2.9,
+    "first_pos_ms_and_pos": [
+      40.5,
+      4
+    ],
+    "pos_at_300ms": 191,
+    "completion_ms": 1121.6,
+    "duration_ms": 1000
+  },
+  {
+    "type": "latency",
+    "file": "short1.mp3",
+    "config": "legacy_music",
+    "seek0": false,
+    "warm": null,
+    "prepare_ms": 22.9,
+    "start_call_ms": 2.4,
+    "first_pos_ms_and_pos": [
+      145.2,
+      13
+    ],
+    "pos_at_300ms": 95,
+    "completion_ms": 1308.5,
+    "duration_ms": 1032
+  },
+  {
+    "type": "latency",
+    "file": "short1.mp3",
+    "config": "legacy_music",
+    "seek0": false,
+    "warm": 0.5,
+    "prepare_ms": 23.6,
+    "start_call_ms": 3.2,
+    "first_pos_ms_and_pos": [
+      3.2,
+      13
+    ],
+    "pos_at_300ms": 231,
+    "completion_ms": 1110.9,
+    "duration_ms": 1032
+  },
+  {
+    "type": "latency",
+    "file": "short1.ogg",
+    "config": "legacy_music",
+    "seek0": false,
+    "warm": null,
+    "prepare_ms": 22.8,
+    "start_call_ms": 2.2,
+    "first_pos_ms_and_pos": [
+      166.5,
+      3
+    ],
+    "pos_at_300ms": 137,
+    "completion_ms": 1250.5,
+    "duration_ms": 1000
+  },
+  {
+    "type": "latency",
+    "file": "short1.ogg",
+    "config": "legacy_music",
+    "seek0": false,
+    "warm": 0.5,
+    "prepare_ms": 27.8,
+    "start_call_ms": 3.0,
+    "first_pos_ms_and_pos": [
+      30.7,
+      5
+    ],
+    "pos_at_300ms": 195,
+    "completion_ms": 1117.0,
+    "duration_ms": 1000
+  },
+  {
+    "type": "latency",
+    "file": "short1.opus",
+    "config": "legacy_music",
+    "seek0": false,
+    "warm": null,
+    "prepare_ms": 22.9,
+    "start_call_ms": 2.8,
+    "first_pos_ms_and_pos": [
+      223.2,
+      3
+    ],
+    "pos_at_300ms": 82,
+    "completion_ms": 1313.5,
+    "duration_ms": 1000
+  },
+  {
+    "type": "latency",
+    "file": "short1.opus",
+    "config": "legacy_music",
+    "seek0": false,
+    "warm": 0.5,
+    "prepare_ms": 31.6,
+    "start_call_ms": 3.4,
+    "first_pos_ms_and_pos": [
+      44.0,
+      4
+    ],
+    "pos_at_300ms": 182,
+    "completion_ms": 1131.7,
+    "duration_ms": 1000
+  },
+  {
+    "type": "latency",
+    "file": "short1.m4a",
+    "config": "legacy_music",
+    "seek0": false,
+    "warm": null,
+    "prepare_ms": 23.8,
+    "start_call_ms": 2.2,
+    "first_pos_ms_and_pos": [
+      162.8,
+      43
+    ],
+    "pos_at_300ms": 124,
+    "completion_ms": 1307.0,
+    "duration_ms": 1045
+  },
+  {
+    "type": "latency",
+    "file": "short1.m4a",
+    "config": "legacy_music",
+    "seek0": false,
+    "warm": 0.5,
+    "prepare_ms": 25.1,
+    "start_call_ms": 5.6,
+    "first_pos_ms_and_pos": [
+      25.1,
+      48
+    ],
+    "pos_at_300ms": 246,
+    "completion_ms": 1112.6,
+    "duration_ms": 1045
+  },
+  {
+    "type": "latency",
+    "file": "short1.aac",
+    "config": "legacy_music",
+    "seek0": false,
+    "warm": null,
+    "prepare_ms": 23.8,
+    "start_call_ms": 1.7,
+    "first_pos_ms_and_pos": [
+      192.2,
+      2
+    ],
+    "pos_at_300ms": 110,
+    "completion_ms": 1325.7,
+    "duration_ms": 1045
+  },
+  {
+    "type": "latency",
+    "file": "short1.aac",
+    "config": "legacy_music",
+    "seek0": false,
+    "warm": 0.5,
+    "prepare_ms": 23.6,
+    "start_call_ms": 3.4,
+    "first_pos_ms_and_pos": [
+      25.2,
+      13
+    ],
+    "pos_at_300ms": 200,
+    "completion_ms": 1158.9,
+    "duration_ms": 1045
+  },
+  {
+    "type": "latency",
+    "file": "short1.wav",
+    "config": "legacy_music",
+    "seek0": false,
+    "warm": 5,
+    "prepare_ms": 24.1,
+    "start_call_ms": 3.9,
+    "first_pos_ms_and_pos": [
+      85.7,
+      142
+    ],
+    "pos_at_300ms": 138,
+    "completion_ms": 1174.1,
+    "duration_ms": 1000
+  },
+  {
+    "type": "latency",
+    "file": "short1.ogg",
+    "config": "legacy_music",
+    "seek0": false,
+    "warm": 5,
+    "prepare_ms": 26.7,
+    "start_call_ms": 2.4,
+    "first_pos_ms_and_pos": [
+      79.3,
+      137
+    ],
+    "pos_at_300ms": 127,
+    "completion_ms": 1183.9,
+    "duration_ms": 1000
+  },
+  {
+    "type": "latency",
+    "file": "short1.m4a",
+    "config": "legacy_music",
+    "seek0": false,
+    "warm": 5,
+    "prepare_ms": 25.0,
+    "start_call_ms": 4.4,
+    "first_pos_ms_and_pos": [
+      89.0,
+      189
+    ],
+    "pos_at_300ms": 179,
+    "completion_ms": 1181.1,
+    "duration_ms": 1045
+  },
+  {
+    "type": "latency",
+    "file": "short1.wav",
+    "config": "legacy_music",
+    "seek0": false,
+    "warm": null,
+    "prepare_ms": 24.4,
+    "start_call_ms": 7.6,
+    "first_pos_ms_and_pos": [
+      134.5,
+      4
+    ],
+    "pos_at_300ms": 170,
+    "completion_ms": 1223.1,
+    "duration_ms": 1000,
+    "mic_source": 9,
+    "mic_error": null,
+    "mic_ref": 32,
+    "recording": "lat-short1_wav-legacy_music-cold.wav",
+    "start_frame": 14335,
+    "heard_from_ms": -284.1,
+    "heard_to_ms": 1892.9
+  },
+  {
+    "type": "latency",
+    "file": "short1.m4a",
+    "config": "legacy_music",
+    "seek0": false,
+    "warm": null,
+    "prepare_ms": 16.7,
+    "start_call_ms": 2.3,
+    "first_pos_ms_and_pos": [
+      166.1,
+      43
+    ],
+    "pos_at_300ms": 121,
+    "completion_ms": 1314.0,
+    "duration_ms": 1045,
+    "mic_source": 9,
+    "mic_error": null,
+    "mic_ref": 32,
+    "recording": "lat-short1_m4a-legacy_music-cold.wav",
+    "start_frame": 14700,
+    "heard_from_ms": -287.7,
+    "heard_to_ms": 1885.3
+  },
+  {
+    "type": "latency",
+    "file": "short1.wav",
+    "config": "legacy_music",
+    "seek0": false,
+    "warm": 0.5,
+    "prepare_ms": 30.9,
+    "start_call_ms": 3.7,
+    "first_pos_ms_and_pos": [
+      31.6,
+      3
+    ],
+    "pos_at_300ms": 194,
+    "completion_ms": 1120.0,
+    "duration_ms": 1000,
+    "mic_source": 9,
+    "mic_error": null,
+    "mic_ref": 32,
+    "recording": "lat-short1_wav-legacy_music-warm.wav",
+    "start_frame": 14480,
+    "heard_from_ms": -283.2,
+    "heard_to_ms": 1898.3
+  },
+  {
+    "type": "latency",
+    "file": "short1.m4a",
+    "config": "legacy_music",
+    "seek0": false,
+    "warm": 0.5,
+    "prepare_ms": 31.7,
+    "start_call_ms": 4.1,
+    "first_pos_ms_and_pos": [
+      27.1,
+      43
+    ],
+    "pos_at_300ms": 231,
+    "completion_ms": 1127.3,
+    "duration_ms": 1045,
+    "mic_source": 9,
+    "mic_error": null,
+    "mic_ref": 32,
+    "recording": "lat-short1_m4a-legacy_music-warm.wav",
+    "start_frame": 13931,
+    "heard_from_ms": -272.2,
+    "heard_to_ms": 1906.8
+  },
+  {
+    "type": "loop",
+    "file": "short1.wav",
+    "length": 1.0,
+    "state_at_end": "play",
+    "events": [
+      [
+        "on_play",
+        0.449
+      ],
+      [
+        "on_stop",
+        5.739
+      ]
+    ],
+    "mic_source": 9,
+    "mic_error": null,
+    "recording": "loop-wav.wav"
+  },
+  {
+    "type": "loop",
+    "file": "short1.flac",
+    "length": 1.0,
+    "state_at_end": "play",
+    "events": [
+      [
+        "on_play",
+        0.432
+      ],
+      [
+        "on_stop",
+        5.735
+      ]
+    ],
+    "mic_source": 9,
+    "mic_error": null,
+    "recording": "loop-flac.wav"
+  },
+  {
+    "type": "loop",
+    "file": "short1.mp3",
+    "length": 1.032,
+    "state_at_end": "play",
+    "events": [
+      [
+        "on_play",
+        0.446
+      ],
+      [
+        "on_stop",
+        5.726
+      ]
+    ],
+    "mic_source": 9,
+    "mic_error": null,
+    "recording": "loop-mp3.wav"
+  },
+  {
+    "type": "loop",
+    "file": "short1.ogg",
+    "length": 1.0,
+    "state_at_end": "play",
+    "events": [
+      [
+        "on_play",
+        0.441
+      ],
+      [
+        "on_stop",
+        5.784
+      ]
+    ],
+    "mic_source": 9,
+    "mic_error": null,
+    "recording": "loop-ogg.wav"
+  },
+  {
+    "type": "loop",
+    "file": "short1.opus",
+    "length": 1.0,
+    "state_at_end": "play",
+    "events": [
+      [
+        "on_play",
+        0.427
+      ],
+      [
+        "on_stop",
+        5.715
+      ]
+    ],
+    "mic_source": 9,
+    "mic_error": null,
+    "recording": "loop-opus.wav"
+  },
+  {
+    "type": "loop",
+    "file": "short1.m4a",
+    "length": 1.045,
+    "state_at_end": "play",
+    "events": [
+      [
+        "on_play",
+        0.409
+      ],
+      [
+        "on_stop",
+        5.718
+      ]
+    ],
+    "mic_source": 9,
+    "mic_error": null,
+    "recording": "loop-m4a.wav"
+  },
+  {
+    "type": "loop",
+    "file": "short1.aac",
+    "length": 1.045,
+    "state_at_end": "play",
+    "events": [
+      [
+        "on_play",
+        0.434
+      ],
+      [
+        "on_stop",
+        5.828
+      ]
+    ],
+    "mic_source": 9,
+    "mic_error": null,
+    "recording": "loop-aac.wav"
+  }
+]
