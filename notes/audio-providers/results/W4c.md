@@ -15,15 +15,24 @@ contract work), measured 2026-12-01. Tests: `test_audio_behavior.py -k sdl3`,
 | Windows 11, Python 3.12 | official 3.4.20 / 3.2.4 DLLs | 89 passed, 1 failed: `test_load[sdl3-aiff]` XPASS(strict) | 87 passed, 1 xfailed | `win-w4c/*-official.*` |
 | WSL2 Ubuntu 26.04, Python 3.14 | upstream's Linux deps (3.2.0) | 89 passed, 1 xfailed | 87 passed, 1 xfailed | `wsl2-w4c/*-3.2.0.*` |
 | WSL2 | W2's 3.2.4 build | 89 passed, 1 failed: `test_load[sdl3-aiff]` XPASS(strict) | | `wsl2-w4c/behavior-3.2.4.*` |
+| Pixel 8a, API 37, check app | real wheels from S4 (kivy-mobile-wheels CI, publish off, `3.0.0.dev202612020039`) | `sdl3` 90 passed (wav, flac, mp3, ogg, aiff); `android` 84 failed, 42 passed | not run in the app | `android-w4c/` |
 
-The xfail in the behavior suite is `test_load[sdl3-aiff]` (`_KNOWN_FAILURES`);
-in the other two it is `gstplayer`'s `_NOT_RAISING_YET` entry, not `sdl3`.
+The xfail in the behavior suite is `test_load[sdl3-aiff]` (`_KNOWN_FAILURES`,
+`linux` and `win`); in the other two it is `gstplayer`'s `_NOT_RAISING_YET`
+entry, not `sdl3`.
 
-The only failure is with SDL3_mixer 3.2.4: its AIFF decoder loads
-`short1.aiff` (`length` 1.0, as in W2), so the `('sdl3', 'aiff',
-'test_load')` entry passes, and strict xfail turns that into a failure. The
-entry holds for 3.2.0 only. When the deps move to 3.2.4 (M1) it goes;
-until then it needs a version condition, or the 3.2.4 runs fail.
+The only `sdl3` failure is with SDL3_mixer 3.2.4: its AIFF decoder loads
+`short1.aiff` (`length` 1.0, as in W2), so the `('sdl3', 'linux'|'win',
+'aiff', 'test_load')` entries pass, and strict xfail turns that into a
+failure. They hold for 3.2.0 only. When the deps move to 3.2.4 (M1) they go;
+until then a 3.2.4 build fails them.
+
+Pi 5: pending (`pi/run_w4c_on_pi.sh`, results to `pi5-w4c/`).
+
+On Android the 84 failures are all master's `android` provider: 12 tests for
+each of its 7 formats, the set the S2 report has and W4b fixes (W4b is not
+in S4). `sdl3` passes everything there, aiff included (no entry for
+`android`).
 
 ## Damaged files
 
