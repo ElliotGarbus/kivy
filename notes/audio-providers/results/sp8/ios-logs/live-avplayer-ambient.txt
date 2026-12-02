@@ -1,0 +1,100 @@
+CHECK start sp8live
+SP8 live avplayer ambient session before {'category': 'AVAudioSessionCategorySoloAmbient', 'mode': 'AVAudioSessionModeDefault', 'options': 0}
+SP8 step 0.0 Listen: is the tone playing?
+SP8 t=0.0 state=play pos=0.00
+SP8 t=0.5 state=play pos=0.38
+SP8 t=1.0 state=play pos=0.89
+SP8 t=1.5 state=play pos=1.39
+SP8 t=2.0 state=play pos=1.89
+SP8 t=2.5 state=play pos=2.39
+SP8 t=3.0 state=play pos=2.89
+SP8 t=3.5 state=play pos=3.39
+SP8 t=4.0 state=play pos=3.89
+SP8 t=4.5 state=play pos=4.39
+SP8 t=5.0 state=play pos=4.89
+SP8 t=5.5 state=play pos=5.39
+SP8 t=6.0 state=play pos=5.90
+SP8 t=6.5 state=play pos=6.40
+SP8 t=7.0 state=play pos=6.90
+SP8 t=7.5 state=play pos=7.40
+SP8 t=8.0 state=play pos=7.90
+SP8 t=8.5 state=play pos=8.40
+SP8 t=9.0 state=play pos=8.90
+SP8 t=9.5 state=play pos=9.41
+SP8 t=10.0 state=play pos=9.91
+SP8 t=10.5 state=play pos=0.41
+SP8 t=11.0 state=play pos=0.91
+SP8 t=11.5 state=play pos=1.41
+SP8 step 12.0 Turn Silent Mode ON
+SP8 t=12.0 state=play pos=1.91
+SP8 t=12.5 state=play pos=2.41
+SP8 t=13.0 state=play pos=2.91
+SP8 t=13.5 state=play pos=3.41
+SP8 t=14.0 state=play pos=3.91
+SP8 t=14.5 state=play pos=4.41
+SP8 t=15.0 state=play pos=4.92
+SP8 t=15.5 state=play pos=5.42
+SP8 t=16.0 state=play pos=5.92
+SP8 t=16.5 state=play pos=6.42
+SP8 t=17.0 state=play pos=6.92
+SP8 t=17.5 state=play pos=7.42
+SP8 t=18.0 state=play pos=7.92
+SP8 t=18.5 state=play pos=8.42
+SP8 t=19.0 state=play pos=8.93
+SP8 t=19.5 state=play pos=9.43
+SP8 t=20.0 state=play pos=9.93
+SP8 t=20.5 state=play pos=0.43
+SP8 t=21.0 state=play pos=0.93
+SP8 t=21.5 state=play pos=1.43
+SP8 t=22.0 state=play pos=1.93
+SP8 t=22.6 state=play pos=2.45
+SP8 t=23.1 state=play pos=2.95
+SP8 t=23.6 state=play pos=3.45
+SP8 step 24.1 Turn Silent Mode OFF.
+SP8 t=24.1 state=play pos=3.96
+SP8 t=24.6 state=play pos=4.46
+SP8 t=25.1 state=play pos=4.96
+SP8 t=25.6 state=play pos=5.46
+SP8 t=26.1 state=play pos=5.96
+SP8 t=26.6 state=play pos=6.46
+SP8 t=27.1 state=play pos=6.96
+SP8 t=27.6 state=play pos=7.46
+SP8 t=28.1 state=play pos=7.96
+SP8 t=28.6 state=play pos=8.46
+SP8 t=29.1 state=play pos=8.96
+SP8 t=29.6 state=play pos=9.47
+SP8 t=30.1 state=play pos=9.97
+SP8 t=30.6 state=play pos=0.47
+SP8 t=31.1 state=play pos=0.97
+SP8 t=31.6 state=play pos=1.47
+SP8 t=32.1 state=play pos=1.97
+SP8 t=32.6 state=play pos=2.47
+SP8 t=33.1 state=play pos=2.98
+SP8 t=33.6 state=play pos=3.48
+SP8 step 34.1 Go to the Home Screen, wait 5 s,
+SP8 t=34.1 state=play pos=3.98
+SP8 t=34.6 state=play pos=4.48
+SP8 t=35.1 state=play pos=4.98
+SP8 t=35.6 state=play pos=5.48
+SP8 t=36.1 state=play pos=5.98
+SP8 t=36.6 state=play pos=6.48
+SP8 t=37.1 state=play pos=6.98
+SP8 t=37.6 state=play pos=7.48
+SP8 t=38.1 state=play pos=7.99
+SP8 t=38.6 state=play pos=8.49
+SP8 t=39.1 state=play pos=8.99
+SP8 lifecycle on_pause
+SP8 lifecycle on_pause
+SP8 lifecycle on_resume
+SP8 t=47.2 (gap 8.1 s) state=play pos=0.59
+SP8 t=47.7 state=play pos=1.09
+SP8 t=48.2 state=play pos=1.59
+SP8 t=48.7 state=play pos=2.09
+SP8 t=49.2 state=play pos=2.59
+SP8 t=49.7 state=play pos=3.10
+SP8 t=50.2 state=play pos=3.60
+SP8 t=50.7 state=play pos=4.10
+SP8 t=51.2 state=play pos=4.60
+SP8 t=51.7 state=play pos=5.10
+SP8 live avplayer ambient session after {'category': 'AVAudioSessionCategoryAmbient', 'mode': 'AVAudioSessionModeDefault', 'options': 1} events [(0.0, 'on_play')] lifecycle [(39.2, 'on_pause'), (39.2, 'on_pause'), (47.2, 'on_resume')]
+CHECK done

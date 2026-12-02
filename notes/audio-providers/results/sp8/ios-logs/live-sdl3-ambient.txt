@@ -1,0 +1,123 @@
+CHECK start sp8live
+SP8 live sdl3 ambient session before {'category': 'AVAudioSessionCategorySoloAmbient', 'mode': 'AVAudioSessionModeDefault', 'options': 0}
+SP8 step 0.0 Listen: is the tone playing?
+SP8 t=0.0 state=play pos=0.00
+SP8 t=0.5 state=play pos=0.47
+SP8 t=1.0 state=play pos=0.98
+SP8 t=1.5 state=play pos=1.47
+SP8 t=2.0 state=play pos=1.98
+SP8 t=2.5 state=play pos=2.47
+SP8 t=3.0 state=play pos=2.96
+SP8 t=3.5 state=play pos=3.48
+SP8 t=4.0 state=play pos=3.97
+SP8 t=4.5 state=play pos=4.48
+SP8 t=5.0 state=play pos=4.97
+SP8 t=5.5 state=play pos=5.48
+SP8 t=6.0 state=play pos=5.97
+SP8 t=6.5 state=play pos=6.49
+SP8 t=7.0 state=play pos=6.97
+SP8 t=7.5 state=play pos=7.49
+SP8 t=8.0 state=play pos=7.98
+SP8 t=8.5 state=play pos=8.47
+SP8 t=9.0 state=play pos=8.98
+SP8 t=9.5 state=play pos=9.47
+SP8 t=10.0 state=play pos=9.98
+SP8 t=10.5 state=play pos=0.47
+SP8 t=11.0 state=play pos=0.99
+SP8 t=11.5 state=play pos=1.48
+SP8 step 12.0 Turn Silent Mode ON
+SP8 t=12.0 state=play pos=1.99
+SP8 t=12.5 state=play pos=2.48
+SP8 t=13.0 state=play pos=2.99
+SP8 t=13.5 state=play pos=3.48
+SP8 t=14.0 state=play pos=3.99
+SP8 t=14.5 state=play pos=4.49
+SP8 t=15.0 state=play pos=5.00
+SP8 t=15.5 state=play pos=5.49
+SP8 t=16.0 state=play pos=6.00
+SP8 t=16.5 state=play pos=6.49
+SP8 t=17.0 state=play pos=7.00
+SP8 t=17.5 state=play pos=7.49
+SP8 t=18.0 state=play pos=7.98
+SP8 t=18.5 state=play pos=8.49
+SP8 t=19.0 state=play pos=8.99
+SP8 t=19.5 state=play pos=9.50
+SP8 t=20.0 state=play pos=9.99
+SP8 t=20.5 state=play pos=0.50
+SP8 t=21.0 state=play pos=0.99
+SP8 t=21.5 state=play pos=1.50
+SP8 t=22.0 state=play pos=1.99
+SP8 t=22.5 state=play pos=2.51
+SP8 t=23.0 state=play pos=3.00
+SP8 t=23.5 state=play pos=3.51
+SP8 step 24.0 Turn Silent Mode OFF.
+SP8 t=24.0 state=play pos=4.00
+SP8 t=24.5 state=play pos=4.51
+SP8 t=25.0 state=play pos=5.00
+SP8 t=25.5 state=play pos=5.51
+SP8 t=26.0 state=play pos=6.00
+SP8 t=26.5 state=play pos=6.52
+SP8 t=27.0 state=play pos=7.01
+SP8 t=27.5 state=play pos=7.52
+SP8 t=28.0 state=play pos=8.01
+SP8 t=28.5 state=play pos=8.50
+SP8 t=29.0 state=play pos=9.01
+SP8 t=29.5 state=play pos=9.50
+SP8 t=30.0 state=play pos=0.01
+SP8 t=30.5 state=play pos=0.51
+SP8 t=31.0 state=play pos=1.02
+SP8 t=31.5 state=play pos=1.51
+SP8 t=32.0 state=play pos=2.02
+SP8 t=32.5 state=play pos=2.51
+SP8 t=33.0 state=play pos=3.02
+SP8 t=33.5 state=play pos=3.51
+SP8 step 34.0 Go to the Home Screen, wait 5 s,
+SP8 t=34.0 state=play pos=4.03
+SP8 t=34.5 state=play pos=4.52
+SP8 t=35.1 state=play pos=5.03
+SP8 t=35.6 state=play pos=5.52
+SP8 t=36.1 state=play pos=6.03
+SP8 t=36.6 state=play pos=6.52
+SP8 t=37.1 state=play pos=7.03
+SP8 t=37.6 state=play pos=7.53
+SP8 t=38.1 state=play pos=8.02
+SP8 t=38.6 state=play pos=8.53
+SP8 t=39.1 state=play pos=9.02
+SP8 t=39.6 state=play pos=9.53
+SP8 t=40.1 state=play pos=0.02
+SP8 t=40.6 state=play pos=0.53
+SP8 t=41.1 state=play pos=1.02
+SP8 t=41.6 state=play pos=1.53
+SP8 t=42.1 state=play pos=2.03
+SP8 t=42.6 state=play pos=2.54
+SP8 t=43.1 state=play pos=3.03
+SP8 t=43.6 state=play pos=3.52
+SP8 t=44.1 state=play pos=4.03
+SP8 t=44.6 state=play pos=4.52
+SP8 t=45.1 state=play pos=5.03
+SP8 t=45.6 state=play pos=5.53
+SP8 t=46.1 state=play pos=6.04
+SP8 t=46.6 state=play pos=6.53
+SP8 t=47.1 state=play pos=7.04
+SP8 t=47.6 state=play pos=7.53
+SP8 t=48.1 state=play pos=8.04
+SP8 t=48.6 state=play pos=8.53
+SP8 t=49.1 state=play pos=9.04
+SP8 t=49.6 state=play pos=9.54
+SP8 t=50.1 state=play pos=0.05
+SP8 t=50.6 state=play pos=0.54
+SP8 lifecycle on_pause
+SP8 lifecycle on_pause
+SP8 lifecycle on_resume
+SP8 t=57.9 (gap 7.4 s) state=play pos=2.25
+SP8 t=58.4 state=play pos=2.73
+SP8 t=58.9 state=play pos=3.25
+SP8 t=59.4 state=play pos=3.74
+SP8 t=59.9 state=play pos=4.25
+SP8 t=60.4 state=play pos=4.74
+SP8 t=60.9 state=play pos=5.23
+SP8 t=61.4 state=play pos=5.74
+SP8 t=61.9 state=play pos=6.23
+SP8 t=62.4 state=play pos=6.75
+SP8 live sdl3 ambient session after {'category': 'AVAudioSessionCategoryAmbient', 'mode': 'AVAudioSessionModeDefault', 'options': 1} events [(0.0, 'on_play')] lifecycle [(50.6, 'on_pause'), (50.6, 'on_pause'), (57.9, 'on_resume')]
+CHECK done

@@ -15,6 +15,12 @@ the run:
 - ``session [category]``: the audio session category before and after an
   ``avplayer`` sound plays first, with ``KIVY_AUDIO_CATEGORY`` set to
   ``category`` (S3 step 4).
+- ``sp8count``: SP8 item 2, looping ``tone10.wav`` sounds added one at a
+  time until a load or play fails (cap 512), ``sdl3`` then ``avplayer``.
+- ``sp8live <provider> [category]``: SP8 items 3 and 5, a looping
+  ``tone10.wav`` through ``provider`` only, with on-screen steps (silent
+  mode on and off, Home for 5 s); logs state, position, events and app
+  lifecycle every 0.5 s.
 
 ``prepare.sh`` copies the scripts and fixtures into ``src/``. Results are
 printed as the scripts' JSON lines (``APROBE``, ``SP1``, ``SP3``, ``SP4``); the app
@@ -144,6 +150,108 @@ async def run_streamdiag():
         sound.unload()
 
 
+def sound_class(provider):
+    if provider == "sdl3":
+        from kivy.core.audio_output.audio_sdl3 import SoundSDL3
+        return SoundSDL3
+    from kivy.core.audio_output.audio_avplayer import SoundAvplayer
+    return SoundAvplayer
+
+
+async def run_sp8count():
+    import json
+    import time
+    for provider in ("sdl3", "avplayer"):
+        cls = sound_class(provider)
+        sounds, errors, failure = [], [], None
+        t0 = time.monotonic()
+        for n in range(1, 513):
+            try:
+                sound = cls(source=str(FIX / "tone10.wav"), volume=0.005)
+            except Exception as e:
+                failure = "load %d: %r" % (n, e)
+                break
+            sound.bind(on_error=lambda s, msg, n=n: errors.append((n, msg)))
+            sound.loop = True
+            sound.play()
+            sounds.append(sound)
+            if n % 16 == 0:
+                await asyncio.sleep(0.2)
+                playing = sum(s.state == "play" for s in sounds)
+                print("SP8 count", provider, n, "playing", playing,
+                      "t=%.1f" % (time.monotonic() - t0), flush=True)
+                if errors or playing < n:
+                    failure = "play: %d of %d playing, errors %r" % (
+                        playing, n, errors[:3])
+                    break
+        await asyncio.sleep(1)
+        playing = sum(s.state == "play" for s in sounds)
+        print("SP8", json.dumps({
+            "item": "count", "provider": provider, "loaded": len(sounds),
+            "playing_after_1s": playing, "failure": failure,
+            "errors": len(errors), "first_errors": errors[:3],
+            "seconds": round(time.monotonic() - t0, 1),
+            "session": session()}), flush=True)
+        for sound in sounds:
+            sound.unload()
+        await asyncio.sleep(1)
+
+
+LIFECYCLE = []
+
+SP8_STEPS = [
+    (0, "Listen: is the tone playing?\nIs the Music app's sound lowered, "
+        "unchanged or stopped?"),
+    (12, "Turn Silent Mode ON\n(Action button or Control Center).\n"
+         "Is the tone still heard?"),
+    (24, "Turn Silent Mode OFF.\nIs the tone heard again?"),
+    (34, "Go to the Home Screen, wait 5 s,\nthen open the app again.\n"
+         "Was the tone heard on the Home Screen?"),
+]
+
+
+async def run_sp8live(arg):
+    import time
+    from kivy.app import App
+    provider, _, category = arg.partition(" ")
+    if category:
+        os.environ["KIVY_AUDIO_CATEGORY"] = category
+    label = App.get_running_app().root
+    print("SP8 live", provider, category or "(unset)", "session before",
+          session(), flush=True)
+    events = []
+    sound = sound_class(provider)(source=str(FIX / "tone10.wav"), volume=0.3)
+    for name in ("on_play", "on_stop", "on_eos", "on_error"):
+        sound.bind(**{name: (lambda n: lambda *a: events.append(
+            (round(time.monotonic() - t0, 1), n)))(name)})
+    t0 = time.monotonic()
+    sound.loop = True
+    sound.play()
+    step = -1
+    last = t0
+    while True:
+        t = time.monotonic() - t0
+        while step + 1 < len(SP8_STEPS) and t >= SP8_STEPS[step + 1][0]:
+            step += 1
+            label.text = SP8_STEPS[step][1]
+            print("SP8 step %.1f %s" % (t, SP8_STEPS[step][1].split("\n")[0]),
+                  flush=True)
+        resumed = [x for x, n in LIFECYCLE if n == "on_resume"]
+        if resumed and time.monotonic() - resumed[-1] >= 5 or t > 300:
+            label.text = "Done"
+            break
+        gap = time.monotonic() - last
+        last = time.monotonic()
+        print("SP8 t=%.1f%s state=%s pos=%.2f" % (
+            t, " (gap %.1f s)" % gap if gap > 1.5 else "", sound.state,
+            sound.get_pos()), flush=True)
+        await asyncio.sleep(0.5)
+    print("SP8 live", provider, category or "(unset)", "session after",
+          session(), "events", events, "lifecycle",
+          [(round(x - t0, 1), n) for x, n in LIFECYCLE], flush=True)
+    sound.unload()
+
+
 async def run_scenario():
     if SCENARIO == "probe":
         import format_probe
@@ -169,13 +277,31 @@ async def run_scenario():
         await run_session(ARG)
     elif SCENARIO == "streamdiag":
         await run_streamdiag()
+    elif SCENARIO == "sp8count":
+        await run_sp8count()
+    elif SCENARIO == "sp8live":
+        await run_sp8live(ARG)
     else:
         print("CHECK unknown scenario", SCENARIO, flush=True)
 
 
 class AudioCheckApp(App):
     def build(self):
-        return Label(text=f"audio check: {SCENARIO}")
+        label = Label(text=f"audio check: {SCENARIO}", font_size="24sp",
+                      halign="center", valign="middle")
+        label.bind(size=lambda w, size: setattr(w, "text_size", size))
+        return label
+
+    def on_pause(self):
+        import time
+        LIFECYCLE.append((time.monotonic(), "on_pause"))
+        print("SP8 lifecycle on_pause", flush=True)
+        return True
+
+    def on_resume(self):
+        import time
+        LIFECYCLE.append((time.monotonic(), "on_resume"))
+        print("SP8 lifecycle on_resume", flush=True)
 
     def on_start(self):
         # A locked screen interrupts audio and stalls the run.
