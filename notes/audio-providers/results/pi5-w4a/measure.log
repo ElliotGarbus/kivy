@@ -1,0 +1,27 @@
+[WARNING] [Kivy        ] KIVY_DESKTOP_PATH_ID not set. If your application targets desktop platforms, set it to provide a user-friendly application name for directories. See https://kivy.org/doc/stable/guide/environment.html
+[INFO   ] [Logger      ] Record log in /home/edgarbus/.kivy/logs/kivy_26-12-01_11.txt
+[INFO   ] [Kivy        ] v3.0.0.dev0
+[INFO   ] [Kivy        ] Installed at "/home/edgarbus/kivy-w4a/kivy/__init__.py"
+[INFO   ] [Python      ] v3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]
+[INFO   ] [Python      ] Interpreter at "/home/edgarbus/kivy-s2-venv/bin/python"
+[INFO   ] [Logger      ] Purge log fired. Processing...
+[INFO   ] [Logger      ] Purge finished!
+[INFO   ] [AudioGstplayer] Using GStreamer 1.26.2
+[INFO   ] [Audio_output] Providers: audio_gstplayer, audio_sdl3 (audio_ffpyplayer ignored)
+W4A {"type": "info", "label": "pi5", "platform": "linux", "gstreamer": "1.26.2", "registry": null, "import_s": 0.073, "first_load_s": 0.076, "init_s": 0.012}
+W4A {"type": "load", "file": "short1.wav", "median_ms": 42.2, "max_ms": 42.9, "length": 1.0}
+W4A {"type": "load", "file": "short1.flac", "median_ms": 42.3, "max_ms": 47.2, "length": 1.0}
+W4A {"type": "load", "file": "short1.mp3", "median_ms": 42.1, "max_ms": 42.2, "length": 1.0}
+W4A {"type": "load", "file": "short1.ogg", "median_ms": 42.1, "max_ms": 42.4, "length": 1.0}
+W4A {"type": "load", "file": "short1.opus", "median_ms": 42.2, "max_ms": 42.8, "length": 1.0}
+W4A {"type": "load", "file": "short1.m4a", "median_ms": 42.2, "max_ms": 102.9, "length": 1.0}
+W4A {"type": "load", "file": "short1.aac", "median_ms": 42.2, "max_ms": 47.2, "length": 1.045}
+W4A {"type": "loop", "file": "tone10.wav", "pitch": 1.0, "seconds": 22, "length": 10.0, "state_at_end": "play", "events": ["on_stop"], "loop_gaps_ms": [], "loud_span_ms": 21786.5}
+W4A {"type": "loop", "file": "short1.wav", "pitch": 1.0, "seconds": 5.5, "length": 1.0, "state_at_end": "play", "events": ["on_stop"], "loop_gaps_ms": [], "loud_span_ms": 5158.5}
+W4A {"type": "loop", "file": "short1.ogg", "pitch": 1.0, "seconds": 5.5, "length": 1.0, "state_at_end": "play", "events": ["on_stop"], "loop_gaps_ms": [], "loud_span_ms": 5158.5}
+W4A {"type": "loop", "file": "short1.flac", "pitch": 1.0, "seconds": 5.5, "length": 1.0, "state_at_end": "play", "events": ["on_stop"], "loop_gaps_ms": [], "loud_span_ms": 5158.5}
+W4A {"type": "loop", "file": "short1.mp3", "pitch": 1.0, "seconds": 5.5, "length": 1.0, "state_at_end": "play", "events": ["on_stop"], "loop_gaps_ms": [31.5, 31.5, 31.5, 31.5], "loud_span_ms": 5128.0}
+W4A {"type": "loop", "file": "short1.m4a", "pitch": 1.0, "seconds": 5.5, "length": 1.0, "state_at_end": "play", "events": ["on_stop"], "loop_gaps_ms": [45.0, 45.0, 45.0, 45.0], "loud_span_ms": 5158.5}
+W4A {"type": "loop", "file": "short1.opus", "pitch": 1.0, "seconds": 5.5, "length": 1.0, "state_at_end": "play", "events": ["on_stop"], "loop_gaps_ms": [1.0, 1.0, 1.0, 1.0, 1.0], "loud_span_ms": 5158.5}
+W4A {"type": "loop", "file": "tone10.wav", "pitch": 1.5, "seconds": 15, "length": 10.0, "state_at_end": "play", "events": ["on_stop"], "loop_gaps_ms": [], "loud_span_ms": 14658.5, "peak_hz_first_pass": 660.0, "peak_hz_second_pass": 660.0}
+W4A-DONE /home/edgarbus/audio-w4a-run/audio/results/W4a-pi5.json

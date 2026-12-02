@@ -85,7 +85,7 @@ Every run with the test branch; `gstplayer`'s known-failure entries removed.
 |---|---|---|
 | Windows 11, Python 3.12, GStreamer wheels 1.28.9 | behavior, `test_audio_gstplayer`, contracts, provider, audio, `test_video_gstplayer`, policy | 396 passed, 37 xfailed (other providers), no XPASS (`win-w4a/`) |
 | WSL2 Ubuntu 26.04, Python 3.14, GStreamer 1.28.2 | the same without the video test | 373 passed, 37 xfailed (`wsl2-w4a/`) |
-| Pi 5 | the same | pending: `pi/run_w4a_on_pi.sh` (`pi5-w4a/`) |
+| Pi 5, Raspberry Pi OS, GStreamer 1.26.2 | the same | 373 passed, 37 xfailed (`pi5-w4a/`) |
 
 All 126 `gstplayer` behavior cases pass on Windows (wav, flac, mp3, ogg,
 opus, m4a, aac). S3's new `test_random_operations` (from
@@ -95,10 +95,10 @@ WSL2, so its `('gstplayer', '*', '*', 'test_random_operations')` entry goes
 with the other 11 when W4a is rebased.
 
 `load()` of `short1.*` (median of 5, `tools/w4a_measure.py`,
-`W4a-<label>.json`): Windows 89-105 ms, WSL2 26-32 ms; `length` 1.0 for
+`W4a-<label>.json`): Windows 89-105 ms, WSL2 26-32 ms, Pi 5 42 ms; `length` 1.0 for
 every file (aac 1.045, an estimate).
 
-Loop gaps (loopback capture, SP6's detector): `tone10.wav` none on Windows
-and WSL2 (target under 10 ms); `short1` wav, ogg, flac none, opus 0.5 ms,
-mp3 32 ms, m4a 45 ms. `tone10.wav` at `pitch = 1.5`: 660 Hz in the first
+Loop gaps (loopback capture, SP6's detector): `tone10.wav` none on Windows,
+WSL2 and the Pi 5 (target under 10 ms); `short1` wav, ogg, flac none, opus
+0.5-1 ms, mp3 31.5-32 ms, m4a 45 ms, the same on all three. `tone10.wav` at `pitch = 1.5`: 660 Hz in the first
 and second pass.

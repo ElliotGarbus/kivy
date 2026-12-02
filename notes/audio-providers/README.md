@@ -52,7 +52,7 @@ upstream PR.
 | SP8 spike: mobile audio measurements, Android half | Windows | `audio-provider-notes` (results only) | not started |
 | W2 phase 1 checks | Windows | none | Windows done 2026-11-30 (`results/win-w2/`), step 5 official SDL3 binaries done (`results/W2-official-sdl3.md`); rebased M1 `e084ac90e` on Windows, WSL2, Pi 5 and Android done 2026-12-01 (`results/W2.md`); done |
 | W3 `mediafoundation` (phase 3) | Windows | `audio-mediafoundation` | draft PR [#9567](https://github.com/kivy/kivy/pull/9567) 2026-11-30; rebased onto master with #9533 and pitch-change fix 2026-12-01 (`c821b02dd`); passes S2; rebase again when S1 merges (`results/W3.md`) |
-| W4a `gstplayer` contract | Windows | `audio-gstplayer-contract` | draft PR [#9575](https://github.com/kivy/kivy/pull/9575) 2026-12-01 (`7bbc1e347`); passes S2 with no `gstplayer` entries on Windows and WSL2, and S3's `test_random_operations`; loops by segment seek only (SP6's `about-to-finish` dropped); Pi 5 pending (`pi/run_w4a_on_pi.sh`); rebase when S1 merges (`results/W4a.md`) |
+| W4a `gstplayer` contract | Windows | `audio-gstplayer-contract` | draft PR [#9575](https://github.com/kivy/kivy/pull/9575) 2026-12-01 (`7bbc1e347`); passes S2 with no `gstplayer` entries on Windows, WSL2 and Pi 5, and S3's `test_random_operations`; loops by segment seek only (SP6's `about-to-finish` dropped); rebase when S1 merges (`results/W4a.md`) |
 | W4b `android` (`MediaPlayer`) contract | Windows | `audio-android-contract` | not started |
 | W4c `sdl3` contract checks | Windows | none | waits for S4 |
 | W4d `ffpyplayer` contract checks (only if kept) | Windows | none | waits for M2 |
