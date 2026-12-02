@@ -1,0 +1,184 @@
+[
+  {
+    "type": "info",
+    "label": "win",
+    "platform": "win32",
+    "gstreamer": "1.28.9",
+    "registry": "C:/Users/ellio/PycharmProjects/KivyPRs-audio-master/.venv/Temp/gstreamer-1.0/registry-win-amd64.bin",
+    "import_s": 0.202,
+    "first_load_s": 0.194,
+    "init_s": 0.061
+  },
+  {
+    "type": "load",
+    "file": "short1.wav",
+    "median_ms": 99.4,
+    "max_ms": 106.8,
+    "length": 1.0
+  },
+  {
+    "type": "load",
+    "file": "short1.flac",
+    "median_ms": 105.1,
+    "max_ms": 114.2,
+    "length": 1.0
+  },
+  {
+    "type": "load",
+    "file": "short1.mp3",
+    "median_ms": 97.2,
+    "max_ms": 108.7,
+    "length": 1.0
+  },
+  {
+    "type": "load",
+    "file": "short1.ogg",
+    "median_ms": 98.0,
+    "max_ms": 109.3,
+    "length": 1.0
+  },
+  {
+    "type": "load",
+    "file": "short1.opus",
+    "median_ms": 99.1,
+    "max_ms": 108.2,
+    "length": 1.0
+  },
+  {
+    "type": "load",
+    "file": "short1.m4a",
+    "median_ms": 93.8,
+    "max_ms": 100.1,
+    "length": 1.0
+  },
+  {
+    "type": "load",
+    "file": "short1.aac",
+    "median_ms": 88.8,
+    "max_ms": 98.2,
+    "length": 1.045
+  },
+  {
+    "type": "loop",
+    "file": "tone10.wav",
+    "pitch": 1.0,
+    "seconds": 22,
+    "length": 10.0,
+    "state_at_end": "play",
+    "events": [
+      "on_stop"
+    ],
+    "loop_gaps_ms": [],
+    "loud_span_ms": 21999.5
+  },
+  {
+    "type": "loop",
+    "file": "short1.wav",
+    "pitch": 1.0,
+    "seconds": 5.5,
+    "length": 1.0,
+    "state_at_end": "play",
+    "events": [
+      "on_stop"
+    ],
+    "loop_gaps_ms": [],
+    "loud_span_ms": 5219.5
+  },
+  {
+    "type": "loop",
+    "file": "short1.ogg",
+    "pitch": 1.0,
+    "seconds": 5.5,
+    "length": 1.0,
+    "state_at_end": "play",
+    "events": [
+      "on_stop"
+    ],
+    "loop_gaps_ms": [],
+    "loud_span_ms": 5219.5
+  },
+  {
+    "type": "loop",
+    "file": "short1.flac",
+    "pitch": 1.0,
+    "seconds": 5.5,
+    "length": 1.0,
+    "state_at_end": "play",
+    "events": [
+      "on_stop"
+    ],
+    "loop_gaps_ms": [],
+    "loud_span_ms": 5239.5
+  },
+  {
+    "type": "loop",
+    "file": "short1.mp3",
+    "pitch": 1.0,
+    "seconds": 5.5,
+    "length": 1.0,
+    "state_at_end": "play",
+    "events": [
+      "on_stop"
+    ],
+    "loop_gaps_ms": [
+      32.0,
+      32.0,
+      32.0,
+      32.0,
+      32.0
+    ],
+    "loud_span_ms": 5209.5
+  },
+  {
+    "type": "loop",
+    "file": "short1.m4a",
+    "pitch": 1.0,
+    "seconds": 5.5,
+    "length": 1.0,
+    "state_at_end": "play",
+    "events": [
+      "on_stop"
+    ],
+    "loop_gaps_ms": [
+      45.0,
+      45.0,
+      45.0,
+      45.0
+    ],
+    "loud_span_ms": 5181.0
+  },
+  {
+    "type": "loop",
+    "file": "short1.opus",
+    "pitch": 1.0,
+    "seconds": 5.5,
+    "length": 1.0,
+    "state_at_end": "play",
+    "events": [
+      "on_stop"
+    ],
+    "loop_gaps_ms": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "loud_span_ms": 5209.5
+  },
+  {
+    "type": "loop",
+    "file": "tone10.wav",
+    "pitch": 1.5,
+    "seconds": 15,
+    "length": 10.0,
+    "state_at_end": "play",
+    "events": [
+      "on_stop"
+    ],
+    "loop_gaps_ms": [],
+    "loud_span_ms": 14709.5,
+    "peak_hz_first_pass": 660.0,
+    "peak_hz_second_pass": 660.0
+  }
+]

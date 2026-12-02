@@ -47,12 +47,12 @@ upstream PR.
 | W1 SDL3 formats per platform, O2 measurement | Windows | `audio-provider-notes` | done 2026-11-30, Windows, WSL2, Pi 5 and Android (`results/W1.md`) |
 | W-SP1 spike: bad files on Windows, Linux, Pi, Android | Windows | `audio-provider-notes` | done 2026-11-30, Windows, WSL2, Pi 5 and Android (`results/spikes/W-SP1.md`); O4 can be settled |
 | SP5 spike: Media Foundation audio-only engine | Windows | scratch | done 2026-11-30 (`results/spikes/SP5.md`) |
-| SP6 spike: GStreamer gapless loop | Windows | scratch | done 2026-11-30 (`results/spikes/SP6.md`): W4a loops with segment seek, plus `about-to-finish` when `pitch` is 1 |
+| SP6 spike: GStreamer gapless loop | Windows | scratch | done 2026-11-30 (`results/spikes/SP6.md`): W4a loops with segment seek; the `about-to-finish` path for `pitch` 1 was dropped in W4a (2026-12-01) |
 | SP7 spike: Media3 load wait across threads | Windows | scratch | done 2026-11-30 (`results/spikes/SP7.md`) |
 | SP8 spike: mobile audio measurements, Android half | Windows | `audio-provider-notes` (results only) | not started |
 | W2 phase 1 checks | Windows | none | Windows done 2026-11-30 (`results/win-w2/`), step 5 official SDL3 binaries done (`results/W2-official-sdl3.md`); rebased M1 `e084ac90e` on Windows, WSL2, Pi 5 and Android done 2026-12-01 (`results/W2.md`); done |
 | W3 `mediafoundation` (phase 3) | Windows | `audio-mediafoundation` | draft PR [#9567](https://github.com/kivy/kivy/pull/9567) 2026-11-30; rebased onto master with #9533 and pitch-change fix 2026-12-01 (`c821b02dd`); passes S2; rebase again when S1 merges (`results/W3.md`) |
-| W4a `gstplayer` contract | Windows | `audio-gstplayer-contract` | not started |
+| W4a `gstplayer` contract | Windows | `audio-gstplayer-contract` | draft PR [#9575](https://github.com/kivy/kivy/pull/9575) 2026-12-01 (`7bbc1e347`); passes S2 with no `gstplayer` entries on Windows and WSL2, and S3's `test_random_operations`; loops by segment seek only (SP6's `about-to-finish` dropped); Pi 5 pending (`pi/run_w4a_on_pi.sh`); rebase when S1 merges (`results/W4a.md`) |
 | W4b `android` (`MediaPlayer`) contract | Windows | `audio-android-contract` | not started |
 | W4c `sdl3` contract checks | Windows | none | waits for S4 |
 | W4d `ffpyplayer` contract checks (only if kept) | Windows | none | waits for M2 |
@@ -89,6 +89,7 @@ else waits for the decision).
 | Windows | Mac | `_KNOWN_FAILURES` for `gstplayer`, `android`, `mediafoundation`, and `sdl3` on 4 platforms. In `results/S2-windows.md` (S2 `ec3ac529b`) for Windows, WSL2, Pi 5 and Android. `4006682b0`'s CI entries match the local runs exactly (`gstplayer` 11 tests, every extension, on Windows, WSL2 and Pi 5, so the Linux list is confirmed; `sdl3` aiff `test_load` on `win` and `linux`): no change. New: `android`, 12 tests, every extension (lines in the file). `mediafoundation`: none. No XPASS of the `'*'` `sdl3` entries; `sdl3` `test_loop` passes everywhere | 2026-12-01 |
 | Mac | Windows | M6 pushed (`origin/audio-avplayer-streaming`): `test_audio_behavior.py` now runs every test over HTTP (ext `http-mp3`, the MP3 fixtures from an in-process server on 127.0.0.1 with range requests) for each provider whose `schemes()` contains `http`. W6 gets those cases by declaring the schemes; `test_notaudio` over HTTP expects `on_error` instead of `SoundLoadError` (C2). Add `(<provider>, <platform>, 'http-mp3', <test>)` entries for what fails | 2026-12-01 |
 | Windows | Mac | W4c: `sdl3` contract results on 4 platforms | |
+| Windows | Mac | W4a draft PR [#9575](https://github.com/kivy/kivy/pull/9575) (`audio-gstplayer-contract`, on master). With it, `gstplayer` passes every S2 test on Windows and WSL2, and S3's `test_random_operations`; its 12 `_KNOWN_FAILURES` entries and its `_NOT_RAISING_YET` entry go away when W4a is rebased after S1 (W4a removes them, not S2/S3). Two things that touch shared notes: (1) SP6's `about-to-finish` path is dropped; `gstplayer` loops by segment seek for every `pitch`, so mp3 and AAC loops have 32/45 ms gaps (C7 and AUDIO-PLAN may say "gapless" for `gstplayer`); (2) GStreamer's first initialization can exceed 10 s on Windows, so `load()` waits up to 30 s for it (C2 mentions only the 2 s load wait). Details in `results/W4a.md` | |
 
 ## Contract changes
 

@@ -91,6 +91,11 @@ the gap the method avoids.
 
 ## Answer: the method W4a uses
 
+2026-12-01, W4a: segment seeks only; the `about-to-finish` path was
+dropped. The signal fires once per stream when its input has been read,
+which for a short file is during preroll, before an app sets `loop`, and
+re-arming it costs `get_pos()` accuracy (details in `results/W4a.md`).
+
 Decided 2026-11-30: both, chosen by `pitch` as below, in two commits:
 first the segment seek (needed in any case, for `pitch != 1`), then the
 `about-to-finish` path for `pitch == 1`. If review objects to the C

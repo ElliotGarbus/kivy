@@ -1,0 +1,61 @@
+[
+  {
+    "type": "info",
+    "label": "win-cold2",
+    "platform": "win32",
+    "gstreamer": "1.28.9",
+    "registry": "C:/Users/ellio/PycharmProjects/KivyPRs-audio-master/.venv/Temp/gstreamer-1.0/registry-win-amd64.bin",
+    "import_s": 0.187,
+    "first_load_s": 5.051,
+    "init_s": 4.903
+  },
+  {
+    "type": "load",
+    "file": "short1.wav",
+    "median_ms": 99.4,
+    "max_ms": 115.5,
+    "length": 1.0
+  },
+  {
+    "type": "load",
+    "file": "short1.flac",
+    "median_ms": 104.8,
+    "max_ms": 122.2,
+    "length": 1.0
+  },
+  {
+    "type": "load",
+    "file": "short1.mp3",
+    "median_ms": 105.4,
+    "max_ms": 120.7,
+    "length": 1.0
+  },
+  {
+    "type": "load",
+    "file": "short1.ogg",
+    "median_ms": 114.2,
+    "max_ms": 116.6,
+    "length": 1.0
+  },
+  {
+    "type": "load",
+    "file": "short1.opus",
+    "median_ms": 105.7,
+    "max_ms": 111.5,
+    "length": 1.0
+  },
+  {
+    "type": "load",
+    "file": "short1.m4a",
+    "median_ms": 105.8,
+    "max_ms": 121.8,
+    "length": 1.0
+  },
+  {
+    "type": "load",
+    "file": "short1.aac",
+    "median_ms": 100.0,
+    "max_ms": 106.1,
+    "length": 1.045
+  }
+]
