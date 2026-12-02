@@ -9,10 +9,10 @@ CI entries), run 2026-12-01:
 | Windows 11 | S2 + W3 (`c821b02dd`) merged locally, `kivy_deps.sdl3` 0.1.0 (SDL3_mixer 3.2.0), GStreamer 1.28.9 wheels | `sdl3`, `mediafoundation`, `gstplayer` | 78 failed, 279 passed, 37 xfailed (with `test_audio_contracts.py` and `test_audio_mediafoundation.py`) | `win-s2/` |
 | WSL2 Ubuntu 26.04 | S2 + W3, master's Linux deps (SDL3_mixer 3.2.0), system GStreamer | `sdl3`, `gstplayer` | 78 failed, 103 passed, 35 xfailed | `wsl2-s2/` |
 | Android, Pixel 8a (API 37) | master `6b70fbbee` Android wheels built by kivy-mobile-wheels CI (publish off), S2's Python files overlaid; suite run inside the check app | `sdl3`, `android` | 84 failed, 97 passed, 35 xfailed | `android-s2/` |
-| Pi 5 | waiting for the run | | | |
+| Pi 5 | S2 + W3, master's Linux deps (SDL3_mixer 3.2.0), GStreamer 1.26.2 from apt | `sdl3`, `gstplayer` | 78 failed, 103 passed, 35 xfailed, the same cases as WSL2 | `pi5-s2/` |
 
 No XPASS anywhere: the `'*'` `sdl3` entries from macOS fail on every
-platform here too. `sdl3` `test_loop` passes on all three (#9533). No
+platform here too. `sdl3` `test_loop` passes on all four (#9533). No
 crashes. Every `mediafoundation` case passes (after W3's pitch fix; before
 it `test_volume_pitch[mediafoundation-aac]` failed now and then, see
 `W3.md`).
@@ -23,8 +23,8 @@ The platform key is `kivy.utils.platform` (`win`, `linux`, `android`).
 
 Already in S2 `4006682b0` (from CI) and confirmed by these local runs, so
 no change: `('gstplayer', '*', '*', <test>)` for the 11 tests below (every
-extension fails them on Windows and on WSL2, which also confirms the Linux
-list CI cut off at 10 failures), and `('sdl3', 'win', 'aiff',
+extension fails them on Windows, WSL2 and the Pi, which also confirms the
+Linux list CI cut off at 10 failures), and `('sdl3', 'win', 'aiff',
 'test_load')`, `('sdl3', 'linux', 'aiff', 'test_load')` (SDL3_mixer 3.2.0
 reports `length` 0 for `short1.aiff`; whichever of M1 and S2 merges second
 drops them). With `4006682b0` none of those cases would XPASS here.
