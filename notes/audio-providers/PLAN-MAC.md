@@ -946,7 +946,7 @@ provider for URL sources:
 PR title: "avplayer audio: play http and https streams".
 
 Pushed 2026-12-01: `83f8fe937` on `audio-avplayer-streaming`, stacked on
-S3 (`4a5d31aa8`). Findings and differences from the steps above:
+S3 (`4a5d31aa8`); rebased onto S3 `a4664cb93` (CI test fix) as `44d19fb0b`. Findings and differences from the steps above:
 
 - Threading: every `AVPlayer` call measured under 1 ms on Kivy's thread
   (`playerWithPlayerItem` 0.1-0.9 ms, `play`, `pause`, `seekToTime:`,
