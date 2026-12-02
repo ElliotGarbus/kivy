@@ -79,6 +79,71 @@ async def run_session(category):
     sound.unload()
 
 
+async def run_streamdiag():
+    # M6: start latency of a stream from the behavior suite's server, and
+    # test_random_operations' sequence (seed 9) followed by a play to the
+    # end, logging state, position and pending seek every 0.1 s.
+    import random
+    import time
+    from kivy.core.audio_output.audio_avplayer import SoundAvplayer
+    from kivy.tests import test_audio_behavior as behavior
+
+    url = behavior._server_url() + "short1.mp3"
+
+    def tcs(sound):
+        player = sound._stream._player
+        v = player.timeControlStatus
+        return int(v() if callable(v) else v)
+
+    async def until_moving(sound, limit=3.0):
+        t = time.monotonic()
+        while sound.get_pos() <= 0.01 and time.monotonic() - t < limit:
+            await asyncio.sleep(0.005)
+        return round(time.monotonic() - t, 3)
+
+    sound = SoundAvplayer(source=url, volume=0.1)
+    t = time.monotonic()
+    while not sound.length and time.monotonic() - t < 5:
+        await asyncio.sleep(0.01)
+    print("DIAG ready after", round(time.monotonic() - t, 3), flush=True)
+    for attempt in range(5):
+        sound.play()
+        print("DIAG start latency", attempt, await until_moving(sound),
+              flush=True)
+        await asyncio.sleep(0.3)
+        sound.stop()
+        await asyncio.sleep(0.2)
+    sound.unload()
+
+    for run in range(3):
+        sound = SoundAvplayer(source=url, volume=0.1)
+        events = []
+        for name in ("on_play", "on_stop", "on_eos", "on_error"):
+            sound.bind(**{name: (lambda n: lambda *a: events.append(n))(name)})
+        while not sound.length:
+            await asyncio.sleep(0.01)
+        rng = random.Random(9)
+        for _ in range(200):
+            rng.choice(behavior._OPERATIONS)(sound, rng)
+            await asyncio.sleep(rng.uniform(0, 0.02))
+        sound.pitch = 1.
+        sound.stop()
+        await asyncio.sleep(0.5)
+        del events[:]
+        sound.play()
+        t0 = time.monotonic()
+        while sound.state != "stop" and time.monotonic() - t0 < 5:
+            print("DIAG run %d t=%.2f state=%s pos=%.3f seek_to=%s "
+                  "tcs=%d ended=%s failed=%s" % (
+                      run, time.monotonic() - t0, sound.state,
+                      sound.get_pos(), sound._seek_to, tcs(sound),
+                      sound._stream_ended, sound._stream_failed), flush=True)
+            await asyncio.sleep(0.1)
+        print("DIAG run", run, "ended after",
+              round(time.monotonic() - t0, 2), events, flush=True)
+        sound.unload()
+
+
 async def run_scenario():
     if SCENARIO == "probe":
         import format_probe
@@ -102,6 +167,8 @@ async def run_scenario():
         run_behavior(ARG)
     elif SCENARIO == "session":
         await run_session(ARG)
+    elif SCENARIO == "streamdiag":
+        await run_streamdiag()
     else:
         print("CHECK unknown scenario", SCENARIO, flush=True)
 
@@ -111,6 +178,11 @@ class AudioCheckApp(App):
         return Label(text=f"audio check: {SCENARIO}")
 
     def on_start(self):
+        # A locked screen interrupts audio and stalls the run.
+        from rubicon.objc import ObjCClass
+        app = ObjCClass("UIApplication").sharedApplication
+        app.idleTimerDisabled = True
+
         async def go():
             try:
                 print("CHECK start", SCENARIO, flush=True)

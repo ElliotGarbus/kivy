@@ -958,7 +958,8 @@ S3 (`4a5d31aa8`); rebased onto S3 `a4664cb93` (CI test fix) as `44d19fb0b`. Find
   main thread). A superseded seek completes with `finished` NO; replacing
   the item completes a pending one with YES, hence the token. Seeking
   before the item is ready works for on-demand streams, but a live stream
-  isn't known to be live until then, so seeks wait for the status.
+  isn't known to be live until then, so seeks wait for the status. Each
+  seek pauses the player; a playing sound resumes from its completion.
 - `stop()` only pauses; `play()` seeks to 0 unless the item is fresh. A
   live stream renews its item on `play()` after `stop()` (rejoins the
   live edge). A live stream ignores `rate` (stays 1.0) and mis-seeks, so
@@ -1000,3 +1001,55 @@ S3 (`4a5d31aa8`); rebased onto S3 `a4664cb93` (CI test fix) as `44d19fb0b`. Find
   length 0); SomaFM's Icecast MP3 is endless but `AVPlayer` reports a
   length of 67,111 s (an estimate from the headers), so it's treated as
   on demand. Documenting that isn't worth it; noted here.
+
+iPhone run 1 (2026-12-01, wheel from `44d19fb0b`): 146 passed, 4 xfailed,
+2 failed, both stream cases. Fixed in `f60fc193b` (pushed; S3 also got
+`1a02f1489`, a test-only fix for a leak check that failed 1 run in ~8):
+
+- `test_random_operations[avplayer-http-mp3]`: `play()` on an item at its
+  end with a seek to 0 pending. The seek took ~1 s
+  (`WhileEvaluatingBufferingRateReason`), and a stale `DidPlayToEndTime`
+  processed after the seek's completion ended the sound with `on_eos`
+  before it played. Reproduced on macOS (`ios-check` scenario
+  `streamdiag`, `scratch/m6_bisect.py`). Now every native seek pauses the
+  player first and a playing sound starts again from the seek's
+  completion, so the player never runs on from the old position or past
+  the end. After the fix: restarts move within 0.04-0.2 s and the final
+  play ends at 1.3 s (it ended at 2.1 s, or never, before). A check on
+  the position to ignore stale ends was rejected: progressive MP3
+  durations are estimates, so it could ignore real ends.
+- `test_pause[avplayer-http-mp3]`: a stream takes ~0.18 s to start on the
+  iPhone (0.13-0.18 s on macOS), so 0.3 s after `play()` the position was
+  0.12. The test now waits up to 1 s for the position to move after
+  `play()` and `resume()`, for every provider.
+- An item's `duration` is indefinite (flags 0x11) until it's ready, so
+  `is_live()` was True for every stream while it opened: `seek()` then
+  was dropped and `play()` after `stop()` reconnected. `is_live()` now
+  needs `readyToPlay`.
+- rubicon's `register_encoding` uses `setdefault`: if the app (or rubicon
+  itself, for a `CMTime` it has already returned) registered `{?=qiIq}`
+  first, our class is ignored and rubicon rejects our instances
+  ("expected CMTime instance instead of CMTime"). `_objc()` now takes the
+  registered type from `ctype_for_encoding`, builds it positionally and
+  reads the flags by the third field's name; a test registers a class
+  with other field names first.
+
+iPhone run 2 (wheel from `2546612a9`): 147 passed, 4 xfailed, 1 failed:
+`test_random_operations[avplayer-flac]`, a false "Playback ended after
+0.09 s of 1.00 s; the audio data may be damaged" on the final `play()`.
+An S3 bug, also on macOS (1 in ~40). Traced: the native player reported
+a successful end 11 ms after `play()` from 0. Reproduced without Kivy
+(`scratch/s3_flac_end.py`): pause a FLAC player, set `currentTime` to 0,
+`play()` ends at once in 3 of 40 trials; calling `stop()` before the
+rewind, 0 of 40; MP3 never. S3's `_apply()` now calls `stop()` for a
+stop target whenever the player is playing or `currentTime > 0`
+(`177e622a9` on #9574, cherry-picked to M6). The stress test then passed
+96 of 96. Earlier runs 2 and 3 stalled because the phone locked; the
+`ios-check` app now sets `idleTimerDisabled`.
+CI on #9574 then failed `test_pause` for four `avplayer` file types on
+macos-latest (0.11-0.14 s after 0.3 s): S3 got M6's wait for the start
+(`f22100b06`). Cherry-picking that onto M6 took S3's whole file in the
+conflict and dropped the stream cases; `7d6362d95` restored them.
+
+iPhone run 3 (same wheel): 148 passed, 4 xfailed. Draft PR
+[#9577](https://github.com/kivy/kivy/pull/9577) opened 2026-12-01.
