@@ -1,0 +1,39 @@
+[WARNING] [Kivy        ] KIVY_DESKTOP_PATH_ID not set. If your application targets desktop platforms, set it to provide a user-friendly application name for directories. See https://kivy.org/doc/stable/guide/environment.html
+[INFO   ] [Logger      ] Record log in /home/edgarbus/.kivy/logs/kivy_26-12-01_16.txt
+[INFO   ] [Kivy        ] v3.0.0.dev0
+[INFO   ] [Kivy        ] Installed at "/home/edgarbus/kivy-w4c/kivy/__init__.py"
+[INFO   ] [Python      ] v3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]
+[INFO   ] [Python      ] Interpreter at "/home/edgarbus/kivy-s2-venv/bin/python"
+[INFO   ] [Logger      ] Purge log fired. Processing...
+[INFO   ] [Logger      ] Purge finished!
+[INFO   ] [AudioGstplayer] Using GStreamer 1.26.2
+[INFO   ] [Audio_output] Providers: audio_gstplayer, audio_sdl3 (audio_ffpyplayer ignored)
+[WARNING] [SoundSDL3   ] Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.
+[WARNING] [SoundSDL3   ] Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.
+[WARNING] [SoundSDL3   ] Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.
+[WARNING] [SoundSDL3   ] Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.
+W4C {"type": "info", "label": "pi5", "platform": "linux", "extensions": ["aif", "aiff", "au", "flac", "mp3", "ogg", "voc", "wav", "wv"]}
+[WARNING] [SoundSDL3   ] Unrecognized audio decoder: b'OPUS' , you might want to report this to Kivy developers to add support for this format.
+[WARNING] [SoundSDL3   ] Unrecognized audio decoder: b'FLAC' , you might want to report this to Kivy developers to add support for this format.
+[WARNING] [SoundSDL3   ] Unrecognized audio decoder: b'GME' , you might want to report this to Kivy developers to add support for this format.
+[WARNING] [SoundSDL3   ] Unrecognized audio decoder: b'XMP' , you might want to report this to Kivy developers to add support for this format.
+W4C {"type": "damaged", "file": "damaged.wav", "loop": false, "load_error": "Audio data is in unknown/unsupported/corrupt format"}
+W4C {"type": "damaged", "file": "damaged.wav", "loop": true, "load_error": "Audio data is in unknown/unsupported/corrupt format"}
+[ERROR  ] [Audio       ] sdl3: Unable to play: Seeking of FLAC stream failed: libFLAC seek failed. (/home/edgarbus/kivy-w4c/kivy/tests/audio_fixtures/damaged.flac)
+W4C {"type": "damaged", "file": "damaged.flac", "loop": false, "length": 10.0, "state": "stop", "events": [["on_error", 0.001]]}
+[ERROR  ] [Audio       ] sdl3: Unable to play: Seeking of FLAC stream failed: libFLAC seek failed. (/home/edgarbus/kivy-w4c/kivy/tests/audio_fixtures/damaged.flac)
+W4C {"type": "damaged", "file": "damaged.flac", "loop": true, "length": 10.0, "state": "stop", "events": [["on_error", 0.001]]}
+W4C {"type": "damaged", "file": "damaged.mp3", "loop": false, "load_error": "Audio data is in unknown/unsupported/corrupt format"}
+W4C {"type": "damaged", "file": "damaged.mp3", "loop": true, "load_error": "Audio data is in unknown/unsupported/corrupt format"}
+W4C {"type": "damaged", "file": "damaged.ogg", "loop": false, "load_error": "The file has no audio frames"}
+W4C {"type": "damaged", "file": "damaged.ogg", "loop": true, "load_error": "The file has no audio frames"}
+W4C {"type": "damaged", "file": "damaged.aiff", "loop": false, "load_error": "Audio data is in unknown/unsupported/corrupt format"}
+W4C {"type": "damaged", "file": "damaged.aiff", "loop": true, "load_error": "Audio data is in unknown/unsupported/corrupt format"}
+W4C {"type": "loop", "file": "tone10.wav", "pitch": 1.0, "seconds": 22, "length": 10.0, "state_at_end": "play", "events": [["on_play", 0.303], ["on_stop", 23.93]], "loop_gaps_ms": [], "loud_span_ms": 21679.0}
+W4C {"type": "loop", "file": "short1.wav", "pitch": 1.0, "seconds": 5.5, "length": 1.0, "state_at_end": "play", "events": [["on_play", 0.3], ["on_stop", 7.494]], "loop_gaps_ms": [], "loud_span_ms": 5177.5}
+W4C {"type": "loop", "file": "short1.ogg", "pitch": 1.0, "seconds": 5.5, "length": 1.0, "state_at_end": "play", "events": [["on_play", 0.3], ["on_stop", 7.511]], "loop_gaps_ms": [], "loud_span_ms": 5167.5}
+W4C {"type": "loop", "file": "short1.flac", "pitch": 1.0, "seconds": 5.5, "length": 1.0, "state_at_end": "play", "events": [["on_play", 0.3], ["on_stop", 7.511]], "loop_gaps_ms": [], "loud_span_ms": 5158.0}
+W4C {"type": "loop", "file": "short1.mp3", "pitch": 1.0, "seconds": 5.5, "length": 1.032, "state_at_end": "play", "events": [["on_play", 0.3], ["on_stop", 7.494]], "loop_gaps_ms": [], "loud_span_ms": 5171.5}
+W4C {"type": "loop", "file": "short1.opus", "pitch": 1.0, "seconds": 5.5, "length": 1.0, "state_at_end": "play", "events": [["on_play", 0.301], ["on_stop", 7.511]], "loop_gaps_ms": [1.0, 1.0, 1.0, 1.0, 1.0], "loud_span_ms": 5161.5}
+W4C {"type": "loop", "file": "tone10.wav", "pitch": 1.5, "seconds": 15, "length": 10.0, "state_at_end": "play", "events": [["on_play", 0.3], ["on_stop", 16.911]], "loop_gaps_ms": [], "loud_span_ms": 14675.5, "peak_hz_first_pass": 660.0, "peak_hz_second_pass": 660.0}
+W4C-DONE /home/edgarbus/audio-w4c-run/audio/results/W4c-pi5.json
