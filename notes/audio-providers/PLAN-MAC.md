@@ -638,6 +638,9 @@ doesn't change AIFF's length.
   blocks for good. Reproduced with ctypes on SDL3_mixer 3.2.0 and 3.2.4
   (`/tmp/mix_loop_hang.py`, not kept); the other damaged fixtures don't
   load. Same mechanism as SDL_mixer #917 (TiMidity MIDI, open, unfixed).
+  Repro (C program, `sample` stacks) posted to SDL_mixer #917 on
+  2026-12-01 by the user:
+  https://github.com/libsdl-org/SDL_mixer/issues/917#issuecomment-7329343677.
   Fix: no `MIX_PROP_PLAY_LOOPS_NUMBER`; a raw callback (audio thread,
   only when frames decode) sets a "produced" flag, and the stopped
   callback restarts the track (allowed there, no gap) only when the
