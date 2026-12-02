@@ -9,4 +9,6 @@ src/sdl3_decoders.py
 src/wsp1_badfiles.py
 src/sp7.py
 src/mode.txt
+src/label.txt
+src/s2/
 *.log

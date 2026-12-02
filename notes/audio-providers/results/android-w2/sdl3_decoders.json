@@ -1,0 +1,16 @@
+{
+  "platform": "android",
+  "sdl": "3.4.12",
+  "sdl_mixer": "3.2.4",
+  "decoders": [
+    "WAV",
+    "STBVORBIS",
+    "DRFLAC",
+    "VOC",
+    "AIFF",
+    "AU",
+    "DRMP3",
+    "SINEWAVE",
+    "RAW"
+  ]
+}

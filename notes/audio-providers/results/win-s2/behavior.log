@@ -1,0 +1,1488 @@
+...........F.....FFFFFFFxxxxx......................FFFFFFFxxxxx......... [ 18%]
+.............FFFFFFFxxxxx......................FFFFFFFxxxxx.....FFFFFFFx [ 36%]
+xxxx.....FFFFFFF..........FFFFFFFxxxxx......................FFFFFFF..... [ 54%]
+.......................................FFFFFFF..........FFFFFFF......... [ 73%]
+.FFFFFFFxxxxx........................................................... [ 91%]
+...............................xx.                                       [100%]
+================================== FAILURES ===================================
+____________________________ test_load[sdl3-aiff] _____________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F42594F0>
+
+    def test_load(audio):
+        sound, events = audio.load()
+        assert isinstance(sound, audio.provider)
+        # Raw ADTS has no duration field; frameworks estimate it.
+        tolerance = 0.1 if audio.ext == 'aac' else 0.05
+>       assert sound.length == pytest.approx(LENGTH, abs=tolerance)
+E       assert 0 == 1.0 ± 0.05
+E         
+E         comparison failed
+E         Obtained: 0
+E         Expected: 1.0 ± 0.05
+
+kivy\tests\test_audio_behavior.py:258: AssertionError
+_______________________ test_play_to_end[gstplayer-wav] _______________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F425A0C0>
+
+    def test_play_to_end(audio):
+        sound, events = audio.load()
+        sound.play()
+        started = time.monotonic()
+        assert sound.state == 'play'
+        assert events == ['on_play']
+        assert audio.wait_for(lambda: sound.state == 'stop',
+                              LENGTH + END_TOLERANCE + 1)
+        assert time.monotonic() - started == pytest.approx(
+            LENGTH, abs=END_TOLERANCE)
+        audio.wait(0.2)
+>       assert events == ['on_play', 'on_eos', 'on_stop']
+E       AssertionError: assert ['on_play', 'on_stop'] == ['on_play', '...s', 'on_stop']
+E         
+E         At index 1 diff: 'on_stop' != 'on_eos'
+E         Right contains one more item: 'on_stop'
+E         Use -v to get more diff
+
+kivy\tests\test_audio_behavior.py:274: AssertionError
+______________________ test_play_to_end[gstplayer-flac] _______________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F425BB30>
+
+    def test_play_to_end(audio):
+        sound, events = audio.load()
+        sound.play()
+        started = time.monotonic()
+        assert sound.state == 'play'
+        assert events == ['on_play']
+        assert audio.wait_for(lambda: sound.state == 'stop',
+                              LENGTH + END_TOLERANCE + 1)
+        assert time.monotonic() - started == pytest.approx(
+            LENGTH, abs=END_TOLERANCE)
+        audio.wait(0.2)
+>       assert events == ['on_play', 'on_eos', 'on_stop']
+E       AssertionError: assert ['on_play', 'on_stop'] == ['on_play', '...s', 'on_stop']
+E         
+E         At index 1 diff: 'on_stop' != 'on_eos'
+E         Right contains one more item: 'on_stop'
+E         Use -v to get more diff
+
+kivy\tests\test_audio_behavior.py:274: AssertionError
+_______________________ test_play_to_end[gstplayer-mp3] _______________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F425BBF0>
+
+    def test_play_to_end(audio):
+        sound, events = audio.load()
+        sound.play()
+        started = time.monotonic()
+        assert sound.state == 'play'
+        assert events == ['on_play']
+        assert audio.wait_for(lambda: sound.state == 'stop',
+                              LENGTH + END_TOLERANCE + 1)
+        assert time.monotonic() - started == pytest.approx(
+            LENGTH, abs=END_TOLERANCE)
+        audio.wait(0.2)
+>       assert events == ['on_play', 'on_eos', 'on_stop']
+E       AssertionError: assert ['on_play', 'on_stop'] == ['on_play', '...s', 'on_stop']
+E         
+E         At index 1 diff: 'on_stop' != 'on_eos'
+E         Right contains one more item: 'on_stop'
+E         Use -v to get more diff
+
+kivy\tests\test_audio_behavior.py:274: AssertionError
+_______________________ test_play_to_end[gstplayer-ogg] _______________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F425BB90>
+
+    def test_play_to_end(audio):
+        sound, events = audio.load()
+        sound.play()
+        started = time.monotonic()
+        assert sound.state == 'play'
+        assert events == ['on_play']
+        assert audio.wait_for(lambda: sound.state == 'stop',
+                              LENGTH + END_TOLERANCE + 1)
+        assert time.monotonic() - started == pytest.approx(
+            LENGTH, abs=END_TOLERANCE)
+        audio.wait(0.2)
+>       assert events == ['on_play', 'on_eos', 'on_stop']
+E       AssertionError: assert ['on_play', 'on_stop'] == ['on_play', '...s', 'on_stop']
+E         
+E         At index 1 diff: 'on_stop' != 'on_eos'
+E         Right contains one more item: 'on_stop'
+E         Use -v to get more diff
+
+kivy\tests\test_audio_behavior.py:274: AssertionError
+______________________ test_play_to_end[gstplayer-opus] _______________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F42D51F0>
+
+    def test_play_to_end(audio):
+        sound, events = audio.load()
+        sound.play()
+        started = time.monotonic()
+        assert sound.state == 'play'
+        assert events == ['on_play']
+        assert audio.wait_for(lambda: sound.state == 'stop',
+                              LENGTH + END_TOLERANCE + 1)
+        assert time.monotonic() - started == pytest.approx(
+            LENGTH, abs=END_TOLERANCE)
+        audio.wait(0.2)
+>       assert events == ['on_play', 'on_eos', 'on_stop']
+E       AssertionError: assert ['on_play', 'on_stop'] == ['on_play', '...s', 'on_stop']
+E         
+E         At index 1 diff: 'on_stop' != 'on_eos'
+E         Right contains one more item: 'on_stop'
+E         Use -v to get more diff
+
+kivy\tests\test_audio_behavior.py:274: AssertionError
+_______________________ test_play_to_end[gstplayer-m4a] _______________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F425BC50>
+
+    def test_play_to_end(audio):
+        sound, events = audio.load()
+        sound.play()
+        started = time.monotonic()
+        assert sound.state == 'play'
+        assert events == ['on_play']
+        assert audio.wait_for(lambda: sound.state == 'stop',
+                              LENGTH + END_TOLERANCE + 1)
+        assert time.monotonic() - started == pytest.approx(
+            LENGTH, abs=END_TOLERANCE)
+        audio.wait(0.2)
+>       assert events == ['on_play', 'on_eos', 'on_stop']
+E       AssertionError: assert ['on_play', 'on_stop'] == ['on_play', '...s', 'on_stop']
+E         
+E         At index 1 diff: 'on_stop' != 'on_eos'
+E         Right contains one more item: 'on_stop'
+E         Use -v to get more diff
+
+kivy\tests\test_audio_behavior.py:274: AssertionError
+_______________________ test_play_to_end[gstplayer-aac] _______________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F3CBD3A0>
+
+    def test_play_to_end(audio):
+        sound, events = audio.load()
+        sound.play()
+        started = time.monotonic()
+        assert sound.state == 'play'
+        assert events == ['on_play']
+        assert audio.wait_for(lambda: sound.state == 'stop',
+                              LENGTH + END_TOLERANCE + 1)
+        assert time.monotonic() - started == pytest.approx(
+            LENGTH, abs=END_TOLERANCE)
+        audio.wait(0.2)
+>       assert events == ['on_play', 'on_eos', 'on_stop']
+E       AssertionError: assert ['on_play', 'on_stop'] == ['on_play', '...s', 'on_stop']
+E         
+E         At index 1 diff: 'on_stop' != 'on_eos'
+E         Right contains one more item: 'on_stop'
+E         Use -v to get more diff
+
+kivy\tests\test_audio_behavior.py:274: AssertionError
+__________________________ test_pause[gstplayer-wav] __________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F425BA70>
+
+    def test_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.3)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+kivy\tests\test_audio_behavior.py:297: AssertionError
+---------------------------- Captured stderr call -----------------------------
+[WARNING] [Audio       ] the gstplayer provider does not support pause() yet
+------------------------------ Captured log call ------------------------------
+WARNING  kivy:__init__.py:655 Audio: the gstplayer provider does not support pause() yet
+_________________________ test_pause[gstplayer-flac] __________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F425A210>
+
+    def test_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.3)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+kivy\tests\test_audio_behavior.py:297: AssertionError
+__________________________ test_pause[gstplayer-mp3] __________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F42D7530>
+
+    def test_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.3)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+kivy\tests\test_audio_behavior.py:297: AssertionError
+__________________________ test_pause[gstplayer-ogg] __________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F42D5640>
+
+    def test_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.3)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+kivy\tests\test_audio_behavior.py:297: AssertionError
+_________________________ test_pause[gstplayer-opus] __________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F4258C20>
+
+    def test_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.3)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+kivy\tests\test_audio_behavior.py:297: AssertionError
+__________________________ test_pause[gstplayer-m4a] __________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F3CE4590>
+
+    def test_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.3)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+kivy\tests\test_audio_behavior.py:297: AssertionError
+__________________________ test_pause[gstplayer-aac] __________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F3CE5D90>
+
+    def test_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.3)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+kivy\tests\test_audio_behavior.py:297: AssertionError
+_______________________ test_seek_paused[gstplayer-wav] _______________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F42D71D0>
+
+    def test_seek_paused(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+kivy\tests\test_audio_behavior.py:330: AssertionError
+______________________ test_seek_paused[gstplayer-flac] _______________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F42C0C50>
+
+    def test_seek_paused(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+kivy\tests\test_audio_behavior.py:330: AssertionError
+_______________________ test_seek_paused[gstplayer-mp3] _______________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F42D5EE0>
+
+    def test_seek_paused(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+kivy\tests\test_audio_behavior.py:330: AssertionError
+_______________________ test_seek_paused[gstplayer-ogg] _______________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F42D70E0>
+
+    def test_seek_paused(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+kivy\tests\test_audio_behavior.py:330: AssertionError
+______________________ test_seek_paused[gstplayer-opus] _______________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F3CBF3E0>
+
+    def test_seek_paused(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+kivy\tests\test_audio_behavior.py:330: AssertionError
+_______________________ test_seek_paused[gstplayer-m4a] _______________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F3CBE420>
+
+    def test_seek_paused(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+kivy\tests\test_audio_behavior.py:330: AssertionError
+_______________________ test_seek_paused[gstplayer-aac] _______________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F3CE5D90>
+
+    def test_seek_paused(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+kivy\tests\test_audio_behavior.py:330: AssertionError
+________________________ test_notaudio[gstplayer-wav] _________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F42C3890>
+
+    def test_notaudio(audio):
+        from kivy.core.audio_output import SoundLoadError
+>       with pytest.raises(SoundLoadError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE SoundLoadError
+
+kivy\tests\test_audio_behavior.py:355: Failed
+________________________ test_notaudio[gstplayer-flac] ________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F42C2E70>
+
+    def test_notaudio(audio):
+        from kivy.core.audio_output import SoundLoadError
+>       with pytest.raises(SoundLoadError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE SoundLoadError
+
+kivy\tests\test_audio_behavior.py:355: Failed
+________________________ test_notaudio[gstplayer-mp3] _________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F42C2C90>
+
+    def test_notaudio(audio):
+        from kivy.core.audio_output import SoundLoadError
+>       with pytest.raises(SoundLoadError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE SoundLoadError
+
+kivy\tests\test_audio_behavior.py:355: Failed
+________________________ test_notaudio[gstplayer-ogg] _________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F3CE5880>
+
+    def test_notaudio(audio):
+        from kivy.core.audio_output import SoundLoadError
+>       with pytest.raises(SoundLoadError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE SoundLoadError
+
+kivy\tests\test_audio_behavior.py:355: Failed
+________________________ test_notaudio[gstplayer-opus] ________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F3CBFE60>
+
+    def test_notaudio(audio):
+        from kivy.core.audio_output import SoundLoadError
+>       with pytest.raises(SoundLoadError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE SoundLoadError
+
+kivy\tests\test_audio_behavior.py:355: Failed
+________________________ test_notaudio[gstplayer-m4a] _________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F3CBF4A0>
+
+    def test_notaudio(audio):
+        from kivy.core.audio_output import SoundLoadError
+>       with pytest.raises(SoundLoadError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE SoundLoadError
+
+kivy\tests\test_audio_behavior.py:355: Failed
+________________________ test_notaudio[gstplayer-aac] _________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F42D5E80>
+
+    def test_notaudio(audio):
+        from kivy.core.audio_output import SoundLoadError
+>       with pytest.raises(SoundLoadError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE SoundLoadError
+
+kivy\tests\test_audio_behavior.py:355: Failed
+_____________________ test_source_notaudio[gstplayer-wav] _____________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F537EF60>
+
+    def test_source_notaudio(audio):
+        sound, events = audio.load()
+        sound.source = audio.path('notaudio')
+>       assert audio.wait_for(lambda: events, 1.0)
+E       assert False
+E        +  where False = wait_for(<function test_source_notaudio.<locals>.<lambda> at 0x00000187F42A4680>, 1.0)
+E        +    where wait_for = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F537EF60>.wait_for
+
+kivy\tests\test_audio_behavior.py:362: AssertionError
+---------------------------- Captured stderr call -----------------------------
+[ERROR  ] [AudioGstplayer] <C:\Users\ellio\PycharmProjects\KivyPRs-audio-mf\kivy\tests\audio_fixtures\notaudio.wav>: Could not determine type of stream.
+------------------------------ Captured log call ------------------------------
+ERROR    kivy:audio_gstplayer.py:143 AudioGstplayer: <C:\Users\ellio\PycharmProjects\KivyPRs-audio-mf\kivy\tests\audio_fixtures\notaudio.wav>: Could not determine type of stream.
+____________________ test_source_notaudio[gstplayer-flac] _____________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F537DDC0>
+
+    def test_source_notaudio(audio):
+        sound, events = audio.load()
+        sound.source = audio.path('notaudio')
+>       assert audio.wait_for(lambda: events, 1.0)
+E       assert False
+E        +  where False = wait_for(<function test_source_notaudio.<locals>.<lambda> at 0x00000187F42A4360>, 1.0)
+E        +    where wait_for = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F537DDC0>.wait_for
+
+kivy\tests\test_audio_behavior.py:362: AssertionError
+---------------------------- Captured stderr call -----------------------------
+[ERROR  ] [AudioGstplayer] <C:\Users\ellio\PycharmProjects\KivyPRs-audio-mf\kivy\tests\audio_fixtures\notaudio.flac>: Could not determine type of stream.
+------------------------------ Captured log call ------------------------------
+ERROR    kivy:audio_gstplayer.py:143 AudioGstplayer: <C:\Users\ellio\PycharmProjects\KivyPRs-audio-mf\kivy\tests\audio_fixtures\notaudio.flac>: Could not determine type of stream.
+_____________________ test_source_notaudio[gstplayer-mp3] _____________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F42D4E90>
+
+    def test_source_notaudio(audio):
+        sound, events = audio.load()
+        sound.source = audio.path('notaudio')
+>       assert audio.wait_for(lambda: events, 1.0)
+E       assert False
+E        +  where False = wait_for(<function test_source_notaudio.<locals>.<lambda> at 0x00000187F42A7920>, 1.0)
+E        +    where wait_for = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F42D4E90>.wait_for
+
+kivy\tests\test_audio_behavior.py:362: AssertionError
+---------------------------- Captured stderr call -----------------------------
+[ERROR  ] [AudioGstplayer] <C:\Users\ellio\PycharmProjects\KivyPRs-audio-mf\kivy\tests\audio_fixtures\notaudio.mp3>: Could not determine type of stream.
+------------------------------ Captured log call ------------------------------
+ERROR    kivy:audio_gstplayer.py:143 AudioGstplayer: <C:\Users\ellio\PycharmProjects\KivyPRs-audio-mf\kivy\tests\audio_fixtures\notaudio.mp3>: Could not determine type of stream.
+_____________________ test_source_notaudio[gstplayer-ogg] _____________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F3CBF0B0>
+
+    def test_source_notaudio(audio):
+        sound, events = audio.load()
+        sound.source = audio.path('notaudio')
+>       assert audio.wait_for(lambda: events, 1.0)
+E       assert False
+E        +  where False = wait_for(<function test_source_notaudio.<locals>.<lambda> at 0x00000187F535C5E0>, 1.0)
+E        +    where wait_for = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F3CBF0B0>.wait_for
+
+kivy\tests\test_audio_behavior.py:362: AssertionError
+---------------------------- Captured stderr call -----------------------------
+[ERROR  ] [AudioGstplayer] <C:\Users\ellio\PycharmProjects\KivyPRs-audio-mf\kivy\tests\audio_fixtures\notaudio.ogg>: Could not determine type of stream.
+------------------------------ Captured log call ------------------------------
+ERROR    kivy:audio_gstplayer.py:143 AudioGstplayer: <C:\Users\ellio\PycharmProjects\KivyPRs-audio-mf\kivy\tests\audio_fixtures\notaudio.ogg>: Could not determine type of stream.
+____________________ test_source_notaudio[gstplayer-opus] _____________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F3D32600>
+
+    def test_source_notaudio(audio):
+        sound, events = audio.load()
+        sound.source = audio.path('notaudio')
+>       assert audio.wait_for(lambda: events, 1.0)
+E       assert False
+E        +  where False = wait_for(<function test_source_notaudio.<locals>.<lambda> at 0x00000187F535CD60>, 1.0)
+E        +    where wait_for = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F3D32600>.wait_for
+
+kivy\tests\test_audio_behavior.py:362: AssertionError
+---------------------------- Captured stderr call -----------------------------
+[ERROR  ] [AudioGstplayer] <C:\Users\ellio\PycharmProjects\KivyPRs-audio-mf\kivy\tests\audio_fixtures\notaudio.opus>: Could not determine type of stream.
+------------------------------ Captured log call ------------------------------
+ERROR    kivy:audio_gstplayer.py:143 AudioGstplayer: <C:\Users\ellio\PycharmProjects\KivyPRs-audio-mf\kivy\tests\audio_fixtures\notaudio.opus>: Could not determine type of stream.
+_____________________ test_source_notaudio[gstplayer-m4a] _____________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F3CE49E0>
+
+    def test_source_notaudio(audio):
+        sound, events = audio.load()
+        sound.source = audio.path('notaudio')
+>       assert audio.wait_for(lambda: events, 1.0)
+E       assert False
+E        +  where False = wait_for(<function test_source_notaudio.<locals>.<lambda> at 0x00000187F535D3A0>, 1.0)
+E        +    where wait_for = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F3CE49E0>.wait_for
+
+kivy\tests\test_audio_behavior.py:362: AssertionError
+---------------------------- Captured stderr call -----------------------------
+[ERROR  ] [AudioGstplayer] <C:\Users\ellio\PycharmProjects\KivyPRs-audio-mf\kivy\tests\audio_fixtures\notaudio.m4a>: Could not determine type of stream.
+------------------------------ Captured log call ------------------------------
+ERROR    kivy:audio_gstplayer.py:143 AudioGstplayer: <C:\Users\ellio\PycharmProjects\KivyPRs-audio-mf\kivy\tests\audio_fixtures\notaudio.m4a>: Could not determine type of stream.
+_____________________ test_source_notaudio[gstplayer-aac] _____________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F42C3110>
+
+    def test_source_notaudio(audio):
+        sound, events = audio.load()
+        sound.source = audio.path('notaudio')
+>       assert audio.wait_for(lambda: events, 1.0)
+E       assert False
+E        +  where False = wait_for(<function test_source_notaudio.<locals>.<lambda> at 0x00000187F535D9E0>, 1.0)
+E        +    where wait_for = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F42C3110>.wait_for
+
+kivy\tests\test_audio_behavior.py:362: AssertionError
+---------------------------- Captured stderr call -----------------------------
+[ERROR  ] [AudioGstplayer] <C:\Users\ellio\PycharmProjects\KivyPRs-audio-mf\kivy\tests\audio_fixtures\notaudio.aac>: Could not determine type of stream.
+------------------------------ Captured log call ------------------------------
+ERROR    kivy:audio_gstplayer.py:143 AudioGstplayer: <C:\Users\ellio\PycharmProjects\KivyPRs-audio-mf\kivy\tests\audio_fixtures\notaudio.aac>: Could not determine type of stream.
+_________________________ test_restart[gstplayer-wav] _________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F42C0440>
+
+    def test_restart(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.play()
+        assert sound.state == 'play'
+>       assert events == ['on_play', 'on_stop', 'on_play']
+E       AssertionError: assert ['on_play', 'on_play'] == ['on_play', '...p', 'on_play']
+E         
+E         At index 1 diff: 'on_play' != 'on_stop'
+E         Right contains one more item: 'on_play'
+E         Use -v to get more diff
+
+kivy\tests\test_audio_behavior.py:377: AssertionError
+________________________ test_restart[gstplayer-flac] _________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F42C1AF0>
+
+    def test_restart(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.play()
+        assert sound.state == 'play'
+>       assert events == ['on_play', 'on_stop', 'on_play']
+E       AssertionError: assert ['on_play', 'on_play'] == ['on_play', '...p', 'on_play']
+E         
+E         At index 1 diff: 'on_play' != 'on_stop'
+E         Right contains one more item: 'on_play'
+E         Use -v to get more diff
+
+kivy\tests\test_audio_behavior.py:377: AssertionError
+_________________________ test_restart[gstplayer-mp3] _________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F3D30470>
+
+    def test_restart(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.play()
+        assert sound.state == 'play'
+>       assert events == ['on_play', 'on_stop', 'on_play']
+E       AssertionError: assert ['on_play', 'on_play'] == ['on_play', '...p', 'on_play']
+E         
+E         At index 1 diff: 'on_play' != 'on_stop'
+E         Right contains one more item: 'on_play'
+E         Use -v to get more diff
+
+kivy\tests\test_audio_behavior.py:377: AssertionError
+_________________________ test_restart[gstplayer-ogg] _________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F3CBEF90>
+
+    def test_restart(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.play()
+        assert sound.state == 'play'
+>       assert events == ['on_play', 'on_stop', 'on_play']
+E       AssertionError: assert ['on_play', 'on_play'] == ['on_play', '...p', 'on_play']
+E         
+E         At index 1 diff: 'on_play' != 'on_stop'
+E         Right contains one more item: 'on_play'
+E         Use -v to get more diff
+
+kivy\tests\test_audio_behavior.py:377: AssertionError
+________________________ test_restart[gstplayer-opus] _________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F537EF30>
+
+    def test_restart(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.play()
+        assert sound.state == 'play'
+>       assert events == ['on_play', 'on_stop', 'on_play']
+E       AssertionError: assert ['on_play', 'on_play'] == ['on_play', '...p', 'on_play']
+E         
+E         At index 1 diff: 'on_play' != 'on_stop'
+E         Right contains one more item: 'on_play'
+E         Use -v to get more diff
+
+kivy\tests\test_audio_behavior.py:377: AssertionError
+_________________________ test_restart[gstplayer-m4a] _________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F537E240>
+
+    def test_restart(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.play()
+        assert sound.state == 'play'
+>       assert events == ['on_play', 'on_stop', 'on_play']
+E       AssertionError: assert ['on_play', 'on_play'] == ['on_play', '...p', 'on_play']
+E         
+E         At index 1 diff: 'on_play' != 'on_stop'
+E         Right contains one more item: 'on_play'
+E         Use -v to get more diff
+
+kivy\tests\test_audio_behavior.py:377: AssertionError
+_________________________ test_restart[gstplayer-aac] _________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F53DE810>
+
+    def test_restart(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.play()
+        assert sound.state == 'play'
+>       assert events == ['on_play', 'on_stop', 'on_play']
+E       AssertionError: assert ['on_play', 'on_play'] == ['on_play', '...p', 'on_play']
+E         
+E         At index 1 diff: 'on_play' != 'on_stop'
+E         Right contains one more item: 'on_play'
+E         Use -v to get more diff
+
+kivy\tests\test_audio_behavior.py:377: AssertionError
+___________________ test_restart_from_pause[gstplayer-wav] ____________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F53DEB40>
+
+    def test_restart_from_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+kivy\tests\test_audio_behavior.py:387: AssertionError
+___________________ test_restart_from_pause[gstplayer-flac] ___________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F53456D0>
+
+    def test_restart_from_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+kivy\tests\test_audio_behavior.py:387: AssertionError
+___________________ test_restart_from_pause[gstplayer-mp3] ____________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F5345D00>
+
+    def test_restart_from_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+kivy\tests\test_audio_behavior.py:387: AssertionError
+___________________ test_restart_from_pause[gstplayer-ogg] ____________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F5346300>
+
+    def test_restart_from_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+kivy\tests\test_audio_behavior.py:387: AssertionError
+___________________ test_restart_from_pause[gstplayer-opus] ___________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F53DD7F0>
+
+    def test_restart_from_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+kivy\tests\test_audio_behavior.py:387: AssertionError
+___________________ test_restart_from_pause[gstplayer-m4a] ____________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F537F470>
+
+    def test_restart_from_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+kivy\tests\test_audio_behavior.py:387: AssertionError
+___________________ test_restart_from_pause[gstplayer-aac] ____________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F42D7D70>
+
+    def test_restart_from_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+kivy\tests\test_audio_behavior.py:387: AssertionError
+_____________________ test_unload_playing[gstplayer-wav] ______________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F5329CA0>
+
+    def test_unload_playing(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.unload()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+kivy\tests\test_audio_behavior.py:411: AssertionError
+_____________________ test_unload_playing[gstplayer-flac] _____________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F532A5D0>
+
+    def test_unload_playing(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.unload()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+kivy\tests\test_audio_behavior.py:411: AssertionError
+_____________________ test_unload_playing[gstplayer-mp3] ______________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F5346B70>
+
+    def test_unload_playing(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.unload()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+kivy\tests\test_audio_behavior.py:411: AssertionError
+_____________________ test_unload_playing[gstplayer-ogg] ______________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F5344950>
+
+    def test_unload_playing(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.unload()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+kivy\tests\test_audio_behavior.py:411: AssertionError
+_____________________ test_unload_playing[gstplayer-opus] _____________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F3D510D0>
+
+    def test_unload_playing(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.unload()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+kivy\tests\test_audio_behavior.py:411: AssertionError
+_____________________ test_unload_playing[gstplayer-m4a] ______________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F42C35F0>
+
+    def test_unload_playing(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.unload()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+kivy\tests\test_audio_behavior.py:411: AssertionError
+_____________________ test_unload_playing[gstplayer-aac] ______________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F537ED20>
+
+    def test_unload_playing(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.unload()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+kivy\tests\test_audio_behavior.py:411: AssertionError
+__________________ test_source_change_playing[gstplayer-wav] __________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F53FC950>
+tmp_path = WindowsPath('C:/Users/ellio/AppData/Local/Temp/pytest-of-ellio/pytest-1032/test_source_change_playing_gst0')
+
+    def test_source_change_playing(audio, tmp_path):
+        other = str(tmp_path / ('other.' + audio.ext))
+        shutil.copy(audio.path(), other)
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.source = other
+        audio.wait(0.5)
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+kivy\tests\test_audio_behavior.py:443: AssertionError
+_________________ test_source_change_playing[gstplayer-flac] __________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F53FEAB0>
+tmp_path = WindowsPath('C:/Users/ellio/AppData/Local/Temp/pytest-of-ellio/pytest-1032/test_source_change_playing_gst1')
+
+    def test_source_change_playing(audio, tmp_path):
+        other = str(tmp_path / ('other.' + audio.ext))
+        shutil.copy(audio.path(), other)
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.source = other
+        audio.wait(0.5)
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+kivy\tests\test_audio_behavior.py:443: AssertionError
+__________________ test_source_change_playing[gstplayer-mp3] __________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F53FEA80>
+tmp_path = WindowsPath('C:/Users/ellio/AppData/Local/Temp/pytest-of-ellio/pytest-1032/test_source_change_playing_gst2')
+
+    def test_source_change_playing(audio, tmp_path):
+        other = str(tmp_path / ('other.' + audio.ext))
+        shutil.copy(audio.path(), other)
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.source = other
+        audio.wait(0.5)
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+kivy\tests\test_audio_behavior.py:443: AssertionError
+__________________ test_source_change_playing[gstplayer-ogg] __________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F42D71D0>
+tmp_path = WindowsPath('C:/Users/ellio/AppData/Local/Temp/pytest-of-ellio/pytest-1032/test_source_change_playing_gst3')
+
+    def test_source_change_playing(audio, tmp_path):
+        other = str(tmp_path / ('other.' + audio.ext))
+        shutil.copy(audio.path(), other)
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.source = other
+        audio.wait(0.5)
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+kivy\tests\test_audio_behavior.py:443: AssertionError
+_________________ test_source_change_playing[gstplayer-opus] __________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F42C0B00>
+tmp_path = WindowsPath('C:/Users/ellio/AppData/Local/Temp/pytest-of-ellio/pytest-1032/test_source_change_playing_gst4')
+
+    def test_source_change_playing(audio, tmp_path):
+        other = str(tmp_path / ('other.' + audio.ext))
+        shutil.copy(audio.path(), other)
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.source = other
+        audio.wait(0.5)
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+kivy\tests\test_audio_behavior.py:443: AssertionError
+__________________ test_source_change_playing[gstplayer-m4a] __________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F53464B0>
+tmp_path = WindowsPath('C:/Users/ellio/AppData/Local/Temp/pytest-of-ellio/pytest-1032/test_source_change_playing_gst5')
+
+    def test_source_change_playing(audio, tmp_path):
+        other = str(tmp_path / ('other.' + audio.ext))
+        shutil.copy(audio.path(), other)
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.source = other
+        audio.wait(0.5)
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+kivy\tests\test_audio_behavior.py:443: AssertionError
+__________________ test_source_change_playing[gstplayer-aac] __________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F53FEBA0>
+tmp_path = WindowsPath('C:/Users/ellio/AppData/Local/Temp/pytest-of-ellio/pytest-1032/test_source_change_playing_gst6')
+
+    def test_source_change_playing(audio, tmp_path):
+        other = str(tmp_path / ('other.' + audio.ext))
+        shutil.copy(audio.path(), other)
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.source = other
+        audio.wait(0.5)
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+kivy\tests\test_audio_behavior.py:443: AssertionError
+______________________ test_unload_cycles[gstplayer-wav] ______________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F53FD880>
+
+    def test_unload_cycles(audio):
+        recorded = []
+        for _ in range(50):
+            sound = audio.provider(source=audio.path())
+            events = _Events(sound)
+            sound.volume = VOLUME
+            sound.play()
+            sound.unload()
+            recorded.append(events)
+            _pump(audio.clock)
+        audio.wait(0.5)
+>       assert recorded == [['on_play', 'on_stop']] * 50
+E       AssertionError: assert [['on_play'],...n_play'], ...] == [['on_play', ...n_stop'], ...]
+E         
+E         At index 0 diff: ['on_play'] != ['on_play', 'on_stop']
+E         Use -v to get more diff
+
+kivy\tests\test_audio_behavior.py:458: AssertionError
+_____________________ test_unload_cycles[gstplayer-flac] ______________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F53FCD10>
+
+    def test_unload_cycles(audio):
+        recorded = []
+        for _ in range(50):
+            sound = audio.provider(source=audio.path())
+            events = _Events(sound)
+            sound.volume = VOLUME
+            sound.play()
+            sound.unload()
+            recorded.append(events)
+            _pump(audio.clock)
+        audio.wait(0.5)
+>       assert recorded == [['on_play', 'on_stop']] * 50
+E       AssertionError: assert [['on_play'],...n_play'], ...] == [['on_play', ...n_stop'], ...]
+E         
+E         At index 0 diff: ['on_play'] != ['on_play', 'on_stop']
+E         Use -v to get more diff
+
+kivy\tests\test_audio_behavior.py:458: AssertionError
+______________________ test_unload_cycles[gstplayer-mp3] ______________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F57CD820>
+
+    def test_unload_cycles(audio):
+        recorded = []
+        for _ in range(50):
+            sound = audio.provider(source=audio.path())
+            events = _Events(sound)
+            sound.volume = VOLUME
+            sound.play()
+            sound.unload()
+            recorded.append(events)
+            _pump(audio.clock)
+        audio.wait(0.5)
+>       assert recorded == [['on_play', 'on_stop']] * 50
+E       AssertionError: assert [['on_play'],...n_play'], ...] == [['on_play', ...n_stop'], ...]
+E         
+E         At index 0 diff: ['on_play'] != ['on_play', 'on_stop']
+E         Use -v to get more diff
+
+kivy\tests\test_audio_behavior.py:458: AssertionError
+______________________ test_unload_cycles[gstplayer-ogg] ______________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F57CC5F0>
+
+    def test_unload_cycles(audio):
+        recorded = []
+        for _ in range(50):
+            sound = audio.provider(source=audio.path())
+            events = _Events(sound)
+            sound.volume = VOLUME
+            sound.play()
+            sound.unload()
+            recorded.append(events)
+            _pump(audio.clock)
+        audio.wait(0.5)
+>       assert recorded == [['on_play', 'on_stop']] * 50
+E       AssertionError: assert [['on_play'],...n_play'], ...] == [['on_play', ...n_stop'], ...]
+E         
+E         At index 0 diff: ['on_play'] != ['on_play', 'on_stop']
+E         Use -v to get more diff
+
+kivy\tests\test_audio_behavior.py:458: AssertionError
+_____________________ test_unload_cycles[gstplayer-opus] ______________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F53FD130>
+
+    def test_unload_cycles(audio):
+        recorded = []
+        for _ in range(50):
+            sound = audio.provider(source=audio.path())
+            events = _Events(sound)
+            sound.volume = VOLUME
+            sound.play()
+            sound.unload()
+            recorded.append(events)
+            _pump(audio.clock)
+        audio.wait(0.5)
+>       assert recorded == [['on_play', 'on_stop']] * 50
+E       AssertionError: assert [['on_play'],...n_play'], ...] == [['on_play', ...n_stop'], ...]
+E         
+E         At index 0 diff: ['on_play'] != ['on_play', 'on_stop']
+E         Use -v to get more diff
+
+kivy\tests\test_audio_behavior.py:458: AssertionError
+______________________ test_unload_cycles[gstplayer-m4a] ______________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F57CE6C0>
+
+    def test_unload_cycles(audio):
+        recorded = []
+        for _ in range(50):
+            sound = audio.provider(source=audio.path())
+            events = _Events(sound)
+            sound.volume = VOLUME
+            sound.play()
+            sound.unload()
+            recorded.append(events)
+            _pump(audio.clock)
+        audio.wait(0.5)
+>       assert recorded == [['on_play', 'on_stop']] * 50
+E       AssertionError: assert [['on_play'],...n_play'], ...] == [['on_play', ...n_stop'], ...]
+E         
+E         At index 0 diff: ['on_play'] != ['on_play', 'on_stop']
+E         Use -v to get more diff
+
+kivy\tests\test_audio_behavior.py:458: AssertionError
+______________________ test_unload_cycles[gstplayer-aac] ______________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F5347230>
+
+    def test_unload_cycles(audio):
+        recorded = []
+        for _ in range(50):
+            sound = audio.provider(source=audio.path())
+            events = _Events(sound)
+            sound.volume = VOLUME
+            sound.play()
+            sound.unload()
+            recorded.append(events)
+            _pump(audio.clock)
+        audio.wait(0.5)
+>       assert recorded == [['on_play', 'on_stop']] * 50
+E       AssertionError: assert [['on_play'],...n_play'], ...] == [['on_play', ...n_stop'], ...]
+E         
+E         At index 0 diff: ['on_play'] != ['on_play', 'on_stop']
+E         Use -v to get more diff
+
+kivy\tests\test_audio_behavior.py:458: AssertionError
+_________________________ test_damaged[gstplayer-wav] _________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F3D31760>
+
+    def test_damaged(audio):
+        from kivy.core.audio_output import SoundLoadError
+        from kivy.utils import platform
+        try:
+            sound, events = audio.load('damaged')
+        except SoundLoadError:
+            return
+        terminal = ('on_error', 'on_eos', 'on_stop')
+        sound.play()
+        timeout = sound.length + 2 if sound.length > 0 else 12
+        assert audio.wait_for(
+            lambda: sound.state == 'stop'
+            and any(event in terminal for event in events), timeout)
+        # Late duplicates would arrive now.
+        audio.wait(0.3)
+        assert sound.state == 'stop'
+        assert events.count('on_play') <= 1
+        ends = [event for event in events if event != 'on_play']
+        if _matches(_ERROR_REQUIRED,
+                    (audio.provider._provider_name, platform, audio.ext)):
+            assert ends == ['on_error']
+        else:
+>           assert ends in (['on_error'], ['on_eos', 'on_stop'])
+E           AssertionError: assert ['on_stop'] in (['on_error'], ['on_eos', 'on_stop'])
+
+kivy\tests\test_audio_behavior.py:483: AssertionError
+________________________ test_damaged[gstplayer-flac] _________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F53DDBE0>
+
+    def test_damaged(audio):
+        from kivy.core.audio_output import SoundLoadError
+        from kivy.utils import platform
+        try:
+            sound, events = audio.load('damaged')
+        except SoundLoadError:
+            return
+        terminal = ('on_error', 'on_eos', 'on_stop')
+        sound.play()
+        timeout = sound.length + 2 if sound.length > 0 else 12
+        assert audio.wait_for(
+            lambda: sound.state == 'stop'
+            and any(event in terminal for event in events), timeout)
+        # Late duplicates would arrive now.
+        audio.wait(0.3)
+        assert sound.state == 'stop'
+        assert events.count('on_play') <= 1
+        ends = [event for event in events if event != 'on_play']
+        if _matches(_ERROR_REQUIRED,
+                    (audio.provider._provider_name, platform, audio.ext)):
+            assert ends == ['on_error']
+        else:
+>           assert ends in (['on_error'], ['on_eos', 'on_stop'])
+E           AssertionError: assert ['on_stop'] in (['on_error'], ['on_eos', 'on_stop'])
+
+kivy\tests\test_audio_behavior.py:483: AssertionError
+---------------------------- Captured stderr call -----------------------------
+[ERROR  ] [AudioGstplayer] <C:\Users\ellio\PycharmProjects\KivyPRs-audio-mf\kivy\tests\audio_fixtures\damaged.flac>: No valid frames decoded before end of stream
+------------------------------ Captured log call ------------------------------
+ERROR    kivy:audio_gstplayer.py:143 AudioGstplayer: <C:\Users\ellio\PycharmProjects\KivyPRs-audio-mf\kivy\tests\audio_fixtures\damaged.flac>: No valid frames decoded before end of stream
+_________________________ test_damaged[gstplayer-mp3] _________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F5347DD0>
+
+    def test_damaged(audio):
+        from kivy.core.audio_output import SoundLoadError
+        from kivy.utils import platform
+        try:
+            sound, events = audio.load('damaged')
+        except SoundLoadError:
+            return
+        terminal = ('on_error', 'on_eos', 'on_stop')
+        sound.play()
+        timeout = sound.length + 2 if sound.length > 0 else 12
+        assert audio.wait_for(
+            lambda: sound.state == 'stop'
+            and any(event in terminal for event in events), timeout)
+        # Late duplicates would arrive now.
+        audio.wait(0.3)
+        assert sound.state == 'stop'
+        assert events.count('on_play') <= 1
+        ends = [event for event in events if event != 'on_play']
+        if _matches(_ERROR_REQUIRED,
+                    (audio.provider._provider_name, platform, audio.ext)):
+            assert ends == ['on_error']
+        else:
+>           assert ends in (['on_error'], ['on_eos', 'on_stop'])
+E           AssertionError: assert ['on_stop'] in (['on_error'], ['on_eos', 'on_stop'])
+
+kivy\tests\test_audio_behavior.py:483: AssertionError
+---------------------------- Captured stderr call -----------------------------
+[ERROR  ] [AudioGstplayer] <C:\Users\ellio\PycharmProjects\KivyPRs-audio-mf\kivy\tests\audio_fixtures\damaged.mp3>: Could not determine type of stream.
+------------------------------ Captured log call ------------------------------
+ERROR    kivy:audio_gstplayer.py:143 AudioGstplayer: <C:\Users\ellio\PycharmProjects\KivyPRs-audio-mf\kivy\tests\audio_fixtures\damaged.mp3>: Could not determine type of stream.
+_________________________ test_damaged[gstplayer-ogg] _________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F3D74500>
+
+    def test_damaged(audio):
+        from kivy.core.audio_output import SoundLoadError
+        from kivy.utils import platform
+        try:
+            sound, events = audio.load('damaged')
+        except SoundLoadError:
+            return
+        terminal = ('on_error', 'on_eos', 'on_stop')
+        sound.play()
+        timeout = sound.length + 2 if sound.length > 0 else 12
+        assert audio.wait_for(
+            lambda: sound.state == 'stop'
+            and any(event in terminal for event in events), timeout)
+        # Late duplicates would arrive now.
+        audio.wait(0.3)
+        assert sound.state == 'stop'
+        assert events.count('on_play') <= 1
+        ends = [event for event in events if event != 'on_play']
+        if _matches(_ERROR_REQUIRED,
+                    (audio.provider._provider_name, platform, audio.ext)):
+            assert ends == ['on_error']
+        else:
+>           assert ends in (['on_error'], ['on_eos', 'on_stop'])
+E           AssertionError: assert ['on_stop'] in (['on_error'], ['on_eos', 'on_stop'])
+
+kivy\tests\test_audio_behavior.py:483: AssertionError
+---------------------------- Captured stderr call -----------------------------
+[ERROR  ] [AudioGstplayer] <C:\Users\ellio\PycharmProjects\KivyPRs-audio-mf\kivy\tests\audio_fixtures\damaged.ogg>: No valid frames decoded before end of stream
+------------------------------ Captured log call ------------------------------
+ERROR    kivy:audio_gstplayer.py:143 AudioGstplayer: <C:\Users\ellio\PycharmProjects\KivyPRs-audio-mf\kivy\tests\audio_fixtures\damaged.ogg>: No valid frames decoded before end of stream
+________________________ test_damaged[gstplayer-opus] _________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F3C68410>
+
+    def test_damaged(audio):
+        from kivy.core.audio_output import SoundLoadError
+        from kivy.utils import platform
+        try:
+            sound, events = audio.load('damaged')
+        except SoundLoadError:
+            return
+        terminal = ('on_error', 'on_eos', 'on_stop')
+        sound.play()
+        timeout = sound.length + 2 if sound.length > 0 else 12
+        assert audio.wait_for(
+            lambda: sound.state == 'stop'
+            and any(event in terminal for event in events), timeout)
+        # Late duplicates would arrive now.
+        audio.wait(0.3)
+        assert sound.state == 'stop'
+        assert events.count('on_play') <= 1
+        ends = [event for event in events if event != 'on_play']
+        if _matches(_ERROR_REQUIRED,
+                    (audio.provider._provider_name, platform, audio.ext)):
+            assert ends == ['on_error']
+        else:
+>           assert ends in (['on_error'], ['on_eos', 'on_stop'])
+E           AssertionError: assert ['on_stop'] in (['on_error'], ['on_eos', 'on_stop'])
+
+kivy\tests\test_audio_behavior.py:483: AssertionError
+---------------------------- Captured stderr call -----------------------------
+[ERROR  ] [AudioGstplayer] <C:\Users\ellio\PycharmProjects\KivyPRs-audio-mf\kivy\tests\audio_fixtures\damaged.opus>: No valid frames decoded before end of stream
+------------------------------ Captured log call ------------------------------
+ERROR    kivy:audio_gstplayer.py:143 AudioGstplayer: <C:\Users\ellio\PycharmProjects\KivyPRs-audio-mf\kivy\tests\audio_fixtures\damaged.opus>: No valid frames decoded before end of stream
+_________________________ test_damaged[gstplayer-m4a] _________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F425BD40>
+
+    def test_damaged(audio):
+        from kivy.core.audio_output import SoundLoadError
+        from kivy.utils import platform
+        try:
+            sound, events = audio.load('damaged')
+        except SoundLoadError:
+            return
+        terminal = ('on_error', 'on_eos', 'on_stop')
+        sound.play()
+        timeout = sound.length + 2 if sound.length > 0 else 12
+        assert audio.wait_for(
+            lambda: sound.state == 'stop'
+            and any(event in terminal for event in events), timeout)
+        # Late duplicates would arrive now.
+        audio.wait(0.3)
+        assert sound.state == 'stop'
+        assert events.count('on_play') <= 1
+        ends = [event for event in events if event != 'on_play']
+        if _matches(_ERROR_REQUIRED,
+                    (audio.provider._provider_name, platform, audio.ext)):
+            assert ends == ['on_error']
+        else:
+>           assert ends in (['on_error'], ['on_eos', 'on_stop'])
+E           AssertionError: assert ['on_stop'] in (['on_error'], ['on_eos', 'on_stop'])
+
+kivy\tests\test_audio_behavior.py:483: AssertionError
+---------------------------- Captured stderr call -----------------------------
+[ERROR  ] [AudioGstplayer] <C:\Users\ellio\PycharmProjects\KivyPRs-audio-mf\kivy\tests\audio_fixtures\damaged.m4a>: No valid frames decoded before end of stream
+------------------------------ Captured log call ------------------------------
+ERROR    kivy:audio_gstplayer.py:143 AudioGstplayer: <C:\Users\ellio\PycharmProjects\KivyPRs-audio-mf\kivy\tests\audio_fixtures\damaged.m4a>: No valid frames decoded before end of stream
+_________________________ test_damaged[gstplayer-aac] _________________________
+
+audio = <kivy.tests.test_audio_behavior._Harness object at 0x00000187F41E1850>
+
+    def test_damaged(audio):
+        from kivy.core.audio_output import SoundLoadError
+        from kivy.utils import platform
+        try:
+            sound, events = audio.load('damaged')
+        except SoundLoadError:
+            return
+        terminal = ('on_error', 'on_eos', 'on_stop')
+        sound.play()
+        timeout = sound.length + 2 if sound.length > 0 else 12
+        assert audio.wait_for(
+            lambda: sound.state == 'stop'
+            and any(event in terminal for event in events), timeout)
+        # Late duplicates would arrive now.
+        audio.wait(0.3)
+        assert sound.state == 'stop'
+        assert events.count('on_play') <= 1
+        ends = [event for event in events if event != 'on_play']
+        if _matches(_ERROR_REQUIRED,
+                    (audio.provider._provider_name, platform, audio.ext)):
+            assert ends == ['on_error']
+        else:
+>           assert ends in (['on_error'], ['on_eos', 'on_stop'])
+E           AssertionError: assert ['on_stop'] in (['on_error'], ['on_eos', 'on_stop'])
+
+kivy\tests\test_audio_behavior.py:483: AssertionError
+---------------------------- Captured stderr call -----------------------------
+[ERROR  ] [AudioGstplayer] <C:\Users\ellio\PycharmProjects\KivyPRs-audio-mf\kivy\tests\audio_fixtures\damaged.aac>: Could not determine type of stream.
+------------------------------ Captured log call ------------------------------
+ERROR    kivy:audio_gstplayer.py:143 AudioGstplayer: <C:\Users\ellio\PycharmProjects\KivyPRs-audio-mf\kivy\tests\audio_fixtures\damaged.aac>: Could not determine type of stream.
+78 failed, 279 passed, 37 xfailed in 346.55s (0:05:46)

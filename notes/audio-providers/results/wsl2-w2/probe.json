@@ -1,0 +1,1122 @@
+[
+  {
+    "type": "info",
+    "platform": "linux",
+    "python": "3.14.4",
+    "kivy": "3.0.0.dev0",
+    "available_providers": [
+      "sdl3",
+      "gstplayer"
+    ],
+    "extensions": {
+      "sdl3": [
+        "669",
+        "aif",
+        "aiff",
+        "au",
+        "ay",
+        "far",
+        "flac",
+        "gbs",
+        "gym",
+        "hes",
+        "it",
+        "kss",
+        "med",
+        "mod",
+        "mp3",
+        "mtm",
+        "nsf",
+        "nsfe",
+        "oga",
+        "ogg",
+        "okt",
+        "opus",
+        "s3m",
+        "sap",
+        "spc",
+        "stm",
+        "ult",
+        "umx",
+        "vgm",
+        "voc",
+        "wav",
+        "wv",
+        "xm"
+      ],
+      "gstplayer": [
+        "aac",
+        "flac",
+        "m4a",
+        "mp3",
+        "mp4",
+        "oga",
+        "ogg",
+        "opus",
+        "wav",
+        "webm"
+      ]
+    },
+    "unrecognized_decoders": []
+  },
+  {
+    "type": "default",
+    "file": "damaged.aac",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.aac",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 0.1,
+    "constructed": true,
+    "length": 0,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "play",
+    "timed_out": true,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "damaged.aiff",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.aiff",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 24.1,
+    "constructed": true,
+    "length": 0,
+    "events": [],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "default",
+    "file": "damaged.caf",
+    "provider": null
+  },
+  {
+    "type": "default",
+    "file": "damaged.flac",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.flac",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 20.6,
+    "constructed": true,
+    "length": 10.0,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        0.052,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "provider",
+    "file": "damaged.flac",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 6.7,
+    "constructed": true,
+    "length": 0,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "play",
+    "timed_out": true,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "damaged.m4a",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.m4a",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 5.2,
+    "constructed": true,
+    "length": 0,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "play",
+    "timed_out": true,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "damaged.mp3",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.mp3",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 22.5,
+    "constructed": true,
+    "length": 0,
+    "events": [],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "provider",
+    "file": "damaged.mp3",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 7.8,
+    "constructed": true,
+    "length": 0,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "play",
+    "timed_out": true,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "damaged.ogg",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.ogg",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 43.2,
+    "constructed": true,
+    "length": 0,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        0.018,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "provider",
+    "file": "damaged.ogg",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 14.4,
+    "constructed": true,
+    "length": 0,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "play",
+    "timed_out": true,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "damaged.opus",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.opus",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 15.9,
+    "constructed": true,
+    "length": 0,
+    "events": [],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "provider",
+    "file": "damaged.opus",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 7.4,
+    "constructed": true,
+    "length": 0,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "play",
+    "timed_out": true,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "damaged.wav",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.wav",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 23.1,
+    "constructed": true,
+    "length": 0,
+    "events": [],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "provider",
+    "file": "damaged.wav",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 6.6,
+    "constructed": true,
+    "length": 0.683,
+    "events": [
+      [
+        "on_play",
+        0.003,
+        []
+      ],
+      [
+        "on_stop",
+        0.906,
+        []
+      ]
+    ],
+    "max_pos": 0.683,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "notaudio.aac",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.aac",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 3.9,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "default",
+    "file": "notaudio.aiff",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.aiff",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 6.7,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "default",
+    "file": "notaudio.caf",
+    "provider": null
+  },
+  {
+    "type": "default",
+    "file": "notaudio.flac",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.flac",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 6.2,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.flac",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 5.0,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "default",
+    "file": "notaudio.m4a",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.m4a",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 6.6,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "default",
+    "file": "notaudio.mp3",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.mp3",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 7.9,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.mp3",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 5.4,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "default",
+    "file": "notaudio.ogg",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.ogg",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 7.4,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.ogg",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 4.8,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "default",
+    "file": "notaudio.opus",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.opus",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 6.5,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.opus",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 4.5,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "default",
+    "file": "notaudio.wav",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.wav",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 6.6,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.wav",
+    "provider": "gstplayer",
+    "nominal": null,
+    "load_ms": 5.2,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "default",
+    "file": "short1.aac",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "short1.aac",
+    "provider": "gstplayer",
+    "nominal": 1.0,
+    "load_ms": 4.3,
+    "constructed": true,
+    "length": 0,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        1.27,
+        []
+      ]
+    ],
+    "max_pos": 1.045,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "short1.aiff",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "short1.aiff",
+    "provider": "sdl3",
+    "nominal": 1.0,
+    "load_ms": 19.7,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        1.051,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "default",
+    "file": "short1.caf",
+    "provider": null
+  },
+  {
+    "type": "default",
+    "file": "short1.flac",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "short1.flac",
+    "provider": "sdl3",
+    "nominal": 1.0,
+    "load_ms": 9.6,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        1.072,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "provider",
+    "file": "short1.flac",
+    "provider": "gstplayer",
+    "nominal": 1.0,
+    "load_ms": 7.2,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.001,
+        []
+      ],
+      [
+        "on_stop",
+        1.236,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "short1.m4a",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "short1.m4a",
+    "provider": "gstplayer",
+    "nominal": 1.0,
+    "load_ms": 6.3,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.001,
+        []
+      ],
+      [
+        "on_stop",
+        1.203,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "short1.mp3",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "short1.mp3",
+    "provider": "sdl3",
+    "nominal": 1.0,
+    "load_ms": 12.5,
+    "constructed": true,
+    "length": 1.032,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        1.062,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "provider",
+    "file": "short1.mp3",
+    "provider": "gstplayer",
+    "nominal": 1.0,
+    "load_ms": 4.3,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.001,
+        []
+      ],
+      [
+        "on_stop",
+        1.203,
+        []
+      ]
+    ],
+    "max_pos": 0.998,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "short1.ogg",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "short1.ogg",
+    "provider": "sdl3",
+    "nominal": 1.0,
+    "load_ms": 7.0,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        1.075,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "provider",
+    "file": "short1.ogg",
+    "provider": "gstplayer",
+    "nominal": 1.0,
+    "load_ms": 6.9,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.001,
+        []
+      ],
+      [
+        "on_stop",
+        1.236,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "short1.opus",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "short1.opus",
+    "provider": "sdl3",
+    "nominal": 1.0,
+    "load_ms": 6.6,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        1.073,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "provider",
+    "file": "short1.opus",
+    "provider": "gstplayer",
+    "nominal": 1.0,
+    "load_ms": 7.8,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.001,
+        []
+      ],
+      [
+        "on_stop",
+        1.236,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "short1.wav",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "short1.wav",
+    "provider": "sdl3",
+    "nominal": 1.0,
+    "load_ms": 4.3,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        1.074,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "provider",
+    "file": "short1.wav",
+    "provider": "gstplayer",
+    "nominal": 1.0,
+    "load_ms": 11.3,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.001,
+        []
+      ],
+      [
+        "on_stop",
+        1.237,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": [
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "tone10.aac",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.aac",
+    "provider": "gstplayer",
+    "nominal": 10.0,
+    "load_ms": 5.3,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "default",
+    "file": "tone10.aiff",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.aiff",
+    "provider": "sdl3",
+    "nominal": 10.0,
+    "load_ms": 23.3,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "default",
+    "file": "tone10.caf",
+    "provider": null
+  },
+  {
+    "type": "default",
+    "file": "tone10.flac",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.flac",
+    "provider": "sdl3",
+    "nominal": 10.0,
+    "load_ms": 15.3,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "provider",
+    "file": "tone10.flac",
+    "provider": "gstplayer",
+    "nominal": 10.0,
+    "load_ms": 5.2,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "default",
+    "file": "tone10.m4a",
+    "provider": "gstplayer"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.m4a",
+    "provider": "gstplayer",
+    "nominal": 10.0,
+    "load_ms": 5.1,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "default",
+    "file": "tone10.mp3",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.mp3",
+    "provider": "sdl3",
+    "nominal": 10.0,
+    "load_ms": 20.0,
+    "constructed": true,
+    "length": 10.032
+  },
+  {
+    "type": "provider",
+    "file": "tone10.mp3",
+    "provider": "gstplayer",
+    "nominal": 10.0,
+    "load_ms": 6.6,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "default",
+    "file": "tone10.ogg",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.ogg",
+    "provider": "sdl3",
+    "nominal": 10.0,
+    "load_ms": 10.0,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "provider",
+    "file": "tone10.ogg",
+    "provider": "gstplayer",
+    "nominal": 10.0,
+    "load_ms": 6.5,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "default",
+    "file": "tone10.opus",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.opus",
+    "provider": "sdl3",
+    "nominal": 10.0,
+    "load_ms": 18.9,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "provider",
+    "file": "tone10.opus",
+    "provider": "gstplayer",
+    "nominal": 10.0,
+    "load_ms": 5.4,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "default",
+    "file": "tone10.wav",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.wav",
+    "provider": "sdl3",
+    "nominal": 10.0,
+    "load_ms": 9.3,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "provider",
+    "file": "tone10.wav",
+    "provider": "gstplayer",
+    "nominal": 10.0,
+    "load_ms": 5.0,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "warnings",
+    "messages": [
+      "AudioGstplayer: </mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/damaged.aac>: Could not determine type of stream.",
+      "AudioSDL3: Unable to load b'/mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/damaged.aiff': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/damaged.aiff': b'Audio data is in unknown/unsupported/corrupt format'",
+      "Audio: Unable to find a loader for </mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/damaged.caf>",
+      "AudioGstplayer: </mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/damaged.flac>: No valid frames decoded before end of stream",
+      "AudioGstplayer: </mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/damaged.m4a>: No valid frames decoded before end of stream",
+      "AudioSDL3: Unable to load b'/mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/damaged.mp3': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/damaged.mp3': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioGstplayer: </mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/damaged.mp3>: Could not determine type of stream.",
+      "AudioGstplayer: </mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/damaged.ogg>: No valid frames decoded before end of stream",
+      "AudioSDL3: Unable to load b'/mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/damaged.opus': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/damaged.opus': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioGstplayer: </mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/damaged.opus>: No valid frames decoded before end of stream",
+      "AudioSDL3: Unable to load b'/mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/damaged.wav': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/damaged.wav': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioGstplayer: </mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.aac>: Could not determine type of stream.",
+      "AudioSDL3: Unable to load b'/mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.aiff': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.aiff': b'Audio data is in unknown/unsupported/corrupt format'",
+      "Audio: Unable to find a loader for </mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.caf>",
+      "AudioSDL3: Unable to load b'/mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.flac': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.flac': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioGstplayer: </mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.flac>: Could not determine type of stream.",
+      "AudioGstplayer: </mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.m4a>: Could not determine type of stream.",
+      "AudioSDL3: Unable to load b'/mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.mp3': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.mp3': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioGstplayer: </mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.mp3>: Could not determine type of stream.",
+      "AudioSDL3: Unable to load b'/mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.ogg': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.ogg': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioGstplayer: </mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.ogg>: Could not determine type of stream.",
+      "AudioSDL3: Unable to load b'/mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.opus': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.opus': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioGstplayer: </mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.opus>: Could not determine type of stream.",
+      "AudioSDL3: Unable to load b'/mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.wav': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.wav': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioGstplayer: </mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/notaudio.wav>: Could not determine type of stream.",
+      "Audio: Unable to find a loader for </mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/short1.caf>",
+      "Audio: Unable to find a loader for </mnt/c/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/fixtures/tone10.caf>"
+    ]
+  }
+]

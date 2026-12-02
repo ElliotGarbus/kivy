@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Build, install and run the audio check on one device, then save logcat,
-# the probe and W-SP1 results and the device name under results/<SERIAL>/.
+# the probe and W-SP1 results and the device name under results/<SERIAL>/
+# (results/<SERIAL>-<LABEL>/ when LABEL, the probe label, is not w1).
 #
-#   ./run_check.sh SERIAL [ABI]      (ABI: arm64_v8a, the default, or x86_64)
+#   [LABEL=w2] ./run_check.sh SERIAL [ABI]   (ABI: arm64_v8a or x86_64)
 #
 # Run `python make_wheels.py PATH_TO_KIVY_CHECKOUT` and
 # `kivyforge lock -p android` first.
@@ -14,20 +15,24 @@ ADB=${ADB:-/c/Android/Sdk/platform-tools/adb.exe}
 PKG=org.kivyforge.audiocheck
 ACTIVITY=org.kivy.android.PythonActivity
 TIMEOUT=${TIMEOUT:-900}
+LABEL=${LABEL:-w1}
 
 cd "$(dirname "$0")"
 NOTES=$(cd .. && pwd)
-rm -rf src/fixtures src/mode.txt
+rm -rf src/fixtures src/mode.txt src/s2
 cp -r "$NOTES/fixtures" src/fixtures
 cp "$NOTES/tools/format_probe.py" "$NOTES/tools/sdl3_decoders.py" "$NOTES/spikes/W-SP1/wsp1_badfiles.py" src/
+echo "$LABEL" > src/label.txt
 
 OUT=results/$SERIAL
+[ "$LABEL" = w1 ] || OUT=$OUT-$LABEL
 rm -rf "$OUT"
 mkdir -p "$OUT"
 # Git Bash rewrites arguments that look like POSIX paths (/data/...).
 adb() { MSYS_NO_PATHCONV=1 "$ADB" -s "$SERIAL" "$@"; }
 
 kivyforge build -p android --debug --abi "$ABI"
+rm -f src/label.txt
 adb install -r -g audio-check-android/app/build/outputs/apk/debug/app-debug.apk
 adb shell am force-stop "$PKG"
 adb logcat -c

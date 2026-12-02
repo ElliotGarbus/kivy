@@ -1,0 +1,1909 @@
+............xxxxxFFFFFFF.....FFFFFFFxxxxxFFFFFFF............xxxxxFFFFFFF [ 33%]
+............xxxxxFFFFFFFxxxxx............FFFFFFFxxxxxFFFFFFF.....FFFFFFF [ 66%]
+.....FFFFFFF.............................FFFFFFF.....FFFFFFFxxxxxFFFFFFF [100%]
+=================================== FAILURES ===================================
+________________________ test_play_to_end[android-wav] _________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e7521020>
+
+    def test_play_to_end(audio):
+        sound, events = audio.load()
+        sound.play()
+        started = time.monotonic()
+        assert sound.state == 'play'
+        assert events == ['on_play']
+        assert audio.wait_for(lambda: sound.state == 'stop',
+                              LENGTH + END_TOLERANCE + 1)
+        assert time.monotonic() - started == pytest.approx(
+            LENGTH, abs=END_TOLERANCE)
+        audio.wait(0.2)
+>       assert events == ['on_play', 'on_eos', 'on_stop']
+E       AssertionError: assert ['on_play', 'on_stop'] == ['on_play', '...s', 'on_stop']
+E         
+E         At index 1 diff: 'on_stop' != 'on_eos'
+E         Right contains one more item: 'on_stop'
+E         Use -v to get more diff
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:274: AssertionError
+________________________ test_play_to_end[android-flac] ________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e75231d0>
+
+    def test_play_to_end(audio):
+        sound, events = audio.load()
+        sound.play()
+        started = time.monotonic()
+        assert sound.state == 'play'
+        assert events == ['on_play']
+        assert audio.wait_for(lambda: sound.state == 'stop',
+                              LENGTH + END_TOLERANCE + 1)
+        assert time.monotonic() - started == pytest.approx(
+            LENGTH, abs=END_TOLERANCE)
+        audio.wait(0.2)
+>       assert events == ['on_play', 'on_eos', 'on_stop']
+E       AssertionError: assert ['on_play', 'on_stop'] == ['on_play', '...s', 'on_stop']
+E         
+E         At index 1 diff: 'on_stop' != 'on_eos'
+E         Right contains one more item: 'on_stop'
+E         Use -v to get more diff
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:274: AssertionError
+________________________ test_play_to_end[android-mp3] _________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e760b9d0>
+
+    def test_play_to_end(audio):
+        sound, events = audio.load()
+        sound.play()
+        started = time.monotonic()
+        assert sound.state == 'play'
+        assert events == ['on_play']
+        assert audio.wait_for(lambda: sound.state == 'stop',
+                              LENGTH + END_TOLERANCE + 1)
+        assert time.monotonic() - started == pytest.approx(
+            LENGTH, abs=END_TOLERANCE)
+        audio.wait(0.2)
+>       assert events == ['on_play', 'on_eos', 'on_stop']
+E       AssertionError: assert ['on_play', 'on_stop'] == ['on_play', '...s', 'on_stop']
+E         
+E         At index 1 diff: 'on_stop' != 'on_eos'
+E         Right contains one more item: 'on_stop'
+E         Use -v to get more diff
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:274: AssertionError
+________________________ test_play_to_end[android-ogg] _________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e760ab70>
+
+    def test_play_to_end(audio):
+        sound, events = audio.load()
+        sound.play()
+        started = time.monotonic()
+        assert sound.state == 'play'
+        assert events == ['on_play']
+        assert audio.wait_for(lambda: sound.state == 'stop',
+                              LENGTH + END_TOLERANCE + 1)
+        assert time.monotonic() - started == pytest.approx(
+            LENGTH, abs=END_TOLERANCE)
+        audio.wait(0.2)
+>       assert events == ['on_play', 'on_eos', 'on_stop']
+E       AssertionError: assert ['on_play', 'on_stop'] == ['on_play', '...s', 'on_stop']
+E         
+E         At index 1 diff: 'on_stop' != 'on_eos'
+E         Right contains one more item: 'on_stop'
+E         Use -v to get more diff
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:274: AssertionError
+________________________ test_play_to_end[android-opus] ________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e79e34a0>
+
+    def test_play_to_end(audio):
+        sound, events = audio.load()
+        sound.play()
+        started = time.monotonic()
+        assert sound.state == 'play'
+        assert events == ['on_play']
+        assert audio.wait_for(lambda: sound.state == 'stop',
+                              LENGTH + END_TOLERANCE + 1)
+        assert time.monotonic() - started == pytest.approx(
+            LENGTH, abs=END_TOLERANCE)
+        audio.wait(0.2)
+>       assert events == ['on_play', 'on_eos', 'on_stop']
+E       AssertionError: assert ['on_play', 'on_stop'] == ['on_play', '...s', 'on_stop']
+E         
+E         At index 1 diff: 'on_stop' != 'on_eos'
+E         Right contains one more item: 'on_stop'
+E         Use -v to get more diff
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:274: AssertionError
+________________________ test_play_to_end[android-m4a] _________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e7509bd0>
+
+    def test_play_to_end(audio):
+        sound, events = audio.load()
+        sound.play()
+        started = time.monotonic()
+        assert sound.state == 'play'
+        assert events == ['on_play']
+        assert audio.wait_for(lambda: sound.state == 'stop',
+                              LENGTH + END_TOLERANCE + 1)
+        assert time.monotonic() - started == pytest.approx(
+            LENGTH, abs=END_TOLERANCE)
+        audio.wait(0.2)
+>       assert events == ['on_play', 'on_eos', 'on_stop']
+E       AssertionError: assert ['on_play', 'on_stop'] == ['on_play', '...s', 'on_stop']
+E         
+E         At index 1 diff: 'on_stop' != 'on_eos'
+E         Right contains one more item: 'on_stop'
+E         Use -v to get more diff
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:274: AssertionError
+________________________ test_play_to_end[android-aac] _________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e750b950>
+
+    def test_play_to_end(audio):
+        sound, events = audio.load()
+        sound.play()
+        started = time.monotonic()
+        assert sound.state == 'play'
+        assert events == ['on_play']
+        assert audio.wait_for(lambda: sound.state == 'stop',
+                              LENGTH + END_TOLERANCE + 1)
+>       assert time.monotonic() - started == pytest.approx(
+            LENGTH, abs=END_TOLERANCE)
+E       assert 1.3512699389830232 == 1.0 ± 0.3
+E         
+E         comparison failed
+E         Obtained: 1.3512699389830232
+E         Expected: 1.0 ± 0.3
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:271: AssertionError
+____________________________ test_loop[android-wav] ____________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e75e8670>
+
+    def test_loop(audio):
+        sound, events = audio.load()
+        sound.loop = True
+        sound.play()
+        positions = []
+        audio.wait(2.5, each=lambda: positions.append(sound.get_pos()))
+        assert sound.state == 'play'
+        assert events == ['on_play']
+        assert any(later < earlier - 0.5
+                   for earlier, later in zip(positions, positions[1:]))
+        sound.stop()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:288: AssertionError
+___________________________ test_loop[android-flac] ____________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e73e67b0>
+
+    def test_loop(audio):
+        sound, events = audio.load()
+        sound.loop = True
+        sound.play()
+        positions = []
+        audio.wait(2.5, each=lambda: positions.append(sound.get_pos()))
+        assert sound.state == 'play'
+        assert events == ['on_play']
+        assert any(later < earlier - 0.5
+                   for earlier, later in zip(positions, positions[1:]))
+        sound.stop()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:288: AssertionError
+____________________________ test_loop[android-mp3] ____________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e73e7310>
+
+    def test_loop(audio):
+        sound, events = audio.load()
+        sound.loop = True
+        sound.play()
+        positions = []
+        audio.wait(2.5, each=lambda: positions.append(sound.get_pos()))
+        assert sound.state == 'play'
+        assert events == ['on_play']
+        assert any(later < earlier - 0.5
+                   for earlier, later in zip(positions, positions[1:]))
+        sound.stop()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:288: AssertionError
+____________________________ test_loop[android-ogg] ____________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e73e6580>
+
+    def test_loop(audio):
+        sound, events = audio.load()
+        sound.loop = True
+        sound.play()
+        positions = []
+        audio.wait(2.5, each=lambda: positions.append(sound.get_pos()))
+        assert sound.state == 'play'
+        assert events == ['on_play']
+        assert any(later < earlier - 0.5
+                   for earlier, later in zip(positions, positions[1:]))
+        sound.stop()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:288: AssertionError
+___________________________ test_loop[android-opus] ____________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e73e7cb0>
+
+    def test_loop(audio):
+        sound, events = audio.load()
+        sound.loop = True
+        sound.play()
+        positions = []
+        audio.wait(2.5, each=lambda: positions.append(sound.get_pos()))
+        assert sound.state == 'play'
+        assert events == ['on_play']
+        assert any(later < earlier - 0.5
+                   for earlier, later in zip(positions, positions[1:]))
+        sound.stop()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:288: AssertionError
+____________________________ test_loop[android-m4a] ____________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e73e7e00>
+
+    def test_loop(audio):
+        sound, events = audio.load()
+        sound.loop = True
+        sound.play()
+        positions = []
+        audio.wait(2.5, each=lambda: positions.append(sound.get_pos()))
+        assert sound.state == 'play'
+        assert events == ['on_play']
+        assert any(later < earlier - 0.5
+                   for earlier, later in zip(positions, positions[1:]))
+        sound.stop()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:288: AssertionError
+____________________________ test_loop[android-aac] ____________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e73e5e10>
+
+    def test_loop(audio):
+        sound, events = audio.load()
+        sound.loop = True
+        sound.play()
+        positions = []
+        audio.wait(2.5, each=lambda: positions.append(sound.get_pos()))
+        assert sound.state == 'play'
+        assert events == ['on_play']
+        assert any(later < earlier - 0.5
+                   for earlier, later in zip(positions, positions[1:]))
+        sound.stop()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:288: AssertionError
+___________________________ test_pause[android-wav] ____________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e737db00>
+
+    def test_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.3)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:297: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  kivy:__init__.py:655 Audio: the android provider does not support pause() yet
+___________________________ test_pause[android-flac] ___________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e737cb40>
+
+    def test_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.3)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:297: AssertionError
+___________________________ test_pause[android-mp3] ____________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e737d390>
+
+    def test_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.3)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:297: AssertionError
+___________________________ test_pause[android-ogg] ____________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e737c360>
+
+    def test_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.3)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:297: AssertionError
+___________________________ test_pause[android-opus] ___________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e737c980>
+
+    def test_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.3)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:297: AssertionError
+___________________________ test_pause[android-m4a] ____________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e737e3c0>
+
+    def test_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.3)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:297: AssertionError
+___________________________ test_pause[android-aac] ____________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e737e9e0>
+
+    def test_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.3)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:297: AssertionError
+________________________ test_seek_paused[android-wav] _________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e737f8c0>
+
+    def test_seek_paused(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:330: AssertionError
+________________________ test_seek_paused[android-flac] ________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e75ea270>
+
+    def test_seek_paused(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:330: AssertionError
+________________________ test_seek_paused[android-mp3] _________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e7371d30>
+
+    def test_seek_paused(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:330: AssertionError
+________________________ test_seek_paused[android-ogg] _________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e73724a0>
+
+    def test_seek_paused(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:330: AssertionError
+________________________ test_seek_paused[android-opus] ________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e7372b30>
+
+    def test_seek_paused(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:330: AssertionError
+________________________ test_seek_paused[android-m4a] _________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e73731c0>
+
+    def test_seek_paused(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:330: AssertionError
+________________________ test_seek_paused[android-aac] _________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e7371f60>
+
+    def test_seek_paused(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:330: AssertionError
+__________________________ test_notaudio[android-wav] __________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e75eba80>
+
+    def test_notaudio(audio):
+        from kivy.core.audio_output import SoundLoadError
+        with pytest.raises(SoundLoadError):
+>           audio.load('notaudio')
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:356: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:214: in load
+    sound = self.provider(source=source or self.path(kind))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/audio_android.py:57: in __init__
+    super(SoundAndroidPlayer, self).__init__(**kwargs)
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/__init__.py:538: in __init__
+    super().__init__(**kwargs)
+kivy/_event.pyx:261: in kivy._event.EventDispatcher.__init__
+    setattr(self, key, value)
+kivy/properties.pyx:522: in kivy.properties.Property.__set__
+    self.set(obj, val)
+kivy/properties.pyx:569: in kivy.properties.Property.set
+    self._dispatch(obj, ps)
+kivy/properties.pyx:608: in kivy.properties.Property._dispatch
+    ps.observers.dispatch(obj, ps.value, None, None, 0)
+kivy/_event.pyx:1310: in kivy._event.EventObservers.dispatch
+    result = self._dispatch(
+kivy/_event.pyx:1216: in kivy._event.EventObservers._dispatch
+    return f(obj, value)
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/__init__.py:563: in on_source
+    self.load()
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/audio_android.py:90: in load
+    self._mediaplayer.prepare()
+jnius/jnius_export_class.pxi:897: in jnius.jnius.JavaMethod.__call__
+    ???
+jnius/jnius_export_class.pxi:991: in jnius.jnius.JavaMethod.call_method
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   jnius.jnius.JavaException: JVM exception occurred: java.io.IOException: Prepare failed.: status=0x1
+E   java.io.IOException: Prepare failed.: status=0x1
+E   	android.media.MediaPlayer._prepare(Native Method)
+E   	android.media.MediaPlayer.prepare(MediaPlayer.java:1346)
+E   	org.libsdl.app.SDLActivity.nativeRunMain(Native Method)
+E   	org.libsdl.app.SDLActivity.main(SDLActivity.java:260)
+E   	org.libsdl.app.SDLMain.run(SDLActivity.java:2174)
+E   	java.lang.Thread.run(Thread.java:1571)
+
+jnius/jnius_utils.pxi:79: JavaException
+_________________________ test_notaudio[android-flac] __________________________
+
+audio = <test_audio_behavior._Harness object at 0x76ebabd630>
+
+    def test_notaudio(audio):
+        from kivy.core.audio_output import SoundLoadError
+        with pytest.raises(SoundLoadError):
+>           audio.load('notaudio')
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:356: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:214: in load
+    sound = self.provider(source=source or self.path(kind))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/audio_android.py:57: in __init__
+    super(SoundAndroidPlayer, self).__init__(**kwargs)
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/__init__.py:538: in __init__
+    super().__init__(**kwargs)
+kivy/_event.pyx:261: in kivy._event.EventDispatcher.__init__
+    setattr(self, key, value)
+kivy/properties.pyx:522: in kivy.properties.Property.__set__
+    self.set(obj, val)
+kivy/properties.pyx:569: in kivy.properties.Property.set
+    self._dispatch(obj, ps)
+kivy/properties.pyx:608: in kivy.properties.Property._dispatch
+    ps.observers.dispatch(obj, ps.value, None, None, 0)
+kivy/_event.pyx:1310: in kivy._event.EventObservers.dispatch
+    result = self._dispatch(
+kivy/_event.pyx:1216: in kivy._event.EventObservers._dispatch
+    return f(obj, value)
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/__init__.py:563: in on_source
+    self.load()
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/audio_android.py:90: in load
+    self._mediaplayer.prepare()
+jnius/jnius_export_class.pxi:897: in jnius.jnius.JavaMethod.__call__
+    ???
+jnius/jnius_export_class.pxi:991: in jnius.jnius.JavaMethod.call_method
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   jnius.jnius.JavaException: JVM exception occurred: java.io.IOException: Prepare failed.: status=0x1
+E   java.io.IOException: Prepare failed.: status=0x1
+E   	android.media.MediaPlayer._prepare(Native Method)
+E   	android.media.MediaPlayer.prepare(MediaPlayer.java:1346)
+E   	org.libsdl.app.SDLActivity.nativeRunMain(Native Method)
+E   	org.libsdl.app.SDLActivity.main(SDLActivity.java:260)
+E   	org.libsdl.app.SDLMain.run(SDLActivity.java:2174)
+E   	java.lang.Thread.run(Thread.java:1571)
+
+jnius/jnius_utils.pxi:79: JavaException
+__________________________ test_notaudio[android-mp3] __________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8d87700>
+
+    def test_notaudio(audio):
+        from kivy.core.audio_output import SoundLoadError
+        with pytest.raises(SoundLoadError):
+>           audio.load('notaudio')
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:356: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:214: in load
+    sound = self.provider(source=source or self.path(kind))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/audio_android.py:57: in __init__
+    super(SoundAndroidPlayer, self).__init__(**kwargs)
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/__init__.py:538: in __init__
+    super().__init__(**kwargs)
+kivy/_event.pyx:261: in kivy._event.EventDispatcher.__init__
+    setattr(self, key, value)
+kivy/properties.pyx:522: in kivy.properties.Property.__set__
+    self.set(obj, val)
+kivy/properties.pyx:569: in kivy.properties.Property.set
+    self._dispatch(obj, ps)
+kivy/properties.pyx:608: in kivy.properties.Property._dispatch
+    ps.observers.dispatch(obj, ps.value, None, None, 0)
+kivy/_event.pyx:1310: in kivy._event.EventObservers.dispatch
+    result = self._dispatch(
+kivy/_event.pyx:1216: in kivy._event.EventObservers._dispatch
+    return f(obj, value)
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/__init__.py:563: in on_source
+    self.load()
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/audio_android.py:90: in load
+    self._mediaplayer.prepare()
+jnius/jnius_export_class.pxi:897: in jnius.jnius.JavaMethod.__call__
+    ???
+jnius/jnius_export_class.pxi:991: in jnius.jnius.JavaMethod.call_method
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   jnius.jnius.JavaException: JVM exception occurred: java.io.IOException: Prepare failed.: status=0x1
+E   java.io.IOException: Prepare failed.: status=0x1
+E   	android.media.MediaPlayer._prepare(Native Method)
+E   	android.media.MediaPlayer.prepare(MediaPlayer.java:1346)
+E   	org.libsdl.app.SDLActivity.nativeRunMain(Native Method)
+E   	org.libsdl.app.SDLActivity.main(SDLActivity.java:260)
+E   	org.libsdl.app.SDLMain.run(SDLActivity.java:2174)
+E   	java.lang.Thread.run(Thread.java:1571)
+
+jnius/jnius_utils.pxi:79: JavaException
+__________________________ test_notaudio[android-ogg] __________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e7667e70>
+
+    def test_notaudio(audio):
+        from kivy.core.audio_output import SoundLoadError
+        with pytest.raises(SoundLoadError):
+>           audio.load('notaudio')
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:356: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:214: in load
+    sound = self.provider(source=source or self.path(kind))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/audio_android.py:57: in __init__
+    super(SoundAndroidPlayer, self).__init__(**kwargs)
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/__init__.py:538: in __init__
+    super().__init__(**kwargs)
+kivy/_event.pyx:261: in kivy._event.EventDispatcher.__init__
+    setattr(self, key, value)
+kivy/properties.pyx:522: in kivy.properties.Property.__set__
+    self.set(obj, val)
+kivy/properties.pyx:569: in kivy.properties.Property.set
+    self._dispatch(obj, ps)
+kivy/properties.pyx:608: in kivy.properties.Property._dispatch
+    ps.observers.dispatch(obj, ps.value, None, None, 0)
+kivy/_event.pyx:1310: in kivy._event.EventObservers.dispatch
+    result = self._dispatch(
+kivy/_event.pyx:1216: in kivy._event.EventObservers._dispatch
+    return f(obj, value)
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/__init__.py:563: in on_source
+    self.load()
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/audio_android.py:90: in load
+    self._mediaplayer.prepare()
+jnius/jnius_export_class.pxi:897: in jnius.jnius.JavaMethod.__call__
+    ???
+jnius/jnius_export_class.pxi:991: in jnius.jnius.JavaMethod.call_method
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   jnius.jnius.JavaException: JVM exception occurred: java.io.IOException: Prepare failed.: status=0x1
+E   java.io.IOException: Prepare failed.: status=0x1
+E   	android.media.MediaPlayer._prepare(Native Method)
+E   	android.media.MediaPlayer.prepare(MediaPlayer.java:1346)
+E   	org.libsdl.app.SDLActivity.nativeRunMain(Native Method)
+E   	org.libsdl.app.SDLActivity.main(SDLActivity.java:260)
+E   	org.libsdl.app.SDLMain.run(SDLActivity.java:2174)
+E   	java.lang.Thread.run(Thread.java:1571)
+
+jnius/jnius_utils.pxi:79: JavaException
+_________________________ test_notaudio[android-opus] __________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e733a5f0>
+
+    def test_notaudio(audio):
+        from kivy.core.audio_output import SoundLoadError
+        with pytest.raises(SoundLoadError):
+>           audio.load('notaudio')
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:356: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:214: in load
+    sound = self.provider(source=source or self.path(kind))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/audio_android.py:57: in __init__
+    super(SoundAndroidPlayer, self).__init__(**kwargs)
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/__init__.py:538: in __init__
+    super().__init__(**kwargs)
+kivy/_event.pyx:261: in kivy._event.EventDispatcher.__init__
+    setattr(self, key, value)
+kivy/properties.pyx:522: in kivy.properties.Property.__set__
+    self.set(obj, val)
+kivy/properties.pyx:569: in kivy.properties.Property.set
+    self._dispatch(obj, ps)
+kivy/properties.pyx:608: in kivy.properties.Property._dispatch
+    ps.observers.dispatch(obj, ps.value, None, None, 0)
+kivy/_event.pyx:1310: in kivy._event.EventObservers.dispatch
+    result = self._dispatch(
+kivy/_event.pyx:1216: in kivy._event.EventObservers._dispatch
+    return f(obj, value)
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/__init__.py:563: in on_source
+    self.load()
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/audio_android.py:90: in load
+    self._mediaplayer.prepare()
+jnius/jnius_export_class.pxi:897: in jnius.jnius.JavaMethod.__call__
+    ???
+jnius/jnius_export_class.pxi:991: in jnius.jnius.JavaMethod.call_method
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   jnius.jnius.JavaException: JVM exception occurred: java.io.IOException: Prepare failed.: status=0x1
+E   java.io.IOException: Prepare failed.: status=0x1
+E   	android.media.MediaPlayer._prepare(Native Method)
+E   	android.media.MediaPlayer.prepare(MediaPlayer.java:1346)
+E   	org.libsdl.app.SDLActivity.nativeRunMain(Native Method)
+E   	org.libsdl.app.SDLActivity.main(SDLActivity.java:260)
+E   	org.libsdl.app.SDLMain.run(SDLActivity.java:2174)
+E   	java.lang.Thread.run(Thread.java:1571)
+
+jnius/jnius_utils.pxi:79: JavaException
+__________________________ test_notaudio[android-m4a] __________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e733b460>
+
+    def test_notaudio(audio):
+        from kivy.core.audio_output import SoundLoadError
+        with pytest.raises(SoundLoadError):
+>           audio.load('notaudio')
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:356: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:214: in load
+    sound = self.provider(source=source or self.path(kind))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/audio_android.py:57: in __init__
+    super(SoundAndroidPlayer, self).__init__(**kwargs)
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/__init__.py:538: in __init__
+    super().__init__(**kwargs)
+kivy/_event.pyx:261: in kivy._event.EventDispatcher.__init__
+    setattr(self, key, value)
+kivy/properties.pyx:522: in kivy.properties.Property.__set__
+    self.set(obj, val)
+kivy/properties.pyx:569: in kivy.properties.Property.set
+    self._dispatch(obj, ps)
+kivy/properties.pyx:608: in kivy.properties.Property._dispatch
+    ps.observers.dispatch(obj, ps.value, None, None, 0)
+kivy/_event.pyx:1310: in kivy._event.EventObservers.dispatch
+    result = self._dispatch(
+kivy/_event.pyx:1216: in kivy._event.EventObservers._dispatch
+    return f(obj, value)
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/__init__.py:563: in on_source
+    self.load()
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/audio_android.py:90: in load
+    self._mediaplayer.prepare()
+jnius/jnius_export_class.pxi:897: in jnius.jnius.JavaMethod.__call__
+    ???
+jnius/jnius_export_class.pxi:991: in jnius.jnius.JavaMethod.call_method
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   jnius.jnius.JavaException: JVM exception occurred: java.io.IOException: Prepare failed.: status=0x1
+E   java.io.IOException: Prepare failed.: status=0x1
+E   	android.media.MediaPlayer._prepare(Native Method)
+E   	android.media.MediaPlayer.prepare(MediaPlayer.java:1346)
+E   	org.libsdl.app.SDLActivity.nativeRunMain(Native Method)
+E   	org.libsdl.app.SDLActivity.main(SDLActivity.java:260)
+E   	org.libsdl.app.SDLMain.run(SDLActivity.java:2174)
+E   	java.lang.Thread.run(Thread.java:1571)
+
+jnius/jnius_utils.pxi:79: JavaException
+__________________________ test_notaudio[android-aac] __________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e7339550>
+
+    def test_notaudio(audio):
+        from kivy.core.audio_output import SoundLoadError
+        with pytest.raises(SoundLoadError):
+>           audio.load('notaudio')
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:356: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:214: in load
+    sound = self.provider(source=source or self.path(kind))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/audio_android.py:57: in __init__
+    super(SoundAndroidPlayer, self).__init__(**kwargs)
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/__init__.py:538: in __init__
+    super().__init__(**kwargs)
+kivy/_event.pyx:261: in kivy._event.EventDispatcher.__init__
+    setattr(self, key, value)
+kivy/properties.pyx:522: in kivy.properties.Property.__set__
+    self.set(obj, val)
+kivy/properties.pyx:569: in kivy.properties.Property.set
+    self._dispatch(obj, ps)
+kivy/properties.pyx:608: in kivy.properties.Property._dispatch
+    ps.observers.dispatch(obj, ps.value, None, None, 0)
+kivy/_event.pyx:1310: in kivy._event.EventObservers.dispatch
+    result = self._dispatch(
+kivy/_event.pyx:1216: in kivy._event.EventObservers._dispatch
+    return f(obj, value)
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/__init__.py:563: in on_source
+    self.load()
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/audio_android.py:90: in load
+    self._mediaplayer.prepare()
+jnius/jnius_export_class.pxi:897: in jnius.jnius.JavaMethod.__call__
+    ???
+jnius/jnius_export_class.pxi:991: in jnius.jnius.JavaMethod.call_method
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   jnius.jnius.JavaException: JVM exception occurred: java.io.IOException: Prepare failed.: status=0x1
+E   java.io.IOException: Prepare failed.: status=0x1
+E   	android.media.MediaPlayer._prepare(Native Method)
+E   	android.media.MediaPlayer.prepare(MediaPlayer.java:1346)
+E   	org.libsdl.app.SDLActivity.nativeRunMain(Native Method)
+E   	org.libsdl.app.SDLActivity.main(SDLActivity.java:260)
+E   	org.libsdl.app.SDLMain.run(SDLActivity.java:2174)
+E   	java.lang.Thread.run(Thread.java:1571)
+
+jnius/jnius_utils.pxi:79: JavaException
+__________________________ test_restart[android-wav] ___________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e75f7930>
+
+    def test_restart(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.play()
+        assert sound.state == 'play'
+>       assert events == ['on_play', 'on_stop', 'on_play']
+E       AssertionError: assert ['on_play', 'on_play'] == ['on_play', '...p', 'on_play']
+E         
+E         At index 1 diff: 'on_play' != 'on_stop'
+E         Right contains one more item: 'on_play'
+E         Use -v to get more diff
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:377: AssertionError
+__________________________ test_restart[android-flac] __________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e7339160>
+
+    def test_restart(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.play()
+        assert sound.state == 'play'
+>       assert events == ['on_play', 'on_stop', 'on_play']
+E       AssertionError: assert ['on_play', 'on_play'] == ['on_play', '...p', 'on_play']
+E         
+E         At index 1 diff: 'on_play' != 'on_stop'
+E         Right contains one more item: 'on_play'
+E         Use -v to get more diff
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:377: AssertionError
+__________________________ test_restart[android-mp3] ___________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e75f4440>
+
+    def test_restart(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.play()
+        assert sound.state == 'play'
+>       assert events == ['on_play', 'on_stop', 'on_play']
+E       AssertionError: assert ['on_play', 'on_play'] == ['on_play', '...p', 'on_play']
+E         
+E         At index 1 diff: 'on_play' != 'on_stop'
+E         Right contains one more item: 'on_play'
+E         Use -v to get more diff
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:377: AssertionError
+__________________________ test_restart[android-ogg] ___________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8d9d550>
+
+    def test_restart(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.play()
+        assert sound.state == 'play'
+>       assert events == ['on_play', 'on_stop', 'on_play']
+E       AssertionError: assert ['on_play', 'on_play'] == ['on_play', '...p', 'on_play']
+E         
+E         At index 1 diff: 'on_play' != 'on_stop'
+E         Right contains one more item: 'on_play'
+E         Use -v to get more diff
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:377: AssertionError
+__________________________ test_restart[android-opus] __________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8d9e890>
+
+    def test_restart(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.play()
+        assert sound.state == 'play'
+>       assert events == ['on_play', 'on_stop', 'on_play']
+E       AssertionError: assert ['on_play', 'on_play'] == ['on_play', '...p', 'on_play']
+E         
+E         At index 1 diff: 'on_play' != 'on_stop'
+E         Right contains one more item: 'on_play'
+E         Use -v to get more diff
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:377: AssertionError
+__________________________ test_restart[android-m4a] ___________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8d9e430>
+
+    def test_restart(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.play()
+        assert sound.state == 'play'
+>       assert events == ['on_play', 'on_stop', 'on_play']
+E       AssertionError: assert ['on_play', 'on_play'] == ['on_play', '...p', 'on_play']
+E         
+E         At index 1 diff: 'on_play' != 'on_stop'
+E         Right contains one more item: 'on_play'
+E         Use -v to get more diff
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:377: AssertionError
+__________________________ test_restart[android-aac] ___________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8d9d9b0>
+
+    def test_restart(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.play()
+        assert sound.state == 'play'
+>       assert events == ['on_play', 'on_stop', 'on_play']
+E       AssertionError: assert ['on_play', 'on_play'] == ['on_play', '...p', 'on_play']
+E         
+E         At index 1 diff: 'on_play' != 'on_stop'
+E         Right contains one more item: 'on_play'
+E         Use -v to get more diff
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:377: AssertionError
+_____________________ test_restart_from_pause[android-wav] _____________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8d9e4a0>
+
+    def test_restart_from_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:387: AssertionError
+____________________ test_restart_from_pause[android-flac] _____________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8d9d6a0>
+
+    def test_restart_from_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:387: AssertionError
+_____________________ test_restart_from_pause[android-mp3] _____________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8d9f5b0>
+
+    def test_restart_from_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:387: AssertionError
+_____________________ test_restart_from_pause[android-ogg] _____________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8e44050>
+
+    def test_restart_from_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:387: AssertionError
+____________________ test_restart_from_pause[android-opus] _____________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8e442f0>
+
+    def test_restart_from_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:387: AssertionError
+_____________________ test_restart_from_pause[android-m4a] _____________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8e44fa0>
+
+    def test_restart_from_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:387: AssertionError
+_____________________ test_restart_from_pause[android-aac] _____________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8e451d0>
+
+    def test_restart_from_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.5)
+        sound.pause()
+>       assert sound.state == 'pause'
+E       AssertionError: assert 'play' == 'pause'
+E         
+E         - pause
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:387: AssertionError
+_____________________ test_stop_when_stopped[android-wav] ______________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8e45e80>
+
+    def test_stop_when_stopped(audio):
+        sound, events = audio.load()
+        sound.stop()
+        assert events == []
+        sound.play()
+        sound.stop()
+        sound.stop()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:402: AssertionError
+_____________________ test_stop_when_stopped[android-flac] _____________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8e47230>
+
+    def test_stop_when_stopped(audio):
+        sound, events = audio.load()
+        sound.stop()
+        assert events == []
+        sound.play()
+        sound.stop()
+        sound.stop()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:402: AssertionError
+_____________________ test_stop_when_stopped[android-mp3] ______________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8e479a0>
+
+    def test_stop_when_stopped(audio):
+        sound, events = audio.load()
+        sound.stop()
+        assert events == []
+        sound.play()
+        sound.stop()
+        sound.stop()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:402: AssertionError
+_____________________ test_stop_when_stopped[android-ogg] ______________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8e47b60>
+
+    def test_stop_when_stopped(audio):
+        sound, events = audio.load()
+        sound.stop()
+        assert events == []
+        sound.play()
+        sound.stop()
+        sound.stop()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:402: AssertionError
+_____________________ test_stop_when_stopped[android-opus] _____________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8e46a50>
+
+    def test_stop_when_stopped(audio):
+        sound, events = audio.load()
+        sound.stop()
+        assert events == []
+        sound.play()
+        sound.stop()
+        sound.stop()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:402: AssertionError
+_____________________ test_stop_when_stopped[android-m4a] ______________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8e47e00>
+
+    def test_stop_when_stopped(audio):
+        sound, events = audio.load()
+        sound.stop()
+        assert events == []
+        sound.play()
+        sound.stop()
+        sound.stop()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:402: AssertionError
+_____________________ test_stop_when_stopped[android-aac] ______________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8e465f0>
+
+    def test_stop_when_stopped(audio):
+        sound, events = audio.load()
+        sound.stop()
+        assert events == []
+        sound.play()
+        sound.stop()
+        sound.stop()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:402: AssertionError
+_______________________ test_unload_playing[android-wav] _______________________
+
+audio = <test_audio_behavior._Harness object at 0x76e7601390>
+
+    def test_unload_playing(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.unload()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:411: AssertionError
+______________________ test_unload_playing[android-flac] _______________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8e462e0>
+
+    def test_unload_playing(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.unload()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:411: AssertionError
+_______________________ test_unload_playing[android-mp3] _______________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8d95470>
+
+    def test_unload_playing(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.unload()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:411: AssertionError
+_______________________ test_unload_playing[android-ogg] _______________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8d94d70>
+
+    def test_unload_playing(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.unload()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:411: AssertionError
+______________________ test_unload_playing[android-opus] _______________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8d946e0>
+
+    def test_unload_playing(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.unload()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:411: AssertionError
+_______________________ test_unload_playing[android-m4a] _______________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8d966d0>
+
+    def test_unload_playing(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.unload()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:411: AssertionError
+_______________________ test_unload_playing[android-aac] _______________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8d95fd0>
+
+    def test_unload_playing(audio):
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.unload()
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:411: AssertionError
+___________________ test_source_change_playing[android-wav] ____________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8d95390>
+tmp_path = PosixPath('/data/data/org.kivyforge.audiocheck/cache/pytest-of-u0_a333/pytest-1/test_source_change_playing_and0')
+
+    def test_source_change_playing(audio, tmp_path):
+        other = str(tmp_path / ('other.' + audio.ext))
+        shutil.copy(audio.path(), other)
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.source = other
+        audio.wait(0.5)
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:443: AssertionError
+___________________ test_source_change_playing[android-flac] ___________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8d95710>
+tmp_path = PosixPath('/data/data/org.kivyforge.audiocheck/cache/pytest-of-u0_a333/pytest-1/test_source_change_playing_and1')
+
+    def test_source_change_playing(audio, tmp_path):
+        other = str(tmp_path / ('other.' + audio.ext))
+        shutil.copy(audio.path(), other)
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.source = other
+        audio.wait(0.5)
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:443: AssertionError
+___________________ test_source_change_playing[android-mp3] ____________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8d96430>
+tmp_path = PosixPath('/data/data/org.kivyforge.audiocheck/cache/pytest-of-u0_a333/pytest-1/test_source_change_playing_and2')
+
+    def test_source_change_playing(audio, tmp_path):
+        other = str(tmp_path / ('other.' + audio.ext))
+        shutil.copy(audio.path(), other)
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.source = other
+        audio.wait(0.5)
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:443: AssertionError
+___________________ test_source_change_playing[android-ogg] ____________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8d96d60>
+tmp_path = PosixPath('/data/data/org.kivyforge.audiocheck/cache/pytest-of-u0_a333/pytest-1/test_source_change_playing_and3')
+
+    def test_source_change_playing(audio, tmp_path):
+        other = str(tmp_path / ('other.' + audio.ext))
+        shutil.copy(audio.path(), other)
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.source = other
+        audio.wait(0.5)
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:443: AssertionError
+___________________ test_source_change_playing[android-opus] ___________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8d97cb0>
+tmp_path = PosixPath('/data/data/org.kivyforge.audiocheck/cache/pytest-of-u0_a333/pytest-1/test_source_change_playing_and4')
+
+    def test_source_change_playing(audio, tmp_path):
+        other = str(tmp_path / ('other.' + audio.ext))
+        shutil.copy(audio.path(), other)
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.source = other
+        audio.wait(0.5)
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:443: AssertionError
+___________________ test_source_change_playing[android-m4a] ____________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8d94910>
+tmp_path = PosixPath('/data/data/org.kivyforge.audiocheck/cache/pytest-of-u0_a333/pytest-1/test_source_change_playing_and5')
+
+    def test_source_change_playing(audio, tmp_path):
+        other = str(tmp_path / ('other.' + audio.ext))
+        shutil.copy(audio.path(), other)
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.source = other
+        audio.wait(0.5)
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:443: AssertionError
+___________________ test_source_change_playing[android-aac] ____________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8e46200>
+tmp_path = PosixPath('/data/data/org.kivyforge.audiocheck/cache/pytest-of-u0_a333/pytest-1/test_source_change_playing_and6')
+
+    def test_source_change_playing(audio, tmp_path):
+        other = str(tmp_path / ('other.' + audio.ext))
+        shutil.copy(audio.path(), other)
+        sound, events = audio.load()
+        sound.play()
+        audio.wait(0.2)
+        sound.source = other
+        audio.wait(0.5)
+>       assert sound.state == 'stop'
+E       AssertionError: assert 'play' == 'stop'
+E         
+E         - stop
+E         + play
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:443: AssertionError
+_______________________ test_unload_cycles[android-wav] ________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e7372ba0>
+
+    def test_unload_cycles(audio):
+        recorded = []
+        for _ in range(50):
+            sound = audio.provider(source=audio.path())
+            events = _Events(sound)
+            sound.volume = VOLUME
+            sound.play()
+            sound.unload()
+            recorded.append(events)
+            _pump(audio.clock)
+        audio.wait(0.5)
+>       assert recorded == [['on_play', 'on_stop']] * 50
+E       AssertionError: assert [['on_play'],...n_play'], ...] == [['on_play', ...n_stop'], ...]
+E         
+E         At index 0 diff: ['on_play'] != ['on_play', 'on_stop']
+E         Use -v to get more diff
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:458: AssertionError
+_______________________ test_unload_cycles[android-flac] _______________________
+
+audio = <test_audio_behavior._Harness object at 0x76e737d630>
+
+    def test_unload_cycles(audio):
+        recorded = []
+        for _ in range(50):
+            sound = audio.provider(source=audio.path())
+            events = _Events(sound)
+            sound.volume = VOLUME
+            sound.play()
+            sound.unload()
+            recorded.append(events)
+            _pump(audio.clock)
+        audio.wait(0.5)
+>       assert recorded == [['on_play', 'on_stop']] * 50
+E       AssertionError: assert [['on_play'],...n_play'], ...] == [['on_play', ...n_stop'], ...]
+E         
+E         At index 0 diff: ['on_play'] != ['on_play', 'on_stop']
+E         Use -v to get more diff
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:458: AssertionError
+_______________________ test_unload_cycles[android-mp3] ________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e76641a0>
+
+    def test_unload_cycles(audio):
+        recorded = []
+        for _ in range(50):
+            sound = audio.provider(source=audio.path())
+            events = _Events(sound)
+            sound.volume = VOLUME
+            sound.play()
+            sound.unload()
+            recorded.append(events)
+            _pump(audio.clock)
+        audio.wait(0.5)
+>       assert recorded == [['on_play', 'on_stop']] * 50
+E       AssertionError: assert [['on_play'],...n_play'], ...] == [['on_play', ...n_stop'], ...]
+E         
+E         At index 0 diff: ['on_play'] != ['on_play', 'on_stop']
+E         Use -v to get more diff
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:458: AssertionError
+_______________________ test_unload_cycles[android-ogg] ________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e7501630>
+
+    def test_unload_cycles(audio):
+        recorded = []
+        for _ in range(50):
+            sound = audio.provider(source=audio.path())
+            events = _Events(sound)
+            sound.volume = VOLUME
+            sound.play()
+            sound.unload()
+            recorded.append(events)
+            _pump(audio.clock)
+        audio.wait(0.5)
+>       assert recorded == [['on_play', 'on_stop']] * 50
+E       AssertionError: assert [['on_play'],...n_play'], ...] == [['on_play', ...n_stop'], ...]
+E         
+E         At index 0 diff: ['on_play'] != ['on_play', 'on_stop']
+E         Use -v to get more diff
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:458: AssertionError
+_______________________ test_unload_cycles[android-opus] _______________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8e45c50>
+
+    def test_unload_cycles(audio):
+        recorded = []
+        for _ in range(50):
+            sound = audio.provider(source=audio.path())
+            events = _Events(sound)
+            sound.volume = VOLUME
+            sound.play()
+            sound.unload()
+            recorded.append(events)
+            _pump(audio.clock)
+        audio.wait(0.5)
+>       assert recorded == [['on_play', 'on_stop']] * 50
+E       AssertionError: assert [['on_play'],...n_play'], ...] == [['on_play', ...n_stop'], ...]
+E         
+E         At index 0 diff: ['on_play'] != ['on_play', 'on_stop']
+E         Use -v to get more diff
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:458: AssertionError
+_______________________ test_unload_cycles[android-m4a] ________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8e47ee0>
+
+    def test_unload_cycles(audio):
+        recorded = []
+        for _ in range(50):
+            sound = audio.provider(source=audio.path())
+            events = _Events(sound)
+            sound.volume = VOLUME
+            sound.play()
+            sound.unload()
+            recorded.append(events)
+            _pump(audio.clock)
+        audio.wait(0.5)
+>       assert recorded == [['on_play', 'on_stop']] * 50
+E       AssertionError: assert [['on_play'],...n_play'], ...] == [['on_play', ...n_stop'], ...]
+E         
+E         At index 0 diff: ['on_play'] != ['on_play', 'on_stop']
+E         Use -v to get more diff
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:458: AssertionError
+_______________________ test_unload_cycles[android-aac] ________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e733a900>
+
+    def test_unload_cycles(audio):
+        recorded = []
+        for _ in range(50):
+            sound = audio.provider(source=audio.path())
+            events = _Events(sound)
+            sound.volume = VOLUME
+            sound.play()
+            sound.unload()
+            recorded.append(events)
+            _pump(audio.clock)
+        audio.wait(0.5)
+>       assert recorded == [['on_play', 'on_stop']] * 50
+E       AssertionError: assert [['on_play'],...n_play'], ...] == [['on_play', ...n_stop'], ...]
+E         
+E         At index 0 diff: ['on_play'] != ['on_play', 'on_stop']
+E         Use -v to get more diff
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:458: AssertionError
+__________________________ test_damaged[android-wav] ___________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8d975b0>
+
+    def test_damaged(audio):
+        from kivy.core.audio_output import SoundLoadError
+        from kivy.utils import platform
+        try:
+            sound, events = audio.load('damaged')
+        except SoundLoadError:
+            return
+        terminal = ('on_error', 'on_eos', 'on_stop')
+        sound.play()
+        timeout = sound.length + 2 if sound.length > 0 else 12
+        assert audio.wait_for(
+            lambda: sound.state == 'stop'
+            and any(event in terminal for event in events), timeout)
+        # Late duplicates would arrive now.
+        audio.wait(0.3)
+        assert sound.state == 'stop'
+        assert events.count('on_play') <= 1
+        ends = [event for event in events if event != 'on_play']
+        if _matches(_ERROR_REQUIRED,
+                    (audio.provider._provider_name, platform, audio.ext)):
+            assert ends == ['on_error']
+        else:
+>           assert ends in (['on_error'], ['on_eos', 'on_stop'])
+E           AssertionError: assert ['on_stop'] in (['on_error'], ['on_eos', 'on_stop'])
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:483: AssertionError
+__________________________ test_damaged[android-flac] __________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8e46c80>
+
+    def test_damaged(audio):
+        from kivy.core.audio_output import SoundLoadError
+        from kivy.utils import platform
+        try:
+            sound, events = audio.load('damaged')
+        except SoundLoadError:
+            return
+        terminal = ('on_error', 'on_eos', 'on_stop')
+        sound.play()
+        timeout = sound.length + 2 if sound.length > 0 else 12
+        assert audio.wait_for(
+            lambda: sound.state == 'stop'
+            and any(event in terminal for event in events), timeout)
+        # Late duplicates would arrive now.
+        audio.wait(0.3)
+        assert sound.state == 'stop'
+        assert events.count('on_play') <= 1
+        ends = [event for event in events if event != 'on_play']
+        if _matches(_ERROR_REQUIRED,
+                    (audio.provider._provider_name, platform, audio.ext)):
+>           assert ends == ['on_error']
+E           AssertionError: assert ['on_stop'] == ['on_error']
+E             
+E             At index 0 diff: 'on_stop' != 'on_error'
+E             Use -v to get more diff
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:481: AssertionError
+__________________________ test_damaged[android-mp3] ___________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8d97230>
+
+    def test_damaged(audio):
+        from kivy.core.audio_output import SoundLoadError
+        from kivy.utils import platform
+        try:
+>           sound, events = audio.load('damaged')
+                            ^^^^^^^^^^^^^^^^^^^^^
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:465: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:214: in load
+    sound = self.provider(source=source or self.path(kind))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/audio_android.py:57: in __init__
+    super(SoundAndroidPlayer, self).__init__(**kwargs)
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/__init__.py:538: in __init__
+    super().__init__(**kwargs)
+kivy/_event.pyx:261: in kivy._event.EventDispatcher.__init__
+    setattr(self, key, value)
+kivy/properties.pyx:522: in kivy.properties.Property.__set__
+    self.set(obj, val)
+kivy/properties.pyx:569: in kivy.properties.Property.set
+    self._dispatch(obj, ps)
+kivy/properties.pyx:608: in kivy.properties.Property._dispatch
+    ps.observers.dispatch(obj, ps.value, None, None, 0)
+kivy/_event.pyx:1310: in kivy._event.EventObservers.dispatch
+    result = self._dispatch(
+kivy/_event.pyx:1216: in kivy._event.EventObservers._dispatch
+    return f(obj, value)
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/__init__.py:563: in on_source
+    self.load()
+data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/core/audio_output/audio_android.py:90: in load
+    self._mediaplayer.prepare()
+jnius/jnius_export_class.pxi:897: in jnius.jnius.JavaMethod.__call__
+    ???
+jnius/jnius_export_class.pxi:991: in jnius.jnius.JavaMethod.call_method
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   jnius.jnius.JavaException: JVM exception occurred: java.io.IOException: Prepare failed.: status=0x1
+E   java.io.IOException: Prepare failed.: status=0x1
+E   	android.media.MediaPlayer._prepare(Native Method)
+E   	android.media.MediaPlayer.prepare(MediaPlayer.java:1346)
+E   	org.libsdl.app.SDLActivity.nativeRunMain(Native Method)
+E   	org.libsdl.app.SDLActivity.main(SDLActivity.java:260)
+E   	org.libsdl.app.SDLMain.run(SDLActivity.java:2174)
+E   	java.lang.Thread.run(Thread.java:1571)
+
+jnius/jnius_utils.pxi:79: JavaException
+__________________________ test_damaged[android-ogg] ___________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e733a2e0>
+
+    def test_damaged(audio):
+        from kivy.core.audio_output import SoundLoadError
+        from kivy.utils import platform
+        try:
+            sound, events = audio.load('damaged')
+        except SoundLoadError:
+            return
+        terminal = ('on_error', 'on_eos', 'on_stop')
+        sound.play()
+        timeout = sound.length + 2 if sound.length > 0 else 12
+        assert audio.wait_for(
+            lambda: sound.state == 'stop'
+            and any(event in terminal for event in events), timeout)
+        # Late duplicates would arrive now.
+        audio.wait(0.3)
+        assert sound.state == 'stop'
+        assert events.count('on_play') <= 1
+        ends = [event for event in events if event != 'on_play']
+        if _matches(_ERROR_REQUIRED,
+                    (audio.provider._provider_name, platform, audio.ext)):
+>           assert ends == ['on_error']
+E           AssertionError: assert ['on_stop'] == ['on_error']
+E             
+E             At index 0 diff: 'on_stop' != 'on_error'
+E             Use -v to get more diff
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:481: AssertionError
+__________________________ test_damaged[android-opus] __________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e8d97620>
+
+    def test_damaged(audio):
+        from kivy.core.audio_output import SoundLoadError
+        from kivy.utils import platform
+        try:
+            sound, events = audio.load('damaged')
+        except SoundLoadError:
+            return
+        terminal = ('on_error', 'on_eos', 'on_stop')
+        sound.play()
+        timeout = sound.length + 2 if sound.length > 0 else 12
+        assert audio.wait_for(
+            lambda: sound.state == 'stop'
+            and any(event in terminal for event in events), timeout)
+        # Late duplicates would arrive now.
+        audio.wait(0.3)
+        assert sound.state == 'stop'
+        assert events.count('on_play') <= 1
+        ends = [event for event in events if event != 'on_play']
+        if _matches(_ERROR_REQUIRED,
+                    (audio.provider._provider_name, platform, audio.ext)):
+>           assert ends == ['on_error']
+E           AssertionError: assert ['on_stop'] == ['on_error']
+E             
+E             At index 0 diff: 'on_stop' != 'on_error'
+E             Use -v to get more diff
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:481: AssertionError
+__________________________ test_damaged[android-m4a] ___________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e75e9470>
+
+    def test_damaged(audio):
+        from kivy.core.audio_output import SoundLoadError
+        from kivy.utils import platform
+        try:
+            sound, events = audio.load('damaged')
+        except SoundLoadError:
+            return
+        terminal = ('on_error', 'on_eos', 'on_stop')
+        sound.play()
+        timeout = sound.length + 2 if sound.length > 0 else 12
+        assert audio.wait_for(
+            lambda: sound.state == 'stop'
+            and any(event in terminal for event in events), timeout)
+        # Late duplicates would arrive now.
+        audio.wait(0.3)
+        assert sound.state == 'stop'
+        assert events.count('on_play') <= 1
+        ends = [event for event in events if event != 'on_play']
+        if _matches(_ERROR_REQUIRED,
+                    (audio.provider._provider_name, platform, audio.ext)):
+>           assert ends == ['on_error']
+E           AssertionError: assert ['on_stop'] == ['on_error']
+E             
+E             At index 0 diff: 'on_stop' != 'on_error'
+E             Use -v to get more diff
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:481: AssertionError
+__________________________ test_damaged[android-aac] ___________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e73e6430>
+
+    def test_damaged(audio):
+        from kivy.core.audio_output import SoundLoadError
+        from kivy.utils import platform
+        try:
+            sound, events = audio.load('damaged')
+        except SoundLoadError:
+            return
+        terminal = ('on_error', 'on_eos', 'on_stop')
+        sound.play()
+        timeout = sound.length + 2 if sound.length > 0 else 12
+        assert audio.wait_for(
+            lambda: sound.state == 'stop'
+            and any(event in terminal for event in events), timeout)
+        # Late duplicates would arrive now.
+        audio.wait(0.3)
+        assert sound.state == 'stop'
+        assert events.count('on_play') <= 1
+        ends = [event for event in events if event != 'on_play']
+        if _matches(_ERROR_REQUIRED,
+                    (audio.provider._provider_name, platform, audio.ext)):
+>           assert ends == ['on_error']
+E           AssertionError: assert ['on_stop'] == ['on_error']
+E             
+E             At index 0 diff: 'on_stop' != 'on_error'
+E             Use -v to get more diff
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:481: AssertionError
+84 failed, 97 passed, 35 xfailed in 243.16s (0:04:03)

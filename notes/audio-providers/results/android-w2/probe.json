@@ -1,0 +1,1016 @@
+[
+  {
+    "type": "info",
+    "platform": "android",
+    "python": "3.14.6",
+    "kivy": "3.0.0.dev202612012019",
+    "available_providers": [
+      "sdl3",
+      "android"
+    ],
+    "extensions": {
+      "sdl3": [
+        "aif",
+        "aiff",
+        "au",
+        "flac",
+        "mp3",
+        "oga",
+        "ogg",
+        "voc",
+        "wav"
+      ],
+      "android": [
+        "3gp",
+        "aac",
+        "flac",
+        "gsm",
+        "imy",
+        "m4a",
+        "mid",
+        "mkv",
+        "mp3",
+        "mp4",
+        "mxmf",
+        "ogg",
+        "opus",
+        "ota",
+        "rtttl",
+        "rtx",
+        "wav",
+        "xmf"
+      ]
+    },
+    "unrecognized_decoders": []
+  },
+  {
+    "type": "default",
+    "file": "damaged.aac",
+    "provider": "android"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.aac",
+    "provider": "android",
+    "nominal": null,
+    "load_ms": 8.7,
+    "constructed": true,
+    "length": 0.021,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        0.032,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "default",
+    "file": "damaged.aiff",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.aiff",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 1.2,
+    "constructed": true,
+    "length": 0,
+    "events": [],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "default",
+    "file": "damaged.caf",
+    "provider": null
+  },
+  {
+    "type": "default",
+    "file": "damaged.flac",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.flac",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 0.8,
+    "constructed": true,
+    "length": 10.0,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        0.07,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "provider",
+    "file": "damaged.flac",
+    "provider": "android",
+    "nominal": null,
+    "load_ms": 77.4,
+    "constructed": true,
+    "length": 10.0,
+    "events": [
+      [
+        "on_play",
+        0.002,
+        []
+      ],
+      [
+        "on_stop",
+        0.122,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "default",
+    "file": "damaged.m4a",
+    "provider": "android"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.m4a",
+    "provider": "android",
+    "nominal": null,
+    "load_ms": 51.1,
+    "constructed": true,
+    "length": 10.048,
+    "events": [
+      [
+        "on_play",
+        0.003,
+        []
+      ],
+      [
+        "on_stop",
+        0.688,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "default",
+    "file": "damaged.mp3",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.mp3",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 1.9,
+    "constructed": true,
+    "length": 0,
+    "events": [],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "provider",
+    "file": "damaged.mp3",
+    "provider": "android",
+    "nominal": null,
+    "constructed": false,
+    "load_ms": 60.0,
+    "error": "JavaException('JVM exception occurred: java.io.IOException: Prepare failed.: status=0x1')"
+  },
+  {
+    "type": "default",
+    "file": "damaged.ogg",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.ogg",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 5.9,
+    "constructed": true,
+    "length": 0,
+    "events": [],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "provider",
+    "file": "damaged.ogg",
+    "provider": "android",
+    "nominal": null,
+    "load_ms": 63.1,
+    "constructed": true,
+    "length": 6.436,
+    "events": [
+      [
+        "on_play",
+        0.004,
+        []
+      ],
+      [
+        "on_stop",
+        0.085,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_error": "JavaException('JVM exception occurred: java.lang.IllegalStateException')",
+    "cleanup_events": [
+      "on_stop",
+      "on_stop"
+    ]
+  },
+  {
+    "type": "default",
+    "file": "damaged.opus",
+    "provider": "android"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.opus",
+    "provider": "android",
+    "nominal": null,
+    "load_ms": 53.3,
+    "constructed": true,
+    "length": -0.001,
+    "events": [
+      [
+        "on_play",
+        0.005,
+        []
+      ],
+      [
+        "on_stop",
+        0.086,
+        []
+      ]
+    ],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_error": "JavaException('JVM exception occurred: java.lang.IllegalStateException')",
+    "cleanup_events": []
+  },
+  {
+    "type": "default",
+    "file": "damaged.wav",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "damaged.wav",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 1.9,
+    "constructed": true,
+    "length": 0,
+    "events": [],
+    "max_pos": 0.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "provider",
+    "file": "damaged.wav",
+    "provider": "android",
+    "nominal": null,
+    "load_ms": 55.3,
+    "constructed": true,
+    "length": 10.0,
+    "events": [
+      [
+        "on_play",
+        0.002,
+        []
+      ],
+      [
+        "on_stop",
+        0.922,
+        []
+      ]
+    ],
+    "max_pos": 0.683,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "default",
+    "file": "notaudio.aac",
+    "provider": null
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.aac",
+    "provider": "android",
+    "nominal": null,
+    "constructed": false,
+    "load_ms": 39.6,
+    "error": "JavaException('JVM exception occurred: java.io.IOException: Prepare failed.: status=0x1')"
+  },
+  {
+    "type": "default",
+    "file": "notaudio.aiff",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.aiff",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 1.6,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "default",
+    "file": "notaudio.caf",
+    "provider": null
+  },
+  {
+    "type": "default",
+    "file": "notaudio.flac",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.flac",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 0.9,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.flac",
+    "provider": "android",
+    "nominal": null,
+    "constructed": false,
+    "load_ms": 35.5,
+    "error": "JavaException('JVM exception occurred: java.io.IOException: Prepare failed.: status=0x1')"
+  },
+  {
+    "type": "default",
+    "file": "notaudio.m4a",
+    "provider": null
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.m4a",
+    "provider": "android",
+    "nominal": null,
+    "constructed": false,
+    "load_ms": 30.7,
+    "error": "JavaException('JVM exception occurred: java.io.IOException: Prepare failed.: status=0x1')"
+  },
+  {
+    "type": "default",
+    "file": "notaudio.mp3",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.mp3",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 1.2,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.mp3",
+    "provider": "android",
+    "nominal": null,
+    "constructed": false,
+    "load_ms": 30.9,
+    "error": "JavaException('JVM exception occurred: java.io.IOException: Prepare failed.: status=0x1')"
+  },
+  {
+    "type": "default",
+    "file": "notaudio.ogg",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.ogg",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 1.1,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.ogg",
+    "provider": "android",
+    "nominal": null,
+    "constructed": false,
+    "load_ms": 32.0,
+    "error": "JavaException('JVM exception occurred: java.io.IOException: Prepare failed.: status=0x1')"
+  },
+  {
+    "type": "default",
+    "file": "notaudio.opus",
+    "provider": null
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.opus",
+    "provider": "android",
+    "nominal": null,
+    "constructed": false,
+    "load_ms": 37.6,
+    "error": "JavaException('JVM exception occurred: java.io.IOException: Prepare failed.: status=0x1')"
+  },
+  {
+    "type": "default",
+    "file": "notaudio.wav",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.wav",
+    "provider": "sdl3",
+    "nominal": null,
+    "load_ms": 1.6,
+    "constructed": true,
+    "length": 0
+  },
+  {
+    "type": "provider",
+    "file": "notaudio.wav",
+    "provider": "android",
+    "nominal": null,
+    "constructed": false,
+    "load_ms": 35.3,
+    "error": "JavaException('JVM exception occurred: java.io.IOException: Prepare failed.: status=0x1')"
+  },
+  {
+    "type": "default",
+    "file": "short1.aac",
+    "provider": "android"
+  },
+  {
+    "type": "provider",
+    "file": "short1.aac",
+    "provider": "android",
+    "nominal": 1.0,
+    "load_ms": 50.3,
+    "constructed": true,
+    "length": 1.045,
+    "events": [
+      [
+        "on_play",
+        0.003,
+        []
+      ],
+      [
+        "on_stop",
+        1.329,
+        []
+      ]
+    ],
+    "max_pos": 1.045,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "default",
+    "file": "short1.aiff",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "short1.aiff",
+    "provider": "sdl3",
+    "nominal": 1.0,
+    "load_ms": 0.7,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        1.083,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "default",
+    "file": "short1.caf",
+    "provider": null
+  },
+  {
+    "type": "default",
+    "file": "short1.flac",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "short1.flac",
+    "provider": "sdl3",
+    "nominal": 1.0,
+    "load_ms": 0.5,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        1.002,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "provider",
+    "file": "short1.flac",
+    "provider": "android",
+    "nominal": 1.0,
+    "load_ms": 67.9,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.002,
+        []
+      ],
+      [
+        "on_stop",
+        1.241,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "default",
+    "file": "short1.m4a",
+    "provider": "android"
+  },
+  {
+    "type": "provider",
+    "file": "short1.m4a",
+    "provider": "android",
+    "nominal": 1.0,
+    "load_ms": 49.5,
+    "constructed": true,
+    "length": 1.045,
+    "events": [
+      [
+        "on_play",
+        0.001,
+        []
+      ],
+      [
+        "on_stop",
+        1.283,
+        []
+      ]
+    ],
+    "max_pos": 1.045,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "default",
+    "file": "short1.mp3",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "short1.mp3",
+    "provider": "sdl3",
+    "nominal": 1.0,
+    "load_ms": 1.0,
+    "constructed": true,
+    "length": 1.032,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        1.06,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "provider",
+    "file": "short1.mp3",
+    "provider": "android",
+    "nominal": 1.0,
+    "load_ms": 63.4,
+    "constructed": true,
+    "length": 1.032,
+    "events": [
+      [
+        "on_play",
+        0.003,
+        []
+      ],
+      [
+        "on_stop",
+        1.28,
+        []
+      ]
+    ],
+    "max_pos": 1.032,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "default",
+    "file": "short1.ogg",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "short1.ogg",
+    "provider": "sdl3",
+    "nominal": 1.0,
+    "load_ms": 3.1,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        1.083,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "provider",
+    "file": "short1.ogg",
+    "provider": "android",
+    "nominal": 1.0,
+    "load_ms": 70.6,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.003,
+        []
+      ],
+      [
+        "on_stop",
+        1.273,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "default",
+    "file": "short1.opus",
+    "provider": "android"
+  },
+  {
+    "type": "provider",
+    "file": "short1.opus",
+    "provider": "android",
+    "nominal": 1.0,
+    "load_ms": 54.0,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.002,
+        []
+      ],
+      [
+        "on_stop",
+        1.281,
+        []
+      ]
+    ],
+    "max_pos": 1.004,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "default",
+    "file": "short1.wav",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "short1.wav",
+    "provider": "sdl3",
+    "nominal": 1.0,
+    "load_ms": 0.7,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.0,
+        []
+      ],
+      [
+        "on_stop",
+        1.067,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "provider",
+    "file": "short1.wav",
+    "provider": "android",
+    "nominal": 1.0,
+    "load_ms": 62.7,
+    "constructed": true,
+    "length": 1.0,
+    "events": [
+      [
+        "on_play",
+        0.002,
+        []
+      ],
+      [
+        "on_stop",
+        1.224,
+        []
+      ]
+    ],
+    "max_pos": 1.0,
+    "state": "stop",
+    "timed_out": false,
+    "cleanup_events": []
+  },
+  {
+    "type": "default",
+    "file": "tone10.aac",
+    "provider": "android"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.aac",
+    "provider": "android",
+    "nominal": 10.0,
+    "load_ms": 50.8,
+    "constructed": true,
+    "length": 10.048
+  },
+  {
+    "type": "default",
+    "file": "tone10.aiff",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.aiff",
+    "provider": "sdl3",
+    "nominal": 10.0,
+    "load_ms": 2.2,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "default",
+    "file": "tone10.caf",
+    "provider": null
+  },
+  {
+    "type": "default",
+    "file": "tone10.flac",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.flac",
+    "provider": "sdl3",
+    "nominal": 10.0,
+    "load_ms": 0.7,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "provider",
+    "file": "tone10.flac",
+    "provider": "android",
+    "nominal": 10.0,
+    "load_ms": 41.5,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "default",
+    "file": "tone10.m4a",
+    "provider": "android"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.m4a",
+    "provider": "android",
+    "nominal": 10.0,
+    "load_ms": 49.8,
+    "constructed": true,
+    "length": 10.048
+  },
+  {
+    "type": "default",
+    "file": "tone10.mp3",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.mp3",
+    "provider": "sdl3",
+    "nominal": 10.0,
+    "load_ms": 1.9,
+    "constructed": true,
+    "length": 10.032
+  },
+  {
+    "type": "provider",
+    "file": "tone10.mp3",
+    "provider": "android",
+    "nominal": 10.0,
+    "load_ms": 45.1,
+    "constructed": true,
+    "length": 10.032
+  },
+  {
+    "type": "default",
+    "file": "tone10.ogg",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.ogg",
+    "provider": "sdl3",
+    "nominal": 10.0,
+    "load_ms": 2.9,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "provider",
+    "file": "tone10.ogg",
+    "provider": "android",
+    "nominal": 10.0,
+    "load_ms": 40.3,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "default",
+    "file": "tone10.opus",
+    "provider": "android"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.opus",
+    "provider": "android",
+    "nominal": 10.0,
+    "load_ms": 51.4,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "default",
+    "file": "tone10.wav",
+    "provider": "sdl3"
+  },
+  {
+    "type": "provider",
+    "file": "tone10.wav",
+    "provider": "sdl3",
+    "nominal": 10.0,
+    "load_ms": 1.1,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "provider",
+    "file": "tone10.wav",
+    "provider": "android",
+    "nominal": 10.0,
+    "load_ms": 52.8,
+    "constructed": true,
+    "length": 10.0
+  },
+  {
+    "type": "warnings",
+    "messages": [
+      "AudioSDL3: Unable to load b'/data/data/org.kivyforge.audiocheck/files/_python_bundle/app/fixtures/damaged.aiff': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/data/data/org.kivyforge.audiocheck/files/_python_bundle/app/fixtures/damaged.aiff': b'Audio data is in unknown/unsupported/corrupt format'",
+      "Audio: Unable to find a loader for </data/data/org.kivyforge.audiocheck/files/_python_bundle/app/fixtures/damaged.caf>",
+      "AudioSDL3: Unable to load b'/data/data/org.kivyforge.audiocheck/files/_python_bundle/app/fixtures/damaged.mp3': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/data/data/org.kivyforge.audiocheck/files/_python_bundle/app/fixtures/damaged.mp3': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to play /data/data/org.kivyforge.audiocheck/files/_python_bundle/app/fixtures/damaged.ogg: b'stb_vorbis_seek: VORBIS_seek_without_length'",
+      "AudioSDL3: Unable to load b'/data/data/org.kivyforge.audiocheck/files/_python_bundle/app/fixtures/damaged.wav': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/data/data/org.kivyforge.audiocheck/files/_python_bundle/app/fixtures/damaged.wav': b'Audio data is in unknown/unsupported/corrupt format'",
+      "Audio: Unable to find a loader for </data/data/org.kivyforge.audiocheck/files/_python_bundle/app/fixtures/notaudio.aac>",
+      "AudioSDL3: Unable to load b'/data/data/org.kivyforge.audiocheck/files/_python_bundle/app/fixtures/notaudio.aiff': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/data/data/org.kivyforge.audiocheck/files/_python_bundle/app/fixtures/notaudio.aiff': b'Audio data is in unknown/unsupported/corrupt format'",
+      "Audio: Unable to find a loader for </data/data/org.kivyforge.audiocheck/files/_python_bundle/app/fixtures/notaudio.caf>",
+      "AudioSDL3: Unable to load b'/data/data/org.kivyforge.audiocheck/files/_python_bundle/app/fixtures/notaudio.flac': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/data/data/org.kivyforge.audiocheck/files/_python_bundle/app/fixtures/notaudio.flac': b'Audio data is in unknown/unsupported/corrupt format'",
+      "Audio: Unable to find a loader for </data/data/org.kivyforge.audiocheck/files/_python_bundle/app/fixtures/notaudio.m4a>",
+      "AudioSDL3: Unable to load b'/data/data/org.kivyforge.audiocheck/files/_python_bundle/app/fixtures/notaudio.mp3': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/data/data/org.kivyforge.audiocheck/files/_python_bundle/app/fixtures/notaudio.mp3': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/data/data/org.kivyforge.audiocheck/files/_python_bundle/app/fixtures/notaudio.ogg': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/data/data/org.kivyforge.audiocheck/files/_python_bundle/app/fixtures/notaudio.ogg': b'Audio data is in unknown/unsupported/corrupt format'",
+      "Audio: Unable to find a loader for </data/data/org.kivyforge.audiocheck/files/_python_bundle/app/fixtures/notaudio.opus>",
+      "AudioSDL3: Unable to load b'/data/data/org.kivyforge.audiocheck/files/_python_bundle/app/fixtures/notaudio.wav': b'Audio data is in unknown/unsupported/corrupt format'",
+      "AudioSDL3: Unable to load b'/data/data/org.kivyforge.audiocheck/files/_python_bundle/app/fixtures/notaudio.wav': b'Audio data is in unknown/unsupported/corrupt format'",
+      "Audio: Unable to find a loader for </data/data/org.kivyforge.audiocheck/files/_python_bundle/app/fixtures/short1.caf>",
+      "Audio: Unable to find a loader for </data/data/org.kivyforge.audiocheck/files/_python_bundle/app/fixtures/tone10.caf>"
+    ]
+  }
+]

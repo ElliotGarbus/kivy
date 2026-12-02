@@ -8,10 +8,13 @@ app's data directory; this logs ``ACHECK DONE <dir>`` (or ``ACHECK FAIL``)
 at the end, and run_check.sh pulls the files with ``run-as``.
 
 With ``mode.txt`` containing ``sp7`` (run_sp7.sh writes it), it runs the
-SP7 Media3 spike instead and writes ``sp7.json``.
+SP7 Media3 spike instead and writes ``sp7.json``. With ``s2`` (run_s2.sh),
+it runs ``s2/test_audio_behavior.py`` with pytest inside the running app
+and writes ``behavior.xml`` and ``behavior.log``.
 """
 
 import asyncio
+import contextlib
 import traceback
 from pathlib import Path
 
@@ -22,6 +25,8 @@ HERE = Path(__file__).resolve().parent
 FIXTURES = HERE / "fixtures"
 MODE_FILE = HERE / "mode.txt"
 MODE = MODE_FILE.read_text().strip() if MODE_FILE.exists() else "w1"
+LABEL_FILE = HERE / "label.txt"
+LABEL = LABEL_FILE.read_text().strip() if LABEL_FILE.exists() else "w1"
 
 if MODE == "sp7":
     import sp7
@@ -46,7 +51,32 @@ class AudioCheckApp(App):
             sp7.run_context(FIXTURES, "on_start")
             asyncio.get_event_loop().create_task(self.check_sp7())
             return
+        if MODE == "s2":
+            asyncio.get_event_loop().create_task(self.check_s2())
+            return
         asyncio.get_event_loop().create_task(self.check())
+
+    async def check_s2(self):
+        # The tests tick the app's Clock themselves (s2/conftest.py), so
+        # blocking the event loop while pytest runs is fine.
+        out = Path(self.user_data_dir)
+        try:
+            await asyncio.sleep(0.5)
+            import pytest
+            s2 = HERE / "s2"
+            with open(out / "behavior.log", "w") as f, \
+                    contextlib.redirect_stdout(f):
+                code = pytest.main([
+                    str(s2 / "test_audio_behavior.py"), "-rs", "-q",
+                    "-p", "no:cacheprovider", "--capture=sys",
+                    "--rootdir", str(s2),
+                    "--junitxml", str(out / "behavior.xml")])
+            log("S2 exit", int(code))
+            log("DONE", out)
+            self.status.text = "done"
+        except Exception:
+            log("FAIL", traceback.format_exc().replace("\n", " | "))
+            self.status.text = "failed"
 
     async def check_sp7(self):
         out = Path(self.user_data_dir)
@@ -76,7 +106,7 @@ class AudioCheckApp(App):
             from wsp1_badfiles import run as run_wsp1
             (out / "sdl3_decoders.json").write_text(
                 json.dumps(decoders(), indent=2) + "\n")
-            await run_probe(FIXTURES, out / "probe.json", label="w1")
+            await run_probe(FIXTURES, out / "probe.json", label=LABEL)
             await run_wsp1(FIXTURES, out / "wsp1.json", timing_too=True,
                            label="android")
             log("DONE", out)
