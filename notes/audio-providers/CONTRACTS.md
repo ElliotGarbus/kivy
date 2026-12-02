@@ -492,6 +492,12 @@ restored `SoundLoader._classes`. Never skipped. Covers:
   (200 random playback commands 0-20 ms apart, then events pair up and a
   final `play()` reaches the end with `on_play`, `on_eos`, `on_stop`).
   Test ids are `<test>[<provider>-<ext>]`.
+- Streams (M6): a provider whose `schemes()` contains `http` also runs
+  every test with ext `http-mp3`: the MP3 fixtures served over HTTP (with
+  range requests) by the test process on 127.0.0.1. The harness waits for
+  `length` or an event after `load()`, test 7 expects `on_error` instead of
+  `SoundLoadError` (C2), and the source-change tests use the same URL with
+  a query string.
 - Known failures: `_KNOWN_FAILURES` at the top of the file is a set of
   `(provider, platform, ext, test)` tuples, where `platform`, `ext` and
   `test` may be `'*'`; for example `('gstplayer', 'win', '*',

@@ -944,3 +944,59 @@ provider for URL sources:
    the module docstring, filled in by both machines' phase 6 PRs).
 
 PR title: "avplayer audio: play http and https streams".
+
+Pushed 2026-12-01: `83f8fe937` on `audio-avplayer-streaming`, stacked on
+S3 (`4a5d31aa8`). Findings and differences from the steps above:
+
+- Threading: every `AVPlayer` call measured under 1 ms on Kivy's thread
+  (`playerWithPlayerItem` 0.1-0.9 ms, `play`, `pause`, `seekToTime:`,
+  `rate`, `volume` 0.02-0.05 ms, `replaceCurrentItemWithPlayerItem:`
+  0.1-0.2 ms), so the stream path doesn't use S3's queue.
+- Seeks: `currentTime` keeps the old position for up to ~0.3 s after
+  `seekToTime:` on a ready item, so `get_pos()` returns the target until
+  the completion handler runs (a rubicon block `(finished: bool)`, on the
+  main thread). A superseded seek completes with `finished` NO; replacing
+  the item completes a pending one with YES, hence the token. Seeking
+  before the item is ready works for on-demand streams, but a live stream
+  isn't known to be live until then, so seeks wait for the status.
+- `stop()` only pauses; `play()` seeks to 0 unless the item is fresh. A
+  live stream renews its item on `play()` after `stop()` (rejoins the
+  live edge). A live stream ignores `rate` (stays 1.0) and mis-seeks, so
+  seeks are dropped there.
+- The end pauses the player (`actionAtItemEnd`). An end that arrives with
+  a seek pending is ignored and the seek's completion restarts playback;
+  an end while paused is reported on `resume()` (with the start mark
+  cleared so it isn't taken for a damaged-file end).
+- `FailedToPlayToEndTime` while stopped only marks the item dead (debug
+  log); `on_error` only for a playing or paused sound.
+- The status interval needs the main run loop running (an app's window
+  does; tests run it themselves). Kivy's Clock holds an event strongly
+  until its first call, so a dropped sound is collectable after one
+  frame; the `weakref.finalize` on the stream then removes its observers.
+- `notaudio.mp3` over HTTP: `AVPlayer` opens it too (length 2.01 s) and
+  plays to the end; `_KNOWN_FAILURES` gets the two `http-mp3` entries.
+- Behavior suite: new `STREAM` cases (ext `http-mp3`) for every provider
+  that declares `http`; 17 of 19 pass for `avplayer` (the two
+  `notaudio` cases are known failures), twice in a row.
+- Local server (`spikes/SP4/stream_server.py`): MP3 and HLS on demand
+  (length, pause without drift, seek, 1.5x, end, loop, restart, unload),
+  HLS live (length 0, `get_pos()` 2.0 at the start, stop and play
+  reconnect), and errors, each within 0.1 s:
+  - 404: "Unable to open the stream: The requested URL was not found on
+    this server. (NSURLErrorDomain -1100, NSOSStatusErrorDomain -12938)"
+  - refused: "... Could not connect to the server. (NSURLErrorDomain
+    -1004)"
+  - unknown host: "... A server with the specified hostname could not be
+    found. (NSURLErrorDomain -1003)"
+  - `http://example.com`: "... The operation could not be completed
+    (AVFoundationErrorDomain -11800, NSOSStatusErrorDomain -1022): plain
+    http:// blocked by App Transport Security; ..."
+  - live HLS dropped at 4 s: `on_error` at 36.2 s, "The stream failed:
+    The network connection was lost. (NSURLErrorDomain -1005)"; `play()`
+    after the server came back reconnected and played.
+- Public streams: SoundHelix MP3 over https (372.7 s, playing after
+  2.2 s, seek to the middle), Apple's bipbop fMP4 HLS (600 s) and Mux's
+  test HLS (634.6 s), audio only, both seek; BBC World Service (live,
+  length 0); SomaFM's Icecast MP3 is endless but `AVPlayer` reports a
+  length of 67,111 s (an estimate from the headers), so it's treated as
+  on demand. Documenting that isn't worth it; noted here.
