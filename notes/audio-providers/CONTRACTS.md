@@ -110,7 +110,10 @@ Provider side:
   `damaged.wav` errors within 186 ms, and a good file costs the preroll
   wait, about 90-105 ms on Windows, 42-49 ms on the Pi and 20-30 ms on
   WSL2 (comparable to `mediafoundation`'s 36-60 ms and `android`'s
-  45-57 ms).
+  45-57 ms). The 2 s doesn't include a framework's one-time start in the
+  process: `gstplayer`'s first `load()` waits up to 30 s for GStreamer to
+  initialize, since a cold first initialization on Windows can pass 10 s
+  (W4a); after that it costs 0.01-0.06 s.
 - URLs: the owner (C6) returns at once and reports a later failure through
   `on_error` (C3); a URL has exactly one owner, so there's nothing to fall
   back to.
@@ -272,6 +275,9 @@ Every transition, with the events it dispatches:
   GStreamer `PLAYING`, ExoPlayer `play()`) seeks to 0 first.
 - Turning `loop` off while playing lets the current pass finish, then
   `on_eos` and `on_stop`.
+- Loop gaps depend on the provider and the format. A provider that loops
+  by seeking (`gstplayer`, W4a) replays MP3 and AAC encoder padding at
+  each wrap; the measurements are in `results/`.
 - `on_stop` semantics match #9533 for `sdl3` and Kivy 2.x.
 - Timing: `on_play` and `state` change when `play()` is called. How long
   the sound then takes to be heard, and how long after its end `on_eos`

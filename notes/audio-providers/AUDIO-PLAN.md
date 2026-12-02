@@ -188,9 +188,12 @@ Like `on_error` for video ([#9528](https://github.com/kivy/kivy/pull/9528)):
    [#8609](https://github.com/kivy/kivy/pull/8609), open since Feb 2024);
    see Decisions.
 3. **`on_stop` and `loop`**: `on_stop` only when a playing sound stops;
-   loops gapless with no events per pass. SDL3 and avplayer do this after
+   loops with no events per pass, and with no gap where the framework
+   allows it. SDL3 and avplayer do this after
    [#9533](https://github.com/kivy/kivy/pull/9533) and #9530; GStreamer
-   restarts at end of stream and needs the same treatment.
+   restarted at end of stream, and W4a loops it by segment seeks, gapless
+   except for MP3 and AAC, which replay their encoder padding at each wrap
+   (`results/W4a.md`).
 4. **Pause**: a native pause (`pause()`/`resume()` or a `'pause'` state,
    like `Video`). Every framework has one (`MIX_PauseTrack`,
    `AVAudioPlayer.pause`, `IMFMediaEngine::Pause`, GStreamer
