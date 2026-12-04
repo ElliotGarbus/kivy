@@ -68,13 +68,17 @@ class AudioCheckApp(App):
             await asyncio.sleep(0.5)
             import pytest
             s2 = HERE / "s2"
+            # run_s2.sh's K: a pytest -k expression.
+            select = s2 / "k.txt"
+            extra = (["-k", select.read_text().strip()]
+                     if select.exists() else [])
             with open(out / "behavior.log", "w") as f, \
                     contextlib.redirect_stdout(f):
                 code = pytest.main([
                     str(s2 / "test_audio_behavior.py"), "-rs", "-q",
                     "-p", "no:cacheprovider", "--capture=sys",
                     "--rootdir", str(s2),
-                    "--junitxml", str(out / "behavior.xml")])
+                    "--junitxml", str(out / "behavior.xml")] + extra)
             log("S2 exit", int(code))
             log("DONE", out)
             self.status.text = "done"

@@ -34,12 +34,20 @@ find_links = ["wheels"]
 exclude = ["kivy-garden", "docutils"]
 
 [tool.kivy.android.permissions]
-# W4b records the loop gaps through the microphone.
-uses = ["RECORD_AUDIO"]
+# W4b records the loop gaps through the microphone; W5 plays streams.
+uses = ["RECORD_AUDIO", "INTERNET"]
 
 [tool.kivy.android.gradle]
 # SP7 and W5; same version as the Media3 video provider's docs.
-dependencies = ["androidx.media3:media3-exoplayer:1.11.1"]
+dependencies = [
+    "androidx.media3:media3-exoplayer:1.11.1",
+    "androidx.media3:media3-exoplayer-hls:1.11.1",
+]
+
+# S2's stream cases and the stream server use plain http://, which Android
+# blocks by default (API 28+).
+[tool.kivy.android.manifest]
+application = { "android:usesCleartextTraffic" = true }
 
 [tool.kivy.android.python]
 version = "3.14.6"

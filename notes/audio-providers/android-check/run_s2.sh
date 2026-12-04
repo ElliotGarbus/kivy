@@ -4,6 +4,8 @@
 # name under results/<SERIAL>-s2/.
 #
 #   ./run_s2.sh SERIAL [ABI]      (ABI: arm64_v8a, the default, or x86_64)
+#   K=random_operations ./run_s2.sh SERIAL    (only the tests pytest -k
+#                                              selects)
 #
 # TESTS is a Kivy checkout with S1 and S2 (default: the W3 test worktree).
 # Run `python make_wheels.py "$TESTS"` and `kivyforge lock -p android`
@@ -24,6 +26,8 @@ mkdir -p src/s2
 cp "$TESTS/kivy/tests/test_audio_behavior.py" src/s2/
 cp -r "$TESTS/kivy/tests/audio_fixtures" src/s2/
 cp s2_conftest.py src/s2/conftest.py
+# K="random_operations" runs only the matching tests (pytest -k).
+if [ -n "${K:-}" ]; then echo "$K" > src/s2/k.txt; fi
 echo s2 > src/mode.txt
 
 OUT=results/$SERIAL-s2
