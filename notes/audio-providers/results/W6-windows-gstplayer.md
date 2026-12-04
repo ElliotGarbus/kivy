@@ -1,8 +1,11 @@
 # W6: `gstplayer` streams (Windows, WSL2)
 
-Branch `audio-gstplayer-streams`: one commit `894073ffc` on #9575's commit
-rebased onto S1 (`0c279f6fd`, the same change as `0e6becabe`; the only
-conflict was `migration.rst`, both entries kept). Draft PR
+Branch `audio-gstplayer-streams`: one commit `a3c6f6e74` on #9575's commit
+rebased onto S1 (`fb8879280`: the same change as `0e6becabe`, plus
+`gstplayer` taken out of S1's `_NOT_RAISING_YET`; the only rebase conflict
+was `migration.rst`, both entries kept). First pushed as `894073ffc` on
+`0c279f6fd`, without the `_NOT_RAISING_YET` line: CI failed on that strict
+XPASS (2026-12-04). Draft PR
 [#9584](https://github.com/kivy/kivy/pull/9584), "GStreamer audio: play
 network streams". Pure Python: no rebuild over #9575.
 
@@ -112,8 +115,10 @@ In that tree, with master's order, #9583's
   answers. All `test_audio*.py` on the branch: Windows 119 passed, WSL2 113
   passed, plus one strict XPASS on both,
   `test_real_provider_raises_for_a_missing_file[gstplayer]`: S1's
-  `_NOT_RAISING_YET` entry, which #9575 makes pass and removes when rebased
-  onto S1. It's there without this commit too (`win-w6/gst-tests.xml`).
+  `_NOT_RAISING_YET` entry, which #9575 makes pass
+  (`win-w6/gst-tests.xml`). The XPASS fails the run, so the stack's #9575
+  commit now removes the entry (`fb8879280`); the contract and `gstplayer`
+  test files then give 86 passed, 1 xfailed (`sdl3`) on Windows.
 - M6's `test_audio_behavior.py` (#9577, `a55109d3b`), run from a scratch
   copy (`-p kivy.tests.conftest`):
   - `gstplayer` on this branch, local files and `http-mp3`: no failures
