@@ -1,0 +1,307 @@
+{
+  "platform": "win",
+  "kivy": "3.0.0.dev0",
+  "base": "http://127.0.0.1:8765",
+  "providers": [
+    "gstplayer",
+    "sdl3",
+    "mediafoundation"
+  ],
+  "cases": {
+    "mp3_vod": {
+      "url": "http://127.0.0.1:8765/tone60.mp3",
+      "load_ms": 485,
+      "load_error": null,
+      "transitions": [
+        {
+          "state": "play",
+          "length": 60.024,
+          "t": 0.49,
+          "pos": 0.0
+        },
+        {
+          "state": "pause",
+          "length": 60.024,
+          "t": 2.67,
+          "pos": 2.181
+        },
+        {
+          "state": "play",
+          "length": 60.024,
+          "t": 3.7,
+          "pos": 2.181
+        },
+        {
+          "state": "stop",
+          "length": 60.024,
+          "t": 7.88,
+          "pos": 0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.49,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 7.84,
+          "event": "on_eos",
+          "detail": null
+        },
+        {
+          "t": 7.84,
+          "event": "on_stop",
+          "detail": null
+        }
+      ],
+      "ms_to_moving": 93,
+      "length": 60.024,
+      "pos_after_2s": 2.167,
+      "pos_drift_while_paused": 0.013,
+      "pos_after_resume_1s": 3.219,
+      "seek_to": 57.024,
+      "pos_0.5s_after_seek": 57.57,
+      "on_eos": true,
+      "s_from_seek_to_eos": 2.56,
+      "state_at_end": "stop"
+    },
+    "hls_vod": {
+      "url": "http://127.0.0.1:8765/vod/index.m3u8",
+      "load_ms": 63,
+      "load_error": "format not supported (no Media Foundation source or decoder installed for it) (HRESULT 0xC00D36C4)",
+      "transitions": [],
+      "events": [],
+      "loaded": false
+    },
+    "hls_live_drop": {
+      "url": "http://127.0.0.1:8765/live/index.m3u8",
+      "load_ms": 15,
+      "load_error": "format not supported (no Media Foundation source or decoder installed for it) (HRESULT 0xC00D36C4)",
+      "transitions": [],
+      "events": [],
+      "loaded": false
+    },
+    "mp3_drop": {
+      "url": "http://127.0.0.1:8765/tone60.mp3",
+      "load_ms": 110,
+      "load_error": null,
+      "transitions": [
+        {
+          "state": "play",
+          "length": 60.024,
+          "t": 0.11,
+          "pos": 0.0
+        },
+        {
+          "state": "stop",
+          "length": 60.024,
+          "t": 2.78,
+          "pos": 0
+        },
+        {
+          "state": "play",
+          "length": 60.024,
+          "t": 3.36,
+          "pos": 0.0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.11,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 2.78,
+          "event": "on_stop",
+          "detail": null
+        },
+        {
+          "t": 3.36,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 56.45,
+          "event": "on_stop",
+          "detail": null
+        },
+        {
+          "t": 56.45,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 60.14,
+          "event": "on_stop",
+          "detail": null
+        }
+      ],
+      "ms_to_moving": 94,
+      "length": 60.024,
+      "pos_before_seek": 2.097,
+      "pos_0.5s_after_seek0": 0.543,
+      "ms_to_moving_after_replay": 94,
+      "pos_after_replay": 0.084,
+      "pos_trace": [
+        [
+          3.45,
+          0.084
+        ],
+        [
+          4.02,
+          0.651
+        ],
+        [
+          4.59,
+          1.233
+        ],
+        [
+          5.16,
+          1.795
+        ],
+        [
+          5.72,
+          2.362
+        ],
+        [
+          6.28,
+          2.929
+        ],
+        [
+          6.84,
+          3.494
+        ],
+        [
+          7.41,
+          4.045
+        ],
+        [
+          8.75,
+          5.4
+        ],
+        [
+          9.33,
+          5.966
+        ],
+        [
+          9.89,
+          6.533
+        ],
+        [
+          10.45,
+          7.1
+        ],
+        [
+          11.02,
+          7.667
+        ],
+        [
+          11.58,
+          8.216
+        ],
+        [
+          12.14,
+          8.784
+        ],
+        [
+          12.7,
+          9.351
+        ]
+      ],
+      "pos_before_drop": 9.916,
+      "on_error_after_drop": false,
+      "s_from_drop": 40.05,
+      "state_after_drop": "play",
+      "pos_after_drop": 50.091,
+      "ms_to_moving_after_restore": 93,
+      "state_after_restore": "play",
+      "pos_trace_after_restore": [
+        [
+          56.55,
+          0.07
+        ],
+        [
+          57.11,
+          0.636
+        ],
+        [
+          57.67,
+          1.203
+        ],
+        [
+          58.23,
+          1.764
+        ],
+        [
+          58.8,
+          2.331
+        ],
+        [
+          59.36,
+          2.897
+        ]
+      ]
+    },
+    "refused": {
+      "url": "http://127.0.0.1:9/x.mp3",
+      "load_ms": 2000,
+      "load_error": "Media Foundation did not open the file within 2 s (is an audio output device available?)",
+      "transitions": [],
+      "events": [],
+      "loaded": false
+    },
+    "http_404": {
+      "url": "http://127.0.0.1:8765/missing.mp3",
+      "load_ms": 469,
+      "load_error": "format not supported (no Media Foundation source or decoder installed for it) (HRESULT 0xC00D001A)",
+      "transitions": [],
+      "events": [],
+      "loaded": false
+    },
+    "http_unknown_host": {
+      "url": "http://no-such-host.invalid/a.mp3",
+      "load_ms": 265,
+      "load_error": "format not supported (no Media Foundation source or decoder installed for it) (HRESULT 0xC00D0035)",
+      "transitions": [],
+      "events": [],
+      "loaded": false
+    },
+    "https_unknown_host": {
+      "url": "https://no-such-host.invalid/a.mp3",
+      "load_ms": 219,
+      "load_error": "format not supported (no Media Foundation source or decoder installed for it) (HRESULT 0xC00D0035)",
+      "transitions": [],
+      "events": [],
+      "loaded": false
+    },
+    "unload_early": {
+      "url": "http://127.0.0.1:8765/tone60.mp3",
+      "load_ms": 125,
+      "load_error": null,
+      "transitions": [
+        {
+          "state": "stop",
+          "length": 0,
+          "t": 0.12,
+          "pos": 0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.12,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 0.12,
+          "event": "on_stop",
+          "detail": null
+        }
+      ],
+      "events_after_unload": 0,
+      "state": "stop"
+    }
+  }
+}

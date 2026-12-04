@@ -35,15 +35,28 @@ def control(base, what):
         log("control", what, "failed:", e)
 
 
+# Set by a desktop runner to open URLs with one provider class directly
+# (tools/w6_streams.py); None goes through SoundLoader.
+FACTORY = None
+
+
 class Watch:
     def __init__(self, url, **kwargs):
-        from kivy.core.audio_output import SoundLoader
+        from kivy.core.audio_output import SoundLoader, SoundLoadError
         self.url = url
         self.t0 = now()
         self.events = []
         self.transitions = []
         self.last = None
-        self.sound = SoundLoader.load(url, **kwargs)
+        self.load_error = None
+        if FACTORY is None:
+            self.sound = SoundLoader.load(url, **kwargs)
+        else:
+            try:
+                self.sound = FACTORY(source=url)
+            except SoundLoadError as e:
+                self.sound = None
+                self.load_error = str(e)
         self.load_ms = round((now() - self.t0) * 1e3)
         if self.sound is None:
             return
@@ -103,6 +116,7 @@ class Watch:
 
     def report(self, **extra):
         return dict(url=self.url, load_ms=self.load_ms,
+                    load_error=self.load_error,
                     transitions=self.transitions, events=self.events,
                     **extra)
 
@@ -139,7 +153,8 @@ async def case_vod(url, end_back=3.0):
     return w.report(**out)
 
 
-async def case_live(base, url, drop_after=8, watch_after=60):
+async def case_live(base, url, drop_after=8, watch_after=60, drop="drop",
+                    restore="restore"):
     w = Watch(url)
     if w.sound is None:
         return w.report(loaded=False)
@@ -160,7 +175,7 @@ async def case_live(base, url, drop_after=8, watch_after=60):
     out["pos_after_replay"] = w.pos()
     out["pos_trace"] = await w.trace(drop_after)
     out["pos_before_drop"] = w.pos()
-    control(base, "drop")
+    control(base, drop)
     t = now()
     n = len(w.events)
     out["on_error_after_drop"] = await w.watch(
@@ -168,7 +183,7 @@ async def case_live(base, url, drop_after=8, watch_after=60):
     out["s_from_drop"] = round(now() - t, 2)
     out["state_after_drop"] = s.state
     out["pos_after_drop"] = w.pos()
-    control(base, "restore")
+    control(base, restore)
     await w.watch(3)
     s.play()
     out["ms_to_moving_after_restore"] = await w.moving()
@@ -192,6 +207,20 @@ async def case_fail(url, seconds=40):
     return w.report(**out)
 
 
+async def case_listen(url, seconds=10):
+    '''A real internet radio station: plays, length, pos.'''
+    w = Watch(url)
+    if w.sound is None:
+        return w.report(loaded=False)
+    w.sound.play()
+    out = {"ms_to_moving": await w.moving(20)}
+    out["pos_trace"] = await w.trace(seconds, every=1)
+    out["length"] = w.sound.length
+    out["state"] = w.sound.state
+    w.sound.unload()
+    return w.report(**out)
+
+
 async def case_unload_early(url):
     w = Watch(url)
     if w.sound is None:
@@ -204,7 +233,10 @@ async def case_unload_early(url):
                     state=w.sound.state)
 
 
-async def run(base, out):
+async def run(base, out, radio=None, internet=None, only=None):
+    '''``radio``: base URL of tools/radio_server.py (an endless MP3, as
+    from Icecast), for the stall and close cases. ``internet``: a real
+    radio station URL. ``only``: names of the cases to run.'''
     import kivy
     from kivy.core.audio_output import SoundLoader
     from kivy.utils import platform
@@ -221,10 +253,23 @@ async def run(base, out):
             "https://no-such-host.invalid/a.mp3")),
         ("unload_early", case_unload_early(base + "/tone60.mp3")),
     ]
+    if radio:
+        cases += [
+            ("radio_stall", case_live(radio, radio + "/radio.mp3",
+                                      watch_after=90, drop="stall")),
+            ("radio_close", case_live(radio, radio + "/radio.mp3",
+                                      watch_after=90, drop="close")),
+            ("silent_server", case_fail(radio + "/silent.mp3", seconds=90)),
+        ]
+    if internet:
+        cases.append(("internet_radio", case_listen(internet)))
     result = {"platform": platform, "kivy": kivy.__version__, "base": base,
               "providers": SoundLoader.available_providers(),
               "cases": {}}
     for name, coro in cases:
+        if only and name not in only:
+            coro.close()
+            continue
         row = await coro
         result["cases"][name] = row
         # Without the transitions, so the line fits in one logcat entry:
