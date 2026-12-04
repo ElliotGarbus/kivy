@@ -189,8 +189,21 @@ def _do_error(self, error):
 - No handler bound: the failure is only logged, nothing is raised.
 - A stream that stalls (buffer empty, the platform still retrying) hasn't
   failed: `state` stays 'play'. The drop is reported when the platform
-  gives up (AVFoundation: about 25 s after the buffer ran out, SP4). A
-  provider adds its own timeout only if its platform never gives up.
+  gives up (AVFoundation: about 25 s after the buffer ran out, SP4;
+  GStreamer: 15 s on `http`, about 27 s on RTSP). A provider adds its own
+  timeout only if its platform never gives up: 30 s in `'play'` without
+  progress gives `on_error` "no audio received for 30 s" (`mediafoundation`
+  for any stream, #9583; `gstplayer` for an RTSP stream whose audio never
+  arrives, #9584). The provider's docstring says so.
+- A live stream has no end: when it stops (the server closes it, or it
+  drops), the provider dispatches `on_error`, never `on_eos` (every
+  provider with streams: `avplayer`, `android`, `mediafoundation`,
+  `gstplayer`).
+- `play()` after `on_error`: for a URL that never opened, or a source that
+  couldn't be loaded, it does nothing (C8 test 8, over `http` too). For a
+  stream that had played and then dropped, it may open the URL again (a
+  live stream rejoins at the live edge); a new failure dispatches
+  `on_error` again.
 
 ### Damaged data (O4)
 
