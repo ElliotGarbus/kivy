@@ -1,0 +1,635 @@
+[run] device 56051JEKB16396
+[run] signing the release app with the debug keystore.
+[collect] python.org runtime 3.14.6 (arm64_v8a)
+[stage] installing 13 wheels for arm64_v8a
+[stage] jniLibs/arm64-v8a: 110 extensions flattened
+[stage] byte-compiling the Python payload with C:\Users\ellio\AppData\Local\kivyforge\Cache\artifacts\host-python\ada613a2af32c04cf7c54726243c56d76f0e59f5f61d2f28371d3b9d8efad566\python\python.exe (.pyc only)
+[stage] asset bundle assembled (stamp e9dffae88764c216)
+[generate] audio-check-android/ regenerated
+Generated audio-check-android
+[run] assembleRelease
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:configureCMakeRelWithDebInfo[arm64-v8a]
+> Task :app:buildCMakeRelWithDebInfo[arm64-v8a]
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:javaPreCompileRelease
+> Task :app:generateReleaseResValues
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseResources
+> Task :app:checkReleaseAarMetadata
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:mergeReleaseNativeLibs
+> Task :app:packageReleaseResources
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :app:parseReleaseLocalResources
+> Task :app:stripReleaseDebugSymbols
+> Task :app:mergeReleaseResources
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:extractProguardFiles
+> Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:processReleaseManifestForPackage
+> Task :app:mergeReleaseStartupProfile
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseArtProfile
+> Task :app:extractReleaseNativeSymbolTables
+> Task :app:mergeReleaseJavaResource
+> Task :app:processReleaseResources
+> Task :app:mergeReleaseAssets
+> Task :app:mergeReleaseNativeDebugMetadata
+
+> Task :app:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:mergeReleaseGeneratedProguardFiles
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:expandReleaseArtProfileWildcards
+> Task :app:compressReleaseAssets
+> Task :app:generateReleaseLintVitalReportModel
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:optimizeReleaseResources
+> Task :app:minifyReleaseWithR8
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
+> Task :app:compileReleaseArtProfile
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+[Incubating] Problems report is available at: file:///C:/Users/ellio/PycharmProjects/kivy-audio-notes/notes/audio-providers/android-check/audio-check-android/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 20s
+47 actionable tasks: 47 executed
+[run] launched org.kivyforge.audiocheck (pid 2864); capturing 25 s of its log...
+--------- beginning of main
+12-03 19:49:03.540  2864  2864 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10333/pid_2864
+12-03 19:49:03.545  2864  2864 I Zygote  : Process 2864 created for org.kivyforge.audiocheck
+12-03 19:49:03.545  2864  2864 I orge.audiocheck: Using generational CollectorTypeCMC GC.
+12-03 19:49:03.549  2864  2864 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-03 19:49:03.558  2864  2864 D nativeloader: Configuring clns-9 for other apk /data/app/~~dIqhP8sVZHT80C-bIopUkg==/org.kivyforge.audiocheck-PE7xBSJPN8B6NrfFysMoPA==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~dIqhP8sVZHT80C-bIopUkg==/org.kivyforge.audiocheck-PE7xBSJPN8B6NrfFysMoPA==/lib/arm64:/data/app/~~dIqhP8sVZHT80C-bIopUkg==/org.kivyforge.audiocheck-PE7xBSJPN8B6NrfFysMoPA==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/org.kivyforge.audiocheck
+12-03 19:49:03.559  2864  2864 D CompatChangeReporter: Compat change id reported: 202956589; UID 10333; state: ENABLED
+--------- beginning of system
+12-03 19:49:03.561  2864  2864 D ActivityThread: Set OS env TMPDIR to /data/user/0/org.kivyforge.audiocheck/cache
+12-03 19:49:03.561  2864  2864 V GraphicsEnvironment: Currently set values for:
+12-03 19:49:03.561  2864  2864 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[com.android.angle, com.google.android.apps.tachyon]
+12-03 19:49:03.561  2864  2864 V GraphicsEnvironment:   angle_gl_driver_selection_values=[angle, native]
+12-03 19:49:03.561  2864  2864 V GraphicsEnvironment: org.kivyforge.audiocheck is not listed in per-application setting
+12-03 19:49:03.561  2864  2864 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+12-03 19:49:03.562  2864  2864 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-03 19:49:03.572  2864  2911 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+12-03 19:49:03.573  2864  2911 D vulkan  : searching for layers in '/data/app/~~dIqhP8sVZHT80C-bIopUkg==/org.kivyforge.audiocheck-PE7xBSJPN8B6NrfFysMoPA==/lib/arm64'
+12-03 19:49:03.573  2864  2911 D vulkan  : searching for layers in '/data/app/~~dIqhP8sVZHT80C-bIopUkg==/org.kivyforge.audiocheck-PE7xBSJPN8B6NrfFysMoPA==/base.apk!/lib/arm64-v8a'
+12-03 19:49:03.576  2864  2864 I kivyforge: unpacking bundle...
+12-03 19:49:03.971  2864  2864 I kivyforge: bundle unpacked in 395 ms
+12-03 19:49:03.971  2864  2864 V SDL     : Manufacturer: Google
+12-03 19:49:03.971  2864  2864 V SDL     : Device: akita
+12-03 19:49:03.971  2864  2864 V SDL     : Model: Pixel 8a
+12-03 19:49:03.971  2864  2864 V SDL     : onCreate()
+12-03 19:49:03.972  2864  2864 D nativeloader: Load /data/app/~~dIqhP8sVZHT80C-bIopUkg==/org.kivyforge.audiocheck-PE7xBSJPN8B6NrfFysMoPA==/lib/arm64/libSDL3.so using class loader ns clns-9 (caller=/data/app/~~dIqhP8sVZHT80C-bIopUkg==/org.kivyforge.audiocheck-PE7xBSJPN8B6NrfFysMoPA==/base.apk): ok
+12-03 19:49:03.973  2864  2864 D nativeloader: Load /data/app/~~dIqhP8sVZHT80C-bIopUkg==/org.kivyforge.audiocheck-PE7xBSJPN8B6NrfFysMoPA==/lib/arm64/libSDL3_image.so using class loader ns clns-9 (caller=/data/app/~~dIqhP8sVZHT80C-bIopUkg==/org.kivyforge.audiocheck-PE7xBSJPN8B6NrfFysMoPA==/base.apk): ok
+12-03 19:49:03.973  2864  2864 D nativeloader: Load /data/app/~~dIqhP8sVZHT80C-bIopUkg==/org.kivyforge.audiocheck-PE7xBSJPN8B6NrfFysMoPA==/lib/arm64/libSDL3_mixer.so using class loader ns clns-9 (caller=/data/app/~~dIqhP8sVZHT80C-bIopUkg==/org.kivyforge.audiocheck-PE7xBSJPN8B6NrfFysMoPA==/base.apk): ok
+12-03 19:49:03.974  2864  2864 D nativeloader: Load /data/app/~~dIqhP8sVZHT80C-bIopUkg==/org.kivyforge.audiocheck-PE7xBSJPN8B6NrfFysMoPA==/lib/arm64/libSDL3_ttf.so using class loader ns clns-9 (caller=/data/app/~~dIqhP8sVZHT80C-bIopUkg==/org.kivyforge.audiocheck-PE7xBSJPN8B6NrfFysMoPA==/base.apk): ok
+12-03 19:49:03.975  2864  2864 D nativeloader: Load /data/app/~~dIqhP8sVZHT80C-bIopUkg==/org.kivyforge.audiocheck-PE7xBSJPN8B6NrfFysMoPA==/lib/arm64/libpython3.14.so using class loader ns clns-9 (caller=/data/app/~~dIqhP8sVZHT80C-bIopUkg==/org.kivyforge.audiocheck-PE7xBSJPN8B6NrfFysMoPA==/base.apk): ok
+12-03 19:49:03.975  2864  2864 D nativeloader: Load /data/app/~~dIqhP8sVZHT80C-bIopUkg==/org.kivyforge.audiocheck-PE7xBSJPN8B6NrfFysMoPA==/lib/arm64/libmain.so using class loader ns clns-9 (caller=/data/app/~~dIqhP8sVZHT80C-bIopUkg==/org.kivyforge.audiocheck-PE7xBSJPN8B6NrfFysMoPA==/base.apk): ok
+12-03 19:49:03.975  2864  2864 V SDL     : nativeSetupJNI()
+12-03 19:49:03.975  2864  2864 V SDL     : AUDIO nativeSetupJNI()
+12-03 19:49:03.975  2864  2864 V SDL     : CONTROLLER nativeSetupJNI()
+12-03 19:49:03.971  2864  2864 W SDLActivity: type=1400 audit(0.0:36797): avc:  denied  { read } for  name="overcommit_memory" dev="proc" ino=9364578 scontext=u:r:untrusted_app_34:s0:c77,c257,c512,c768 tcontext=u:object_r:proc_overcommit_memory:s0 tclass=file permissive=0 app=org.kivyforge.audiocheck
+12-03 19:49:03.980  2864  2864 D CompatChangeReporter: Compat change id reported: 309578419; UID 10333; state: ENABLED
+12-03 19:49:03.981  2864  2864 V SDL     : onStart()
+12-03 19:49:03.981  2864  2864 I ContentCaptureHelper: Setting logging level to OFF
+12-03 19:49:03.982  2864  2864 V SDL     : onResume()
+12-03 19:49:03.986  2864  2864 D CompatChangeReporter: Compat change id reported: 349153669; UID 10333; state: ENABLED
+12-03 19:49:04.003  2864  2864 D VRI[PythonActivity]: WindowInsets changed: 1080x2400 statusBars:[0,121,0,0] navigationBars:[0,0,0,63] mandatorySystemGestures:[0,153,0,84] 
+12-03 19:49:04.003  2864  2864 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ViewRootImpl$$ExternalSyntheticLambda14@cb2f820
+12-03 19:49:04.003  2864  3009 D WindowOnBackDispatcher: setOnBackInvokedCallbackInfo: android.view.ViewRootImpl$$ExternalSyntheticLambda14@cb2f820
+12-03 19:49:04.006  2864  2864 I Surface : Creating surface for consumer unnamed-2864-0 with slotExpansion=1 for 64 slots
+12-03 19:49:04.006  2864  2864 I Surface : Creating surface for consumer VRI[PythonActivity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+12-03 19:49:04.008  2864  2864 I Surface : Creating surface for consumer unnamed-2864-1 with slotExpansion=1 for 64 slots
+12-03 19:49:04.008  2864  2864 I Surface : Creating surface for consumer 7f8eb23 SurfaceView[org.kivyforge.audiocheck/org.kivy.android.PythonActivity]#1(BLAST Consumer)1 with slotExpansion=1 for 64 slots
+12-03 19:49:04.008  2864  2864 V SDL     : surfaceCreated()
+12-03 19:49:04.008  2864  2864 V SDL     : surfaceChanged()
+12-03 19:49:04.008  2864  2864 V SDL     : Window size: 1080x2400
+12-03 19:49:04.008  2864  2864 V SDL     : Device size: 1080x2400
+12-03 19:49:04.010  2864  3032 V SDL     : nativeInitSDLThread() 1 time
+12-03 19:49:04.010  2864  3032 V SDL     : Running main function SDL_main from library /data/app/~~dIqhP8sVZHT80C-bIopUkg==/org.kivyforge.audiocheck-PE7xBSJPN8B6NrfFysMoPA==/lib/arm64/libmain.so
+12-03 19:49:04.010  2864  3032 I kivyforge: launcher: bundle=/data/user/0/org.kivyforge.audiocheck/files/_python_bundle native=/data/app/~~dIqhP8sVZHT80C-bIopUkg==/org.kivyforge.audiocheck-PE7xBSJPN8B6NrfFysMoPA==/lib/arm64
+12-03 19:49:04.019  2864  3032 I kivyforge: launcher: interpreter up
+12-03 19:49:04.029  2864  3032 I python.stdout: kivyforge bootstrap: finder installed (110 extensions)
+12-03 19:49:04.029  2864  3032 I python.stdout:  
+12-03 19:49:04.090  2864  3032 W python.stderr: [WARNING] [Config      ] Older configuration version detected (0 instead of 29)
+12-03 19:49:04.090  2864  3032 W python.stderr: [WARNING] [Config      ] Upgrading configuration in progress.
+12-03 19:49:04.091  2864  3032 W python.stderr: [DEBUG  ] [Config      ] Upgrading from 0 to 1
+12-03 19:49:04.092  2864  3032 W python.stderr: [INFO   ] [Logger      ] Record log in /data/user/0/org.kivyforge.audiocheck/files/_python_bundle/app/.kivy/logs/kivy_26-12-03_0.txt
+12-03 19:49:04.092  2864  3032 W python.stderr: [INFO   ] [Kivy        ] v3.0.0.dev202612011445, git-6b70fbb, 2026-12-01T14:45:15+00:00
+12-03 19:49:04.092  2864  3032 W python.stderr: [INFO   ] [Kivy        ] Installed at "/data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/__init__.pyc"
+12-03 19:49:04.092  2864  3032 W python.stderr: [INFO   ] [Python      ] v3.14.6 (tags/v3.14.6-dirty:c63aec6, Jun 10 2026, 10:08:03) [Clang 18.0.4 (https://android.googlesource.com/toolchain/llvm-project d8003a456
+12-03 19:49:04.092  2864  3032 W python.stderr: [INFO   ] [Python      ] Interpreter at ""
+12-03 19:49:04.092  2864  3032 W python.stderr: [INFO   ] [Logger      ] Purge log fired. Processing...
+12-03 19:49:04.092  2864  3032 W python.stderr: [INFO   ] [Logger      ] Purge finished!
+12-03 19:49:04.100  2864  3032 W python.stderr: [INFO   ] [Factory     ] 200 symbols loaded
+12-03 19:49:04.181  2864  3032 W python.stderr: [INFO   ] [Image       ] Providers: img_tex, img_dds, img_sdl3, img_thorvg_svg (img_pil, img_ffpyplayer ignored)
+12-03 19:49:04.189  2864  3032 W python.stderr: [INFO   ] [Text        ] Providers: text_sdl3 (text_pil ignored)
+12-03 19:49:04.191  2864  3032 W python.stderr: [DEBUG  ] [Using selector] EpollSelector
+12-03 19:49:04.204  2864  3032 W python.stderr: [INFO   ] [Window      ] Provider: sdl3
+12-03 19:49:04.372  2864  3032 D CompatChangeReporter: Compat change id reported: 312399441; UID 10333; state: ENABLED
+12-03 19:49:04.372  2864  3032 V hidapi  : initialize(true, false)
+12-03 19:49:04.377  2864  3032 V SDL     : setOrientation() requestedOrientation=1 width=800 height=600 resizable=true hint=Portrait
+12-03 19:49:04.377  2864  3032 I SDL/APP : pixel format wanted SDL_PIXELFORMAT_RGBA8888 (1), got SDL_PIXELFORMAT_RGBA8888 (1)
+12-03 19:49:04.493  2864  3038 I HWUI    : Using FreeType backend (prop=Auto)
+12-03 19:49:04.896  2864  3032 W python.stderr: [INFO   ] [GL          ] Using the "OpenGL ES 2" graphics system
+12-03 19:49:04.898  2864  3032 W python.stderr: [INFO   ] [GL          ] Backend used <sdl3>
+12-03 19:49:04.898  2864  3032 W python.stderr: [INFO   ] [GL          ] OpenGL version <b'OpenGL ES 3.2 v1.r54p3-00eac0.d6609729a0c2466c24fd0530143c8edf'>
+12-03 19:49:04.899  2864  3032 W python.stderr: [INFO   ] [GL          ] OpenGL vendor <b'ARM'>
+12-03 19:49:04.899  2864  3032 W python.stderr: [INFO   ] [GL          ] OpenGL renderer <b'Mali-G715'>
+12-03 19:49:04.899  2864  3032 W python.stderr: [INFO   ] [GL          ] OpenGL parsed version: 3, 2
+12-03 19:49:04.899  2864  3032 W python.stderr: [INFO   ] [GL          ] Texture max size <65536>
+12-03 19:49:04.899  2864  3032 W python.stderr: [INFO   ] [GL          ] Texture max units <128>
+12-03 19:49:04.914  2864  3032 W python.stderr: [INFO   ] [Window      ] auto add sdl3 input provider
+12-03 19:49:04.914  2864  3032 W python.stderr: [INFO   ] [Window      ] virtual keyboard not allowed, single mode, not docked
+12-03 19:49:04.937  2864  3032 W python.stderr: [INFO   ] [Base        ] Start application main loop
+12-03 19:49:05.049  2864  3032 W python.stderr: [INFO   ] [GL          ] NPOT texture support is available
+12-03 19:49:05.049  2864  3032 I kivyforge: splash: released by the app after 1068 ms
+12-03 19:49:05.063  2864  3032 W python.stderr: [INFO   ] [WindowSDL   ] Window pixel size changed
+12-03 19:49:05.064  2864  3032 W python.stderr: [INFO   ] [WindowSDL   ] Window display scale changed
+12-03 19:49:05.124  2864  2864 V SDL     : onWindowFocusChanged(): true
+12-03 19:49:05.124  2864  2864 V SDL     : nativeFocusChanged()
+12-03 19:49:05.129  2864  2864 D InsetsController: hide(ime())
+12-03 19:49:05.129  2864  2864 I ImeTracker: org.kivyforge.audiocheck:b55e58f6: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-03 19:49:05.570  2864  3032 W python.stderr: [INFO   ] [Audio_output] Providers: audio_sdl3, audio_android (audio_ffpyplayer ignored)
+12-03 19:49:05.627  2864  3032 I ExoPlayerImpl: Init f3fa84e [AndroidXMedia3/1.11.1] [akita, Pixel 8a, Google, 37]
+12-03 19:49:05.646  2864  3047 D AudioSystem: onNewServiceWithAdapter: media.audio_flinger service obtained 0xb4000078136a3dd0
+12-03 19:49:05.647  2864  3047 D AudioSystem: getService: IAudioFlingerService retrieved: 0xb4000077136e73e0  IAudioFlinger cached: 0xb4000078136a3dd0
+12-03 19:49:05.712  2864  3047 D AudioSystem: onNewService: media.audio_policy service obtained 0xb4000077136e90f0
+12-03 19:49:05.714  2864  3047 D AudioSystem: getService: IAudioPolicyService retrieved: 0xb4000077136e90f0  cached: 0xb4000077136e90f0
+12-03 19:49:05.725  2864  3047 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-03 19:49:05.799  2864  3047 I DMCodecAdapterFactory: Creating an asynchronous MediaCodec adapter for track type audio
+12-03 19:49:05.800  2864  3047 I MediaCodec: Retry enabled for HDCP failure
+12-03 19:49:05.818  2864  3047 I ApexCodecsLazy: ApexCodecs loaded
+12-03 19:49:05.818  2864  3047 I Codec2Client: Available Codec2 services: "default" "default1" "software" "__ApexCodecs__"
+12-03 19:49:05.820  2864  3047 W CCodecResources: Failed to query component store for system resources: 6
+12-03 19:49:05.821  2864  3052 D CCodec  : allocate(c2.android.mp3.decoder)
+12-03 19:49:05.822  2864  3052 I CCodec  : setting up 'default' as default (vendor) store
+12-03 19:49:05.848  2864  3052 I CCodec  : Created component [c2.android.mp3.decoder] for [c2.android.mp3.decoder]
+12-03 19:49:05.850  2864  3052 D CCodecConfig: read media type: audio/mpeg
+12-03 19:49:05.860  2864  3052 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-03 19:49:05.861  2864  3052 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-03 19:49:05.862  2864  3052 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-03 19:49:05.862  2864  3052 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-03 19:49:05.862  2864  3052 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-03 19:49:05.863  2864  3052 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-03 19:49:05.863  2864  3052 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-03 19:49:05.868  2864  3052 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-03 19:49:05.869  2864  3052 D CCodecConfig: c2 config diff is Dict {
+12-03 19:49:05.869  2864  3052 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-03 19:49:05.869  2864  3052 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+12-03 19:49:05.869  2864  3052 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-03 19:49:05.869  2864  3052 D CCodecConfig:   string input.media-type.value = "audio/mpeg"
+12-03 19:49:05.869  2864  3052 D CCodecConfig:   c2::u32 output.large-frame.max-size = 0
+12-03 19:49:05.869  2864  3052 D CCodecConfig:   c2::u32 output.large-frame.threshold-size = 0
+12-03 19:49:05.869  2864  3052 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-03 19:49:05.869  2864  3052 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-03 19:49:05.869  2864  3052 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-03 19:49:05.869  2864  3052 D CCodecConfig: }
+12-03 19:49:05.874  2864  3052 I MediaCodec: MediaCodec will operate in async mode
+12-03 19:49:05.874  2864  3052 D CCodec  : [c2.android.mp3.decoder] buffers are bound to CCodec for this session
+12-03 19:49:05.874  2864  3052 D CCodecConfig: no c2 equivalents for log-session-id
+12-03 19:49:05.874  2864  3052 D CCodecConfig: no c2 equivalents for importance
+12-03 19:49:05.874  2864  3052 D CCodecConfig: no c2 equivalents for flags
+12-03 19:49:05.875  2864  3052 D CCodecConfig: config failed => CORRUPTED
+12-03 19:49:05.876  2864  3052 D CCodecConfig: c2 config diff is   c2::u32 raw.channel-count.value = 1
+12-03 19:49:05.876  2864  3052 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+12-03 19:49:05.876  2864  3052 D CCodec  : client requested max input size 4096, which is smaller than what component recommended (8192); overriding with component recommendation.
+12-03 19:49:05.876  2864  3052 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-03 19:49:05.876  2864  3052 D CCodec  : encoding statistics level = 0
+12-03 19:49:05.876  2864  3052 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-03 19:49:05.876  2864  3052 D CCodec  :   int32_t bitrate = 64000
+12-03 19:49:05.876  2864  3052 D CCodec  :   int32_t channel-count = 1
+12-03 19:49:05.876  2864  3052 D CCodec  :   int32_t max-input-size = 8192
+12-03 19:49:05.876  2864  3052 D CCodec  :   string mime = "audio/mpeg"
+12-03 19:49:05.876  2864  3052 D CCodec  :   int32_t sample-rate = 48000
+12-03 19:49:05.876  2864  3052 D CCodec  : }
+12-03 19:49:05.876  2864  3052 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-03 19:49:05.876  2864  3052 D CCodec  :   int32_t buffer-batch-max-output-size = 0
+12-03 19:49:05.876  2864  3052 D CCodec  :   int32_t buffer-batch-threshold-output-size = 0
+12-03 19:49:05.876  2864  3052 D CCodec  :   int32_t channel-count = 1
+12-03 19:49:05.876  2864  3052 D CCodec  :   string mime = "audio/raw"
+12-03 19:49:05.876  2864  3052 D CCodec  :   int32_t sample-rate = 48000
+12-03 19:49:05.876  2864  3052 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-03 19:49:05.876  2864  3052 D CCodec  : }
+12-03 19:49:05.877  2864  3052 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-03 19:49:05.877  2864  3052 W CCodecResources: Failed to query component interface for required system resources: 6
+12-03 19:49:05.877  2864  3047 D MediaCodec: keep callback message for reclaim
+12-03 19:49:05.878  2864  3052 D C2Store : debug.c2.use_dmabufheaps set, forcing DMABUF Heaps
+12-03 19:49:05.878  2864  3052 D C2Store : Using DMABUF Heaps
+12-03 19:49:05.880  2864  3052 D CCodecBufferChannel: [c2.android.mp3.decoder#267] Created input block pool with allocatorID 16 => poolID 17 - OK (0)
+12-03 19:49:05.883  2864  3052 I CCodecBufferChannel: [c2.android.mp3.decoder#267] Created output block pool with allocatorID 16 => poolID 14786 - OK
+12-03 19:49:05.883  2864  3052 D CCodecBufferChannel: [c2.android.mp3.decoder#267] Configured output block pool ids 14786 => OK
+12-03 19:49:05.891  2864  3047 W LoudnessCodecController: MediaCodec mime type not supported for loudness annotation
+12-03 19:49:05.891  2864  3047 V LoudnessCodecController: Could not extract codec loudness information
+12-03 19:49:05.894  2864  3052 W orge.audiocheck: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+12-03 19:49:05.899  2864  2876 W orge.audiocheck: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+12-03 19:49:05.901  2864  3047 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-03 19:49:05.985  2864  3047 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-03 19:49:08.224  2864  3047 D MediaCodec: keep callback message for reclaim
+12-03 19:49:08.225  2864  3052 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-03 19:49:08.551  2864  2868 W orge.audiocheck: Could not open the profile file: /data/misc/profiles/ref/org.kivyforge.audiocheck/primary.prof: No such file or directory
+12-03 19:49:08.968  2864  3076 D ProfileInstaller: Installing profile for org.kivyforge.audiocheck
+12-03 19:49:09.266  2864  3047 D AudioTrack: getTimestamp_l(4655): device stall time corrected using current time 1007767237557132
+12-03 19:49:10.277  2864  3047 D MediaCodec: keep callback message for reclaim
+12-03 19:49:10.279  2864  3052 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-03 19:49:11.134  2864  3052 D AidlBufferPool: bufferpool2 0xb4000078f3714d48 : 5(40960 size) total buffers - 1(8192 size) used buffers - 236/241 (recycle/alloc) - 10/468 (fetch/transfer)
+12-03 19:49:12.912  2864  3047 D AudioTrack: stop(4656): called with 145152 frames delivered
+12-03 19:49:13.633  2864  3032 I python.stdout: W5S mp3_vod {"url": "http://127.0.0.1:8765/tone60.mp3", "load_ms": 83, "events": [{"t": 0.08, "event": "on_play", "detail": null}, {"t": 8.06, "event": "on_eos", "detail": null}, {"t": 8.06, "event": "on_stop", "detail": null}], "ms_to_moving": 507, "length": 59.999, "pos_after_2s": 2.093, "pos_drift_while_paused": 0.0, "pos_after_resume_1s": 2.82, "seek_to": 56.999, "pos_0.5s_after_seek": 57.245, "on_eos": true, "s_from_seek_to_eos": 2.86, "state_at_end": "stop"}
+12-03 19:49:13.634  2864  3032 I python.stdout:  
+12-03 19:49:13.643  2864  3032 I ExoPlayerImpl: Init 87d530e [AndroidXMedia3/1.11.1] [akita, Pixel 8a, Google, 37]
+12-03 19:49:13.644  2864  3045 I ExoPlayerImpl: Release f3fa84e [AndroidXMedia3/1.11.1] [akita, Pixel 8a, Google, 37] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor]
+12-03 19:49:13.647  2864  3047 D MediaCodec: keep callback message for reclaim
+12-03 19:49:13.648  2864  3052 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-03 19:49:13.652  2864  3052 D CCodecBufferChannel: [c2.android.mp3.decoder#267] MediaCodec discarded an unknown buffer
+12-03 19:49:13.652  2864  3052 D CCodecBufferChannel: [c2.android.mp3.decoder#267] MediaCodec discarded an unknown buffer
+12-03 19:49:13.652  2864  3052 D CCodecBufferChannel: [c2.android.mp3.decoder#267] MediaCodec discarded an unknown buffer
+12-03 19:49:13.652  2864  3052 D CCodecBufferChannel: [c2.android.mp3.decoder#267] MediaCodec discarded an unknown buffer
+12-03 19:49:13.653  2864  3159 D CCodec  : hold CodecLooper(1) until release
+12-03 19:49:13.727  2864  3158 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-03 19:49:13.750  2864  3158 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-03 19:49:13.753  2864  3158 I DMCodecAdapterFactory: Creating an asynchronous MediaCodec adapter for track type audio
+12-03 19:49:13.754  2864  3158 I MediaCodec: Retry enabled for HDCP failure
+12-03 19:49:13.757  2864  3158 W CCodecResources: Failed to query component store for system resources: 6
+12-03 19:49:13.758  2864  3180 D CCodec  : allocate(c2.android.aac.decoder)
+12-03 19:49:13.761  2864  3180 I CCodec  : setting up 'default' as default (vendor) store
+12-03 19:49:13.772  2864  3180 W orge.audiocheck: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+12-03 19:49:13.772  2864  3180 I CCodec  : Created component [c2.android.aac.decoder] for [c2.android.aac.decoder]
+12-03 19:49:13.773  2864  3180 D CCodecConfig: read media type: audio/mp4a-latm
+12-03 19:49:13.778  2864  3180 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-03 19:49:13.779  2864  3180 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-03 19:49:13.779  2864  3180 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-03 19:49:13.780  2864  3180 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-03 19:49:13.780  2864  3180 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-03 19:49:13.780  2864  3180 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-03 19:49:13.781  2864  3180 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-03 19:49:13.787  2864  3180 I CCodecConfig: query failed after returning 21 values (BAD_INDEX)
+12-03 19:49:13.788  2864  3180 D CCodecConfig: c2 config diff is Dict {
+12-03 19:49:13.788  2864  3180 D CCodecConfig:   c2::u32 coded.aac-packaging.value = 0
+12-03 19:49:13.788  2864  3180 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-03 19:49:13.788  2864  3180 D CCodecConfig:   c2::u32 coded.pl.level = 0
+12-03 19:49:13.788  2864  3180 D CCodecConfig:   c2::u32 coded.pl.profile = 8192
+12-03 19:49:13.788  2864  3180 D CCodecConfig:   c2::i32 coding.drc.album-mode.value = 0
+12-03 19:49:13.788  2864  3180 D CCodecConfig:   c2::float coding.drc.attenuation-factor.value = 1
+12-03 19:49:13.788  2864  3180 D CCodecConfig:   c2::float coding.drc.boost-factor.value = 1
+12-03 19:49:13.788  2864  3180 D CCodecConfig:   c2::i32 coding.drc.compression-mode.value = 3
+12-03 19:49:13.788  2864  3180 D CCodecConfig:   c2::i32 coding.drc.effect-type.value = 3
+12-03 19:49:13.788  2864  3180 D CCodecConfig:   c2::float coding.drc.encoded-level.value = 0.25
+12-03 19:49:13.788  2864  3180 D CCodecConfig:   c2::float coding.drc.reference-level.value = -16
+12-03 19:49:13.788  2864  3180 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+12-03 19:49:13.788  2864  3180 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-03 19:49:13.788  2864  3180 D CCodecConfig:   string input.media-type.value = "audio/mp4a-latm"
+12-03 19:49:13.788  2864  3180 D CCodecConfig:   c2::u32 output.delay.value = 2
+12-03 19:49:13.788  2864  3180 D CCodecConfig:   c2::float output.drc.output-loudness.value = 0.25
+12-03 19:49:13.788  2864  3180 D CCodecConfig:   c2::u32 output.large-frame.max-size = 0
+12-03 19:49:13.788  2864  3180 D CCodecConfig:   c2::u32 output.large-frame.threshold-size = 0
+12-03 19:49:13.788  2864  3180 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-03 19:49:13.788  2864  3180 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-03 19:49:13.788  2864  3180 D CCodecConfig:   c2::u32 raw.channel-mask.value = 0
+12-03 19:49:13.788  2864  3180 D CCodecConfig:   c2::u32 raw.max-channel-count.value = 8
+12-03 19:49:13.788  2864  3180 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-03 19:49:13.788  2864  3180 D CCodecConfig: }
+12-03 19:49:13.793  2864  3180 I MediaCodec: MediaCodec will operate in async mode
+12-03 19:49:13.795  2864  3180 D CCodec  : [c2.android.aac.decoder] buffers are bound to CCodec for this session
+12-03 19:49:13.795  2864  3180 D CCodecConfig: no c2 equivalents for log-session-id
+12-03 19:49:13.795  2864  3180 D CCodecConfig: no c2 equivalents for importance
+12-03 19:49:13.795  2864  3180 D CCodecConfig: no c2 equivalents for flags
+12-03 19:49:13.797  2864  3180 D CCodecConfig: c2 config diff is   c2::u32 raw.sample-rate.value = 48000
+12-03 19:49:13.798  2864  3180 D CCodec  : encoding statistics level = 0
+12-03 19:49:13.798  2864  3180 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t aac-target-ref-level = 64
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t bitrate = 64000
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t channel-count = 1
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t channel-mask = 0
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t level = 0
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t max-input-size = 8192
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t max-output-channel-count = 8
+12-03 19:49:13.798  2864  3180 D CCodec  :   string mime = "audio/mp4a-latm"
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t profile = 2
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t sample-rate = 48000
+12-03 19:49:13.798  2864  3180 D CCodec  : }
+12-03 19:49:13.798  2864  3180 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t aac-drc-output-loudness = -1
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t aac-target-ref-level = 64
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t buffer-batch-max-output-size = 0
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t buffer-batch-threshold-output-size = 0
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t channel-count = 1
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t channel-mask = 0
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t max-output-channel-count = 8
+12-03 19:49:13.798  2864  3180 D CCodec  :   string mime = "audio/raw"
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t sample-rate = 48000
+12-03 19:49:13.798  2864  3180 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-03 19:49:13.798  2864  3180 D CCodec  : }
+12-03 19:49:13.799  2864  3180 I CCodecConfig: query failed after returning 21 values (BAD_INDEX)
+12-03 19:49:13.799  2864  3180 W CCodecResources: Failed to query component interface for required system resources: 6
+12-03 19:49:13.800  2864  3158 D MediaCodec: keep callback message for reclaim
+12-03 19:49:13.807  2864  3180 D CCodecBufferChannel: [c2.android.aac.decoder#483] Created input block pool with allocatorID 16 => poolID 18 - OK (0)
+12-03 19:49:13.811  2864  3180 I CCodecBufferChannel: [c2.android.aac.decoder#483] Created output block pool with allocatorID 16 => poolID 14788 - OK
+12-03 19:49:13.812  2864  3180 D CCodecBufferChannel: [c2.android.aac.decoder#483] Configured output block pool ids 14788 => OK
+12-03 19:49:13.818  2864  3180 W orge.audiocheck: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+12-03 19:49:13.837  2864  3163 W orge.audiocheck: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+12-03 19:49:13.839  2864  3180 D CCodecConfig: c2 config diff is   c2::u32 raw.channel-mask.value = 4
+12-03 19:49:13.840  2864  3180 D CCodecBuffers: [c2.android.aac.decoder#483:1D-Output] popFromStashAndRegister: at 1000000000000us, output format changed to AMessage(what = 0x00000000) = {
+12-03 19:49:13.840  2864  3180 D CCodecBuffers:   int32_t aac-drc-album-mode = 0
+12-03 19:49:13.840  2864  3180 D CCodecBuffers:   int32_t aac-drc-boost-level = 127
+12-03 19:49:13.840  2864  3180 D CCodecBuffers:   int32_t aac-drc-cut-level = 127
+12-03 19:49:13.840  2864  3180 D CCodecBuffers:   int32_t aac-drc-effect-type = 3
+12-03 19:49:13.840  2864  3180 D CCodecBuffers:   int32_t aac-drc-output-loudness = -1
+12-03 19:49:13.840  2864  3180 D CCodecBuffers:   int32_t aac-encoded-target-level = -1
+12-03 19:49:13.840  2864  3180 D CCodecBuffers:   int32_t aac-max-output-channel_count = 8
+12-03 19:49:13.840  2864  3180 D CCodecBuffers:   int32_t aac-target-ref-level = 64
+12-03 19:49:13.840  2864  3180 D CCodecBuffers:   int32_t buffer-batch-max-output-size = 0
+12-03 19:49:13.840  2864  3180 D CCodecBuffers:   int32_t buffer-batch-threshold-output-size = 0
+12-03 19:49:13.840  2864  3180 D CCodecBuffers:   int32_t channel-count = 1
+12-03 19:49:13.840  2864  3180 D CCodecBuffers:   int32_t channel-mask = 4
+12-03 19:49:13.840  2864  3180 D CCodecBuffers:   int32_t max-output-channel-count = 8
+12-03 19:49:13.840  2864  3180 D CCodecBuffers:   string mime = "audio/raw"
+12-03 19:49:13.840  2864  3180 D CCodecBuffers:   int32_t sample-rate = 48000
+12-03 19:49:13.840  2864  3180 D CCodecBuffers:   int32_t android._config-pcm-encoding = 2
+12-03 19:49:13.840  2864  3180 D CCodecBuffers: }
+12-03 19:49:13.904  2864  3158 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-03 19:49:16.111  2864  3158 D MediaCodec: keep callback message for reclaim
+12-03 19:49:16.112  2864  3180 I CCodecConfig: query failed after returning 21 values (BAD_INDEX)
+12-03 19:49:17.137  2864  3158 D AudioTrack: getTimestamp_l(4658): device stall time corrected using current time 1007775108543749
+12-03 19:49:18.139  2864  3158 D MediaCodec: keep callback message for reclaim
+12-03 19:49:18.140  2864  3180 I CCodecConfig: query failed after returning 21 values (BAD_INDEX)
+12-03 19:49:18.888  2864  3055 D AidlBufferPool: bufferpool2 0xb4000078f3714d48 : 0(0 size) total buffers - 0(0 size) used buffers - 317/322 (recycle/alloc) - 10/618 (fetch/transfer)
+12-03 19:49:18.889  2864  3055 D AidlBufferPoolAcc: evictor expired: 1, evicted: 1
+12-03 19:49:19.331  2864  3180 D AidlBufferPool: bufferpool2 0xb4000078f3718278 : 5(40960 size) total buffers - 1(8192 size) used buffers - 298/303 (recycle/alloc) - 9/300 (fetch/transfer)
+12-03 19:49:20.396  2864  3180 D CCodecBuffers: [c2.android.aac.decoder#483:1D-Output] received null buffer
+12-03 19:49:20.609  2864  3158 D AudioTrack: stop(4659): called with 138240 frames delivered
+12-03 19:49:21.574  2864  3032 I python.stdout: W5S hls_vod {"url": "http://127.0.0.1:8765/vod/index.m3u8", "load_ms": 15, "events": [{"t": 0.02, "event": "on_play", "detail": null}, {"t": 7.84, "event": "on_eos", "detail": null}, {"t": 7.85, "event": "on_stop", "detail": null}], "ms_to_moving": 405, "length": 60.15, "pos_after_2s": 2.015, "pos_drift_while_paused": -0.001, "pos_after_resume_1s": 2.88, "seek_to": 57.15, "pos_0.5s_after_seek": 57.478, "on_eos": true, "s_from_seek_to_eos": 2.94, "state_at_end": "stop"}
+12-03 19:49:21.574  2864  3032 I python.stdout:  
+12-03 19:49:21.582  2864  3045 I ExoPlayerImpl: Release 87d530e [AndroidXMedia3/1.11.1] [akita, Pixel 8a, Google, 37] [media3.common, media3.exoplayer, media3.decoder, media3.datasource, media3.extractor, media3.exoplayer.hls]
+12-03 19:49:21.589  2864  3158 D MediaCodec: keep callback message for reclaim
+12-03 19:49:21.590  2864  3032 I ExoPlayerImpl: Init d27d3d7 [AndroidXMedia3/1.11.1] [akita, Pixel 8a, Google, 37]
+12-03 19:49:21.591  2864  3180 I CCodecConfig: query failed after returning 21 values (BAD_INDEX)
+12-03 19:49:21.607  2864  3180 D CCodecBufferChannel: [c2.android.aac.decoder#483] MediaCodec discarded an unknown buffer
+12-03 19:49:21.607  2864  3180 D CCodecBufferChannel: [c2.android.aac.decoder#483] MediaCodec discarded an unknown buffer
+12-03 19:49:21.607  2864  3180 D CCodecBufferChannel: [c2.android.aac.decoder#483] MediaCodec discarded an unknown buffer
+12-03 19:49:21.607  2864  3180 D CCodecBufferChannel: [c2.android.aac.decoder#483] MediaCodec discarded an unknown buffer
+12-03 19:49:21.607  2864  3254 D CCodec  : hold CodecLooper(1) until release
+12-03 19:49:21.678  2864  3242 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-03 19:49:21.698  2864  3242 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-03 19:49:21.702  2864  3242 I DMCodecAdapterFactory: Creating an asynchronous MediaCodec adapter for track type audio
+12-03 19:49:21.703  2864  3242 I MediaCodec: Retry enabled for HDCP failure
+12-03 19:49:21.706  2864  3242 W CCodecResources: Failed to query component store for system resources: 6
+12-03 19:49:21.708  2864  3273 D CCodec  : allocate(c2.android.aac.decoder)
+12-03 19:49:21.710  2864  3273 I CCodec  : setting up 'default' as default (vendor) store
+12-03 19:49:21.716  2864  2876 D AidlBufferPool: Destruction - bufferpool2 0xb4000078f3714d48 cached: 0/0M, 0/0% in use; allocs: 322, 98% recycled; transfers: 618, 98% unfetched
+12-03 19:49:21.719  2864  3273 W orge.audiocheck: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+12-03 19:49:21.719  2864  3273 I CCodec  : Created component [c2.android.aac.decoder] for [c2.android.aac.decoder]
+12-03 19:49:21.720  2864  3273 D CCodecConfig: read media type: audio/mp4a-latm
+12-03 19:49:21.726  2864  3273 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-03 19:49:21.727  2864  3273 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-03 19:49:21.727  2864  3273 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-03 19:49:21.728  2864  3273 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-03 19:49:21.728  2864  3273 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-03 19:49:21.728  2864  3273 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-03 19:49:21.728  2864  3273 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-03 19:49:21.735  2864  3273 I CCodecConfig: query failed after returning 21 values (BAD_INDEX)
+12-03 19:49:21.735  2864  3273 D CCodecConfig: c2 config diff is Dict {
+12-03 19:49:21.735  2864  3273 D CCodecConfig:   c2::u32 coded.aac-packaging.value = 0
+12-03 19:49:21.735  2864  3273 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-03 19:49:21.735  2864  3273 D CCodecConfig:   c2::u32 coded.pl.level = 0
+12-03 19:49:21.735  2864  3273 D CCodecConfig:   c2::u32 coded.pl.profile = 8192
+12-03 19:49:21.735  2864  3273 D CCodecConfig:   c2::i32 coding.drc.album-mode.value = 0
+12-03 19:49:21.735  2864  3273 D CCodecConfig:   c2::float coding.drc.attenuation-factor.value = 1
+12-03 19:49:21.735  2864  3273 D CCodecConfig:   c2::float coding.drc.boost-factor.value = 1
+12-03 19:49:21.735  2864  3273 D CCodecConfig:   c2::i32 coding.drc.compression-mode.value = 3
+12-03 19:49:21.735  2864  3273 D CCodecConfig:   c2::i32 coding.drc.effect-type.value = 3
+12-03 19:49:21.735  2864  3273 D CCodecConfig:   c2::float coding.drc.encoded-level.value = 0.25
+12-03 19:49:21.735  2864  3273 D CCodecConfig:   c2::float coding.drc.reference-level.value = -16
+12-03 19:49:21.735  2864  3273 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+12-03 19:49:21.735  2864  3273 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-03 19:49:21.735  2864  3273 D CCodecConfig:   string input.media-type.value = "audio/mp4a-latm"
+12-03 19:49:21.735  2864  3273 D CCodecConfig:   c2::u32 output.delay.value = 2
+12-03 19:49:21.735  2864  3273 D CCodecConfig:   c2::float output.drc.output-loudness.value = 0.25
+12-03 19:49:21.735  2864  3273 D CCodecConfig:   c2::u32 output.large-frame.max-size = 0
+12-03 19:49:21.735  2864  3273 D CCodecConfig:   c2::u32 output.large-frame.threshold-size = 0
+12-03 19:49:21.735  2864  3273 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-03 19:49:21.735  2864  3273 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-03 19:49:21.735  2864  3273 D CCodecConfig:   c2::u32 raw.channel-mask.value = 0
+12-03 19:49:21.735  2864  3273 D CCodecConfig:   c2::u32 raw.max-channel-count.value = 8
+12-03 19:49:21.735  2864  3273 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-03 19:49:21.735  2864  3273 D CCodecConfig: }
+12-03 19:49:21.741  2864  3273 I MediaCodec: MediaCodec will operate in async mode
+12-03 19:49:21.743  2864  3273 D CCodec  : [c2.android.aac.decoder] buffers are bound to CCodec for this session
+12-03 19:49:21.743  2864  3273 D CCodecConfig: no c2 equivalents for log-session-id
+12-03 19:49:21.743  2864  3273 D CCodecConfig: no c2 equivalents for importance
+12-03 19:49:21.743  2864  3273 D CCodecConfig: no c2 equivalents for flags
+12-03 19:49:21.745  2864  3273 D CCodecConfig: c2 config diff is   c2::u32 raw.sample-rate.value = 48000
+12-03 19:49:21.746  2864  3273 D CCodec  : encoding statistics level = 0
+12-03 19:49:21.746  2864  3273 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t aac-target-ref-level = 64
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t bitrate = 64000
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t channel-count = 1
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t channel-mask = 0
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t level = 0
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t max-input-size = 8192
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t max-output-channel-count = 8
+12-03 19:49:21.746  2864  3273 D CCodec  :   string mime = "audio/mp4a-latm"
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t profile = 2
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t sample-rate = 48000
+12-03 19:49:21.746  2864  3273 D CCodec  : }
+12-03 19:49:21.746  2864  3273 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t aac-drc-output-loudness = -1
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t aac-target-ref-level = 64
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t buffer-batch-max-output-size = 0
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t buffer-batch-threshold-output-size = 0
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t channel-count = 1
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t channel-mask = 0
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t max-output-channel-count = 8
+12-03 19:49:21.746  2864  3273 D CCodec  :   string mime = "audio/raw"
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t sample-rate = 48000
+12-03 19:49:21.746  2864  3273 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-03 19:49:21.746  2864  3273 D CCodec  : }
+12-03 19:49:21.747  2864  3273 I CCodecConfig: query failed after returning 21 values (BAD_INDEX)
+12-03 19:49:21.747  2864  3273 W CCodecResources: Failed to query component interface for required system resources: 6
+12-03 19:49:21.748  2864  3242 D MediaCodec: keep callback message for reclaim
+12-03 19:49:21.753  2864  3273 I libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0xb4000078a371fe30) with descriptor: 'android.hardware.media.bufferpool2.IAccessor'
+12-03 19:49:21.753  2864  3273 D CCodecBufferChannel: [c2.android.aac.decoder#791] Created input block pool with allocatorID 16 => poolID 19 - OK (0)
+12-03 19:49:21.756  2864  3273 I CCodecBufferChannel: [c2.android.aac.decoder#791] Created output block pool with allocatorID 16 => poolID 14790 - OK
+12-03 19:49:21.756  2864  3273 D CCodecBufferChannel: [c2.android.aac.decoder#791] Configured output block pool ids 14790 => OK
+12-03 19:49:21.763  2864  3273 W orge.audiocheck: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+12-03 19:49:21.781  2864  2876 W orge.audiocheck: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+12-03 19:49:21.783  2864  3273 D CCodecConfig: c2 config diff is   c2::u32 raw.channel-mask.value = 4
+12-03 19:49:21.784  2864  3273 D CCodecBuffers: [c2.android.aac.decoder#791:1D-Output] popFromStashAndRegister: at 1000000000000us, output format changed to AMessage(what = 0x00000000) = {
+12-03 19:49:21.784  2864  3273 D CCodecBuffers:   int32_t aac-drc-album-mode = 0
+12-03 19:49:21.784  2864  3273 D CCodecBuffers:   int32_t aac-drc-boost-level = 127
+12-03 19:49:21.784  2864  3273 D CCodecBuffers:   int32_t aac-drc-cut-level = 127
+12-03 19:49:21.784  2864  3273 D CCodecBuffers:   int32_t aac-drc-effect-type = 3
+12-03 19:49:21.784  2864  3273 D CCodecBuffers:   int32_t aac-drc-output-loudness = -1
+12-03 19:49:21.784  2864  3273 D CCodecBuffers:   int32_t aac-encoded-target-level = -1
+12-03 19:49:21.784  2864  3273 D CCodecBuffers:   int32_t aac-max-output-channel_count = 8
+12-03 19:49:21.784  2864  3273 D CCodecBuffers:   int32_t aac-target-ref-level = 64
+12-03 19:49:21.784  2864  3273 D CCodecBuffers:   int32_t buffer-batch-max-output-size = 0
+12-03 19:49:21.784  2864  3273 D CCodecBuffers:   int32_t buffer-batch-threshold-output-size = 0
+12-03 19:49:21.784  2864  3273 D CCodecBuffers:   int32_t channel-count = 1
+12-03 19:49:21.784  2864  3273 D CCodecBuffers:   int32_t channel-mask = 4
+12-03 19:49:21.784  2864  3273 D CCodecBuffers:   int32_t max-output-channel-count = 8
+12-03 19:49:21.784  2864  3273 D CCodecBuffers:   string mime = "audio/raw"
+12-03 19:49:21.784  2864  3273 D CCodecBuffers:   int32_t sample-rate = 48000
+12-03 19:49:21.784  2864  3273 D CCodecBuffers:   int32_t android._config-pcm-encoding = 2
+12-03 19:49:21.784  2864  3273 D CCodecBuffers: }
+12-03 19:49:21.882  2864  3242 W SpeakerLayoutUtil: Built-in speaker's getSpeakerLayoutChannelMask not usable, defaulting to stereo.
+12-03 19:49:24.578  2864  3242 D MediaCodec: keep callback message for reclaim
+12-03 19:49:24.580  2864  3273 I CCodecConfig: query failed after returning 21 values (BAD_INDEX)
+12-03 19:49:24.597  2864  3273 D CCodecBufferChannel: [c2.android.aac.decoder#791] MediaCodec discarded an unknown buffer
+12-03 19:49:24.597  2864  3273 D CCodecBufferChannel: [c2.android.aac.decoder#791] MediaCodec discarded an unknown buffer
+12-03 19:49:24.597  2864  3273 D CCodecBufferChannel: [c2.android.aac.decoder#791] MediaCodec discarded an unknown buffer
+12-03 19:49:24.597  2864  3273 D CCodecBufferChannel: [c2.android.aac.decoder#791] MediaCodec discarded an unknown buffer
+12-03 19:49:24.600  2864  3379 D CCodec  : hold CodecLooper(1) until release
+12-03 19:49:25.141  2864  3242 I DMCodecAdapterFactory: Creating an asynchronous MediaCodec adapter for track type audio
+12-03 19:49:25.142  2864  3242 I MediaCodec: Retry enabled for HDCP failure
+12-03 19:49:25.150  2864  3242 W CCodecResources: Failed to query component store for system resources: 6
+12-03 19:49:25.153  2864  3386 D CCodec  : allocate(c2.android.aac.decoder)
+12-03 19:49:25.157  2864  3386 I CCodec  : setting up 'default' as default (vendor) store
+12-03 19:49:25.177  2864  3386 W orge.audiocheck: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+12-03 19:49:25.177  2864  3386 I CCodec  : Created component [c2.android.aac.decoder] for [c2.android.aac.decoder]
+12-03 19:49:25.179  2864  3386 D CCodecConfig: read media type: audio/mp4a-latm
+12-03 19:49:25.189  2864  3386 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-03 19:49:25.191  2864  3386 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-03 19:49:25.191  2864  3386 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-03 19:49:25.192  2864  3386 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-03 19:49:25.192  2864  3386 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-03 19:49:25.193  2864  3386 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-03 19:49:25.193  2864  3386 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-03 19:49:25.205  2864  3386 I CCodecConfig: query failed after returning 21 values (BAD_INDEX)
+12-03 19:49:25.206  2864  3386 D CCodecConfig: c2 config diff is Dict {
+12-03 19:49:25.206  2864  3386 D CCodecConfig:   c2::u32 coded.aac-packaging.value = 0
+12-03 19:49:25.206  2864  3386 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-03 19:49:25.206  2864  3386 D CCodecConfig:   c2::u32 coded.pl.level = 0
+12-03 19:49:25.206  2864  3386 D CCodecConfig:   c2::u32 coded.pl.profile = 8192
+12-03 19:49:25.206  2864  3386 D CCodecConfig:   c2::i32 coding.drc.album-mode.value = 0
+12-03 19:49:25.206  2864  3386 D CCodecConfig:   c2::float coding.drc.attenuation-factor.value = 1
+12-03 19:49:25.206  2864  3386 D CCodecConfig:   c2::float coding.drc.boost-factor.value = 1
+12-03 19:49:25.206  2864  3386 D CCodecConfig:   c2::i32 coding.drc.compression-mode.value = 3
+12-03 19:49:25.206  2864  3386 D CCodecConfig:   c2::i32 coding.drc.effect-type.value = 3
+12-03 19:49:25.206  2864  3386 D CCodecConfig:   c2::float coding.drc.encoded-level.value = 0.25
+12-03 19:49:25.206  2864  3386 D CCodecConfig:   c2::float coding.drc.reference-level.value = -16
+12-03 19:49:25.206  2864  3386 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 8192
+12-03 19:49:25.206  2864  3386 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-03 19:49:25.206  2864  3386 D CCodecConfig:   string input.media-type.value = "audio/mp4a-latm"
+12-03 19:49:25.206  2864  3386 D CCodecConfig:   c2::u32 output.delay.value = 2
+12-03 19:49:25.206  2864  3386 D CCodecConfig:   c2::float output.drc.output-loudness.value = 0.25
+12-03 19:49:25.206  2864  3386 D CCodecConfig:   c2::u32 output.large-frame.max-size = 0
+12-03 19:49:25.206  2864  3386 D CCodecConfig:   c2::u32 output.large-frame.threshold-size = 0
+12-03 19:49:25.206  2864  3386 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-03 19:49:25.206  2864  3386 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-03 19:49:25.206  2864  3386 D CCodecConfig:   c2::u32 raw.channel-mask.value = 0
+12-03 19:49:25.206  2864  3386 D CCodecConfig:   c2::u32 raw.max-channel-count.value = 8
+12-03 19:49:25.206  2864  3386 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-03 19:49:25.206  2864  3386 D CCodecConfig: }
+12-03 19:49:25.212  2864  3386 I MediaCodec: MediaCodec will operate in async mode
+12-03 19:49:25.214  2864  3386 D CCodec  : [c2.android.aac.decoder] buffers are bound to CCodec for this session
+12-03 19:49:25.214  2864  3386 D CCodecConfig: no c2 equivalents for log-session-id
+12-03 19:49:25.214  2864  3386 D CCodecConfig: no c2 equivalents for importance
+12-03 19:49:25.214  2864  3386 D CCodecConfig: no c2 equivalents for flags
+12-03 19:49:25.217  2864  3386 D CCodecConfig: c2 config diff is   c2::u32 raw.sample-rate.value = 48000
+12-03 19:49:25.218  2864  3386 D CCodec  : encoding statistics level = 0
+12-03 19:49:25.218  2864  3386 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t aac-target-ref-level = 64
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t bitrate = 64000
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t channel-count = 1
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t channel-mask = 0
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t level = 0
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t max-input-size = 8192
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t max-output-channel-count = 8
+12-03 19:49:25.218  2864  3386 D CCodec  :   string mime = "audio/mp4a-latm"
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t profile = 2
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t sample-rate = 48000
+12-03 19:49:25.218  2864  3386 D CCodec  : }
+12-03 19:49:25.218  2864  3386 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t aac-drc-album-mode = 0
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t aac-drc-boost-level = 127
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t aac-drc-cut-level = 127
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t aac-drc-effect-type = 3
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t aac-drc-output-loudness = -1
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t aac-encoded-target-level = -1
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t aac-max-output-channel_count = 8
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t aac-target-ref-level = 64
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t buffer-batch-max-output-size = 0
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t buffer-batch-threshold-output-size = 0
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t channel-count = 1
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t channel-mask = 0
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t max-output-channel-count = 8
+12-03 19:49:25.218  2864  3386 D CCodec  :   string mime = "audio/raw"
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t sample-rate = 48000
+12-03 19:49:25.218  2864  3386 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-03 19:49:25.218  2864  3386 D CCodec  : }
+12-03 19:49:25.219  2864  3386 I CCodecConfig: query failed after returning 21 values (BAD_INDEX)
+12-03 19:49:25.219  2864  3386 W CCodecResources: Failed to query component interface for required system resources: 6
+12-03 19:49:25.220  2864  3242 D MediaCodec: keep callback message for reclaim
+12-03 19:49:25.225  2864  3386 D CCodecBufferChannel: [c2.android.aac.decoder#567] Created input block pool with allocatorID 16 => poolID 20 - OK (0)
+12-03 19:49:25.229  2864  3386 I CCodecBufferChannel: [c2.android.aac.decoder#567] Created output block pool with allocatorID 16 => poolID 14792 - OK
+12-03 19:49:25.230  2864  3386 D CCodecBufferChannel: [c2.android.aac.decoder#567] Configured output block pool ids 14792 => OK
+12-03 19:49:25.239  2864  3386 W orge.audiocheck: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+12-03 19:49:25.262  2864  3163 W orge.audiocheck: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+12-03 19:49:25.264  2864  3386 D CCodecConfig: c2 config diff is   c2::u32 raw.channel-mask.value = 4
+12-03 19:49:25.264  2864  3386 D CCodecBuffers: [c2.android.aac.decoder#567:1D-Output] popFromStashAndRegister: at 1000000000000us, output format changed to AMessage(what = 0x00000000) = {
+12-03 19:49:25.264  2864  3386 D CCodecBuffers:   int32_t aac-drc-album-mode = 0
+12-03 19:49:25.264  2864  3386 D CCodecBuffers:   int32_t aac-drc-boost-level = 127
+12-03 19:49:25.264  2864  3386 D CCodecBuffers:   int32_t aac-drc-cut-level = 127
+12-03 19:49:25.264  2864  3386 D CCodecBuffers:   int32_t aac-drc-effect-type = 3
+12-03 19:49:25.264  2864  3386 D CCodecBuffers:   int32_t aac-drc-output-loudness = -1
+12-03 19:49:25.264  2864  3386 D CCodecBuffers:   int32_t aac-encoded-target-level = -1
+12-03 19:49:25.264  2864  3386 D CCodecBuffers:   int32_t aac-max-output-channel_count = 8
+12-03 19:49:25.264  2864  3386 D CCodecBuffers:   int32_t aac-target-ref-level = 64
+12-03 19:49:25.264  2864  3386 D CCodecBuffers:   int32_t buffer-batch-max-output-size = 0
+12-03 19:49:25.264  2864  3386 D CCodecBuffers:   int32_t buffer-batch-threshold-output-size = 0
+12-03 19:49:25.264  2864  3386 D CCodecBuffers:   int32_t channel-count = 1
+12-03 19:49:25.264  2864  3386 D CCodecBuffers:   int32_t channel-mask = 4
+12-03 19:49:25.264  2864  3386 D CCodecBuffers:   int32_t max-output-channel-count = 8
+12-03 19:49:25.264  2864  3386 D CCodecBuffers:   string mime = "audio/raw"
+12-03 19:49:25.264  2864  3386 D CCodecBuffers:   int32_t sample-rate = 48000
+12-03 19:49:25.264  2864  3386 D CCodecBuffers:   int32_t android._config-pcm-encoding = 2
+12-03 19:49:25.264  2864  3386 D CCodecBuffers: }
+12-03 19:49:26.892  2864  3055 D AidlBufferPool: bufferpool2 0xb4000078f3718278 : 0(0 size) total buffers - 0(0 size) used buffers - 357/362 (recycle/alloc) - 9/353 (fetch/transfer)
+12-03 19:49:26.892  2864  3055 D AidlBufferPoolAcc: evictor expired: 2, evicted: 1
+12-03 19:49:28.894  2864  3055 D AidlBufferPool: bufferpool2 0xb4000078f3714d48 : 0(0 size) total buffers - 0(0 size) used buffers - 162/167 (recycle/alloc) - 5/162 (fetch/transfer)
+12-03 19:49:28.894  2864  3055 D AidlBufferPoolAcc: evictor expired: 1, evicted: 1

@@ -44,6 +44,14 @@ dependencies = [
     "androidx.media3:media3-exoplayer-hls:1.11.1",
 ]
 
+# Release builds (run_w5.sh RELEASE=1) run R8; Python reaches Media3 only
+# through pyjnius, which R8 can't see.
+[tool.kivy.android.build_settings]
+minify = true
+
+[tool.kivy.android.proguard]
+keep = ["-keep class androidx.media3.** { *; }"]
+
 # S2's stream cases and the stream server use plain http://, which Android
 # blocks by default (API 28+).
 [tool.kivy.android.manifest]

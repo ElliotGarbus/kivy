@@ -11,7 +11,9 @@ With ``mode.txt`` containing ``sp7`` (run_sp7.sh writes it), it runs the
 SP7 Media3 spike instead and writes ``sp7.json``. With ``s2`` (run_s2.sh),
 it runs ``s2/test_audio_behavior.py`` with pytest inside the running app
 and writes ``behavior.xml`` and ``behavior.log``. With ``w4b`` (run_w4b.sh),
-it runs ``w4b.run()`` and writes ``w4b.json``.
+it runs ``w4b.run()`` and writes ``w4b.json``. With ``w5`` (run_w5.sh),
+it runs ``w5_streams.run()`` against the SP4 stream server and writes
+``w5.json``.
 """
 
 import asyncio
@@ -58,7 +60,22 @@ class AudioCheckApp(App):
         if MODE == "w4b":
             asyncio.get_event_loop().create_task(self.check_w4b())
             return
+        if MODE == "w5":
+            asyncio.get_event_loop().create_task(self.check_w5())
+            return
         asyncio.get_event_loop().create_task(self.check())
+
+    async def check_w5(self):
+        out = Path(self.user_data_dir)
+        try:
+            await asyncio.sleep(0.5)
+            import w5_streams
+            await w5_streams.run("http://127.0.0.1:8765", out / "w5.json")
+            log("DONE", out)
+            self.status.text = "done"
+        except Exception:
+            log("FAIL", traceback.format_exc().replace("\n", " | "))
+            self.status.text = "failed"
 
     async def check_s2(self):
         # The tests tick the app's Clock themselves (s2/conftest.py), so

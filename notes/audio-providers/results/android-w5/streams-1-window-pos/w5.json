@@ -1,0 +1,451 @@
+{
+  "platform": "android",
+  "kivy": "3.0.0.dev202612011445",
+  "base": "http://127.0.0.1:8765",
+  "providers": [
+    "sdl3",
+    "android"
+  ],
+  "cases": {
+    "mp3_vod": {
+      "url": "http://127.0.0.1:8765/tone60.mp3",
+      "load_ms": 88,
+      "transitions": [
+        {
+          "state": "play",
+          "length": 0.0,
+          "t": 0.09,
+          "pos": 0.0
+        },
+        {
+          "state": "play",
+          "length": 59.999,
+          "t": 0.39,
+          "pos": 0.0
+        },
+        {
+          "state": "pause",
+          "length": 59.999,
+          "t": 2.77,
+          "pos": 2.055
+        },
+        {
+          "state": "play",
+          "length": 59.999,
+          "t": 3.81,
+          "pos": 2.055
+        },
+        {
+          "state": "stop",
+          "length": 59.999,
+          "t": 8.29,
+          "pos": 0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.09,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 8.21,
+          "event": "on_eos",
+          "detail": null
+        },
+        {
+          "t": 8.21,
+          "event": "on_stop",
+          "detail": null
+        }
+      ],
+      "ms_to_moving": 626,
+      "length": 59.999,
+      "pos_after_2s": 2.055,
+      "pos_drift_while_paused": 0.0,
+      "pos_after_resume_1s": 2.806,
+      "seek_to": 56.999,
+      "pos_0.5s_after_seek": 57.165,
+      "on_eos": true,
+      "s_from_seek_to_eos": 2.95,
+      "state_at_end": "stop"
+    },
+    "hls_vod": {
+      "url": "http://127.0.0.1:8765/vod/index.m3u8",
+      "load_ms": 25,
+      "transitions": [
+        {
+          "state": "play",
+          "length": 0.0,
+          "t": 0.03,
+          "pos": 0.0
+        },
+        {
+          "state": "play",
+          "length": 60.15,
+          "t": 0.23,
+          "pos": 0.0
+        },
+        {
+          "state": "pause",
+          "length": 60.15,
+          "t": 2.57,
+          "pos": 2.062
+        },
+        {
+          "state": "play",
+          "length": 60.15,
+          "t": 3.58,
+          "pos": 2.062
+        },
+        {
+          "state": "stop",
+          "length": 60.15,
+          "t": 7.98,
+          "pos": 0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.03,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 7.97,
+          "event": "on_eos",
+          "detail": null
+        },
+        {
+          "t": 7.97,
+          "event": "on_stop",
+          "detail": null
+        }
+      ],
+      "ms_to_moving": 511,
+      "length": 60.15,
+      "pos_after_2s": 2.062,
+      "pos_drift_while_paused": 0.0,
+      "pos_after_resume_1s": 2.948,
+      "seek_to": 57.15,
+      "pos_0.5s_after_seek": 57.455,
+      "on_eos": true,
+      "s_from_seek_to_eos": 2.87,
+      "state_at_end": "stop"
+    },
+    "hls_live_drop": {
+      "url": "http://127.0.0.1:8765/live/index.m3u8",
+      "load_ms": 22,
+      "transitions": [
+        {
+          "state": "play",
+          "length": 0.0,
+          "t": 0.02,
+          "pos": 0.0
+        },
+        {
+          "state": "stop",
+          "length": 0.0,
+          "t": 2.96,
+          "pos": 0
+        },
+        {
+          "state": "play",
+          "length": 0.0,
+          "t": 3.47,
+          "pos": 0.0
+        },
+        {
+          "state": "stop",
+          "length": 0.0,
+          "t": 16.1,
+          "pos": 0
+        },
+        {
+          "state": "play",
+          "length": 0.0,
+          "t": 19.19,
+          "pos": 0.0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.02,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 2.96,
+          "event": "on_stop",
+          "detail": null
+        },
+        {
+          "t": 3.47,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 16.02,
+          "event": "on_error",
+          "detail": "ERROR_CODE_IO_NETWORK_CONNECTION_FAILED: Source error (java.io.IOException: unexpected end of stream on com.android.okhttp.Address@a3ecdd87)"
+        },
+        {
+          "t": 19.19,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 19.19,
+          "event": "on_stop",
+          "detail": null
+        }
+      ],
+      "ms_to_moving": 405,
+      "length": 0.0,
+      "pos_before_seek": 0.036,
+      "pos_0.5s_after_seek0": 0.484,
+      "ms_to_moving_after_replay": 446,
+      "pos_after_replay": 0.153,
+      "pos_before_drop": 2.113,
+      "on_error_after_drop": true,
+      "s_from_drop": 8.06,
+      "state_after_drop": "stop",
+      "pos_after_drop": 0,
+      "ms_to_moving_after_restore": 0,
+      "state_after_restore": "play"
+    },
+    "mp3_drop": {
+      "url": "http://127.0.0.1:8765/tone60.mp3",
+      "load_ms": 20,
+      "transitions": [
+        {
+          "state": "play",
+          "length": 0.0,
+          "t": 0.02,
+          "pos": 0.0
+        },
+        {
+          "state": "play",
+          "length": 59.999,
+          "t": 0.12,
+          "pos": 0.0
+        },
+        {
+          "state": "stop",
+          "length": 59.999,
+          "t": 2.97,
+          "pos": 0
+        },
+        {
+          "state": "play",
+          "length": 59.999,
+          "t": 3.47,
+          "pos": 0.0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.02,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 2.97,
+          "event": "on_stop",
+          "detail": null
+        },
+        {
+          "t": 3.47,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 50.92,
+          "event": "on_stop",
+          "detail": null
+        },
+        {
+          "t": 50.93,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 51.23,
+          "event": "on_stop",
+          "detail": null
+        }
+      ],
+      "ms_to_moving": 405,
+      "length": 59.999,
+      "pos_before_seek": 1.907,
+      "pos_0.5s_after_seek0": 0.189,
+      "ms_to_moving_after_replay": 204,
+      "pos_after_replay": 0.137,
+      "pos_before_drop": 4.067,
+      "on_error_after_drop": false,
+      "s_from_drop": 40.08,
+      "state_after_drop": "play",
+      "pos_after_drop": 44.064,
+      "ms_to_moving_after_restore": 303,
+      "state_after_restore": "play"
+    },
+    "refused": {
+      "url": "http://127.0.0.1:9/x.mp3",
+      "load_ms": 17,
+      "transitions": [
+        {
+          "state": "play",
+          "length": 0.0,
+          "t": 0.02,
+          "pos": 0.0
+        },
+        {
+          "state": "stop",
+          "length": 0.0,
+          "t": 3.16,
+          "pos": 0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.02,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 3.16,
+          "event": "on_error",
+          "detail": "ERROR_CODE_IO_NETWORK_CONNECTION_FAILED: Source error (java.net.ConnectException: Failed to connect to /127.0.0.1:9)"
+        }
+      ],
+      "on_error": true,
+      "s_to_error": 3.15,
+      "state": "stop"
+    },
+    "http_404": {
+      "url": "http://127.0.0.1:8765/missing.mp3",
+      "load_ms": 16,
+      "transitions": [
+        {
+          "state": "play",
+          "length": 0.0,
+          "t": 0.02,
+          "pos": 0.0
+        },
+        {
+          "state": "stop",
+          "length": 0.0,
+          "t": 3.28,
+          "pos": 0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.02,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 3.22,
+          "event": "on_error",
+          "detail": "ERROR_CODE_IO_BAD_HTTP_STATUS: Source error (Response code: 404)"
+        }
+      ],
+      "on_error": true,
+      "s_to_error": 3.26,
+      "state": "stop"
+    },
+    "http_unknown_host": {
+      "url": "http://no-such-host.invalid/a.mp3",
+      "load_ms": 33,
+      "transitions": [
+        {
+          "state": "play",
+          "length": 0.0,
+          "t": 0.03,
+          "pos": 0.0
+        },
+        {
+          "state": "stop",
+          "length": 0.0,
+          "t": 3.28,
+          "pos": 0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.03,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 3.26,
+          "event": "on_error",
+          "detail": "ERROR_CODE_IO_NETWORK_CONNECTION_FAILED: Source error (java.net.UnknownHostException: Unable to resolve host \"no-such-host.invalid\": No address associated with hostname)"
+        }
+      ],
+      "on_error": true,
+      "s_to_error": 3.24,
+      "state": "stop"
+    },
+    "https_unknown_host": {
+      "url": "https://no-such-host.invalid/a.mp3",
+      "load_ms": 19,
+      "transitions": [
+        {
+          "state": "play",
+          "length": 0.0,
+          "t": 0.02,
+          "pos": 0.0
+        },
+        {
+          "state": "stop",
+          "length": 0.0,
+          "t": 3.2,
+          "pos": 0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.02,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 3.19,
+          "event": "on_error",
+          "detail": "ERROR_CODE_IO_NETWORK_CONNECTION_FAILED: Source error (java.net.UnknownHostException: Unable to resolve host \"no-such-host.invalid\": No address associated with hostname)"
+        }
+      ],
+      "on_error": true,
+      "s_to_error": 3.18,
+      "state": "stop"
+    },
+    "unload_early": {
+      "url": "http://127.0.0.1:8765/tone60.mp3",
+      "load_ms": 19,
+      "transitions": [
+        {
+          "state": "stop",
+          "length": 0,
+          "t": 0.02,
+          "pos": 0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.02,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 0.02,
+          "event": "on_stop",
+          "detail": null
+        }
+      ],
+      "events_after_unload": 0,
+      "state": "stop"
+    }
+  }
+}

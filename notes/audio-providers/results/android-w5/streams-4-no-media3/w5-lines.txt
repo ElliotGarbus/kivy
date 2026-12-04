@@ -1,0 +1,9 @@
+W5S mp3_vod {"url": "http://127.0.0.1:8765/tone60.mp3", "load_ms": 1, "events": [], "loaded": false}
+W5S hls_vod {"url": "http://127.0.0.1:8765/vod/index.m3u8", "load_ms": 0, "events": [], "loaded": false}
+W5S hls_live_drop {"url": "http://127.0.0.1:8765/live/index.m3u8", "load_ms": 0, "events": [], "loaded": false}
+W5S mp3_drop {"url": "http://127.0.0.1:8765/tone60.mp3", "load_ms": 0, "events": [], "loaded": false}
+W5S refused {"url": "http://127.0.0.1:9/x.mp3", "load_ms": 0, "events": [], "loaded": false}
+W5S http_404 {"url": "http://127.0.0.1:8765/missing.mp3", "load_ms": 0, "events": [], "loaded": false}
+W5S http_unknown_host {"url": "http://no-such-host.invalid/a.mp3", "load_ms": 0, "events": [], "loaded": false}
+W5S https_unknown_host {"url": "https://no-such-host.invalid/a.mp3", "load_ms": 0, "events": [], "loaded": false}
+W5S unload_early {"url": "http://127.0.0.1:8765/tone60.mp3", "load_ms": 0, "events": [], "loaded": false}

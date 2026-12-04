@@ -1,0 +1,74 @@
+{
+  "platform": "android",
+  "kivy": "3.0.0.dev202612011445",
+  "base": "http://127.0.0.1:8765",
+  "providers": [
+    "sdl3",
+    "android"
+  ],
+  "cases": {
+    "mp3_vod": {
+      "url": "http://127.0.0.1:8765/tone60.mp3",
+      "load_ms": 1,
+      "transitions": [],
+      "events": [],
+      "loaded": false
+    },
+    "hls_vod": {
+      "url": "http://127.0.0.1:8765/vod/index.m3u8",
+      "load_ms": 0,
+      "transitions": [],
+      "events": [],
+      "loaded": false
+    },
+    "hls_live_drop": {
+      "url": "http://127.0.0.1:8765/live/index.m3u8",
+      "load_ms": 0,
+      "transitions": [],
+      "events": [],
+      "loaded": false
+    },
+    "mp3_drop": {
+      "url": "http://127.0.0.1:8765/tone60.mp3",
+      "load_ms": 0,
+      "transitions": [],
+      "events": [],
+      "loaded": false
+    },
+    "refused": {
+      "url": "http://127.0.0.1:9/x.mp3",
+      "load_ms": 0,
+      "transitions": [],
+      "events": [],
+      "loaded": false
+    },
+    "http_404": {
+      "url": "http://127.0.0.1:8765/missing.mp3",
+      "load_ms": 0,
+      "transitions": [],
+      "events": [],
+      "loaded": false
+    },
+    "http_unknown_host": {
+      "url": "http://no-such-host.invalid/a.mp3",
+      "load_ms": 0,
+      "transitions": [],
+      "events": [],
+      "loaded": false
+    },
+    "https_unknown_host": {
+      "url": "https://no-such-host.invalid/a.mp3",
+      "load_ms": 0,
+      "transitions": [],
+      "events": [],
+      "loaded": false
+    },
+    "unload_early": {
+      "url": "http://127.0.0.1:8765/tone60.mp3",
+      "load_ms": 0,
+      "transitions": [],
+      "events": [],
+      "loaded": false
+    }
+  }
+}

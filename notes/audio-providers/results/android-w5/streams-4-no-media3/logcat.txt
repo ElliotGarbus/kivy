@@ -1,0 +1,590 @@
+--------- beginning of main
+12-03 20:16:28.137  3108  3115 V BluetoothSocket: close() Local Socket: Already closed and cleaned up
+12-03 20:16:28.138  2493  2760 D EuiccConnector: handleMessage: E msg.what=6
+12-03 20:16:28.138  2493  2760 D EuiccConnector: processMsg: ConnectedState
+12-03 20:16:28.138  2493  2760 D EuiccConnector: handleMessage: X
+12-03 20:16:28.139  2493  2760 D EuiccConnector: handleMessage: E msg.what=103
+12-03 20:16:28.139  2493  2760 D EuiccConnector: processMsg: ConnectedState
+12-03 20:16:28.139  2493  2760 D EuiccConnector: handleMessage: X
+12-03 20:16:28.140  1894  4572 I EuiccGoogle: [191] EuiccServiceImpl.onGetEuiccProfileInfoList: onGetEuiccProfileInfoList: slotId = 0
+12-03 20:16:28.141  1578  2123 D TcpMetricsLogger: connect: uid=10128 netId=101 dst=[142.251.150.120]:443 latencyMs=31 err=0
+12-03 20:16:28.141  1894  4572 I EuiccGoogle: [191] EuiccServiceImpl.onGetEuiccProfileInfoList: slotId = 0, isRemovable = false
+12-03 20:16:28.141  1894  4572 I EuiccGoogle: [191] EuiccServiceImpl.onGetEuiccProfileInfoList: onGetEuiccProfileInfoList: isRemovable = false.
+12-03 20:16:28.142  1894  4572 I EuiccGoogle: [191] EuiccServiceImpl.onGetEuiccProfileInfoList: getSimCardState for slotId: 0
+12-03 20:16:28.142  1578  2123 D TcpMetricsLogger: connect: uid=10128 netId=101 dst=[142.251.150.120]:443 latencyMs=33 err=0
+12-03 20:16:28.143  1894  4572 I EuiccGoogle: [191] EuiccServiceImpl.onGetEuiccProfileInfoList: GetEuiccProfileInfoListResult: simCardState :11and simCardStateAtTelephony:11 for slot:0
+12-03 20:16:28.143  1894  4572 I EuiccGoogle: [191] EuiccServiceImpl.getProfileInfoList: getProfileInfoList: slotId = 0, includeTestProfiles = false
+12-03 20:16:28.143  1894  4572 I EuiccGoogle: [191] EuiccServiceImpl.getProfileInfoList: getProfileInfoList: slotId = 0, includeTestProfiles = false.
+12-03 20:16:28.143  1894  4572 I EuiccGoogle: [191] EuiccServiceImpl.getEidFromSlotId: getEidFromSlotId: slotId = 0.
+12-03 20:16:28.143  1894  4572 I EuiccGoogle: [191] NetworkFetcher.getEidForSlot: getEidForSlot: 0
+12-03 20:16:28.143  1894  4572 I EuiccGoogle: [191] BlockingEuiccCardManager.requestAllProfiles: requestAllProfiles: cardId = [ea4ItVoEv_AB7t_0cMJNzc6R1og]
+--------- beginning of system
+12-03 20:16:28.176  1578  1758 D CorePackageUpdate: Package update finished for pkg= org.kivyforge.audiocheck
+12-03 20:16:28.177  1578  1758 D CorePackageUpdate: Notifying for task: 231
+12-03 20:16:28.182  2226  2253 D ShellPackageUpdate: PackageUpdateController: onPackageUpdateFinished for task: [231]
+12-03 20:16:28.182  2226  2253 D ShellPackageUpdate: PackageUpdateController: task 231, launching the base intent and removing placeholder. 
+12-03 20:16:28.183  2226  2253 V WindowManagerShell: Directly starting a new transition type=CHANGE wct=WindowContainerTransaction { changes= {} hops= [{pendingIntent: options=Bundle[{android.activity.splashScreenStyle=-1, android.pendingIntent.backgroundActivityAllowed=3, android.activity.avoidMoveToFront=true, android.activity.launchTaskId=231, android:activity.animAbortListener=null}]}] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null } handler=com.android.wm.shell.packageupdate.PackageUpdateTransitionHandler@8f93b53
+12-03 20:16:28.184  1578  2745 V WindowManager: deferTransitionReady deferReadyDepth=1 stack=com.android.server.wm.WindowOrganizerController.applyTransaction:720 com.android.server.wm.WindowOrganizerController.applyTransaction:648 com.android.server.wm.WindowOrganizerController.lambda$startTransition$3:385 com.android.server.wm.WindowOrganizerController.$r8$lambda$PHnU0rj5Bcvaq0dL-Wi7kOJt8bo:0 com.android.server.wm.WindowOrganizerController$$ExternalSyntheticLambda5.onCollectStarted:0 
+12-03 20:16:28.185  1578  1748 W ActivityTaskManager: callingPackage for (uid=1000, pid=1578) is ambiguous: [android, com.android.providers.settings, com.android.server.telecom, com.android.location.fused]
+12-03 20:16:28.190  3527  4573 I AiAiEcho: (REDACTED) AppIndexer Package:[%s] UserProfile:[%d] Enabled:[%s].
+12-03 20:16:28.190  3527  4573 I AiAiEcho: (REDACTED) AppFetcherImplV2 updateApps package:[%s], userId:[%d], reason:[%s].
+12-03 20:16:28.191  1088  1088 D AudioFlinger: onStateChanged: pid:7042  uid:10136  state:unfrozen - no freeze activity
+12-03 20:16:28.193  1578  1578 D ActivityManager: sync unfroze 7042 com.google.android.odad for 6
+12-03 20:16:28.198  1578  1819 V SafetySourceDataValidat: Package: com.android.vending has expected signature
+12-03 20:16:28.198  1578  1819 V SafetySourceDataValidat: Package: com.android.vending has expected signature
+12-03 20:16:28.199  1578  1748 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@6ba7d6fb does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-03 20:16:28.202  1578  1748 W TransitionChain: Combining startAct into #294(CHANGE||0x0) from startNewTransit
+12-03 20:16:28.203  1578  1748 W ActivityTaskManager: startActivity called from non-Activity context; forcing Intent.FLAG_ACTIVITY_NEW_TASK for: Intent { flg=0x8000 xflg=0x5 cmp=org.kivyforge.audiocheck/org.kivy.android.PythonActivity }
+12-03 20:16:28.204  7042  7042 I ContentProtectionServic: CP service created
+12-03 20:16:28.205  1578  1578 I RemoteContentProtectionService: Connection status for: ComponentInfo{com.google.android.odad/com.google.android.apps.miphone.odad.contentprotection.ContentProtectionService} changed to: connected
+12-03 20:16:28.205  7042  7042 I ContentProtectionServic: CP service onConnected
+12-03 20:16:28.208  2493  2760 D EuiccConnector: handleMessage: E msg.what=6
+12-03 20:16:28.208  2493  2760 D EuiccConnector: processMsg: ConnectedState
+12-03 20:16:28.208  2493  2760 D EuiccConnector: handleMessage: X
+12-03 20:16:28.209  7042  7071 I cif     : Starting to build the allowlist
+12-03 20:16:28.209   551  2713 I libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0xb400006e7ad9b980) with descriptor: '(not cached)'
+12-03 20:16:28.211  1578  1748 V ActivityTaskManager: TaskLaunchParamsModifier: phase=2 task=Task{d827cb6 #231 type=standard A=10333:org.kivyforge.audiocheck} activity=ActivityRecord{211998436 u0 org.kivyforge.audiocheck/org.kivy.android.PythonActivity t-1} display-from-task=0 display-id=0 task-display-area-windowing-mode=1 suggested-display-area=DefaultTaskDisplayArea@245765148 inherit-from-task=fullscreen non-freeform-task-display-area display-area=DefaultTaskDisplayArea@245765148 skip-bounds-fullscreen
+12-03 20:16:28.211  1578  1748 I ActivityTaskManager: START u0 {flg=0x8000 xflg=0x5 cmp=org.kivyforge.audiocheck/org.kivy.android.PythonActivity} with LAUNCH_MULTIPLE from uid 10234 (com.android.systemui) (realCallingUid=1000) (BAL_ALLOW_PERMISSION [realCaller]) result code=0
+12-03 20:16:28.211  1578  2057 W UsageStatsService: Unexpected activity event reported! (com.android.systemui/com.android.wm.shell.packageupdate.PackageUpdateActivity event : 23 instanceId : 1107395)
+12-03 20:16:28.211  1578  2745 V WindowManager: continueTransitionReady deferReadyDepth=0 stack=com.android.server.wm.WindowOrganizerController.applyTransaction:861 com.android.server.wm.WindowOrganizerController.applyTransaction:648 com.android.server.wm.WindowOrganizerController.lambda$startTransition$3:385 com.android.server.wm.WindowOrganizerController.$r8$lambda$PHnU0rj5Bcvaq0dL-Wi7kOJt8bo:0 com.android.server.wm.WindowOrganizerController$$ExternalSyntheticLambda5.onCollectStarted:0 
+12-03 20:16:28.213  1578  2745 W Transition: #294: Condition met too late, already in state=2: {start WCT appliedIGNORED}
+12-03 20:16:28.214  1578  1745 V WindowManager: Sent Transition (#294) createdAt=12-03 20:16:28.183
+12-03 20:16:28.214  2226  2253 V RecentTasksController: Notify recent tasks changed: 1
+12-03 20:16:28.214  1578  1745 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [{pendingIntent: options=Bundle[{android.activity.splashScreenStyle=-1, android.pendingIntent.backgroundActivityAllowed=3, android.activity.avoidMoveToFront=true, android.activity.launchTaskId=231, android:activity.animAbortListener=null}]}] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null }
+12-03 20:16:28.214  2226  2253 D ShellWindowDecoration: WindowDecoration2: relayout(task=231) startT=9560597286525 finishT=9560597286525 hasGlobalFocus=false (ignoringRecents=false)
+12-03 20:16:28.214  1578  1745 V WindowManager:     info={id=294 t=CHANGE f=0x10000 trk=0 r=[] c=[]}
+12-03 20:16:28.214  2226  2253 D ShellWindowDecoration: relayout(task=231) invisible task, skipping
+12-03 20:16:28.214  2523  2523 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-03 20:16:28.214  2226  2238 V WindowManagerShell: onTransitionReady(transaction=6777458411392)
+12-03 20:16:28.214  2226  2253 V WindowManagerShell: onTransitionReady (#294) android.os.BinderProxy@cf365d6: {id=294 t=CHANGE f=0x10000 trk=0 r=[] c=[]}
+12-03 20:16:28.214  2226  2253 V WindowManagerShell: FocusTransitionObserver: Updating focus state for transition #294
+12-03 20:16:28.214  2226  2253 V ShellDesktopMode: DesktopModeLogger: taskInfo map after processing changes 0
+12-03 20:16:28.215  2226  2253 V WindowManagerShell: No transition roots in (#294) android.os.BinderProxy@cf365d6@0 so abort
+12-03 20:16:28.215  2226  2253 V WindowManagerShell: Transition animation finished (aborted=true), notifying core (#294) android.os.BinderProxy@cf365d6@0
+12-03 20:16:28.215  1578  2038 W UserManagerService: Requested status bar icon for non-badged user 0
+12-03 20:16:28.216  2226  2253 V WindowManagerShell: Track 0 became idle
+12-03 20:16:28.216  2226  2253 V WindowManagerShell: All active transition animations finished
+12-03 20:16:28.216  1578  1745 V WindowManager: Finish Transition (#294): created at 12-03 20:16:28.183 collect-started=0.248ms started=0.306ms ready=28.131ms sent=29.326ms finished=32.385ms
+12-03 20:16:28.218  7042  7047 W le.android.odad: Reducing the number of considered missed Gc histogram windows from 164 to 100
+12-03 20:16:28.221  2523  2667 D AlphabeticIndexCompat: computeSectionName: cs: Audio Check sectionName: A
+12-03 20:16:28.221  2523  2663 D AllAppsStore: setApps: apps.length=55
+12-03 20:16:28.221  2523  2663 D AllAppsStore: notifyUpdate: notifying listeners
+12-03 20:16:28.221  2523  2523 D AllAppsStore: setApps: apps.length=55
+12-03 20:16:28.221  2523  2523 D AllAppsStore: notifyUpdate: notifying listeners
+12-03 20:16:28.221  2523  2523 D ActivityAllAppsContainerView: onAppsUpdated; number of apps: 55
+12-03 20:16:28.221  2523  2523 D ActivityAllAppsContainerView: rebindAdapters: force: false
+12-03 20:16:28.221  2523  2523 D ActivityAllAppsContainerView: rebindAdapters: Not needed.
+12-03 20:16:28.221  2523  2523 D StatsLog: LAUNCHER_ALLAPPS_COUNT
+12-03 20:16:28.221  2523  2523 D AlphabeticalAppsList: Clearing FastScrollerSections.
+12-03 20:16:28.221  2523  2523 D AlphabeticalAppsList: Adding apps with sections. HasPrivateApps: false
+12-03 20:16:28.221  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: A with appInfoTitle: Activity Class
+12-03 20:16:28.221  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: C with appInfoTitle: Calculator
+12-03 20:16:28.221  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: D with appInfoTitle: Device Info
+12-03 20:16:28.221  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: E with appInfoTitle: ExoPlayer Check
+12-03 20:16:28.221  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: F with appInfoTitle: Files
+12-03 20:16:28.221  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: G with appInfoTitle: Gmail
+12-03 20:16:28.221  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: H with appInfoTitle: Health
+12-03 20:16:28.221  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: K with appInfoTitle: Keep Notes
+12-03 20:16:28.221  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LastPass
+12-03 20:16:28.221  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: M with appInfoTitle: Maps
+12-03 20:16:28.221  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: N with appInfoTitle: News
+12-03 20:16:28.221  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: P with appInfoTitle: Phone
+12-03 20:16:28.221  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: Q with appInfoTitle: QR Maven
+12-03 20:16:28.221  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: R with appInfoTitle: R9363
+12-03 20:16:28.221  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: S with appInfoTitle: Safe Area
+12-03 20:16:28.221  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: T with appInfoTitle: Translate
+12-03 20:16:28.221  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: V with appInfoTitle: Video Provider Check
+12-03 20:16:28.221  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: W with appInfoTitle: Wallet
+12-03 20:16:28.221  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: Y with appInfoTitle: YouTube
+12-03 20:16:28.221  2523  2523 D AlphabeticalAppsList: Adding FastScrollSection duplicate to scroll to the bottom.
+12-03 20:16:28.221  2523  2523 D AlphabeticalAppsList: Clearing FastScrollerSections.
+12-03 20:16:28.221  2523  2523 D AlphabeticalAppsList: Adding apps with sections. HasPrivateApps: false
+12-03 20:16:28.221  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: A with appInfoTitle: Activity Class
+12-03 20:16:28.221  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: C with appInfoTitle: Calculator
+12-03 20:16:28.222  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: D with appInfoTitle: Device Info
+12-03 20:16:28.222  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: E with appInfoTitle: ExoPlayer Check
+12-03 20:16:28.222  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: F with appInfoTitle: Files
+12-03 20:16:28.222  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: G with appInfoTitle: Gmail
+12-03 20:16:28.222  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: H with appInfoTitle: Health
+12-03 20:16:28.222  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: K with appInfoTitle: Keep Notes
+12-03 20:16:28.222  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: L with appInfoTitle: LastPass
+12-03 20:16:28.222  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: M with appInfoTitle: Maps
+12-03 20:16:28.222  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: N with appInfoTitle: News
+12-03 20:16:28.222  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: P with appInfoTitle: Phone
+12-03 20:16:28.222  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: Q with appInfoTitle: QR Maven
+12-03 20:16:28.222  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: R with appInfoTitle: R9363
+12-03 20:16:28.222  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: S with appInfoTitle: Safe Area
+12-03 20:16:28.222  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: T with appInfoTitle: Translate
+12-03 20:16:28.222  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: V with appInfoTitle: Video Provider Check
+12-03 20:16:28.222  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: W with appInfoTitle: Wallet
+12-03 20:16:28.222  2523  2523 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: Y with appInfoTitle: YouTube
+12-03 20:16:28.222  2523  2523 D AlphabeticalAppsList: Adding FastScrollSection duplicate to scroll to the bottom.
+12-03 20:16:28.229  7042  7071 I cif     : Using APK blocklist. Potential packages: 22, blocklist size: 6186, allowlist size: 10, latency: PT0.02S
+12-03 20:16:28.237  1578  1623 I system_server: Background concurrent mark compact GC freed 41MB AllocSpace bytes, 60(1636KB) LOS objects, 86% free, 70MB/512MB, paused 815us,6.007ms total 369.241ms
+12-03 20:16:28.237  7042  7042 I bzp     : Starting work type: HANDLE_PACKAGES_CHANGED using foreground service, isShort: false
+12-03 20:16:28.238  1578  2039 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.odad; callingUid: 10136; uidState: IMPF; uidBFSL: n/a; BFGS denied: false; intent: Intent { xflg=0x4 cmp=com.google.android.odad/com.google.android.apps.miphone.odad.backgroundwork.impl.WorkService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<null>; allowWiu:58; targetSdkVersion:37; callerTargetSdkVersion:37; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-03 20:16:28.239  7042  7042 I WorkService: Work service created
+12-03 20:16:28.240  7042  7088 I cxl     : Started coroutine watchdog: work-service, duration: PT3M
+12-03 20:16:28.242  1578  2039 W ForegroundServiceTypeLoggerModule: Foreground service start for UID: 10136 does not have any types
+12-03 20:16:28.242  7042  7042 I WorkService: Moved work service to foreground
+12-03 20:16:28.242  7042  7042 I bzp     : Starting the handler for work type: HANDLE_PACKAGES_CHANGED
+12-03 20:16:28.243  7042  7042 I WorkService: Work service returning from onStartCommand, work count: 1
+12-03 20:16:28.243  7042  4576 I bzd     : No reboot detected, boot count: 9
+12-03 20:16:28.245  1578  1625 W System  : A resource failed to call close. 
+12-03 20:16:28.246  7042  4576 I bzd     : Found: 1 changed packages for sequence number: 211, new sequence number: 212
+12-03 20:16:28.246  1578  1625 W System  : A resource failed to call close. 
+12-03 20:16:28.254 30829 30884 I Finsky  : [58] WM::SCH: Logging work initialize for 12-1
+12-03 20:16:28.256 30829 30896 I Finsky  : [60] SCH: Scheduling phonesky job Id: 12-1, CT: 1796354188041, Constraints: [{ L: 15000, D: 86400000, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+12-03 20:16:28.261 30829 30897 I Finsky  : [61] SCH: Scheduling 1 system job(s)
+12-03 20:16:28.261 30829 30897 I Finsky  : [61] SCH: Scheduling system job Id: 9629, L: 14780, D: 81784197, C: false, I: false, N: 1
+12-03 20:16:28.269 30829 30876 I Finsky  : [53] [ContentSync] finished, scheduled=true
+12-03 20:16:28.272  1319  1319 I adbd    : adbd service requested 'shell,v2,TERM=dumb:export ANDROID_LOG_TAGS=''; exec logcat '-v' 'threadtime''
+12-03 20:16:28.281 30829 30877 I Finsky  : [54] WM::SCH: Logging work initialize for 12-1
+12-03 20:16:28.283 30829 30880 I Finsky  : [59] SCH: Scheduling phonesky job Id: 12-1, CT: 1796354188017, Constraints: [{ L: 15000, D: 86400000, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+12-03 20:16:28.286 30829 30897 I Finsky  : [61] SCH: Scheduling 1 system job(s)
+12-03 20:16:28.286 30829 30897 I Finsky  : [61] SCH: Scheduling system job Id: 9629, L: 14731, D: 81784172, C: false, I: false, N: 1
+12-03 20:16:28.293 30829 30878 I Finsky  : [55] [ContentSync] finished, scheduled=true
+12-03 20:16:28.313  1319  1319 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:am start -n org.kivyforge.audiocheck/org.kivy.android.PythonActivity'
+12-03 20:16:28.329  7042  4576 I bzd     : Handling installed or updated package: org.kivyforge.audiocheck
+12-03 20:16:28.329  7042  4576 I cxf     : Attempting to classify package: org.kivyforge.audiocheck using model: bll_1
+12-03 20:16:28.358  1578  2039 W ApplicationInfo: Large ApplicationInfo parcel: size=23492 package=com.google.android.googlequicksearchbox splits=3 sharedLibs=9 resDirs=1 overlayPaths=1
+12-03 20:16:28.358  1578  2039 W ParceledListSlice: Element #101 is 23952 bytes.
+12-03 20:16:28.358  1578  2039 W ApplicationInfo: Large ApplicationInfo parcel: size=23492 package=com.google.android.googlequicksearchbox splits=3 sharedLibs=9 resDirs=1 overlayPaths=1
+12-03 20:16:28.358  1578  2039 W ParceledListSlice: Element #102 is 24868 bytes.
+12-03 20:16:28.368  3504  3504 W MediaProvider: WorkProfileOwnerApps cache is empty
+12-03 20:16:28.368  3504  3504 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@2b4757a[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-03 20:16:28.368  3504  3504 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@2b4757a[Locked by thread main]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-03 20:16:28.368  3504  3504 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@2b4757a[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+12-03 20:16:28.369  7042  4576 I can     : BLL finished for package: org.kivyforge.audiocheck, score: 6.0, verdict: NOT_HARMFUL
+12-03 20:16:28.369 24796 24830 I fgnk    : (REDACTED) maybeUpdateCacheDataForAddedPackage %s
+12-03 20:16:28.371  3108  4514 I NearbySharing: Got package event: PackageRemoved(packageName=org.kivyforge.audiocheck)
+12-03 20:16:28.371  3108  4514 I NearbySharing: Got package event: PackageAdded(packageName=org.kivyforge.audiocheck)
+12-03 20:16:28.372  7042  4576 I cxf     : Finished new classification for package: org.kivyforge.audiocheck, model: bll_1, verdict: NOT_HARMFUL, score: 6.0, persisted rows: 1
+12-03 20:16:28.375  7042  4576 I bzd     : Work finished, result: Result(successCount=1, failureCount=0), latency: PT0.129S
+12-03 20:16:28.376 24796 24830 I ayhh    : (REDACTED) Clearing the cache and stopping the fetch for key %s
+12-03 20:16:28.377  7042  7114 I bzp     : Finished work type: HANDLE_PACKAGES_CHANGED, success: true, latency: PT0.133S
+12-03 20:16:28.377  7042  7042 I WorkService: Stopping the work service
+12-03 20:16:28.377  1578  2039 W ForegroundServiceTypeLoggerModule: FGS stop call for: 10136 has no types!
+12-03 20:16:28.378 24796 24820 I bepa    : #getOobeStatus: OptedIn [CONTEXT ratelimit_period="10 SECONDS" ]
+12-03 20:16:28.379  7042  7042 I WorkService: Work service moved out of the foreground
+12-03 20:16:28.379  7042  7042 I WorkService: Work service destroyed
+12-03 20:16:28.380  7042  7042 I cxl     : Stopping watchdog: work-service, completed in time
+12-03 20:16:28.382  1578  4715 W ActivityTaskManager: callingPackage for (uid=2000, pid=4582) has no WPC
+12-03 20:16:28.383  1578  4715 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@6ba7d6fb does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-03 20:16:28.386  2226  2253 V RecentTasksController: Notify recent tasks changed: 1
+12-03 20:16:28.386  2523  2523 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-03 20:16:28.387   551   606 I libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0xb400006e7ad875b0) with descriptor: '(not cached)'
+12-03 20:16:28.388  2523  2523 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_window_focused|state_user_active] -[]
+12-03 20:16:28.388  2226  2253 V WindowManagerShell: Transition requested (#295): android.os.BinderProxy@762502d TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=231 effectiveUid=10333 seqId=0 displayId=0 isRunning=true baseIntent=Intent { flg=0x10100000 cmp=org.kivyforge.audiocheck/org.kivy.android.PythonActivity } baseActivity=ComponentInfo{org.kivyforge.audiocheck/org.kivy.android.PythonActivity} topActivity=ComponentInfo{org.kivyforge.audiocheck/org.kivy.android.PythonActivity} origActivity=null realActivity=ComponentInfo{org.kivyforge.audiocheck/org.kivy.android.PythonActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=1189329088 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@eb43171} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 121 - 0, 0) topActivityInfo=ActivityInfo{9180962 org.kivy.android.PythonActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2400) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 295 }
+12-03 20:16:28.388  2226  2253 V ShellDesktopMode: DesktopTasksController: skipping handleRequest reason=triggerTask's display doesn't support desktop mode
+12-03 20:16:28.388  2226  2253 D ShellSplitScreen: logExit: no-op, mLoggerSessionId is null
+12-03 20:16:28.388  1578  4715 V ActivityTaskManager: TaskLaunchParamsModifier: phase=2 task=Task{d827cb6 #231 type=standard A=10333:org.kivyforge.audiocheck} activity=ActivityRecord{73179988 u0 org.kivyforge.audiocheck/org.kivy.android.PythonActivity t-1} display-from-task=0 display-id=0 task-display-area-windowing-mode=1 suggested-display-area=DefaultTaskDisplayArea@245765148 inherit-from-task=fullscreen non-freeform-task-display-area display-area=DefaultTaskDisplayArea@245765148 skip-bounds-fullscreen
+12-03 20:16:28.388  1578  4715 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=org.kivyforge.audiocheck/org.kivy.android.PythonActivity} with LAUNCH_MULTIPLE from uid 2000 (com.android.shell) (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+12-03 20:16:28.388  1578  2038 D CompatChangeReporter: Compat change id reported: 309578419; UID 10333; state: ENABLED
+12-03 20:16:28.388  2523  2523 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_window_focused] -[state_user_active]
+12-03 20:16:28.388  2523  2523 D BaseActivity: Launcher flags updated: [state_started|state_window_focused] -[state_resumed|state_deferred_resumed]
+12-03 20:16:28.389  2523  2523 W SplitSelectStateCtor: Missing session instanceIds
+12-03 20:16:28.389  2523  2523 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-03 20:16:28.389  1578  2744 I AppsFilter: interaction: PackageSetting{1a33193 org.kivy.test.r9363/10169} -> PackageSetting{b439bf2 org.kivyforge.audiocheck/10333} BLOCKED
+12-03 20:16:28.390  1578  2744 I AppsFilter: interaction: PackageSetting{a3d9c9 org.kivyforge.qrmaven/10324} -> PackageSetting{b439bf2 org.kivyforge.audiocheck/10333} BLOCKED
+12-03 20:16:28.390  1578  2744 I AppsFilter: interaction: PackageSetting{c9528ce org.kivyforge.activityclass/10335} -> PackageSetting{b439bf2 org.kivyforge.audiocheck/10333} BLOCKED
+12-03 20:16:28.390  1578  2744 I AppsFilter: interaction: PackageSetting{b4553ef org.kivyforge.androidpackage/10360} -> PackageSetting{b439bf2 org.kivyforge.audiocheck/10333} BLOCKED
+12-03 20:16:28.390  1578  2744 I AppsFilter: interaction: PackageSetting{298ca44 org.kivyforge.streamcheck/10332} -> PackageSetting{b439bf2 org.kivyforge.audiocheck/10333} BLOCKED
+12-03 20:16:28.390  1578  2744 I AppsFilter: interaction: PackageSetting{5f1befc org.kivyforge.exoplayercheck/10325} -> PackageSetting{b439bf2 org.kivyforge.audiocheck/10333} BLOCKED
+12-03 20:16:28.390  1578  2744 I AppsFilter: interaction: PackageSetting{3074985 org.kivyforge.splashtest/10320} -> PackageSetting{b439bf2 org.kivyforge.audiocheck/10333} BLOCKED
+12-03 20:16:28.390  1578  2744 I AppsFilter: interaction: PackageSetting{45f03da com.google.android.microdroid.empty_payload/10279} -> PackageSetting{b439bf2 org.kivyforge.audiocheck/10333} BLOCKED
+12-03 20:16:28.390  1578  2744 I AppsFilter: interaction: PackageSetting{43d400b org.kivyforge.deviceinfo.test/10323} -> PackageSetting{b439bf2 org.kivyforge.audiocheck/10333} BLOCKED
+12-03 20:16:28.390  1578  2744 I AppsFilter: interaction: PackageSetting{b19cee8 org.spike.pyjniussdlprobe/10308} -> PackageSetting{b439bf2 org.kivyforge.audiocheck/10333} BLOCKED
+12-03 20:16:28.390  1578  2744 I AppsFilter: interaction: PackageSetting{677f901 org.kivyforge.safearea/10326} -> PackageSetting{b439bf2 org.kivyforge.audiocheck/10333} BLOCKED
+12-03 20:16:28.390  1578  2744 I AppsFilter: interaction: PackageSetting{6b983a6 org.kivyforge.deviceinfo/10322} -> PackageSetting{b439bf2 org.kivyforge.audiocheck/10333} BLOCKED
+12-03 20:16:28.390  1578  2744 I AppsFilter: interaction: PackageSetting{b7dd1e7 org.kivyforge.helloandroid/10359} -> PackageSetting{b439bf2 org.kivyforge.audiocheck/10333} BLOCKED
+12-03 20:16:28.390  1578  2744 I AppsFilter: interaction: PackageSetting{a30f194 org.kivyforge.fullscreen/10351} -> PackageSetting{b439bf2 org.kivyforge.audiocheck/10333} BLOCKED
+12-03 20:16:28.390  1578  2744 I AppsFilter: interaction: PackageSetting{cea243d org.kivyforge.sdl2fullscreen/10352} -> PackageSetting{b439bf2 org.kivyforge.audiocheck/10333} BLOCKED
+12-03 20:16:28.390  1578  2744 I AppsFilter: interaction: PackageSetting{aea3432 org.kivyforge.androidpackagesdl3/10361} -> PackageSetting{b439bf2 org.kivyforge.audiocheck/10333} BLOCKED
+12-03 20:16:28.392  1578  2744 V WindowManager: Defer transition id=295 for TaskFragmentTransaction=android.os.Binder@18aa0c0
+12-03 20:16:28.392  2226  2253 D ShellWindowDecoration: WindowDecoration2: relayout(task=231) startT=9560597286535 finishT=9560597286535 hasGlobalFocus=false (ignoringRecents=false)
+12-03 20:16:28.392  2226  2253 D ShellWindowDecoration: relayout(task=231) invisible task, skipping
+12-03 20:16:28.393  1578  2038 W InputChannel-JNI: Channel already disposed.
+12-03 20:16:28.394  1578  1748 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@6ba7d6fb does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-03 20:16:28.394  1578  4715 V WindowManager: Continue transition id=295 for TaskFragmentTransaction=android.os.Binder@18aa0c0
+12-03 20:16:28.394  2226  2276 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ViewRootImpl$$ExternalSyntheticLambda14@fd62ba
+12-03 20:16:28.394  2226  2270 D WindowOnBackDispatcher: setOnBackInvokedCallbackInfo: android.view.ViewRootImpl$$ExternalSyntheticLambda14@fd62ba
+12-03 20:16:28.395  2226  2253 D WindowManagerShell: onActivityRestartAttempt: topActivity=ComponentInfo{org.kivyforge.audiocheck/org.kivy.android.PythonActivity}, wasVisible=false, displayId=0, pipDisplayLayoutState#displayId=0
+12-03 20:16:28.395  1578  4715 D CoreBackPreview: Window{9d4cf9f u0 Splash Screen org.kivyforge.audiocheck}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1a8e4b5, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-03 20:16:28.395  1578  2038 D WindowManager: setClientSurface Surface(name=VRI-Splash Screen org.kivyforge.audiocheck#2656)/@0x396b74a for 9d4cf9f Splash Screen org.kivyforge.audiocheck
+12-03 20:16:28.396  2226  2276 I Surface : Creating surface for consumer unnamed-2226-208 with slotExpansion=1 for 64 slots
+12-03 20:16:28.396  1578  2744 W ActivityTaskManager: callingPackage for (uid=-1, pid=-1) has no WPC
+12-03 20:16:28.396  2226  2276 I Surface : Creating surface for consumer VRI[audiocheck]#192(BLAST Consumer)192 with slotExpansion=1 for 64 slots
+12-03 20:16:28.396  1578  2744 W TransitionChain: Combining findTaskToFront into #295(OPEN|R|0x0) from startAct
+12-03 20:16:28.401  1578  1749 V SharedSurfaceAnimation: Checking SharedSurface matching for: ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}, user= 0
+12-03 20:16:28.401  1578  1749 V SharedSurfaceAnimation:   No matching provider found.
+12-03 20:16:28.401  2226  2253 D WindowManagerShell: onActivityRestartAttempt: topActivity=ComponentInfo{org.kivyforge.audiocheck/org.kivy.android.PythonActivity}, wasVisible=false, displayId=0, pipDisplayLayoutState#displayId=0
+12-03 20:16:28.403  2376  2417 D AppTaskStateSource: Moved to FRONT: 2, com.google.android.apps.nexuslauncher
+12-03 20:16:28.403  1578  1745 V WindowManager: Sent Transition (#295) createdAt=12-03 20:16:28.384 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=231 effectiveUid=10333 seqId=0 displayId=0 isRunning=true baseIntent=Intent { flg=0x10100000 cmp=org.kivyforge.audiocheck/org.kivy.android.PythonActivity } baseActivity=ComponentInfo{org.kivyforge.audiocheck/org.kivy.android.PythonActivity} topActivity=ComponentInfo{org.kivyforge.audiocheck/org.kivy.android.PythonActivity} origActivity=null realActivity=ComponentInfo{org.kivyforge.audiocheck/org.kivy.android.PythonActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=1189329088 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{6612d92 Task{d827cb6 #231 type=standard A=10333:org.kivyforge.audiocheck}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 121 - 0, 0) topActivityInfo=ActivityInfo{fa1b9ee org.kivy.android.PythonActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2400) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 295 }
+12-03 20:16:28.403  2226  2904 V WindowManagerShell: onTransitionReady(transaction=6777458411416)
+12-03 20:16:28.403  2376  2530 D ContriSignalHub: onStateChangeEvent: {contri_state_listener, PIXEL_STATE_SOURCE_APP_TASK, 1796354188402}
+12-03 20:16:28.403  1578  1745 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null }
+12-03 20:16:28.403  1578  1745 V WindowManager:     info={id=295 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-03 20:16:28.403  1578  1745 V WindowManager:         {WCT{RemoteToken{6612d92 Task{d827cb6 #231 type=standard A=10333:org.kivyforge.audiocheck}}} m=OPEN f=MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=231#2596)/@0x7f1d49 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+12-03 20:16:28.403  1578  1745 V WindowManager:         {WCT{RemoteToken{a967c94 Task{ebe09d #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=1#35)/@0xb7ce9fc sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+12-03 20:16:28.403  1578  1745 V WindowManager:         {m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{a605a3c}#39)/@0x5fd2ec8 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0}
+12-03 20:16:28.403  1578  1745 V WindowManager:     ]}
+12-03 20:16:28.403  2226  2253 V WindowManagerShell: onTransitionReady (#295) android.os.BinderProxy@762502d: {id=295 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+12-03 20:16:28.403  2226  2253 V WindowManagerShell:         {m=OPEN f=MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=231#2596)/@0x4a596e3 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+12-03 20:16:28.403  2226  2253 V WindowManagerShell:         {m=TO_BACK f=SHOW_WALLPAPER|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=1#35)/@0x50c98e0 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+12-03 20:16:28.403  2226  2253 V WindowManagerShell:         {m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{a605a3c}#39)/@0xa318799 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0}
+12-03 20:16:28.403  2226  2253 V WindowManagerShell:     ]}
+12-03 20:16:28.403  2226  2253 V WindowManagerShell: FocusTransitionObserver: Updating focus state for transition #295
+12-03 20:16:28.403  2226  2253 D WindowManagerShell: FocusTransitionObserver: Focus updated on displayId=0 to taskId=231
+12-03 20:16:28.403  2376  2671 D DoublePowerShortcutCameraSuccessRule: Parsing event...
+12-03 20:16:28.403  2376  2671 D DoublePowerShortcutCameraSuccessRule: InitialState | received event
+12-03 20:16:28.403  2376  2671 D DoublePowerShortcutCameraSuccessRule: Stay -> DoublePowerShortcutCameraSuccessRule_InitialState
+12-03 20:16:28.403  2226  2253 V WindowManagerShell: FocusTransitionObserver: Notifying local listeners of task focus change: taskId=1, isFocusedOnDisplay=false, isFocusedGlobally=false
+12-03 20:16:28.403  2376  2671 D DoublePowerShortcutForWalletRule: Parsing event...
+12-03 20:16:28.403  2376  2671 D DoublePowerShortcutForWalletRule: InitialState | received event
+12-03 20:16:28.403  2376  2671 D DoublePowerShortcutForWalletRule: Stay -> DoublePowerShortcutForWalletRule_InitialState
+12-03 20:16:28.403  2376  2671 D DoublePowerShortcutForCameraRule: Parsing event...
+12-03 20:16:28.403  2376  2671 D DoublePowerShortcutForCameraRule: InitialState | received event
+12-03 20:16:28.403  2376  2671 D DoublePowerShortcutForCameraRule: Stay -> DoublePowerShortcutForCameraRule_InitialState
+12-03 20:16:28.403  2226  2253 V WindowManagerShell: FocusTransitionObserver: Notifying local listeners of task focus change: taskId=231, isFocusedOnDisplay=true, isFocusedGlobally=true
+12-03 20:16:28.403  2226  2253 V RecentTasksController: Notify recent tasks changed: 2
+12-03 20:16:28.403  2376  2671 D DoublePowerShortcutWalletSuccessRule: Parsing event...
+12-03 20:16:28.403  2376  2671 D DoublePowerShortcutWalletSuccessRule: InitialState | received event
+12-03 20:16:28.403  2376  2671 D DoublePowerShortcutWalletSuccessRule: Stay -> DoublePowerShortcutWalletSuccessRule_InitialState
+12-03 20:16:28.403  2226  2253 D ShellWindowDecoration: WindowDecoration2: relayout(task=231) startT=9560597286562 finishT=9560597286562 hasGlobalFocus=true (ignoringRecents=true)
+12-03 20:16:28.403  2226  2253 D ShellWindowDecoration: relayout(task=231) invisible task, skipping
+12-03 20:16:28.403  2523  2523 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-03 20:16:28.404  2226  2253 V ShellDesktopMode: DesktopModeLogger: taskInfo map after processing changes 0
+12-03 20:16:28.404  2226  2253 D ShellDesktopMode: DesktopTaskChangeListener: onTaskOpening for taskId=231, displayId=0 userId=0 currentUserId=0 parentTaskId=-1 isFreeform=false isActive=false isMinimized=false isPinned=false
+12-03 20:16:28.404  2226  2253 D ShellDesktopMode: DesktopTaskChangeListener: onTaskOpening for taskId=231, displayId=0 - desktop not supported
+12-03 20:16:28.404  2226  2253 V WindowManagerShell: Playing animation for (#295) android.os.BinderProxy@762502d@0
+12-03 20:16:28.404  2226  2253 D ShellSplitScreen: startAnimation: transition=295 isSplitActive=false
+12-03 20:16:28.404  2226  2253 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-03 20:16:28.404  2226  2253 V ShellDesktopMode: DesktopMixedTransitionHandler: No pending desktop transition
+12-03 20:16:28.404  2226  2253 V ShellDesktopMode: DesktopHomeScreenPeekTransitionHandler: startAnimation
+12-03 20:16:28.404  2226  2253 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=295 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=231#2596)/@0x4a596e3 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},{m=TO_BACK f=SHOW_WALLPAPER|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=1#35)/@0x50c98e0 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},{m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{a605a3c}#39)/@0xa318799 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0}]}
+12-03 20:16:28.404  2226  2253 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0 notFlags=0x0 checks=[{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null taskFragmentToken=android.os.BinderProxy@f8a8a59 windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@dfa361e, appThread = android.app.IApplicationThread$Stub$Proxy@93a5eff, debugName = overlayBackTransition, filter = {types=[] flags=0x0 notFlags=0x0 checks=[{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null taskFragmentToken=android.os.BinderProxy@f8a8a59 windowingMode=undefined isCrossDisplayMove=false}]} }}
+12-03 20:16:28.404  2226  2253 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0 notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@f0654cc, appThread = android.app.IApplicationThread$Stub$Proxy@5507315, debugName = LauncherToDream, filter = {types=[] flags=0x0 notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false}]} }}
+12-03 20:16:28.404  2226  2253 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=false modes=[CHANGE] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=true}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@d8f962a, appThread = android.app.IApplicationThread$Stub$Proxy@45fec1b, debugName = QuickstepDisplayMove, filter = {types=[] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=false modes=[CHANGE] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=true}]} }}
+12-03 20:16:28.404  2226  2253 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@ea9f1b8, appThread = android.app.IApplicationThread$Stub$Proxy@2522b91, debugName = QuickstepLaunchHome, filter = {types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} }}
+12-03 20:16:28.404  2226  2253 V WindowManagerShell:  Checking filter Pair{{types=[OPEN,TO_FRONT] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=freeform isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@2060ced, appThread = null, debugName = DesktopWindowLimitUnminimize, filter = {types=[OPEN,TO_FRONT] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=freeform isCrossDisplayMove=false}]} }}
+12-03 20:16:28.404  2226  2253 V WindowManagerShell:  Delegate animation for (#295) to null
+12-03 20:16:28.404  2226  2253 V WindowManagerShell: start default transition animation, info = {id=295 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=231#2596)/@0x4a596e3 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},{m=TO_BACK f=SHOW_WALLPAPER|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=1#35)/@0x50c98e0 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},{m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{a605a3c}#39)/@0xa318799 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0}]}
+12-03 20:16:28.405  1578  2650 W UserManagerService: Requested status bar icon for non-badged user 0
+12-03 20:16:28.405  2226  2253 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@3d3ee6a animAttr=0x13 type=OPEN isEntrance=false
+12-03 20:16:28.405  1868  1868 I pixel-thermal: VIRTUAL-SKIN:28.7097 raw data: VIRTUAL-SKIN:28709.7 VIRTUAL-SKIN-SUB-1:28709.7 VIRTUAL-SKIN-SUB-2:26215.5 VIRTUAL-SKIN-SUB-3:27994.2 charger_therm:30459 gnss_tcxo_therm:29012 modem_therm:30125 quiet_therm:28611 rffe_therm:28834 soc_therm:28923 usb_conn_therm:28500 
+12-03 20:16:28.405  2226  2253 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@d3a8736 animAttr=0x12 type=OPEN isEntrance=true
+12-03 20:16:28.405  2376  2530 D ImpulseStateSource: Notify clients: 100852
+12-03 20:16:28.405  2226  2253 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@afd5c07
+12-03 20:16:28.405  2376  2530 D ImpulseConnection: bindService: com.google.android.apps.turbo
+12-03 20:16:28.405  2226  2253 D ShellWindowDecoration: WindowDecoration2: relayout(task=231) startT=9560597286566 finishT=9560597286566 hasGlobalFocus=true (ignoringRecents=true)
+12-03 20:16:28.406  2226  2253 D ShellWindowDecoration: relayout(task=231) null caption controller, skipping
+12-03 20:16:28.408  1578  8276 D ActivityManager: sync unfroze 9786 com.google.android.apps.turbo for 6
+12-03 20:16:28.408  1010  1010 D Zygote  : Forked child process 4598
+12-03 20:16:28.409  1578  1761 I ActivityManager: Start proc 4598:org.kivyforge.audiocheck/u0a333 for next-top-activity {org.kivyforge.audiocheck/org.kivy.android.PythonActivity}
+12-03 20:16:28.413  2523  2523 D BaseActivity: Launcher flags updated: [state_started] -[state_window_focused]
+12-03 20:16:28.413  2523  2523 D ExtendedEditText: onWindowFocusChanged: hasWindowFocus=false
+12-03 20:16:28.413  2523  2523 D ExtendedEditText: resetConnectionAndPendingStates
+12-03 20:16:28.413  2523  2523 D ExtendedEditText: resetConnectionState
+12-03 20:16:28.414  3108  4514 I NearbySharing: Got package event: PackageReplaced(packageName=org.kivyforge.audiocheck)
+12-03 20:16:28.414  4598  4598 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10333/pid_4598
+12-03 20:16:28.414  3108  4514 I NearbySharing: Got package event: PackageReplaced(packageName=org.kivyforge.audiocheck)
+12-03 20:16:28.417  3108  4600 I AppBackupStateCleanupIO: Backup state cleanup on uninstall is disabled. [CONTEXT service_id=229 ]
+12-03 20:16:28.418  2376  2376 D ImpulseConnection: onServiceConnected: ComponentInfo{com.google.android.apps.turbo/com.google.android.apps.turbo.adaptiveplatform.impulse.ImpulseClientService} service is null false
+12-03 20:16:28.419  4598  4598 I Zygote  : Process 4598 created for org.kivyforge.audiocheck
+12-03 20:16:28.419  4598  4598 I orge.audiocheck: Late-enabling -Xcheck:jni
+12-03 20:16:28.421  3108  4604 I FraudProtectUtils: Not in testing population, skipping local test bank apps. [CONTEXT service_id=469 ]
+12-03 20:16:28.421  3108  4604 I FraudProtectUtils: (REDACTED) Latest bank app list size: %d, %s isBankApp: false
+12-03 20:16:28.421  3108  4604 I PackageInstallIntentOp: (REDACTED) Package %s is not a bank app. Skipping updates.
+12-03 20:16:28.425  3108  3108 D BoundBrokerSvc: onRebind: Intent { act=com.google.android.gms.auth.aang.events.services.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-03 20:16:28.426  3108  4600 I Auth    : (REDACTED) [SupervisedAccountIntentOperation] onHandleIntent: %s
+12-03 20:16:28.427  3108  4602 I Fitness : (REDACTED) FitCleanupIntentOperation received Intent %s
+12-03 20:16:28.427  3108  4603 I ProximityAuth: [RecentAppsMediator] Package added: (user=UserHandle{0}) org.kivyforge.audiocheck
+12-03 20:16:28.429  3108  4609 I Dck     : [DckModuleInit] Package added intent processing... [CONTEXT service_id=289 ]
+12-03 20:16:28.430  3108  4609 I Dck     : [DckModuleInit] Package added is not voem app [CONTEXT service_id=289 ]
+12-03 20:16:28.432  3108  4611 W AppInstallOperation: FDL Migration::InstallIntentOperation by FDL Module [CONTEXT service_id=77 ]
+12-03 20:16:28.433  3108  4609 I FraudProtectUtils: Not in testing population, skipping local test bank apps. [CONTEXT service_id=469 ]
+12-03 20:16:28.433  3108  4609 I FraudProtectUtils: (REDACTED) Latest bank app list size: %d, %s isBankApp: false
+12-03 20:16:28.433  3108  4609 I PackageInstallIntentOp: (REDACTED) Package %s is not a bank app. Skipping updates.
+12-03 20:16:28.435  4598  4598 I orge.audiocheck: Using generational CollectorTypeCMC GC.
+12-03 20:16:28.438  1319  1365 I adbd    : jdwp connection from 4598
+12-03 20:16:28.440  4598  4598 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-03 20:16:28.443  3108  4600 I NearbyDiscovery: (REDACTED) processGrantSlicePermission: %s
+12-03 20:16:28.446  1578  2744 I PackageManager: getInstalledPackages: callingUid=10183 flags=0 updatedFlags=786432 userId=0
+12-03 20:16:28.447   553   612 W hwc-libdisplaycolor: GetRrRegammaForRange: no match found (op_hz, hz, dbv, range_id)=(60,60,957,8)
+12-03 20:16:28.448  3108  3108 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS xflg=0x4 pkg=com.google.android.gms }
+12-03 20:16:28.448  3108  3108 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS xflg=0x4 pkg=com.google.android.gms }
+12-03 20:16:28.448  1578  1819 I ActivityTaskManager: Process org.kivyforge.audiocheck restarted
+12-03 20:16:28.452 24796 24938 I geci    : (REDACTED) HDM. appOpsListener %s %s
+12-03 20:16:28.453 24796 24938 I geci    : (REDACTED) HDM. Ignoring irrelevant audio permission changes for package %s
+12-03 20:16:28.453  1578  2039 E AppOps  : attributionTag  not declared in manifest of org.kivyforge.audiocheck
+12-03 20:16:28.453  1578  4716 E AppOps  : attributionTag  not declared in manifest of org.kivyforge.audiocheck
+12-03 20:16:28.453  1578  4715 E AppOps  : attributionTag  not declared in manifest of org.kivyforge.audiocheck
+12-03 20:16:28.456  3108  4589 I FontLog : (REDACTED) Package %s has no metadata
+12-03 20:16:28.456  1578  1819 E AppOps  : attributionTag  not declared in manifest of org.kivyforge.audiocheck
+12-03 20:16:28.457  1578  2745 E AppOps  : attributionTag  not declared in manifest of org.kivyforge.audiocheck
+12-03 20:16:28.459  1578  8276 E AppOps  : attributionTag  not declared in manifest of org.kivyforge.audiocheck
+12-03 20:16:28.459  1578  8276 E AppOps  : attributionTag  not declared in manifest of org.kivyforge.audiocheck
+12-03 20:16:28.460  1578  4715 E AppOps  : attributionTag  not declared in manifest of org.kivyforge.audiocheck
+12-03 20:16:28.460  1868  1868 I pixel-thermal: VIRTUAL-SKIN:28.7097 raw data: VIRTUAL-SKIN:28709.7 
+12-03 20:16:28.461  1578  8276 E AppOps  : attributionTag  not declared in manifest of org.kivyforge.audiocheck
+12-03 20:16:28.464  1578  2058 D ActivityManager: sync unfroze 6105 com.google.android.apps.tachyon for 6
+12-03 20:16:28.464  1578  4715 E AppOps  : attributionTag  not declared in manifest of org.kivyforge.audiocheck
+12-03 20:16:28.466  3108  4616 W SQLiteLog: (28) double-quoted string literal: "org.kivyforge.audiocheck"
+12-03 20:16:28.467  1578  4715 E AppOps  : attributionTag  not declared in manifest of org.kivyforge.audiocheck
+12-03 20:16:28.467  1578  4715 E AppOps  : attributionTag  not declared in manifest of org.kivyforge.audiocheck
+12-03 20:16:28.467  1578  4715 E AppOps  : attributionTag  not declared in manifest of org.kivyforge.audiocheck
+12-03 20:16:28.469  1578  8276 E AppOps  : attributionTag  not declared in manifest of org.kivyforge.audiocheck
+12-03 20:16:28.477  1578  4715 I PackageManager: getInstalledPackages: callingUid=10183 flags=0 updatedFlags=786432 userId=0
+12-03 20:16:28.486  1578  2745 W ActivityManager: Skipping manifest association check for null package. SourceUid: 10183, SourcePkg: null, TargetUid: 10183, TargetPkg: com.google.android.gms
+12-03 20:16:28.491  2226  2253 V RecentTasksController: Notify recent tasks changed: 1
+12-03 20:16:28.492  2523  2523 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+12-03 20:16:28.493  2226  2253 V RecentTasksController: generateList(getRecentTasks)
+12-03 20:16:28.493  2226  2253 V RecentTasksController: initializeDesksMap - allDeskIds: []
+12-03 20:16:28.493  2226  2253 V RecentTasksController: Task 231 is not an active desktop task
+12-03 20:16:28.493  2226  2253 V RecentTasksController: Added fullscreen task: 231
+12-03 20:16:28.493  2226  2253 V RecentTasksController: Task 230 is not an active desktop task
+12-03 20:16:28.493  2226  2253 V RecentTasksController: Added fullscreen task: 230
+12-03 20:16:28.493  2226  2253 V RecentTasksController: Task 220 is not an active desktop task
+12-03 20:16:28.493  2226  2253 V RecentTasksController: Added fullscreen task: 220
+12-03 20:16:28.493  2226  2253 V RecentTasksController: generateList - complete
+12-03 20:16:28.493  2523  2664 D PreloadThumbnailUseCase: Preloading thumbnails for task ids: [[id=220 windowingMode=1 user=0 lastActiveTime=1068612242 lastFocusedTime=1068611106] null, [id=230 windowingMode=1 user=0 lastActiveTime=1178647930 lastFocusedTime=1177824693] null, [id=231 windowingMode=1 user=0 lastActiveTime=1189329088 lastFocusedTime=1189446028] null]
+12-03 20:16:28.497  3108  3108 D BoundBrokerSvc: onRebind: Intent { act=com.google.android.gms.onboardingconsent.api.ConsentManagerApiService.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.GmsApiService }
+12-03 20:16:28.498  3108  3153 I ConsentManagerApiServic: (REDACTED) ConsentManagerApiService onGetService success %s
+12-03 20:16:28.503  3108  4446 I GetConsentOperation: (REDACTED) GetConsentOperation executing for package %s key %s
+12-03 20:16:28.503  3108  4446 I ProtoConsentDataManager: (REDACTED) getConsent: Getting consent for package=[%s], key=[%s]
+12-03 20:16:28.503  3108  4446 I GetConsentOperation: GetConsentOperation success [CONTEXT service_id=460 ]
+12-03 20:16:28.503  1578  2038 W ActivityManager: Skipping manifest association check for null package. SourceUid: 10183, SourcePkg: null, TargetUid: 10183, TargetPkg: com.google.android.gms
+12-03 20:16:28.515  1578  2038 W ActivityManager: Skipping manifest association check for null package. SourceUid: 10183, SourcePkg: null, TargetUid: 10183, TargetPkg: com.google.android.gms
+12-03 20:16:28.533  1578  2038 W ActivityManager: Skipping manifest association check for null package. SourceUid: 10183, SourcePkg: null, TargetUid: 10183, TargetPkg: com.google.android.gms
+12-03 20:16:28.559  4598  4598 D nativeloader: Configuring clns-9 for other apk /data/app/~~j7YlVAtTYqX8Bak1Wb33Sg==/org.kivyforge.audiocheck-m-Ty_CwM2wPq3KX6WN2nZw==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~j7YlVAtTYqX8Bak1Wb33Sg==/org.kivyforge.audiocheck-m-Ty_CwM2wPq3KX6WN2nZw==/lib/arm64:/data/app/~~j7YlVAtTYqX8Bak1Wb33Sg==/org.kivyforge.audiocheck-m-Ty_CwM2wPq3KX6WN2nZw==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/org.kivyforge.audiocheck
+12-03 20:16:28.560  4598  4598 D CompatChangeReporter: Compat change id reported: 202956589; UID 10333; state: ENABLED
+12-03 20:16:28.564  4598  4598 D ActivityThread: Set OS env TMPDIR to /data/user/0/org.kivyforge.audiocheck/cache
+12-03 20:16:28.565  4598  4598 V GraphicsEnvironment: Currently set values for:
+12-03 20:16:28.565  4598  4598 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[com.android.angle, com.google.android.apps.tachyon]
+12-03 20:16:28.565  4598  4598 V GraphicsEnvironment:   angle_gl_driver_selection_values=[angle, native]
+12-03 20:16:28.565  4598  4598 V GraphicsEnvironment: org.kivyforge.audiocheck is not listed in per-application setting
+12-03 20:16:28.565  4598  4598 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+12-03 20:16:28.565  4598  4598 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-03 20:16:28.572  1578  2745 W Telecom : : registerPhoneAccount - attempt to set a group from a non-system caller.: TSI.rPA(cgaat)@sQs
+12-03 20:16:28.573  1578  2745 I Telecom : : registerPhoneAccount: account=[[ ] PhoneAccount: ComponentInfo{com.google.android.apps.tachyon/com.google.android.apps.tachyon}, ***, UserHandle{0} Capabilities: SelfManaged SuppVideo Video TransactOps  Audio Routes: BESW Schemes: tel  Extras: Bundle[{isCoreTelecomAccount=true}] GroupId: *** SC Restrictions: [NONE]]: TSI.rPA(cgaat)@sQs
+12-03 20:16:28.573  1578  2745 W Telecom : PhoneAccountRegistrar: phoneAccount ComponentInfo{com.google.android.apps.tachyon/com.google.android.apps.tachyon} not found: TSI.rPA(cgaat)@sQs
+12-03 20:16:28.573  1578  2745 W Telecom : AppLabelProxy: App label not found for package com.google.android.apps.tachyon: android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tachyon: TSI.rPA(cgaat)@sQs
+12-03 20:16:28.574  1578  2745 I Telecom : PhoneAccountRegistrar: New phone account registered: [[X] PhoneAccount: ComponentInfo{com.google.android.apps.tachyon/com.google.android.apps.tachyon}, ***, UserHandle{0} Capabilities: SelfManaged SuppVideo Video TransactOps  Audio Routes: BESW Schemes: tel  Extras: Bundle[{isCoreTelecomAccount=true}] GroupId: *** SC Restrictions: [NONE]]: TSI.rPA(cgaat)@sQs
+12-03 20:16:28.574  1578  2038 D CorePackageUpdate: Couldn't find a persistent state for task= 231
+12-03 20:16:28.574  1578  2038 D CompatChangeReporter: Compat change id reported: 324203798; UID 10333; state: ENABLED
+12-03 20:16:28.575  6105  6114 W id.apps.tachyon: Reducing the number of considered missed Gc histogram windows from 453 to 100
+12-03 20:16:28.576  1868  1868 I pixel-thermal: VIRTUAL-USB-UI:0 raw data: USB-MINUS-CHARGER:-1959 VIRTUAL-USB-UI:0 charger_therm:30459 usb_conn_therm:28500 
+12-03 20:16:28.576  1868  1868 I pixel-thermal: VIRTUAL-USB-THROTTLING:0 raw data: USB-MINUS-CHARGER:-1959 VIRTUAL-USB-THROTTLING:0 usb_conn_therm:28500 
+12-03 20:16:28.576  1868  1868 I pixel-thermal: VIRTUAL-SKIN-SPEAKER:29.4626 raw data: VIRTUAL-SKIN-SPEAKER:29462.6 VIRTUAL-SKIN-SPEAKER-SUB-1:26410.2 VIRTUAL-SKIN-SPEAKER-SUB-2:29462.6 battery:27800 gnss_tcxo_therm:29012 quiet_therm:28611 soc_therm:28923 usb_conn_therm:28500 
+12-03 20:16:28.576  1868  1868 I pixel-thermal: cellular-emergency:28.7097 raw data: VIRTUAL-SKIN:28709.7 cellular-emergency:28709.7 
+12-03 20:16:28.576  1868  1868 I pixel-thermal: VIRTUAL-SKIN-CHARGE:29.7181 raw data: VIRTUAL-SKIN-CHARGE:29718.1 VIRTUAL-SKIN-CHARGE-SUB-1:29203 VIRTUAL-SKIN-CHARGE-SUB-2:29718.1 charger_therm:30459 modem_therm:30125 quiet_therm:28611 rffe_therm:28834 soc_therm:28923 
+12-03 20:16:28.576  1868  1868 I pixel-thermal: VIRTUAL-SKIN-CHARGE-WLC:29.6647 raw data: VIRTUAL-SKIN-CHARGE-WLC:29664.7 charger_therm:30459 modem_therm:30125 rffe_therm:28834 soc_therm:28923 
+12-03 20:16:28.576  1868  1868 I pixel-thermal: VIRTUAL-SKIN:28.7097 raw data: VIRTUAL-SKIN:28709.7 
+12-03 20:16:28.577  4598  4637 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+12-03 20:16:28.577  4598  4637 D vulkan  : searching for layers in '/data/app/~~j7YlVAtTYqX8Bak1Wb33Sg==/org.kivyforge.audiocheck-m-Ty_CwM2wPq3KX6WN2nZw==/lib/arm64'
+12-03 20:16:28.578  4598  4637 D vulkan  : searching for layers in '/data/app/~~j7YlVAtTYqX8Bak1Wb33Sg==/org.kivyforge.audiocheck-m-Ty_CwM2wPq3KX6WN2nZw==/base.apk!/lib/arm64-v8a'
+12-03 20:16:28.585  4598  4598 I kivyforge: unpacking bundle...
+12-03 20:16:28.714  2226  2253 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#295) android.os.BinderProxy@762502d@0
+12-03 20:16:28.715   553   612 W hwc-libdisplaycolor: GetRrRegammaForRange: no match found (op_hz, hz, dbv, range_id)=(60,60,957,8)
+12-03 20:16:28.716  1578  1745 V WindowManager: Finish Transition (#295): created at 12-03 20:16:28.384 collect-started=0.029ms request-sent=3.005ms started=4.158ms ready=15.537ms sent=17.353ms commit=9.81ms finished=331.117ms
+12-03 20:16:28.716  2523  2523 D VRI[NexusLauncherActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-03 20:16:28.716  2226  2636 D WallpaperService: onVisibilityChanged(false): com.android.systemui.wallpapers.ImageWallpaper$CanvasEngine@2451e93
+12-03 20:16:28.717  2226  2253 V WindowManagerShell: Track 0 became idle
+12-03 20:16:28.717  2226  2253 V WindowManagerShell: All active transition animations finished
+12-03 20:16:28.717  1578  2745 W UserManagerService: Requested status bar icon for non-badged user 0
+12-03 20:16:28.718  1578  2745 W UserManagerService: Requested status bar icon for non-badged user 0
+12-03 20:16:28.731  2523  2523 D SmartspaceInteractor: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=7}
+12-03 20:16:28.732  2226  2253 D ShellWindowDecoration: WindowDecoration2: relayout(task=231) startT=9560597286608 finishT=9560597286608 hasGlobalFocus=true (ignoringRecents=true)
+12-03 20:16:28.732  2226  2253 D ShellWindowDecoration: relayout(task=231) null caption controller, skipping
+12-03 20:16:28.732  3527  3929 I AiAiEcho: (REDACTED) %s No tracked ambient data found for ID: %s; for event type: %d, skipping event processing.
+12-03 20:16:28.733   553   612 W hwc-libdisplaycolor: GetRrRegammaForRange: no match found (op_hz, hz, dbv, range_id)=(60,60,957,8)
+12-03 20:16:29.074  4598  4598 I kivyforge: bundle unpacked in 489 ms
+12-03 20:16:29.074  4598  4598 V SDL     : Manufacturer: Google
+12-03 20:16:29.074  4598  4598 V SDL     : Device: akita
+12-03 20:16:29.074  4598  4598 V SDL     : Model: Pixel 8a
+12-03 20:16:29.074  4598  4598 V SDL     : onCreate()
+12-03 20:16:29.076  4598  4598 D nativeloader: Load /data/app/~~j7YlVAtTYqX8Bak1Wb33Sg==/org.kivyforge.audiocheck-m-Ty_CwM2wPq3KX6WN2nZw==/lib/arm64/libSDL3.so using class loader ns clns-9 (caller=/data/app/~~j7YlVAtTYqX8Bak1Wb33Sg==/org.kivyforge.audiocheck-m-Ty_CwM2wPq3KX6WN2nZw==/base.apk!2): ok
+12-03 20:16:29.077  4598  4598 D nativeloader: Load /data/app/~~j7YlVAtTYqX8Bak1Wb33Sg==/org.kivyforge.audiocheck-m-Ty_CwM2wPq3KX6WN2nZw==/lib/arm64/libSDL3_image.so using class loader ns clns-9 (caller=/data/app/~~j7YlVAtTYqX8Bak1Wb33Sg==/org.kivyforge.audiocheck-m-Ty_CwM2wPq3KX6WN2nZw==/base.apk!2): ok
+12-03 20:16:29.077  4598  4598 D nativeloader: Load /data/app/~~j7YlVAtTYqX8Bak1Wb33Sg==/org.kivyforge.audiocheck-m-Ty_CwM2wPq3KX6WN2nZw==/lib/arm64/libSDL3_mixer.so using class loader ns clns-9 (caller=/data/app/~~j7YlVAtTYqX8Bak1Wb33Sg==/org.kivyforge.audiocheck-m-Ty_CwM2wPq3KX6WN2nZw==/base.apk!2): ok
+12-03 20:16:29.077  4598  4598 D nativeloader: Load /data/app/~~j7YlVAtTYqX8Bak1Wb33Sg==/org.kivyforge.audiocheck-m-Ty_CwM2wPq3KX6WN2nZw==/lib/arm64/libSDL3_ttf.so using class loader ns clns-9 (caller=/data/app/~~j7YlVAtTYqX8Bak1Wb33Sg==/org.kivyforge.audiocheck-m-Ty_CwM2wPq3KX6WN2nZw==/base.apk!2): ok
+12-03 20:16:29.078  4598  4598 D nativeloader: Load /data/app/~~j7YlVAtTYqX8Bak1Wb33Sg==/org.kivyforge.audiocheck-m-Ty_CwM2wPq3KX6WN2nZw==/lib/arm64/libpython3.14.so using class loader ns clns-9 (caller=/data/app/~~j7YlVAtTYqX8Bak1Wb33Sg==/org.kivyforge.audiocheck-m-Ty_CwM2wPq3KX6WN2nZw==/base.apk!2): ok
+12-03 20:16:29.079  4598  4598 D nativeloader: Load /data/app/~~j7YlVAtTYqX8Bak1Wb33Sg==/org.kivyforge.audiocheck-m-Ty_CwM2wPq3KX6WN2nZw==/lib/arm64/libmain.so using class loader ns clns-9 (caller=/data/app/~~j7YlVAtTYqX8Bak1Wb33Sg==/org.kivyforge.audiocheck-m-Ty_CwM2wPq3KX6WN2nZw==/base.apk!2): ok
+12-03 20:16:29.079  4598  4598 V SDL     : nativeSetupJNI()
+12-03 20:16:29.075  4598  4598 W SDLActivity: type=1400 audit(0.0:36860): avc:  denied  { read } for  name="overcommit_memory" dev="proc" ino=9364578 scontext=u:r:untrusted_app_34:s0:c77,c257,c512,c768 tcontext=u:object_r:proc_overcommit_memory:s0 tclass=file permissive=0 app=org.kivyforge.audiocheck
+12-03 20:16:29.079  4598  4598 V SDL     : AUDIO nativeSetupJNI()
+12-03 20:16:29.079  4598  4598 V SDL     : CONTROLLER nativeSetupJNI()
+12-03 20:16:29.088  4598  4598 D CompatChangeReporter: Compat change id reported: 309578419; UID 10333; state: ENABLED
+12-03 20:16:29.091  4598  4598 V SDL     : onStart()
+12-03 20:16:29.092  4598  4598 I ContentCaptureHelper: Setting logging level to OFF
+12-03 20:16:29.093  4598  4598 V SDL     : onResume()
+12-03 20:16:29.101  4598  4598 D CompatChangeReporter: Compat change id reported: 349153669; UID 10333; state: ENABLED
+12-03 20:16:29.105  1578  8276 W InputChannel-JNI: Channel already disposed.
+12-03 20:16:29.107  4598  4598 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+12-03 20:16:29.108  4598  4598 D VRI[PythonActivity]: WindowInsets changed: 1080x2400 statusBars:[0,121,0,0] navigationBars:[0,0,0,63] mandatorySystemGestures:[0,153,0,84] 
+12-03 20:16:29.109  4598  4598 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ViewRootImpl$$ExternalSyntheticLambda14@cb2f820
+12-03 20:16:29.109  4598  4645 D WindowOnBackDispatcher: setOnBackInvokedCallbackInfo: android.view.ViewRootImpl$$ExternalSyntheticLambda14@cb2f820
+12-03 20:16:29.109  1578  8276 D CoreBackPreview: Window{8d9d0a9 u0 org.kivyforge.audiocheck/org.kivy.android.PythonActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@989d73a, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-03 20:16:29.110  1578  2745 D WindowManager: setClientSurface Surface(name=VRI-org.kivyforge.audiocheck/org.kivy.android.PythonActivity#2662)/@0x207feb for 8d9d0a9 org.kivyforge.audiocheck/org.kivy.android.PythonActivity
+12-03 20:16:29.110  2226  2253 D ShellWindowDecoration: WindowDecoration2: relayout(task=231) startT=9560597286610 finishT=9560597286610 hasGlobalFocus=true (ignoringRecents=true)
+12-03 20:16:29.111  2226  2253 D ShellWindowDecoration: relayout(task=231) null caption controller, skipping
+12-03 20:16:29.112  4598  4598 I Surface : Creating surface for consumer unnamed-4598-0 with slotExpansion=1 for 64 slots
+12-03 20:16:29.113  4598  4598 I Surface : Creating surface for consumer VRI[PythonActivity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+12-03 20:16:29.115  4598  4598 I Surface : Creating surface for consumer unnamed-4598-1 with slotExpansion=1 for 64 slots
+12-03 20:16:29.115  4598  4598 I Surface : Creating surface for consumer 7f8eb23 SurfaceView[org.kivyforge.audiocheck/org.kivy.android.PythonActivity]#1(BLAST Consumer)1 with slotExpansion=1 for 64 slots
+12-03 20:16:29.115  4598  4598 V SDL     : surfaceCreated()
+12-03 20:16:29.115  4598  4598 V SDL     : surfaceChanged()
+12-03 20:16:29.115  4598  4598 V SDL     : Window size: 1080x2400
+12-03 20:16:29.115  4598  4598 V SDL     : Device size: 1080x2400
+12-03 20:16:29.117  1059  1059 D usf_sensor_hal: accelerometer: Enter Flush
+12-03 20:16:29.117  4598  4650 V SDL     : nativeInitSDLThread() 1 time
+12-03 20:16:29.117  4598  4650 V SDL     : Running main function SDL_main from library /data/app/~~j7YlVAtTYqX8Bak1Wb33Sg==/org.kivyforge.audiocheck-m-Ty_CwM2wPq3KX6WN2nZw==/lib/arm64/libmain.so
+12-03 20:16:29.118  4598  4650 I kivyforge: launcher: bundle=/data/user/0/org.kivyforge.audiocheck/files/_python_bundle native=/data/app/~~j7YlVAtTYqX8Bak1Wb33Sg==/org.kivyforge.audiocheck-m-Ty_CwM2wPq3KX6WN2nZw==/lib/arm64
+12-03 20:16:29.142   553   553 W hwc-libdisplaycolor: GetRrRegammaForRange: no match found (op_hz, hz, dbv, range_id)=(60,60,957,8)
+12-03 20:16:29.169  4598  4650 I kivyforge: launcher: interpreter up
+12-03 20:16:29.263  4598  4624 I orge.audiocheck: Compiler allocated 5602KB to compile void android.view.ViewRootImpl.performTraversals(long)
+12-03 20:16:29.321  4598  4650 I python.stdout: kivyforge bootstrap: finder installed (110 extensions)
+12-03 20:16:29.321  4598  4650 I python.stdout:  
+12-03 20:16:29.605  3108  3443 I FontLog : (REDACTED) Received query %s, URI %s
+12-03 20:16:29.605  3108  3443 I FontLog : (REDACTED) Query [%s] resolved to %s
+12-03 20:16:29.607  3108  3443 I FontLog : (REDACTED) Fetch %s end status %s
+12-03 20:16:29.609  3108  3443 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+12-03 20:16:29.610  4598  4652 I HWUI    : Using FreeType backend (prop=Auto)
+12-03 20:16:29.612  3108  3443 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+12-03 20:16:29.723  4598  4650 W python.stderr: [WARNING] [Config      ] Older configuration version detected (0 instead of 29)
+12-03 20:16:29.723  4598  4650 W python.stderr: [WARNING] [Config      ] Upgrading configuration in progress.
+12-03 20:16:29.723  4598  4650 W python.stderr: [DEBUG  ] [Config      ] Upgrading from 0 to 1
+12-03 20:16:29.726  4598  4650 W python.stderr: [INFO   ] [Logger      ] Record log in /data/user/0/org.kivyforge.audiocheck/files/_python_bundle/app/.kivy/logs/kivy_26-12-03_0.txt
+12-03 20:16:29.726  4598  4650 W python.stderr: [INFO   ] [Kivy        ] v3.0.0.dev202612011445, git-6b70fbb, 2026-12-01T14:45:15+00:00
+12-03 20:16:29.726  4598  4650 W python.stderr: [INFO   ] [Kivy        ] Installed at "/data/user/0/org.kivyforge.audiocheck/files/_python_bundle/site-packages/kivy/__init__.py"
+12-03 20:16:29.726  4598  4650 W python.stderr: [INFO   ] [Python      ] v3.14.6 (tags/v3.14.6-dirty:c63aec6, Jun 10 2026, 10:08:03) [Clang 18.0.4 (https://android.googlesource.com/toolchain/llvm-project d8003a456
+12-03 20:16:29.726  4598  4650 W python.stderr: [INFO   ] [Python      ] Interpreter at ""
+12-03 20:16:29.726  4598  4650 W python.stderr: [INFO   ] [Logger      ] Purge log fired. Processing...
+12-03 20:16:29.727  4598  4650 W python.stderr: [INFO   ] [Logger      ] Purge finished!
+12-03 20:16:29.769  4598  4650 W python.stderr: [INFO   ] [Factory     ] 200 symbols loaded
+12-03 20:16:29.793   553   714 I hwc-display: Display Temperature : 28°C
+12-03 20:16:29.945  4598  4650 W python.stderr: [INFO   ] [Image       ] Providers: img_tex, img_dds, img_sdl3, img_thorvg_svg (img_pil, img_ffpyplayer ignored)
+12-03 20:16:29.964  4598  4650 W python.stderr: [INFO   ] [Text        ] Providers: text_sdl3 (text_pil ignored)
+12-03 20:16:29.974  4598  4650 W python.stderr: [DEBUG  ] [Using selector] EpollSelector
+12-03 20:16:30.053  4598  4650 W python.stderr: [INFO   ] [Window      ] Provider: sdl3
+12-03 20:16:30.261  4598  4650 D CompatChangeReporter: Compat change id reported: 312399441; UID 10333; state: ENABLED
+12-03 20:16:30.261  4598  4650 V hidapi  : initialize(true, false)
+12-03 20:16:30.264  4598  4650 V SDL     : setOrientation() requestedOrientation=1 width=800 height=600 resizable=true hint=Portrait
+12-03 20:16:30.265  4598  4650 I SDL/APP : pixel format wanted SDL_PIXELFORMAT_RGBA8888 (1), got SDL_PIXELFORMAT_RGBA8888 (1)
+12-03 20:16:30.792  4598  4650 W python.stderr: [INFO   ] [GL          ] Using the "OpenGL ES 2" graphics system
+12-03 20:16:30.794  4598  4650 W python.stderr: [INFO   ] [GL          ] Backend used <sdl3>
+12-03 20:16:30.794  4598  4650 W python.stderr: [INFO   ] [GL          ] OpenGL version <b'OpenGL ES 3.2 v1.r54p3-00eac0.d6609729a0c2466c24fd0530143c8edf'>
+12-03 20:16:30.794  4598  4650 W python.stderr: [INFO   ] [GL          ] OpenGL vendor <b'ARM'>
+12-03 20:16:30.795  4598  4650 W python.stderr: [INFO   ] [GL          ] OpenGL renderer <b'Mali-G715'>
+12-03 20:16:30.795  4598  4650 W python.stderr: [INFO   ] [GL          ] OpenGL parsed version: 3, 2
+12-03 20:16:30.795  4598  4650 W python.stderr: [INFO   ] [GL          ] Texture max size <65536>
+12-03 20:16:30.795  4598  4650 W python.stderr: [INFO   ] [GL          ] Texture max units <128>
+12-03 20:16:30.812  4598  4650 W python.stderr: [INFO   ] [Window      ] auto add sdl3 input provider
+12-03 20:16:30.812  4598  4650 W python.stderr: [INFO   ] [Window      ] virtual keyboard not allowed, single mode, not docked
+12-03 20:16:30.848  4598  4650 W python.stderr: [INFO   ] [Base        ] Start application main loop
+12-03 20:16:30.961  4598  4650 W python.stderr: [INFO   ] [GL          ] NPOT texture support is available
+12-03 20:16:30.962  4598  4650 I kivyforge: splash: released by the app after 1872 ms
+12-03 20:16:30.976  4598  4650 W python.stderr: [INFO   ] [WindowSDL   ] Window pixel size changed
+12-03 20:16:30.976  4598  4650 W python.stderr: [INFO   ] [WindowSDL   ] Window display scale changed
+12-03 20:16:30.982  1578  1745 I ActivityTaskManager: Displayed org.kivyforge.audiocheck/org.kivy.android.PythonActivity for user 0: +2s585ms
+12-03 20:16:30.983  2523  2523 D BaseActivity: Launcher flags updated: [] -[state_started]
+12-03 20:16:30.983  2523  2523 D BaseDepthController: setSurface:
+12-03 20:16:30.983  2523  2523 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+12-03 20:16:30.983  2523  2523 D BaseDepthController: 	mBaseSurface: null
+12-03 20:16:30.984  2523  2523 D BaseDepthController: mSurface is null and mCurrentBlur is: 0
+12-03 20:16:30.984  2523  2523 D LauncherStateManager: StateManager.goToState: fromState: Normal, toState: Normal, partial trace:
+12-03 20:16:30.984  2523  2523 D LauncherStateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme bdb525874ce8bfe2413877ed73b4323685dd2d573020cd183131ba178a1b0914:26)
+12-03 20:16:30.984  2523  2523 D LauncherStateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme bdb525874ce8bfe2413877ed73b4323685dd2d573020cd183131ba178a1b0914:35)
+12-03 20:16:30.984  2523  2523 D LauncherStateManager: 	at com.android.launcher3.statemanager.StatefulActivity.onStop(go/retraceme bdb525874ce8bfe2413877ed73b4323685dd2d573020cd183131ba178a1b0914:31)
+12-03 20:16:30.984  2523  2523 D LauncherStateManager: StateManager.onRepeatStateSetAborted: state: Normal
+12-03 20:16:30.985  2523  2523 D KeyboardStateManager: hideKeyboard
+12-03 20:16:30.985  2523  2523 D KeyboardStateManager: isImeShown: false
+12-03 20:16:30.985  2523  2523 D StatsLog: LAUNCHER_ONSTOP
+12-03 20:16:30.985  2523  2523 D StatsLog: LAUNCHER_GOOGLE_SEARCH_RESTORE_LIST_SIZE_AFTER_ACTIVITY_RESTART
+12-03 20:16:31.009   553   612 W hwc-libdisplaycolor: GetRrRegammaForRange: no match found (op_hz, hz, dbv, range_id)=(60,60,957,8)
+12-03 20:16:31.014  4598  4598 V SDL     : onWindowFocusChanged(): true
+12-03 20:16:31.014  4598  4598 V SDL     : nativeFocusChanged()
+12-03 20:16:31.018  1578  2088 I ImeTracker: org.kivyforge.audiocheck:9e34ffaf: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false userId 0 displayId 0
+12-03 20:16:31.020  6983  6983 I SubtypeOperator: SubtypeOperator$1.onUnbindInput():64 
+12-03 20:16:31.021  4598  4598 D InsetsController: hide(ime())
+12-03 20:16:31.021  4598  4598 I ImeTracker: org.kivyforge.audiocheck:9e34ffaf: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-03 20:16:31.023  6983  6983 I SubtypeOperator: SubtypeOperator$1.onBindInput():53 
+12-03 20:16:31.024  1578  8276 W InputChannel-JNI: Channel already disposed.
+12-03 20:16:31.025  6983  6983 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2477 
+12-03 20:16:31.027  1578  8276 I ImeTracker: system_server:eb5d56a6: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false displayId 0
+12-03 20:16:31.028  6983  6983 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1614 onStartInput(EditorInfo{EditorInfo{packageName=org.kivyforge.audiocheck, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[], initialToolType=0}}, false)
+12-03 20:16:31.028  6983  6983 I LatinInputMethodServiceBase: LatinInputMethodServiceBase.updateInputViewCoverNavigation():364 Update input view padding, isNavbarOverInputWindow=true, bottom inset=126
+12-03 20:16:31.032  6983  4662 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatusInternal():119 repeatCheckTimes = 0, locked = false
+12-03 20:16:31.033  6983  4662 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatusInternal():119 repeatCheckTimes = 1, locked = false
+12-03 20:16:31.033  1578  2088 I ImeTracker: system_server:eb5d56a6: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-03 20:16:31.037  1085  1085 I WifiHAL : Creating message to get link statistics; iface = 47
+12-03 20:16:31.099  1085  1153 I WifiHAL : Getting cached scan results, iface handle = 0xb400006d8a6cc690
+12-03 20:16:31.099  1085  1153 E WifiHAL : Creating message to get cached scan results
+12-03 20:16:31.108  1085  1153 I WifiHAL : In GetCachedScanResultsCommand::handleResponse
+12-03 20:16:31.131  1578  2114 I MlConnectedScorer: 1. stats.getStatusDataStall()=0
+12-03 20:16:31.132  1578  2114 I MlConnectedScorer: 2. stats.getStatusDataStall()=0
+12-03 20:16:31.132  1578  2114 I MlConnectedScorer: handleL2DataStallInMlScorer is true, shouldBlockBssid=false mBlockCurrentBssid=false
+12-03 20:16:31.208  7042  7042 I ContentProtectionServic: CP service destroyed
+12-03 20:16:31.213   553   612 W hwc-libdisplaycolor: GetRrRegammaForRange: no match found (op_hz, hz, dbv, range_id)=(60,60,957,8)
+12-03 20:16:31.213  1578  1578 I RemoteContentProtectionService: Connection status for: ComponentInfo{com.google.android.odad/com.google.android.apps.miphone.odad.contentprotection.ContentProtectionService} changed to: disconnected
+12-03 20:16:31.222  7042 27293 D VirtualMachine: onTrimMemory: Completed setMemoryBalloonByPercent on thread: pool-37-thread-1
+12-03 20:16:31.228   553   612 W hwc-libdisplaycolor: GetRrRegammaForRange: no match found (op_hz, hz, dbv, range_id)=(60,60,957,8)
+12-03 20:16:31.300  2226  2276 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): null
+12-03 20:16:31.465   553   612 W hwc-libdisplaycolor: GetRrRegammaForRange: no match found (op_hz, hz, dbv, range_id)=(60,60,957,8)
+12-03 20:16:31.592  4598  4650 W python.stderr: [INFO   ] [Audio_output] Providers: audio_sdl3, audio_android (audio_ffpyplayer ignored)
+12-03 20:16:31.593  4598  4650 W python.stderr: [INFO   ] [AudioAndroid] http and https sources play through androidx.media3 ExoPlayer, which is not in this app. Add the Maven dependency androidx.media3:media3-exoplayer to the Android build; in a release build with R8, also the keep rule "-keep class androidx.media3.** { *; }". See "Playing audio" in the Android packaging guide.
+12-03 20:16:31.593  4598  4650 W python.stderr: [WARNING] [Audio       ] No provider opens 'http' URLs (http://127.0.0.1:8765/tone60.mp3)
+12-03 20:16:31.593  4598  4650 I python.stdout: W5S mp3_vod {"url": "http://127.0.0.1:8765/tone60.mp3", "load_ms": 1, "events": [], "loaded": false}
+12-03 20:16:31.593  4598  4650 I python.stdout:  
+12-03 20:16:31.593  4598  4650 W python.stderr: [WARNING] [Audio       ] No provider opens 'http' URLs (http://127.0.0.1:8765/vod/index.m3u8)
+12-03 20:16:31.593  4598  4650 I python.stdout: W5S hls_vod {"url": "http://127.0.0.1:8765/vod/index.m3u8", "load_ms": 0, "events": [], "loaded": false}
+12-03 20:16:31.593  4598  4650 I python.stdout:  
+12-03 20:16:31.594  4598  4650 W python.stderr: [WARNING] [Audio       ] No provider opens 'http' URLs (http://127.0.0.1:8765/live/index.m3u8)
+12-03 20:16:31.594  4598  4650 I python.stdout: W5S hls_live_drop {"url": "http://127.0.0.1:8765/live/index.m3u8", "load_ms": 0, "events": [], "loaded": false}
+12-03 20:16:31.594  4598  4650 I python.stdout:  
+12-03 20:16:31.594  4598  4650 W python.stderr: [WARNING] [Audio       ] No provider opens 'http' URLs (http://127.0.0.1:8765/tone60.mp3)
+12-03 20:16:31.594  4598  4650 I python.stdout: W5S mp3_drop {"url": "http://127.0.0.1:8765/tone60.mp3", "load_ms": 0, "events": [], "loaded": false}
+12-03 20:16:31.594  4598  4650 I python.stdout:  
+12-03 20:16:31.594  4598  4650 W python.stderr: [WARNING] [Audio       ] No provider opens 'http' URLs (http://127.0.0.1:9/x.mp3)
+12-03 20:16:31.594  4598  4650 I python.stdout: W5S refused {"url": "http://127.0.0.1:9/x.mp3", "load_ms": 0, "events": [], "loaded": false}
+12-03 20:16:31.594  4598  4650 I python.stdout:  
+12-03 20:16:31.594  4598  4650 W python.stderr: [WARNING] [Audio       ] No provider opens 'http' URLs (http://127.0.0.1:8765/missing.mp3)
+12-03 20:16:31.594  4598  4650 I python.stdout: W5S http_404 {"url": "http://127.0.0.1:8765/missing.mp3", "load_ms": 0, "events": [], "loaded": false}
+12-03 20:16:31.594  4598  4650 I python.stdout:  
+12-03 20:16:31.594  4598  4650 W python.stderr: [WARNING] [Audio       ] No provider opens 'http' URLs (http://no-such-host.invalid/a.mp3)
+12-03 20:16:31.594  4598  4650 I python.stdout: W5S http_unknown_host {"url": "http://no-such-host.invalid/a.mp3", "load_ms": 0, "events": [], "loaded": false}
+12-03 20:16:31.594  4598  4650 I python.stdout:  
+12-03 20:16:31.594  4598  4650 W python.stderr: [WARNING] [Audio       ] No provider opens 'https' URLs (https://no-such-host.invalid/a.mp3)
+12-03 20:16:31.594  4598  4650 I python.stdout: W5S https_unknown_host {"url": "https://no-such-host.invalid/a.mp3", "load_ms": 0, "events": [], "loaded": false}
+12-03 20:16:31.594  4598  4650 I python.stdout:  
+12-03 20:16:31.594  4598  4650 W python.stderr: [WARNING] [Audio       ] No provider opens 'http' URLs (http://127.0.0.1:8765/tone60.mp3)
+12-03 20:16:31.594  4598  4650 I python.stdout: W5S unload_early {"url": "http://127.0.0.1:8765/tone60.mp3", "load_ms": 0, "events": [], "loaded": false}
+12-03 20:16:31.594  4598  4650 I python.stdout:  
+12-03 20:16:31.594  4598  4650 I python.stdout: ACHECK DONE /data/user/0/org.kivyforge.audiocheck/files
+12-03 20:16:31.594  4598  4650 I python.stdout:  
+12-03 20:16:32.996  1280  2309 D AidlBufferPoolAcc: evictor expired: 2, evicted: 0
+12-03 20:16:33.292  1578  1760 E libprocessgroup: Unable to find usable controller for (uid, pid, v2_path): (10187, 3527, 1)
+12-03 20:16:33.297  1578  1760 E libprocessgroup: Unable to find usable controller for (uid, pid, v2_path): (10164, 1279, 1)
+12-03 20:16:33.297  1578  1760 W ActivityManager: Stale PhantomProcessRecord {bab6072 27224:7042:/0}, removing
+12-03 20:16:33.340  2310 15153 D IpClient/wlan0: interfaceLinkStateChanged: ifindex 47 up
+12-03 20:16:33.480  1578  2129 I MdnsReplySender: Sending {MdnsReplyInfo: /10.168.168.1:52587 to /10.168.168.1:52587, answers: 1, additionalAnswers: 1, knownAnswers: 0, sendDelayMs 0}
+12-03 20:16:33.607  1578  2123 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-03 20:16:33.610  1578  2123 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-03 20:16:33.610  1578  2123 D InetDiagMessage: Destroyed live tcp sockets for uids={10202} in 10ms
+12-03 20:16:33.611  1578  2123 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-03 20:16:33.613  1578  2123 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-03 20:16:33.613  1578  2123 D InetDiagMessage: Destroyed live tcp sockets for uids={20202} in 3ms
+12-03 20:16:34.141  1085  1153 I WifiHAL : Creating message to get link statistics; iface = 47
+12-03 20:16:34.202  4598  4665 D ProfileInstaller: Installing profile for org.kivyforge.audiocheck
+12-03 20:16:34.226  1868  1868 I pixel-thermal: VIRTUAL-SKIN:28.7862 raw data: VIRTUAL-SKIN:28786.2 VIRTUAL-SKIN-SUB-1:28786.2 VIRTUAL-SKIN-SUB-2:26291.4 VIRTUAL-SKIN-SUB-3:28186.9 charger_therm:31060 gnss_tcxo_therm:29168 modem_therm:30192 quiet_therm:28745 rffe_therm:28990 soc_therm:28967 usb_conn_therm:28478 
+12-03 20:16:34.227  2376  3423 D ImpulseStateSource: Notify clients: 100853
+12-03 20:16:34.244  1085  1153 E libbinder.IPCThreadState: binder thread pool (1 threads) starved for 103 ms
+12-03 20:16:34.244  1085  1085 I WifiHAL : Getting cached scan results, iface handle = 0xb400006d8a6cc690
+12-03 20:16:34.244  1085  1085 E WifiHAL : Creating message to get cached scan results
+12-03 20:16:34.256  1085  1085 I WifiHAL : In GetCachedScanResultsCommand::handleResponse
+12-03 20:16:34.288  1578  2114 I MlConnectedScorer: 1. stats.getStatusDataStall()=0
+12-03 20:16:34.289  1578  2114 I MlConnectedScorer: 2. stats.getStatusDataStall()=0
+12-03 20:16:34.289  1578  2114 I MlConnectedScorer: handleL2DataStallInMlScorer is true, shouldBlockBssid=false mBlockCurrentBssid=false
+12-03 20:16:34.677  1319  1319 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:getprop ro.product.model'
+12-03 20:16:34.820  1319  1319 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:getprop ro.build.version.sdk'
+12-03 20:16:35.050  1319  1319 I adbd    : adbd service requested 'exec:run-as 'org.kivyforge.audiocheck' 'cat' '/data/user/0/org.kivyforge.audiocheck/files/w5.json''
