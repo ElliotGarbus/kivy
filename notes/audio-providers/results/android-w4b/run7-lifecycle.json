@@ -1,0 +1,27 @@
+[
+  {
+    "type": "info",
+    "sdk": 37,
+    "phases": [
+      "lifecycle"
+    ]
+  },
+  {
+    "type": "volume",
+    "was": 19,
+    "max": 25
+  },
+  {
+    "type": "lifecycle",
+    "cycles": 50,
+    "seconds": 8.26,
+    "listeners_alive": 1,
+    "listeners_alive_after_0.3s": 0
+  },
+  {
+    "type": "dropped",
+    "sounds": 20,
+    "sounds_alive": 0,
+    "listeners_alive": 0
+  }
+]

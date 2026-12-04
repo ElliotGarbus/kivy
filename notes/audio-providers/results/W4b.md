@@ -120,6 +120,23 @@ Pixel 8a, master CI wheels with `69dafa569` laid over them (raw files in
 
 Neither run logged `audio sink is not ready`.
 
+The loop, damaged-file and lifecycle checks again with `69dafa569`
+(`run6-*`, `run7-lifecycle.json`), as the thread change touches all
+three:
+
+- Loop gaps (microphone, as above): none at the wraps for wav, flac, mp3,
+  ogg and m4a; opus 2-2.5 ms at every wrap; aac 26-40 ms at some. A few
+  1.5-4 ms dips in mp3, m4a and ogg fall between wraps, in clusters about
+  30-40 ms apart, which looks like room or microphone noise; ogg's 12-18
+  ms dips come as the tone starts, where `run4` had 4 ms.
+- Damaged files with `loop = True`: as in the table above; `on_error`
+  after 0.55 s (wav), 0.31 s (flac, ogg) and 0.89 s (m4a); mp3, opus and
+  aac raise `SoundLoadError`.
+- Lifecycle: no listener alive 0.3 s after the 50th `unload()` (one just
+  after it: `unload()` releases the players on the players' thread, which
+  holds the listeners until then), no dropped sound or listener alive, and
+  no error lines from the app or `MediaPlayer`/`NuPlayer`/`AudioTrack`.
+
 ## For W5 (Media3 routing)
 
 PLAN-WINDOWS W5: "Choose 2 if W4b step 5 finds `MediaPlayer.setLooping`

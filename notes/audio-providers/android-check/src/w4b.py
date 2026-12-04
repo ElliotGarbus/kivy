@@ -418,9 +418,17 @@ def lifecycle_rows(fixtures):
         sound.stop()
         sound.unload()
     gc.collect()
-    emit({"type": "lifecycle", "cycles": 50,
-          "seconds": round(time.monotonic() - t0, 2),
-          "listeners_alive": sum(1 for r in listeners if r() is not None)})
+    alive = sum(1 for r in listeners if r() is not None)
+    seconds = round(time.monotonic() - t0, 2)
+    # unload() releases the players on the players' thread, which holds
+    # the listeners until then.
+    pump(Clock, 0.3)
+    del sound
+    gc.collect()
+    emit({"type": "lifecycle", "cycles": 50, "seconds": seconds,
+          "listeners_alive": alive,
+          "listeners_alive_after_0.3s":
+              sum(1 for r in listeners if r() is not None)})
     dropped, sounds = [], []
     for _ in range(20):
         sound = SoundAndroidPlayer(source=path)
