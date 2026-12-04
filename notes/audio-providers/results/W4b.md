@@ -137,6 +137,31 @@ three:
   holds the listeners until then), no dropped sound or listener alive, and
   no error lines from the app or `MediaPlayer`/`NuPlayer`/`AudioTrack`.
 
+## Position stepping back early in a pass (2026-12-04, `d0798bd55`)
+
+M6's behavior suite (`aaa6d69ed`'s `test_audio_behavior.py`, with the http
+cases) on the Pixel 8a with the final #9582 code: 206 passed, 40 xfailed,
+1 failed, `test_pause[android-wav]`: it pauses once `get_pos()` is past
+0.2 s, and `get_pos()` right after read 0.124. The older `test_pause`
+waited a fixed 0.3 s, so it never saw this. Reruns of the `android` pause
+tests: 1 of 3 failed the same way (0.142); 2 of 4 runs in all.
+
+`android-check/run_pos.sh` (`src/posprobe.py`) reads `get_pos()` every
+10 ms over the first second of play, 6 plays each of `short1.wav`, `.mp3`
+and `.ogg` (`android-pos/posprobe.json`). The position starts moving
+0.14-0.23 s after `play()`, runs 40-70 ms ahead of the sound, and steps back
+once when it reads 0.22-0.25 s (the first `AudioTrack` timestamp replacing
+NuPlayer's estimate), then rises steadily: 18 of 18 plays, every format.
+WAV fails the test because it reaches 0.2 s soonest and lands at
+0.155-0.17, around the test's 0.15 s limit.
+
+Fix: `get_pos()` keeps the last position read from the player and reports
+it while a new reading is up to 0.25 s lower; `_seek_to()` (play, seek,
+stop, the loop fallback) and `_reset_transport()` (unload, errors, a
+gapless handover) clear it. After: the full suite 207 passed, 40 xfailed
+(`android-pos/behavior-after.log`), and the `android` pause tests passed
+in 5 of 5 more runs.
+
 ## For W5 (Media3 routing)
 
 PLAN-WINDOWS W5: "Choose 2 if W4b step 5 finds `MediaPlayer.setLooping`

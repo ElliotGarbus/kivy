@@ -85,6 +85,9 @@ class AudioCheckApp(App):
         if MODE == "sp8":
             asyncio.get_event_loop().create_task(self.check_sp8())
             return
+        if MODE == "pos":
+            asyncio.get_event_loop().create_task(self.check_pos())
+            return
         asyncio.get_event_loop().create_task(self.check())
 
     def on_pause(self):
@@ -106,6 +109,18 @@ class AudioCheckApp(App):
             log("SP8 opts", " ".join(SP8_OPTS), "block hint", SP8_BLOCK_HINT)
             name = await sp8.run(FIXTURES, out, SP8_OPTS, SP8_BLOCK_HINT)
             log("DONE", out, name)
+            self.status.text = "done"
+        except Exception:
+            log("FAIL", traceback.format_exc().replace("\n", " | "))
+            self.status.text = "failed"
+
+    async def check_pos(self):
+        out = Path(self.user_data_dir)
+        try:
+            await asyncio.sleep(0.5)
+            import posprobe
+            await posprobe.run(HERE / "s2" / "audio_fixtures", out, log)
+            log("DONE", out)
             self.status.text = "done"
         except Exception:
             log("FAIL", traceback.format_exc().replace("\n", " | "))

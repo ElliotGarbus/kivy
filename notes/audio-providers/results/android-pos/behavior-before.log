@@ -1,0 +1,22 @@
+.............xxxxx.....................xxxxxF....................xxxxx.. [ 29%]
+...................xxxxx........xxxxx.....................xxxxx......... [ 58%]
+........................................................................ [ 87%]
+.....xxxxx........xxxxx........                                          [100%]
+=================================== FAILURES ===================================
+___________________________ test_pause[android-wav] ____________________________
+
+audio = <test_audio_behavior._Harness object at 0x76e736dda0>
+
+    def test_pause(audio):
+        sound, events = audio.load()
+        sound.play()
+        # However long playback takes to start.
+        assert audio.wait_for(lambda: sound.get_pos() > 0.2, LATE_END + 0.2)
+        sound.pause()
+        assert sound.state == 'pause'
+        paused_at = sound.get_pos()
+>       assert paused_at > 0.15
+E       assert 0.124 > 0.15
+
+data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:399: AssertionError
+1 failed, 206 passed, 40 xfailed in 381.96s (0:06:21)
