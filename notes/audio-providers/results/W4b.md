@@ -95,6 +95,31 @@ dropped while playing: no `_Listener` or sound alive after `gc.collect()`,
 and no error lines from the app's process or `MediaPlayer`/`NuPlayer`/
 `AudioTrack` in logcat between the markers.
 
+## Player thread and held early seeks (2026-12-03, `69dafa569`)
+
+`69dafa569` moves every `MediaPlayer` call and listener onto one
+`HandlerThread`, runs seeks one at a time with `start()` waiting for them,
+and holds a seek of a player that started less than 0.5 s ago until its
+position moves (or the 0.5 s pass). The hold works around an Android bug:
+a seek that lands while a new player's decoder reports its first output
+format leaves the player silent until reset, every later `start()`
+completing at once or never (`audio sink is not ready` in logcat). Filed
+as [593149488](https://issuetracker.google.com/issues/593149488);
+`mediaplayer-issue-draft.md` has the analysis and `repro/seek-after-start/`
+a plain Java reproducer. With that app: seeks 60-90 ms after `start()`
+broke 8-10 of 120 players per run; waiting for the position to move first,
+0 of 120; pausing in the window and seeking 200 ms later, 0 of 120.
+
+Pixel 8a, master CI wheels with `69dafa569` laid over them (raw files in
+`android-w4b/fix-2026-12-03/`):
+
+| Run | Result |
+|---|---|
+| S2 from M6 `0c70365e6` (S2 `200f54a2f` tolerances), all tests | 188 passed, 40 xfailed; no `android` failures |
+| Seek-after-start probe (play, wait 0-400 ms, seek 0.5, stop, play, check the end; 8 per format and delay) plus `test_random_operations` | 0 of 336 players silent (before the hold: 1 of 8 at 60 ms for wav, flac, mp3, opus); `test_random_operations` passes for all 7 formats |
+
+Neither run logged `audio sink is not ready`.
+
 ## For W5 (Media3 routing)
 
 PLAN-WINDOWS W5: "Choose 2 if W4b step 5 finds `MediaPlayer.setLooping`

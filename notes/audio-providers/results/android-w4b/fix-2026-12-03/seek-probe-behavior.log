@@ -1,0 +1,5 @@
+xxxxx.......ssssssssssssssssssssssssssssss.............................. [ 85%]
+............                                                             [100%]
+=========================== short test summary info ============================
+SKIPPED [30] data/data/org.kivyforge.audiocheck/files/_python_bundle/app/s2/test_audio_behavior.py:626: android only
+49 passed, 30 skipped, 216 deselected, 5 xfailed in 702.83s (0:11:42)

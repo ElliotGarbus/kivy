@@ -26,6 +26,8 @@ import java.nio.ByteOrder;
  *
  * With --ez guard true, each delay is counted from the moment
  * getCurrentPosition() first moves past 0 instead of from start().
+ * With --ei pause_ms N, pause() comes at the delay and seekTo() N ms
+ * later.
  */
 public class MainActivity extends Activity {
     private static final String TAG = "SeekAfterStart";
@@ -46,6 +48,7 @@ public class MainActivity extends Activity {
     private TextView text;
     private String path;
     private boolean guard;
+    private int pauseMs;
     private int delayIndex;
     private int attempt;
     private MediaPlayer player;
@@ -77,7 +80,9 @@ public class MainActivity extends Activity {
             path = wav.getPath();
         }
         guard = getIntent().getBooleanExtra("guard", false);
-        show("file " + path + (guard ? ", guarded" : ""));
+        pauseMs = getIntent().getIntExtra("pause_ms", 0);
+        show("file " + path + (guard ? ", guarded" : "")
+                + (pauseMs > 0 ? ", seek " + pauseMs + " ms after pause" : ""));
         handler.post(this::nextTrial);
     }
 
@@ -145,7 +150,11 @@ public class MainActivity extends Activity {
                 "%d ms x%.1f", ts.getAnchorMediaTimeUs() / 1000,
                 ts.getMediaClockRate());
         player.pause();
-        player.seekTo(SEEK_MS);
+        if (pauseMs > 0) {
+            handler.postDelayed(() -> player.seekTo(SEEK_MS), pauseMs);
+        } else {
+            player.seekTo(SEEK_MS);
+        }
     }
 
     private void check() {
