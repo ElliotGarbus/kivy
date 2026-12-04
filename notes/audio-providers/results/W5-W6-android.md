@@ -1,7 +1,10 @@
 # W5/W6: `android` plays `http(s)` streams through Media3
 
-Draft PR [#9582](https://github.com/kivy/kivy/pull/9582), branch `audio-android-streams` (`2ae5dfc02`), stacked on
-[#9576](https://github.com/kivy/kivy/pull/9576) (`69dafa569`). Measured
+Draft PR [#9582](https://github.com/kivy/kivy/pull/9582), branch
+`audio-android-streams`, stacked on
+[#9576](https://github.com/kivy/kivy/pull/9576). Measured with `2ae5dfc02` on
+`69dafa569`; squashed afterwards as `6af4feeab` on `c8f9a8980` (same trees).
+Measured
 2026-12-03 on a Pixel 8a (API 37) in the android-check app: master CI wheels
 with the branch's audio Python files laid over them (`make_wheels.py`),
 Media3 1.11.1 (`media3-exoplayer`, `-hls`).
