@@ -35,6 +35,8 @@ def main():
     ap.add_argument("--radio", help="tools/radio_server.py base URL, "
                     "e.g. http://127.0.0.1:8766")
     ap.add_argument("--internet", help="a real internet radio URL")
+    ap.add_argument("--rtsp", help="tools/rtsp_server.py host, "
+                    "e.g. 127.0.0.1")
     ap.add_argument("--only", nargs="+", help="case names to run")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
@@ -59,7 +61,8 @@ def main():
             async def go():
                 try:
                     await w5_streams.run(args.base, args.out, args.radio,
-                                         args.internet, args.only)
+                                         args.internet, args.only,
+                                         args.rtsp)
                 finally:
                     self.stop()
             asyncio.get_event_loop().create_task(go())

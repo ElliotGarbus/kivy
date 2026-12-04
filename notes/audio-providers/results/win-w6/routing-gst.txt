@@ -1,0 +1,18 @@
+== KIVY_AUDIO_OUTPUT=(unset: S1 order)
+providers: ['gstplayer', 'sdl3', 'mediafoundation']
+schemes: {'gstplayer': ('http', 'https', 'rtsp', 'rtspt'), 'sdl3': (), 'mediafoundation': ('http', 'https')}
+http://127.0.0.1:63578/a.mp3  -> gstplayer; warnings: []
+http://127.0.0.1:63578/a.mp3 {'audio_output_provider': 'gstplayer'} -> gstplayer; warnings: []
+rtsp://127.0.0.1:8554/a  -> gstplayer; warnings: []
+== KIVY_AUDIO_OUTPUT=sdl3,mediafoundation,gstplayer
+providers: ['sdl3', 'mediafoundation', 'gstplayer']
+schemes: {'sdl3': (), 'mediafoundation': ('http', 'https'), 'gstplayer': ('http', 'https', 'rtsp', 'rtspt')}
+http://127.0.0.1:63580/a.mp3  -> mediafoundation; warnings: []
+http://127.0.0.1:63580/a.mp3 {'audio_output_provider': 'gstplayer'} -> gstplayer; warnings: []
+rtsp://127.0.0.1:8554/a  -> gstplayer; warnings: []
+== KIVY_AUDIO_OUTPUT=sdl3,mediafoundation
+providers: ['sdl3', 'mediafoundation']
+schemes: {'sdl3': (), 'mediafoundation': ('http', 'https')}
+http://127.0.0.1:63581/a.mp3  -> mediafoundation; warnings: []
+http://127.0.0.1:63581/a.mp3 {'audio_output_provider': 'gstplayer'} -> mediafoundation; warnings: ["Audio: Provider 'gstplayer' not found. Available: ['sdl3', 'mediafoundation'] Using the default provider."]
+rtsp://127.0.0.1:8554/a  -> None; warnings: ["Audio: No provider opens 'rtsp' URLs (rtsp://127.0.0.1:8554/a)"]

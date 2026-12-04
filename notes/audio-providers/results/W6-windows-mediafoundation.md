@@ -1,6 +1,7 @@
 # W6: `mediafoundation` streams (Windows)
 
-Branch `audio-mediafoundation-streams`: one commit `f4c0ebe4c` on #9567's
+Branch `audio-mediafoundation-streams`: one commit `9a9d4622d` (was
+`f4c0ebe4c`; amended 2026-12-03, see the end) on #9567's
 commit rebased onto S1 (`ffbde43ef`, the same change as `35cdc18f2`; the
 only conflict was `migration.rst`, both entries kept). Draft PR
 [#9583](https://github.com/kivy/kivy/pull/9583), "Media Foundation audio:
@@ -123,3 +124,17 @@ in `PROVIDER_CONFIGS` for Windows `http(s)` to stay on Media Foundation
   plays RTSP through it). The plan gives `rtsp` to `gstplayer` on Windows,
   so `mediafoundation` doesn't declare it; whether it should is a question
   for the plan (hand-off).
+
+## Amended: `play()` after an open failure (C2 item 8)
+
+M6's `test_audio_behavior.py` (#9577) runs every test over http for
+providers that declare `http`. `test_source_notaudio` and `test_damaged`
+failed for `mediafoundation`: `play()` after `on_error` reopened the URL,
+so a URL that can't be opened gave `on_play` and a second `on_error`;
+item 8 says `play()` afterwards does nothing. `9a9d4622d`: `play()` reopens
+only if the position had moved (a stream that dropped); otherwise it does
+nothing and `load()` tries again. The 404 test checks it. M6's suite for
+`mediafoundation`, local and http: 114 passed
+(`win-w6/m6-mediafoundation.xml`); `test_audio*.py`: 126 passed, 2
+xfailed. Found during W6 `gstplayer`, which has the same rule
+(`results/W6-windows-gstplayer.md`).

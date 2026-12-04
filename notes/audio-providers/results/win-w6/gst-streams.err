@@ -1,0 +1,15 @@
+Kivy: KIVY_DESKTOP_PATH_ID not set. If your application targets desktop platforms, set it to provide a user-friendly application name for directories. See https://kivy.org/doc/stable/guide/environment.html
+'C:/Users/ellio/PycharmProjects/KivyPRs-audio-master/.venv/Lib/site-packages/gstreamer_plugins_libs/lib/gio/modules\giolibproxy.dll': The specified module could not be found.
+Failed to load module: C:/Users/ellio/PycharmProjects/KivyPRs-audio-master/.venv/Lib/site-packages/gstreamer_plugins_libs/lib/gio/modules\giolibproxy.dll
+Audio: gstplayer: the stream stopped: Internal data stream error. (Could not update any variant playlist) (http://127.0.0.1:8765/live/index.m3u8)
+Audio: gstplayer: Could not connect to the server (the host name could not be resolved, the connection was refused, or the secure connection failed) (http://127.0.0.1:9/x.mp3)
+Audio: gstplayer: Not Found (HTTP 404) (http://127.0.0.1:8765/missing.mp3)
+Audio: gstplayer: Could not connect to the server (the host name could not be resolved, the connection was refused, or the secure connection failed) (http://no-such-host.invalid/a.mp3)
+Audio: gstplayer: Could not connect to the server (the host name could not be resolved, the connection was refused, or the secure connection failed) (https://no-such-host.invalid/a.mp3)
+Audio: gstplayer: the stream stopped: Server does not support seeking. (HTTP 200) (http://127.0.0.1:8766/radio.mp3)
+Audio: gstplayer: the stream ended (the server closed the connection) (http://127.0.0.1:8766/radio.mp3)
+Audio: gstplayer: Could not connect to the server (the host name could not be resolved, the connection was refused, or the secure connection failed) (http://127.0.0.1:8766/silent.mp3)
+Audio: gstplayer: the stream ended (the server closed the connection or stopped sending) (rtsp://127.0.0.1:8554/radio)
+Audio: gstplayer: the stream ended (the server closed the connection or stopped sending) (rtspt://127.0.0.1:8554/radio)
+Audio: gstplayer: Not found (rtsp://127.0.0.1:8554/missing)
+Audio: gstplayer: Could not open resource for reading and writing. (rtsp://127.0.0.1:9/x)

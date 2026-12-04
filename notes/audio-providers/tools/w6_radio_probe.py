@@ -1,5 +1,7 @@
-"""Plays each URL given with mediafoundation for a few seconds and prints
-pos and length every 0.5 s: why a live stream does or doesn't start.
+"""Plays each URL given with one provider (PROBE_PROVIDER: mediafoundation,
+the default, or gstplayer) for PROBE_SECONDS (8) and prints pos and length
+every 0.5 s: why a live stream does or doesn't start. PROBE_DELAY seconds
+(0) pass between load() and play().
 
     python w6_radio_probe.py URL [URL ...]
 """
@@ -10,18 +12,27 @@ import time
 os.environ.setdefault("KIVY_NO_ARGS", "1")
 
 from kivy.clock import Clock  # noqa: E402
-from kivy.core.audio_output.audio_mediafoundation import (  # noqa: E402
-    SoundMediaFoundation)
+
+if os.environ.get("PROBE_PROVIDER") == "gstplayer":
+    from kivy.core.audio_output.audio_gstplayer import (  # noqa: E402
+        SoundGstplayer as Provider)
+else:
+    from kivy.core.audio_output.audio_mediafoundation import (  # noqa: E402
+        SoundMediaFoundation as Provider)
 
 
 def probe(url, seconds=8):
     events = []
     t0 = time.monotonic()
-    s = SoundMediaFoundation(source=url)
+    s = Provider(source=url)
     for name in ("on_eos", "on_error", "on_stop"):
         s.bind(**{name: lambda snd, *a, n=name: events.append(
             (round(time.monotonic() - t0, 2), n) + a)})
     s.volume = 0.05
+    delay = float(os.environ.get("PROBE_DELAY", 0))
+    while time.monotonic() - t0 < delay:
+        Clock.tick()
+        time.sleep(0.02)
     s.play()
     rows = []
     while time.monotonic() - t0 < seconds:

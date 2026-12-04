@@ -1,0 +1,1080 @@
+{
+  "platform": "win",
+  "kivy": "3.0.0.dev0",
+  "base": "http://127.0.0.1:8765",
+  "providers": [
+    "gstplayer",
+    "sdl3"
+  ],
+  "cases": {
+    "mp3_vod": {
+      "url": "http://127.0.0.1:8765/tone60.mp3",
+      "load_ms": 172,
+      "load_error": null,
+      "transitions": [
+        {
+          "state": "play",
+          "length": 0,
+          "t": 0.17,
+          "pos": 0.0
+        },
+        {
+          "state": "play",
+          "length": 60.0,
+          "t": 0.56,
+          "pos": 0.0
+        },
+        {
+          "state": "pause",
+          "length": 60.0,
+          "t": 2.72,
+          "pos": 2.15
+        },
+        {
+          "state": "play",
+          "length": 60.0,
+          "t": 3.75,
+          "pos": 2.17
+        },
+        {
+          "state": "stop",
+          "length": 60.0,
+          "t": 7.91,
+          "pos": 0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.17,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 7.88,
+          "event": "on_eos",
+          "detail": null
+        },
+        {
+          "t": 7.88,
+          "event": "on_stop",
+          "detail": null
+        }
+      ],
+      "ms_to_moving": 485,
+      "length": 60.0,
+      "pos_after_2s": 2.15,
+      "pos_drift_while_paused": 0.0,
+      "pos_after_resume_1s": 3.23,
+      "seek_to": 57.0,
+      "pos_0.5s_after_seek": 57.46,
+      "on_eos": true,
+      "s_from_seek_to_eos": 2.59,
+      "state_at_end": "stop"
+    },
+    "hls_vod": {
+      "url": "http://127.0.0.1:8765/vod/index.m3u8",
+      "load_ms": 0,
+      "load_error": null,
+      "transitions": [
+        {
+          "state": "play",
+          "length": 0,
+          "t": 0.0,
+          "pos": 0.0
+        },
+        {
+          "state": "play",
+          "length": 60.15,
+          "t": 1.05,
+          "pos": 0.02
+        },
+        {
+          "state": "pause",
+          "length": 60.15,
+          "t": 3.22,
+          "pos": 2.2
+        },
+        {
+          "state": "play",
+          "length": 60.15,
+          "t": 4.28,
+          "pos": 2.22
+        },
+        {
+          "state": "stop",
+          "length": 60.15,
+          "t": 8.27,
+          "pos": 0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.0,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 8.23,
+          "event": "on_eos",
+          "detail": null
+        },
+        {
+          "t": 8.23,
+          "event": "on_stop",
+          "detail": null
+        }
+      ],
+      "ms_to_moving": 1141,
+      "length": 60.15,
+      "pos_after_2s": 2.2,
+      "pos_drift_while_paused": 0.0,
+      "pos_after_resume_1s": 3.26,
+      "seek_to": 57.15,
+      "pos_0.5s_after_seek": 57.74,
+      "on_eos": true,
+      "s_from_seek_to_eos": 2.36,
+      "state_at_end": "stop"
+    },
+    "hls_live_drop": {
+      "url": "http://127.0.0.1:8765/live/index.m3u8",
+      "load_ms": 0,
+      "load_error": null,
+      "transitions": [
+        {
+          "state": "play",
+          "length": 0,
+          "t": 0.0,
+          "pos": 0.0
+        },
+        {
+          "state": "stop",
+          "length": 0,
+          "t": 2.75,
+          "pos": 0
+        },
+        {
+          "state": "play",
+          "length": 0,
+          "t": 3.31,
+          "pos": 2.66
+        },
+        {
+          "state": "stop",
+          "length": 0,
+          "t": 14.16,
+          "pos": 0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.0,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 2.75,
+          "event": "on_stop",
+          "detail": null
+        },
+        {
+          "t": 3.31,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 14.09,
+          "event": "on_error",
+          "detail": "Internal data stream error. (Could not update any variant playlist)"
+        }
+      ],
+      "ms_to_moving": 188,
+      "length": 0,
+      "pos_before_seek": 2.09,
+      "pos_0.5s_after_seek0": 2.64,
+      "ms_to_moving_after_replay": 94,
+      "pos_after_replay": 2.76,
+      "pos_trace": [
+        [
+          3.41,
+          2.76
+        ],
+        [
+          3.98,
+          3.34
+        ],
+        [
+          4.55,
+          3.89
+        ],
+        [
+          5.12,
+          4.47
+        ],
+        [
+          5.7,
+          5.05
+        ],
+        [
+          6.27,
+          5.61
+        ],
+        [
+          6.84,
+          6.19
+        ],
+        [
+          7.41,
+          6.76
+        ],
+        [
+          7.98,
+          7.34
+        ],
+        [
+          8.55,
+          7.89
+        ],
+        [
+          9.11,
+          8.45
+        ],
+        [
+          9.67,
+          9.02
+        ],
+        [
+          10.23,
+          9.59
+        ],
+        [
+          10.8,
+          10.14
+        ],
+        [
+          11.38,
+          10.72
+        ],
+        [
+          11.95,
+          11.31
+        ]
+      ],
+      "pos_before_drop": 11.86,
+      "on_error_after_drop": true,
+      "s_from_drop": 1.52,
+      "state_after_drop": "stop",
+      "pos_after_drop": 0,
+      "ms_to_moving_after_restore": null,
+      "state_after_restore": "stop",
+      "pos_trace_after_restore": [
+        [
+          27.2,
+          0
+        ],
+        [
+          27.77,
+          0
+        ],
+        [
+          28.33,
+          0
+        ],
+        [
+          28.91,
+          0
+        ],
+        [
+          29.47,
+          0
+        ],
+        [
+          30.03,
+          0
+        ]
+      ]
+    },
+    "mp3_drop": {
+      "url": "http://127.0.0.1:8765/tone60.mp3",
+      "load_ms": 0,
+      "load_error": null,
+      "transitions": [
+        {
+          "state": "play",
+          "length": 0,
+          "t": 0.0,
+          "pos": 0.0
+        },
+        {
+          "state": "play",
+          "length": 60.0,
+          "t": 0.09,
+          "pos": 0.0
+        },
+        {
+          "state": "stop",
+          "length": 60.0,
+          "t": 2.83,
+          "pos": 0
+        },
+        {
+          "state": "play",
+          "length": 60.0,
+          "t": 3.41,
+          "pos": 0.0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.0,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 2.83,
+          "event": "on_stop",
+          "detail": null
+        },
+        {
+          "t": 3.41,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 55.69,
+          "event": "on_stop",
+          "detail": null
+        },
+        {
+          "t": 55.69,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 59.19,
+          "event": "on_stop",
+          "detail": null
+        }
+      ],
+      "ms_to_moving": 203,
+      "length": 60.0,
+      "pos_before_seek": 2.16,
+      "pos_0.5s_after_seek0": 0.56,
+      "ms_to_moving_after_replay": 94,
+      "pos_after_replay": 0.09,
+      "pos_trace": [
+        [
+          3.5,
+          0.09
+        ],
+        [
+          4.08,
+          0.68
+        ],
+        [
+          4.64,
+          1.24
+        ],
+        [
+          5.2,
+          1.8
+        ],
+        [
+          5.78,
+          2.38
+        ],
+        [
+          6.34,
+          2.95
+        ],
+        [
+          6.91,
+          3.51
+        ],
+        [
+          7.48,
+          4.08
+        ],
+        [
+          8.05,
+          4.64
+        ],
+        [
+          8.61,
+          5.21
+        ],
+        [
+          9.17,
+          5.78
+        ],
+        [
+          9.73,
+          6.33
+        ],
+        [
+          10.3,
+          6.9
+        ],
+        [
+          10.86,
+          7.46
+        ],
+        [
+          11.44,
+          8.03
+        ],
+        [
+          12.0,
+          8.59
+        ]
+      ],
+      "pos_before_drop": 9.16,
+      "on_error_after_drop": false,
+      "s_from_drop": 40.06,
+      "state_after_drop": "play",
+      "pos_after_drop": 49.25,
+      "ms_to_moving_after_restore": 93,
+      "state_after_restore": "play",
+      "pos_trace_after_restore": [
+        [
+          55.78,
+          0.11
+        ],
+        [
+          56.34,
+          0.68
+        ],
+        [
+          56.92,
+          1.26
+        ],
+        [
+          57.48,
+          1.81
+        ],
+        [
+          58.05,
+          2.37
+        ],
+        [
+          58.61,
+          2.94
+        ]
+      ]
+    },
+    "refused": {
+      "url": "http://127.0.0.1:9/x.mp3",
+      "load_ms": 0,
+      "load_error": null,
+      "transitions": [
+        {
+          "state": "play",
+          "length": 0,
+          "t": 0.0,
+          "pos": 0.0
+        },
+        {
+          "state": "stop",
+          "length": 0,
+          "t": 2.09,
+          "pos": 0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.0,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 2.06,
+          "event": "on_error",
+          "detail": "Could not connect to the server (the host name could not be resolved, the connection was refused, or the secure connection failed)"
+        }
+      ],
+      "on_error": true,
+      "s_to_error": 2.09,
+      "state": "stop"
+    },
+    "http_404": {
+      "url": "http://127.0.0.1:8765/missing.mp3",
+      "load_ms": 0,
+      "load_error": null,
+      "transitions": [
+        {
+          "state": "play",
+          "length": 0,
+          "t": 0.0,
+          "pos": 0.0
+        },
+        {
+          "state": "stop",
+          "length": 0,
+          "t": 0.09,
+          "pos": 0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.0,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 0.03,
+          "event": "on_error",
+          "detail": "Not Found (HTTP 404)"
+        }
+      ],
+      "on_error": true,
+      "s_to_error": 0.09,
+      "state": "stop"
+    },
+    "http_unknown_host": {
+      "url": "http://no-such-host.invalid/a.mp3",
+      "load_ms": 0,
+      "load_error": null,
+      "transitions": [
+        {
+          "state": "play",
+          "length": 0,
+          "t": 0.0,
+          "pos": 0.0
+        },
+        {
+          "state": "stop",
+          "length": 0,
+          "t": 0.09,
+          "pos": 0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.0,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 0.02,
+          "event": "on_error",
+          "detail": "Could not connect to the server (the host name could not be resolved, the connection was refused, or the secure connection failed)"
+        }
+      ],
+      "on_error": true,
+      "s_to_error": 0.09,
+      "state": "stop"
+    },
+    "https_unknown_host": {
+      "url": "https://no-such-host.invalid/a.mp3",
+      "load_ms": 0,
+      "load_error": null,
+      "transitions": [
+        {
+          "state": "play",
+          "length": 0,
+          "t": 0.0,
+          "pos": 0.0
+        },
+        {
+          "state": "stop",
+          "length": 0,
+          "t": 0.09,
+          "pos": 0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.0,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 0.03,
+          "event": "on_error",
+          "detail": "Could not connect to the server (the host name could not be resolved, the connection was refused, or the secure connection failed)"
+        }
+      ],
+      "on_error": true,
+      "s_to_error": 0.09,
+      "state": "stop"
+    },
+    "unload_early": {
+      "url": "http://127.0.0.1:8765/tone60.mp3",
+      "load_ms": 0,
+      "load_error": null,
+      "transitions": [
+        {
+          "state": "stop",
+          "length": 0,
+          "t": 0.0,
+          "pos": 0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.0,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 0.0,
+          "event": "on_stop",
+          "detail": null
+        }
+      ],
+      "events_after_unload": 0,
+      "state": "stop"
+    },
+    "radio_stall": {
+      "url": "http://127.0.0.1:8766/radio.mp3",
+      "load_ms": 0,
+      "load_error": null,
+      "transitions": [
+        {
+          "state": "play",
+          "length": 0,
+          "t": 0.0,
+          "pos": 0.0
+        },
+        {
+          "state": "stop",
+          "length": 0,
+          "t": 2.75,
+          "pos": 0
+        },
+        {
+          "state": "play",
+          "length": 0,
+          "t": 3.33,
+          "pos": 2.67
+        },
+        {
+          "state": "stop",
+          "length": 0,
+          "t": 29.45,
+          "pos": 0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.0,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 2.75,
+          "event": "on_stop",
+          "detail": null
+        },
+        {
+          "t": 3.33,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 29.39,
+          "event": "on_error",
+          "detail": "Server does not support seeking. (HTTP 200)"
+        }
+      ],
+      "ms_to_moving": 187,
+      "length": 0,
+      "pos_before_seek": 2.09,
+      "pos_0.5s_after_seek0": 2.65,
+      "ms_to_moving_after_replay": 93,
+      "pos_after_replay": 2.76,
+      "pos_trace": [
+        [
+          3.42,
+          2.76
+        ],
+        [
+          3.98,
+          3.33
+        ],
+        [
+          4.55,
+          3.9
+        ],
+        [
+          5.12,
+          4.46
+        ],
+        [
+          5.7,
+          5.05
+        ],
+        [
+          6.28,
+          5.63
+        ],
+        [
+          6.86,
+          6.2
+        ],
+        [
+          7.44,
+          6.78
+        ],
+        [
+          8.0,
+          7.35
+        ],
+        [
+          8.56,
+          7.91
+        ],
+        [
+          9.12,
+          8.46
+        ],
+        [
+          9.69,
+          9.03
+        ],
+        [
+          10.25,
+          9.6
+        ],
+        [
+          10.83,
+          10.16
+        ],
+        [
+          11.39,
+          10.73
+        ],
+        [
+          11.97,
+          11.31
+        ]
+      ],
+      "pos_before_drop": 11.9,
+      "on_error_after_drop": true,
+      "s_from_drop": 16.89,
+      "state_after_drop": "stop",
+      "pos_after_drop": 0,
+      "ms_to_moving_after_restore": null,
+      "state_after_restore": "stop",
+      "pos_trace_after_restore": [
+        [
+          42.59,
+          0
+        ],
+        [
+          43.16,
+          0
+        ],
+        [
+          43.72,
+          0
+        ],
+        [
+          44.3,
+          0
+        ],
+        [
+          44.86,
+          0
+        ],
+        [
+          45.44,
+          0
+        ]
+      ]
+    },
+    "radio_close": {
+      "url": "http://127.0.0.1:8766/radio.mp3",
+      "load_ms": 0,
+      "load_error": null,
+      "transitions": [
+        {
+          "state": "play",
+          "length": 0,
+          "t": 0.0,
+          "pos": 0.0
+        },
+        {
+          "state": "stop",
+          "length": 0,
+          "t": 2.75,
+          "pos": 0
+        },
+        {
+          "state": "play",
+          "length": 0,
+          "t": 3.33,
+          "pos": 2.69
+        },
+        {
+          "state": "stop",
+          "length": 0,
+          "t": 21.19,
+          "pos": 0
+        },
+        {
+          "state": "play",
+          "length": 0,
+          "t": 105.59,
+          "pos": 20.496
+        },
+        {
+          "state": "stop",
+          "length": 0,
+          "t": 105.69,
+          "pos": 0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.0,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 2.75,
+          "event": "on_stop",
+          "detail": null
+        },
+        {
+          "t": 3.33,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 21.16,
+          "event": "on_eos",
+          "detail": null
+        },
+        {
+          "t": 21.16,
+          "event": "on_stop",
+          "detail": null
+        },
+        {
+          "t": 105.59,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 105.62,
+          "event": "on_eos",
+          "detail": null
+        },
+        {
+          "t": 105.62,
+          "event": "on_stop",
+          "detail": null
+        }
+      ],
+      "ms_to_moving": 187,
+      "length": 0,
+      "pos_before_seek": 2.1,
+      "pos_0.5s_after_seek0": 2.67,
+      "ms_to_moving_after_replay": 93,
+      "pos_after_replay": 2.79,
+      "pos_trace": [
+        [
+          3.42,
+          2.79
+        ],
+        [
+          3.98,
+          3.35
+        ],
+        [
+          4.56,
+          3.93
+        ],
+        [
+          5.12,
+          4.48
+        ],
+        [
+          5.69,
+          5.05
+        ],
+        [
+          6.25,
+          5.62
+        ],
+        [
+          6.81,
+          6.18
+        ],
+        [
+          7.38,
+          6.73
+        ],
+        [
+          7.94,
+          7.3
+        ],
+        [
+          8.52,
+          7.88
+        ],
+        [
+          9.08,
+          8.44
+        ],
+        [
+          9.64,
+          9.0
+        ],
+        [
+          10.2,
+          9.57
+        ],
+        [
+          10.77,
+          10.13
+        ],
+        [
+          11.34,
+          10.7
+        ],
+        [
+          11.91,
+          11.27
+        ]
+      ],
+      "pos_before_drop": 11.83,
+      "on_error_after_drop": false,
+      "s_from_drop": 90.06,
+      "state_after_drop": "stop",
+      "pos_after_drop": 0,
+      "ms_to_moving_after_restore": null,
+      "state_after_restore": "stop",
+      "pos_trace_after_restore": [
+        [
+          115.62,
+          0
+        ],
+        [
+          116.19,
+          0
+        ],
+        [
+          116.75,
+          0
+        ],
+        [
+          117.33,
+          0
+        ],
+        [
+          117.89,
+          0
+        ],
+        [
+          118.47,
+          0
+        ]
+      ]
+    },
+    "silent_server": {
+      "url": "http://127.0.0.1:8766/silent.mp3",
+      "load_ms": 0,
+      "load_error": null,
+      "transitions": [
+        {
+          "state": "play",
+          "length": 0,
+          "t": 0.0,
+          "pos": 0.0
+        },
+        {
+          "state": "stop",
+          "length": 0,
+          "t": 15.09,
+          "pos": 0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.0,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 15.03,
+          "event": "on_error",
+          "detail": "Could not connect to the server (the host name could not be resolved, the connection was refused, or the secure connection failed)"
+        }
+      ],
+      "on_error": true,
+      "s_to_error": 15.09,
+      "state": "stop"
+    },
+    "internet_radio": {
+      "url": "https://ice1.somafm.com/groovesalad-128-mp3",
+      "load_ms": 0,
+      "load_error": null,
+      "transitions": [
+        {
+          "state": "play",
+          "length": 0,
+          "t": 0.0,
+          "pos": 0.0
+        }
+      ],
+      "events": [
+        {
+          "t": 0.0,
+          "event": "on_play",
+          "detail": null
+        },
+        {
+          "t": 10.89,
+          "event": "on_stop",
+          "detail": null
+        }
+      ],
+      "ms_to_moving": 562,
+      "pos_trace": [
+        [
+          0.56,
+          0.08
+        ],
+        [
+          1.59,
+          1.11
+        ],
+        [
+          2.62,
+          2.15
+        ],
+        [
+          3.66,
+          3.18
+        ],
+        [
+          4.69,
+          4.2
+        ],
+        [
+          5.72,
+          5.23
+        ],
+        [
+          6.75,
+          6.26
+        ],
+        [
+          7.78,
+          7.3
+        ],
+        [
+          8.81,
+          8.33
+        ],
+        [
+          9.84,
+          9.36
+        ]
+      ],
+      "length": 0,
+      "state": "play"
+    }
+  }
+}

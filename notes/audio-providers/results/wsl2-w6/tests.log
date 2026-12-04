@@ -1,0 +1,8 @@
+........................................................................ [ 62%]
+.............Fx............................                              [100%]
+=================================== FAILURES ===================================
+___________ test_real_provider_raises_for_a_missing_file[gstplayer] ____________
+[XPASS(strict)] does not raise SoundLoadError yet
+=========================== short test summary info ============================
+FAILED kivy/tests/test_audio_contracts.py::test_real_provider_raises_for_a_missing_file[gstplayer]
+1 failed, 113 passed, 1 xfailed in 11.49s

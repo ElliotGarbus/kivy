@@ -233,10 +233,11 @@ async def case_unload_early(url):
                     state=w.sound.state)
 
 
-async def run(base, out, radio=None, internet=None, only=None):
+async def run(base, out, radio=None, internet=None, only=None, rtsp=None):
     '''``radio``: base URL of tools/radio_server.py (an endless MP3, as
     from Icecast), for the stall and close cases. ``internet``: a real
-    radio station URL. ``only``: names of the cases to run.'''
+    radio station URL. ``rtsp``: host of tools/rtsp_server.py (RTSP on
+    8554, control on 8555). ``only``: names of the cases to run.'''
     import kivy
     from kivy.core.audio_output import SoundLoader
     from kivy.utils import platform
@@ -263,6 +264,18 @@ async def run(base, out, radio=None, internet=None, only=None):
         ]
     if internet:
         cases.append(("internet_radio", case_listen(internet)))
+    if rtsp:
+        rtsp_control = "http://{}:8555".format(rtsp)
+        cases += [
+            ("rtsp_stall", case_live(
+                rtsp_control, "rtsp://{}:8554/radio".format(rtsp),
+                watch_after=90, drop="stall")),
+            ("rtspt_close", case_live(
+                rtsp_control, "rtspt://{}:8554/radio".format(rtsp),
+                watch_after=90, drop="close")),
+            ("rtsp_404", case_fail("rtsp://{}:8554/missing".format(rtsp))),
+            ("rtsp_refused", case_fail("rtsp://127.0.0.1:9/x")),
+        ]
     result = {"platform": platform, "kivy": kivy.__version__, "base": base,
               "providers": SoundLoader.available_providers(),
               "cases": {}}
