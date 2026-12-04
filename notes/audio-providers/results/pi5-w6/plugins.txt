@@ -1,0 +1,5 @@
+  souphttpsrc: yes
+  hlsdemux2: yes
+  hlsdemux: yes
+  dashdemux2: yes
+  rtspsrc: yes

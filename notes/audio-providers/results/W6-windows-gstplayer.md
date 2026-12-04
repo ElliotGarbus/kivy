@@ -11,8 +11,10 @@ network streams". Pure Python: no rebuild over #9575.
 
 Windows 11 26100, Python 3.12, GStreamer 1.28.9 wheels; WSL2 Ubuntu 26.04,
 Python 3.14, GStreamer 1.28.2 (`~/kivy-w6g`, upstream deps, script
-`KivyPRs-audio-master/scratch/wsl_w6g.sh`). The Pi 5 was unreachable
-(host off); not run there.
+`KivyPRs-audio-master/scratch/wsl_w6g.sh`); Pi 5, Raspberry Pi OS,
+Python 3.13, GStreamer 1.26.2 (`a3c6f6e74`, `pi/run_w6g_on_pi.sh`,
+`pi5-w6/`, 2026-12-04; `souphttpsrc`, `hlsdemux2`, `dashdemux2`, `rtspsrc`
+all present).
 
 ## What the provider does
 
@@ -47,29 +49,30 @@ Python 3.14, GStreamer 1.28.2 (`~/kivy-w6g`, upstream deps, script
 ## Stream cases
 
 `tools/w6_streams.py --provider gstplayer` on Windows, `--provider loader`
-on WSL2 (`gstplayer` is first there), with SP4's server, `radio_server.py`
+on WSL2 and the Pi (`gstplayer` is first there), with SP4's server, `radio_server.py`
 and `rtsp_server.py` (new: RTSP on 8554 `/radio`, MPEG audio as RTP
 payload type 14 interleaved over TCP, UDP SETUP answered 461; control on
 8555 `/stall`, `/close`, `/restore`). The RTSP cases are new in
 `android-check/src/w5_streams.py` (`rtsp=HOST`): `rtsp_stall` (`rtsp://`),
 `rtspt_close`, `rtsp_404`, `rtsp_refused`. Results:
-`win-w6/gst-streams.json`, `wsl2-w6/gst-streams.json`; `tools/w6_gst_table.py
-RESULT.json` prints one line per case. Before this commit (#9575's code):
-`win-w6/gst-baseline.json`.
+`win-w6/gst-streams.json`, `wsl2-w6/gst-streams.json`,
+`pi5-w6/gst-streams.json`; `tools/w6_gst_table.py RESULT.json` prints one
+line per case. Before this commit (#9575's code): `win-w6/gst-baseline.json`.
 
-| Case | Windows | WSL2 |
-|---|---|---|
-| MP3, HLS on demand | moving 0.19 s, `length` 60.0 / 60.15, `on_eos` | 0.1 / 0.4 s, same |
-| HLS live, playlist stops | `length` 0, `seek(0)` ignored, rejoin at 0.09; `on_error` "the stream stopped: Internal data stream error. (Could not update any variant playlist)" 0.75 s later; plays again | 1.8 s; same |
-| Radio, stall | rejoin at 0.11; `on_error` "the stream stopped: Server does not support seeking. (HTTP 200)" 16.3 s later; plays again | 16.8 s |
-| Radio, server closes | `on_error` "the stream ended (the server closed the connection)" 8.1 s later | 8.4 s |
-| Refused, 404, unknown host http/https | "Could not connect to the server (...)" 2.1 s; "Not Found (HTTP 404)", "Could not connect ..." under 0.1 s | all under 0.1 s |
-| Server that never answers | "Could not connect ..." at 15.0 s | 15.0 s |
-| SomaFM `https` | moving 0.56 s, `length` 0 | 0.61 s |
-| RTSP stall (`rtsp://`) | moving 2.2 s (jitter buffer), rejoin at 0.05; `on_error` "the stream ended (... or stopped sending)" 27.1 s after the stall; plays again | 26.8 s |
-| RTSP close (`rtspt://`) | the same `on_error` 4.2 s after the close | 2.4 s |
-| RTSP 404, refused | "Not found" 0.03 s; "Could not open resource for reading and writing." 2.1 s | under 0.1 s |
-| Unload before open | no event | no event |
+| Case | Windows | WSL2 | Pi 5 |
+|---|---|---|---|
+| MP3, HLS on demand | moving 0.19 s, `length` 60.0 / 60.15, `on_eos` | 0.1 / 0.4 s, same | 0.2 / 3.9 s, same (HLS: the duration, so preroll, arrives at 3.7 s) |
+| MP3 on demand, server drops connections | keeps playing what it fetched: no event 40 s after the drop | same | same |
+| HLS live, playlist stops | `length` 0, `seek(0)` ignored, rejoin at 0.09; `on_error` "the stream stopped: Internal data stream error. (Could not update any variant playlist)" 0.75 s later; plays again | 1.8 s; same | 1.8 s; same |
+| Radio, stall | rejoin at 0.11; `on_error` "the stream stopped: Server does not support seeking. (HTTP 200)" 16.3 s later; plays again | 16.8 s | 16.7 s |
+| Radio, server closes | `on_error` "the stream ended (the server closed the connection)" 8.1 s later | 8.4 s | 8.1 s |
+| Refused, 404, unknown host http/https | "Could not connect to the server (...)" 2.1 s; "Not Found (HTTP 404)", "Could not connect ..." under 0.1 s | all under 0.1 s | all under 0.1 s |
+| Server that never answers | "Could not connect ..." at 15.0 s | 15.0 s | 15.1 s |
+| SomaFM `https` | moving 0.56 s, `length` 0 | 0.61 s | 0.71 s |
+| RTSP stall (`rtsp://`) | moving 2.2 s (jitter buffer), rejoin at 0.05; `on_error` "the stream ended (... or stopped sending)" 27.1 s after the stall; plays again | 26.8 s | moving 2.3 s, rejoin at 0.14; 28.8 s |
+| RTSP close (`rtspt://`) | the same `on_error` 4.2 s after the close | 2.4 s | 2.6 s |
+| RTSP 404, refused | "Not found" 0.03 s; "Could not open resource for reading and writing." 2.1 s | under 0.1 s | under 0.1 s |
+| Unload before open | no event | no event | no event |
 
 The radio stall text is GStreamer's: `souphttpsrc` times out after 15 s,
 reconnects with a Range request, and the server answers 200.
@@ -118,7 +121,9 @@ In that tree, with master's order, #9583's
   `_NOT_RAISING_YET` entry, which #9575 makes pass
   (`win-w6/gst-tests.xml`). The XPASS fails the run, so the stack's #9575
   commit now removes the entry (`fb8879280`); the contract and `gstplayer`
-  test files then give 86 passed, 1 xfailed (`sdl3`) on Windows.
+  test files then give 86 passed, 1 xfailed (`sdl3`) on Windows. On the Pi
+  5 (`a3c6f6e74`, the same four test files as WSL2): 114 passed, 1 xfailed
+  (`sdl3`) (`pi5-w6/tests.log`).
 - M6's `test_audio_behavior.py` (#9577, `a55109d3b`), run from a scratch
   copy (`-p kivy.tests.conftest`):
   - `gstplayer` on this branch, local files and `http-mp3`: no failures
