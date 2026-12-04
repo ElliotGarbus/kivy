@@ -13,7 +13,8 @@ it runs ``s2/test_audio_behavior.py`` with pytest inside the running app
 and writes ``behavior.xml`` and ``behavior.log``. With ``w4b`` (run_w4b.sh),
 it runs ``w4b.run()`` and writes ``w4b.json``. With ``w5`` (run_w5.sh),
 it runs ``w5_streams.run()`` against the SP4 stream server and writes
-``w5.json``.
+``w5.json``. With ``sp8`` (run_sp8.sh), it runs ``sp8.run()`` with the
+options in the launch intent's ``sp8`` extra and writes ``sp8-<opts>.json``.
 """
 
 import asyncio
@@ -21,15 +22,33 @@ import contextlib
 import traceback
 from pathlib import Path
 
-from kivy.app import App
-from kivy.uix.label import Label
-
 HERE = Path(__file__).resolve().parent
 FIXTURES = HERE / "fixtures"
 MODE_FILE = HERE / "mode.txt"
 MODE = MODE_FILE.read_text().strip() if MODE_FILE.exists() else "w1"
 LABEL_FILE = HERE / "label.txt"
 LABEL = LABEL_FILE.read_text().strip() if LABEL_FILE.exists() else "w1"
+
+SP8_OPTS = []
+SP8_BLOCK_HINT = None
+if MODE == "sp8":
+    import ctypes
+
+    from jnius import autoclass
+    intent = autoclass("org.kivy.android.PythonActivity").mActivity.getIntent()
+    SP8_OPTS = (intent.getStringExtra("sp8") or "count bg").split()
+    # SDL reads the hint once, when its video subsystem starts (the window).
+    sdl = ctypes.CDLL("libSDL3.so")
+    sdl.SDL_SetHint.argtypes = [ctypes.c_char_p, ctypes.c_char_p]
+    sdl.SDL_GetHint.argtypes = [ctypes.c_char_p]
+    sdl.SDL_GetHint.restype = ctypes.c_char_p
+    if "block0" in SP8_OPTS:
+        sdl.SDL_SetHint(b"SDL_ANDROID_BLOCK_ON_PAUSE", b"0")
+    SP8_BLOCK_HINT = sdl.SDL_GetHint(b"SDL_ANDROID_BLOCK_ON_PAUSE")
+    SP8_BLOCK_HINT = SP8_BLOCK_HINT.decode() if SP8_BLOCK_HINT else None
+
+from kivy.app import App  # noqa: E402
+from kivy.uix.label import Label  # noqa: E402
 
 if MODE == "sp7":
     import sp7
@@ -63,7 +82,34 @@ class AudioCheckApp(App):
         if MODE == "w5":
             asyncio.get_event_loop().create_task(self.check_w5())
             return
+        if MODE == "sp8":
+            asyncio.get_event_loop().create_task(self.check_sp8())
+            return
         asyncio.get_event_loop().create_task(self.check())
+
+    def on_pause(self):
+        if MODE == "sp8":
+            import sp8
+            sp8.lifecycle("on_pause")
+        return True
+
+    def on_resume(self):
+        if MODE == "sp8":
+            import sp8
+            sp8.lifecycle("on_resume")
+
+    async def check_sp8(self):
+        out = Path(self.user_data_dir)
+        try:
+            await asyncio.sleep(0.5)
+            import sp8
+            log("SP8 opts", " ".join(SP8_OPTS), "block hint", SP8_BLOCK_HINT)
+            name = await sp8.run(FIXTURES, out, SP8_OPTS, SP8_BLOCK_HINT)
+            log("DONE", out, name)
+            self.status.text = "done"
+        except Exception:
+            log("FAIL", traceback.format_exc().replace("\n", " | "))
+            self.status.text = "failed"
 
     async def check_w5(self):
         out = Path(self.user_data_dir)

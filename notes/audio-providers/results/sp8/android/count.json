@@ -1,0 +1,85 @@
+[
+  {
+    "item": "count",
+    "provider": "sdl3",
+    "loop": true,
+    "loaded": 512,
+    "playing": 512,
+    "failure": null,
+    "errors": [],
+    "n_errors": 0,
+    "seconds": 35.1
+  },
+  {
+    "item": "count",
+    "provider": "android",
+    "loop": true,
+    "loaded": 48,
+    "playing": 40,
+    "failure": [
+      "on_error",
+      41,
+      "MediaPlayer error: unknown error (1, -19)"
+    ],
+    "errors": [
+      [
+        41,
+        "MediaPlayer error: unknown error (1, -19)"
+      ],
+      [
+        42,
+        "MediaPlayer error: unknown error (1, -19)"
+      ],
+      [
+        43,
+        "MediaPlayer error: unknown error (1, -19)"
+      ],
+      [
+        44,
+        "MediaPlayer error: unknown error (1, -19)"
+      ],
+      [
+        45,
+        "MediaPlayer error: unknown error (1, -19)"
+      ]
+    ],
+    "n_errors": 8,
+    "seconds": 6.9
+  },
+  {
+    "item": "count",
+    "provider": "android",
+    "loop": false,
+    "loaded": 48,
+    "playing": 40,
+    "failure": [
+      "on_error",
+      41,
+      "MediaPlayer error: unknown error (1, -19)"
+    ],
+    "errors": [
+      [
+        41,
+        "MediaPlayer error: unknown error (1, -19)"
+      ],
+      [
+        42,
+        "MediaPlayer error: unknown error (1, -19)"
+      ],
+      [
+        43,
+        "MediaPlayer error: unknown error (1, -19)"
+      ],
+      [
+        44,
+        "MediaPlayer error: unknown error (1, -19)"
+      ],
+      [
+        45,
+        "MediaPlayer error: unknown error (1, -19)"
+      ]
+    ],
+    "n_errors": 8,
+    "seconds": 10.0
+  }
+]

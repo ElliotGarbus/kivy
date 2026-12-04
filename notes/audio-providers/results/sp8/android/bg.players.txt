@@ -1,0 +1,24 @@
+== 1 before 07:32:30.452 pid 21297
+  AudioPlaybackConfiguration piid:88119 deviceIds:[3] type:AAudio u/pid:10333/21297 state:started mutedState:none
+== 1 background 1s 07:32:32.055 pid 21297
+  AudioPlaybackConfiguration piid:88119 deviceIds:[3] type:AAudio u/pid:10333/21297 state:paused mutedState:none
+== 1 background 4s 07:32:35.487 pid 21297
+  AudioPlaybackConfiguration piid:88119 deviceIds:[3] type:AAudio u/pid:10333/21297 state:paused mutedState:none
+== 1 after 07:32:39.117 pid 21297
+  AudioPlaybackConfiguration piid:88119 deviceIds:[3] type:AAudio u/pid:10333/21297 state:started mutedState:none
+== 2 before 07:32:43.997 pid 21297
+  AudioPlaybackConfiguration piid:88119 deviceIds:[3] type:AAudio u/pid:10333/21297 state:started mutedState:none
+  AudioPlaybackConfiguration piid:88127 deviceIds:[3] type:android.media.MediaPlayer u/pid:10333/21297 state:started mutedState:none
+  AudioPlaybackConfiguration piid:88135 deviceIds:[] type:android.media.MediaPlayer u/pid:10333/21297 state:idle mutedState:none
+== 2 background 1s 07:32:45.532 pid 21297
+  AudioPlaybackConfiguration piid:88119 deviceIds:[3] type:AAudio u/pid:10333/21297 state:paused mutedState:none
+  AudioPlaybackConfiguration piid:88127 deviceIds:[3] type:android.media.MediaPlayer u/pid:10333/21297 state:started mutedState:none
+  AudioPlaybackConfiguration piid:88135 deviceIds:[] type:android.media.MediaPlayer u/pid:10333/21297 state:idle mutedState:none
+== 2 background 4s 07:32:48.925 pid 21297
+  AudioPlaybackConfiguration piid:88119 deviceIds:[3] type:AAudio u/pid:10333/21297 state:paused mutedState:none
+  AudioPlaybackConfiguration piid:88127 deviceIds:[3] type:android.media.MediaPlayer u/pid:10333/21297 state:started mutedState:none
+  AudioPlaybackConfiguration piid:88135 deviceIds:[] type:android.media.MediaPlayer u/pid:10333/21297 state:idle mutedState:none
+== 2 after 07:32:52.544 pid 21297
+  AudioPlaybackConfiguration piid:88119 deviceIds:[3] type:AAudio u/pid:10333/21297 state:started mutedState:none
+  AudioPlaybackConfiguration piid:88127 deviceIds:[3] type:android.media.MediaPlayer u/pid:10333/21297 state:stopped mutedState:none
+  AudioPlaybackConfiguration piid:88135 deviceIds:[] type:android.media.MediaPlayer u/pid:10333/21297 state:started mutedState:none
