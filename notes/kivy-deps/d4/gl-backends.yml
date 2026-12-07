@@ -1,0 +1,92 @@
+name: D4 GL backends
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      kivy_ref:
+        description: kivy/kivy ref to test
+        default: master
+
+env:
+  KIVY_REF: ${{ inputs.kivy_ref || 'master' }}
+  PYTHON_VERSION: '3.12'
+
+jobs:
+  wheel:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: kivy/kivy
+          ref: ${{ env.KIVY_REF }}
+          path: kivy-src
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          architecture: x64
+      - name: Build wheel
+        run: |
+          python -m pip install -U pip build
+          python -m build --wheel --outdir dist kivy-src
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheel
+          path: dist/*.whl
+
+  probe:
+    needs: wheel
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [windows-2025, windows-11-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: kivy/kivy
+          ref: ${{ env.KIVY_REF }}
+          path: kivy-src
+          sparse-checkout: examples
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          architecture: x64
+      - uses: actions/download-artifact@v4
+        with:
+          name: wheel
+          path: dist
+      - name: Install
+        shell: pwsh
+        run: |
+          python -m pip install -U pip
+          $whl = (Get-ChildItem dist\*.whl).FullName
+          python -m pip install "${whl}[base,dev,glew,angle]" pillow
+      - name: Machine
+        shell: pwsh
+        run: |
+          python -c "import platform, struct; print(platform.platform(), platform.machine(), struct.calcsize('P') * 8, 'bit python')"
+          Get-CimInstance Win32_VideoController | Format-List Name, DriverVersion, AdapterCompatibility
+          Get-CimInstance Win32_Processor | Format-List Name
+      - name: Probes
+        run: python d4/run.py ${{ matrix.runner }} python kivy-src results
+      - name: Test suite (backends that started)
+        shell: pwsh
+        run: |
+          $s = Get-Content results\${{ matrix.runner }}\summary.json | ConvertFrom-Json
+          $ok = @('glew', 'sdl3', 'angle_sdl3') | Where-Object { $s.backends.$_.info.ok }
+          Write-Host "Backends that started: $($ok -join ', ')"
+          if ($ok) { python d4/runtests.py ${{ matrix.runner }} python kivy-src results --backends ($ok -join ',') }
+      - name: Summary
+        if: always()
+        shell: pwsh
+        run: |
+          Get-Content results\${{ matrix.runner }}\summary.json -ErrorAction SilentlyContinue
+          Get-Content results\${{ matrix.runner }}\tests_summary.json -ErrorAction SilentlyContinue
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ matrix.runner }}
+          path: results

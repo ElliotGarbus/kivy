@@ -1,0 +1,33 @@
+angle_sdl3 under Mesa 26.3.1's opengl32.dll (GALLIUM_DRIVER=d3d12, or unset),
+RTX 2060, driver 32.0.16.1060. Main thread after 15 s, py-spy dump --native:
+
+    NtWaitForSingleObject (ntdll.dll)
+    WaitForSingleObjectEx (KERNELBASE.dll)
+    NVDEV_Thunk (nvwgf2umx.dll)
+    NVDEV_Thunk (nvwgf2umx.dll)
+    NVENCODEAPI_Thunk (nvwgf2umx.dll)
+    NVAPI_DirectMethods (nvwgf2umx.dll)
+    OpenAdapter10 (nvwgf2umx.dll)
+    OpenAdapter12 (nvwgf2umx.dll)
+    0x7ffab45fcba1 (D3D12Core.dll)
+    0x7ffab45c651e (D3D12Core.dll)
+    D3D12GetInterface (D3D12Core.dll)
+    D3D12PIXGetThreadInfo (d3d12.dll)  x4
+    0x7ffab45efe87 (D3D12Core.dll)
+    _jit_debug_register_code (libgallium_wgl.dll)  x2
+    DrvValidateVersion (libgallium_wgl.dll)
+    0x7ffa1eaf3a00 (libgallium_wgl.dll)
+    _jit_debug_register_code (libgallium_wgl.dll)
+    RtlWow64SuspendThread (ntdll.dll)
+    RtlRaiseException (ntdll.dll)
+    LdrGetProcedureAddressForCaller (ntdll.dll)
+    LdrUnloadDll (ntdll.dll)  x4
+    FreeLibrary (KERNELBASE.dll)
+    SDL_wcstol (SDL3.dll)  x2           <- SDL unloading the WGL library
+    (kivy\core\window\_window_sdl3.pyd)  x4
+    WindowSDL.create_window (kivy\core\window\window_sdl3.py:323)
+
+Reading: SDL loads opengl32.dll, then switches to EGL (ANGLE) and frees it.
+Mesa's DLL detach creates a D3D12 device while the loader lock is held; the
+NVIDIA driver waits on another thread, which needs the loader lock: deadlock.
+GALLIUM_DRIVER=llvmpipe doesn't create a D3D12 device and doesn't hang.

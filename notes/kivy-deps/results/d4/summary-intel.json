@@ -1,0 +1,322 @@
+{
+ "label": "intel",
+ "python": "C:\\Users\\ellio\\gl-spike\\py-intel\\python.exe",
+ "extra_env": {},
+ "backends": {
+  "glew": {
+   "info": {
+    "mode": "info",
+    "backend_requested": "glew",
+    "first_frame_s": 0.928,
+    "backend": "glew",
+    "vendor": "NVIDIA Corporation",
+    "renderer": "NVIDIA GeForce RTX 2060/PCIe/SSE2",
+    "version": "4.6.0 NVIDIA 610.60",
+    "glsl": "4.60 NVIDIA",
+    "ok": true,
+    "exit": 0
+   },
+   "first_frame_median_s": 0.706,
+   "shots": {
+    "canvas/fbo_canvas.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\glew\\canvas_fbo_canvas0001.png",
+     "log_tail": null
+    },
+    "canvas/stencil_canvas.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\glew\\canvas_stencil_canvas0001.png",
+     "log_tail": null
+    },
+    "canvas/multitexture.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\glew\\canvas_multitexture0001.png",
+     "log_tail": null
+    },
+    "canvas/mesh.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\glew\\canvas_mesh0001.png",
+     "log_tail": null
+    },
+    "canvas/lines_extended.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\glew\\canvas_lines_extended0001.png",
+     "log_tail": null
+    },
+    "canvas/rounded_rectangle.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\glew\\canvas_rounded_rectangle0001.png",
+     "log_tail": null
+    },
+    "canvas/antialiasing.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\glew\\canvas_antialiasing0001.png",
+     "log_tail": null
+    },
+    "canvas/repeat_texture.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\glew\\canvas_repeat_texture0001.png",
+     "log_tail": null
+    },
+    "shader/shadertree.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\glew\\shader_shadertree0001.png",
+     "log_tail": null
+    },
+    "widgets/effectwidget.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\glew\\widgets_effectwidget0001.png",
+     "log_tail": null
+    },
+    "widgets/label_with_markup.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\glew\\widgets_label_with_markup0001.png",
+     "log_tail": null
+    },
+    "widgets/textinput.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\glew\\widgets_textinput0001.png",
+     "log_tail": null
+    },
+    "widgets/image_mipmap.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\glew\\widgets_image_mipmap0001.png",
+     "log_tail": null
+    },
+    "widgets/videoplayer.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\glew\\widgets_videoplayer0001.png",
+     "log_tail": null
+    }
+   },
+   "fps": {
+    "rects": 34.0,
+    "effect": 1409.5
+   }
+  },
+  "sdl3": {
+   "info": {
+    "mode": "info",
+    "backend_requested": "sdl3",
+    "first_frame_s": 0.711,
+    "backend": "sdl3",
+    "vendor": "NVIDIA Corporation",
+    "renderer": "NVIDIA GeForce RTX 2060/PCIe/SSE2",
+    "version": "4.6.0 NVIDIA 610.60",
+    "glsl": "4.60 NVIDIA",
+    "ok": true,
+    "exit": 0
+   },
+   "first_frame_median_s": 0.696,
+   "shots": {
+    "canvas/fbo_canvas.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\sdl3\\canvas_fbo_canvas0001.png",
+     "log_tail": null
+    },
+    "canvas/stencil_canvas.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\sdl3\\canvas_stencil_canvas0001.png",
+     "log_tail": null
+    },
+    "canvas/multitexture.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\sdl3\\canvas_multitexture0001.png",
+     "log_tail": null
+    },
+    "canvas/mesh.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\sdl3\\canvas_mesh0001.png",
+     "log_tail": null
+    },
+    "canvas/lines_extended.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\sdl3\\canvas_lines_extended0001.png",
+     "log_tail": null
+    },
+    "canvas/rounded_rectangle.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\sdl3\\canvas_rounded_rectangle0001.png",
+     "log_tail": null
+    },
+    "canvas/antialiasing.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\sdl3\\canvas_antialiasing0001.png",
+     "log_tail": null
+    },
+    "canvas/repeat_texture.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\sdl3\\canvas_repeat_texture0001.png",
+     "log_tail": null
+    },
+    "shader/shadertree.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\sdl3\\shader_shadertree0001.png",
+     "log_tail": null
+    },
+    "widgets/effectwidget.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\sdl3\\widgets_effectwidget0001.png",
+     "log_tail": null
+    },
+    "widgets/label_with_markup.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\sdl3\\widgets_label_with_markup0001.png",
+     "log_tail": null
+    },
+    "widgets/textinput.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\sdl3\\widgets_textinput0001.png",
+     "log_tail": null
+    },
+    "widgets/image_mipmap.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\sdl3\\widgets_image_mipmap0001.png",
+     "log_tail": null
+    },
+    "widgets/videoplayer.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\sdl3\\widgets_videoplayer0001.png",
+     "log_tail": null
+    }
+   },
+   "fps": {
+    "rects": 34.3,
+    "effect": 1912.7
+   }
+  },
+  "angle_sdl3": {
+   "info": {
+    "mode": "info",
+    "backend_requested": "angle_sdl3",
+    "first_frame_s": 0.972,
+    "backend": "angle_sdl3",
+    "vendor": "Google Inc. (Intel)",
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00003E98) Direct3D11 vs_5_0 ps_5_0, D3D11-27.20.100.9664)",
+    "version": "OpenGL ES 3.0.0 (ANGLE 2.1.24600 git hash: 8304737811a7)",
+    "glsl": "OpenGL ES GLSL ES 3.00 (ANGLE 2.1.24600 git hash: 8304737811a7)",
+    "ok": true,
+    "exit": 0
+   },
+   "first_frame_median_s": 0.715,
+   "shots": {
+    "canvas/fbo_canvas.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\angle_sdl3\\canvas_fbo_canvas0001.png",
+     "log_tail": null
+    },
+    "canvas/stencil_canvas.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\angle_sdl3\\canvas_stencil_canvas0001.png",
+     "log_tail": null
+    },
+    "canvas/multitexture.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\angle_sdl3\\canvas_multitexture0001.png",
+     "log_tail": null
+    },
+    "canvas/mesh.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\angle_sdl3\\canvas_mesh0001.png",
+     "log_tail": null
+    },
+    "canvas/lines_extended.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\angle_sdl3\\canvas_lines_extended0001.png",
+     "log_tail": null
+    },
+    "canvas/rounded_rectangle.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\angle_sdl3\\canvas_rounded_rectangle0001.png",
+     "log_tail": null
+    },
+    "canvas/antialiasing.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\angle_sdl3\\canvas_antialiasing0001.png",
+     "log_tail": null
+    },
+    "canvas/repeat_texture.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\angle_sdl3\\canvas_repeat_texture0001.png",
+     "log_tail": null
+    },
+    "shader/shadertree.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\angle_sdl3\\shader_shadertree0001.png",
+     "log_tail": null
+    },
+    "widgets/effectwidget.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\angle_sdl3\\widgets_effectwidget0001.png",
+     "log_tail": null
+    },
+    "widgets/label_with_markup.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\angle_sdl3\\widgets_label_with_markup0001.png",
+     "log_tail": null
+    },
+    "widgets/textinput.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\angle_sdl3\\widgets_textinput0001.png",
+     "log_tail": null
+    },
+    "widgets/image_mipmap.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\angle_sdl3\\widgets_image_mipmap0001.png",
+     "log_tail": null
+    },
+    "widgets/videoplayer.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\intel\\angle_sdl3\\widgets_videoplayer0001.png",
+     "log_tail": null
+    }
+   },
+   "fps": {
+    "rects": 17.7,
+    "effect": 581.8
+   }
+  }
+ }
+}

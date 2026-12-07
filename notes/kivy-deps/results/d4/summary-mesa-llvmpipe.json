@@ -1,0 +1,324 @@
+{
+ "label": "mesa-llvmpipe",
+ "python": "C:\\Users\\ellio\\gl-spike\\py-mesa\\python.exe",
+ "extra_env": {
+  "GALLIUM_DRIVER": "llvmpipe"
+ },
+ "backends": {
+  "glew": {
+   "info": {
+    "mode": "info",
+    "backend_requested": "glew",
+    "first_frame_s": 1.25,
+    "backend": "glew",
+    "vendor": "Mesa",
+    "renderer": "llvmpipe (LLVM 23.1.6, 256 bits)",
+    "version": "4.6 (Compatibility Profile) Mesa 26.3.1 (git-f367ac0da2)",
+    "glsl": "4.60",
+    "ok": true,
+    "exit": 0
+   },
+   "first_frame_median_s": 0.689,
+   "shots": {
+    "canvas/fbo_canvas.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\glew\\canvas_fbo_canvas0001.png",
+     "log_tail": null
+    },
+    "canvas/stencil_canvas.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\glew\\canvas_stencil_canvas0001.png",
+     "log_tail": null
+    },
+    "canvas/multitexture.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\glew\\canvas_multitexture0001.png",
+     "log_tail": null
+    },
+    "canvas/mesh.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\glew\\canvas_mesh0001.png",
+     "log_tail": null
+    },
+    "canvas/lines_extended.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\glew\\canvas_lines_extended0001.png",
+     "log_tail": null
+    },
+    "canvas/rounded_rectangle.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\glew\\canvas_rounded_rectangle0001.png",
+     "log_tail": null
+    },
+    "canvas/antialiasing.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\glew\\canvas_antialiasing0001.png",
+     "log_tail": null
+    },
+    "canvas/repeat_texture.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\glew\\canvas_repeat_texture0001.png",
+     "log_tail": null
+    },
+    "shader/shadertree.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\glew\\shader_shadertree0001.png",
+     "log_tail": null
+    },
+    "widgets/effectwidget.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\glew\\widgets_effectwidget0001.png",
+     "log_tail": null
+    },
+    "widgets/label_with_markup.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\glew\\widgets_label_with_markup0001.png",
+     "log_tail": null
+    },
+    "widgets/textinput.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\glew\\widgets_textinput0001.png",
+     "log_tail": null
+    },
+    "widgets/image_mipmap.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\glew\\widgets_image_mipmap0001.png",
+     "log_tail": null
+    },
+    "widgets/videoplayer.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\glew\\widgets_videoplayer0001.png",
+     "log_tail": null
+    }
+   },
+   "fps": {
+    "rects": 20.7,
+    "effect": 114.1
+   }
+  },
+  "sdl3": {
+   "info": {
+    "mode": "info",
+    "backend_requested": "sdl3",
+    "first_frame_s": 0.705,
+    "backend": "sdl3",
+    "vendor": "Mesa",
+    "renderer": "llvmpipe (LLVM 23.1.6, 256 bits)",
+    "version": "4.6 (Compatibility Profile) Mesa 26.3.1 (git-f367ac0da2)",
+    "glsl": "4.60",
+    "ok": true,
+    "exit": 0
+   },
+   "first_frame_median_s": 0.7,
+   "shots": {
+    "canvas/fbo_canvas.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\sdl3\\canvas_fbo_canvas0001.png",
+     "log_tail": null
+    },
+    "canvas/stencil_canvas.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\sdl3\\canvas_stencil_canvas0001.png",
+     "log_tail": null
+    },
+    "canvas/multitexture.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\sdl3\\canvas_multitexture0001.png",
+     "log_tail": null
+    },
+    "canvas/mesh.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\sdl3\\canvas_mesh0001.png",
+     "log_tail": null
+    },
+    "canvas/lines_extended.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\sdl3\\canvas_lines_extended0001.png",
+     "log_tail": null
+    },
+    "canvas/rounded_rectangle.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\sdl3\\canvas_rounded_rectangle0001.png",
+     "log_tail": null
+    },
+    "canvas/antialiasing.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\sdl3\\canvas_antialiasing0001.png",
+     "log_tail": null
+    },
+    "canvas/repeat_texture.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\sdl3\\canvas_repeat_texture0001.png",
+     "log_tail": null
+    },
+    "shader/shadertree.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\sdl3\\shader_shadertree0001.png",
+     "log_tail": null
+    },
+    "widgets/effectwidget.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\sdl3\\widgets_effectwidget0001.png",
+     "log_tail": null
+    },
+    "widgets/label_with_markup.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\sdl3\\widgets_label_with_markup0001.png",
+     "log_tail": null
+    },
+    "widgets/textinput.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\sdl3\\widgets_textinput0001.png",
+     "log_tail": null
+    },
+    "widgets/image_mipmap.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\sdl3\\widgets_image_mipmap0001.png",
+     "log_tail": null
+    },
+    "widgets/videoplayer.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\sdl3\\widgets_videoplayer0001.png",
+     "log_tail": null
+    }
+   },
+   "fps": {
+    "rects": 20.4,
+    "effect": 110.9
+   }
+  },
+  "angle_sdl3": {
+   "info": {
+    "mode": "info",
+    "backend_requested": "angle_sdl3",
+    "first_frame_s": 0.92,
+    "backend": "angle_sdl3",
+    "vendor": "Google Inc. (NVIDIA)",
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2060 (0x00001F08) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1060)",
+    "version": "OpenGL ES 3.0.0 (ANGLE 2.1.24600 git hash: 8304737811a7)",
+    "glsl": "OpenGL ES GLSL ES 3.00 (ANGLE 2.1.24600 git hash: 8304737811a7)",
+    "ok": true,
+    "exit": 0
+   },
+   "first_frame_median_s": 0.731,
+   "shots": {
+    "canvas/fbo_canvas.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\angle_sdl3\\canvas_fbo_canvas0001.png",
+     "log_tail": null
+    },
+    "canvas/stencil_canvas.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\angle_sdl3\\canvas_stencil_canvas0001.png",
+     "log_tail": null
+    },
+    "canvas/multitexture.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\angle_sdl3\\canvas_multitexture0001.png",
+     "log_tail": null
+    },
+    "canvas/mesh.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\angle_sdl3\\canvas_mesh0001.png",
+     "log_tail": null
+    },
+    "canvas/lines_extended.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\angle_sdl3\\canvas_lines_extended0001.png",
+     "log_tail": null
+    },
+    "canvas/rounded_rectangle.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\angle_sdl3\\canvas_rounded_rectangle0001.png",
+     "log_tail": null
+    },
+    "canvas/antialiasing.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\angle_sdl3\\canvas_antialiasing0001.png",
+     "log_tail": null
+    },
+    "canvas/repeat_texture.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\angle_sdl3\\canvas_repeat_texture0001.png",
+     "log_tail": null
+    },
+    "shader/shadertree.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\angle_sdl3\\shader_shadertree0001.png",
+     "log_tail": null
+    },
+    "widgets/effectwidget.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\angle_sdl3\\widgets_effectwidget0001.png",
+     "log_tail": null
+    },
+    "widgets/label_with_markup.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\angle_sdl3\\widgets_label_with_markup0001.png",
+     "log_tail": null
+    },
+    "widgets/textinput.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\angle_sdl3\\widgets_textinput0001.png",
+     "log_tail": null
+    },
+    "widgets/image_mipmap.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\angle_sdl3\\widgets_image_mipmap0001.png",
+     "log_tail": null
+    },
+    "widgets/videoplayer.py": {
+     "ok": true,
+     "exit": 0,
+     "screenshot": "C:\\Users\\ellio\\gl-spike\\results\\mesa-llvmpipe\\angle_sdl3\\widgets_videoplayer0001.png",
+     "log_tail": null
+    }
+   },
+   "fps": {
+    "rects": 25.8,
+    "effect": 2391.6
+   }
+  }
+ }
+}

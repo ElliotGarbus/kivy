@@ -1,0 +1,195 @@
+# Kivy 3.0 without `kivy_deps.*`: multi-repo plan
+
+Date: 2026-12-07. Companion to [plan.md](plan.md) (spikes) and `results/D*.md`.
+
+## Goal
+
+Kivy 3.0 stops depending on `kivy_deps.sdl3`, `sdl3_dev`, `glew`, `glew_dev`, and `angle`. Windows matches Linux/macOS: pinned sources built in the kivy repo into `KIVY_DEPS_ROOT`, bundled into Kivy’s own wheels (delvewheel).
+
+**Agreement:** A Discord post describing the approach got a positive response and no pushback. The concept has broad agreement — **move straight to PRs**. No separate maintainer proposal gate. Spike notes (D2–D5, then D3) remain the evidence base for PR descriptions.
+
+## Locked choices (from D2/D4/D5 and the 2026-12-07 review)
+
+- **Build SDL in-tree** (static codecs). Reject SDL’s official VC zips.
+- **Default GL backend: `sdl3`.** Drop GLEW / `kivy_deps.glew*`. Keep ANGLE for GPU-less hosts. `KIVY_GL_BACKEND=glew` logs a deprecation warning and falls back to `sdl3` (D4: pixel-identical); it does not fail.
+- **ANGLE from `kivy/angle-builder` Windows releases**, D3D11-only, **no `d3dcompiler_47.dll`**. First Windows tag: **`chromium/6943`** (same as Apple and today’s `kivy_deps.angle` 0.5.0). vcpkg is fallback only, not the shipping path. D5 built and tested **7151** on Windows; a D3D11-only **6943** Windows build is not yet tested (PR A checks it).
+- **ANGLE ships in every Windows wheel**, opt-in at run time (`angle_sdl3`, not in the auto list), as `kivy_deps.angle` is a required dependency today.
+- **First Windows SDL pin: 3.4.2** (known-good FBO/screenshot on NVIDIA). Mixer/image/ttf still at 3.2.4 / 3.4.0 / 3.2.2. Align SDL3 to macOS **3.4.20** in a later PR after the sRGB/`SDL_OPENGL_FORCE_SRGB_FRAMEBUFFER` issue is fixed in SDL or Kivy. D2 built only at 3.4.20: the in-tree build at the shipping pins (3.4.2 with mixer 3.2.4) is tested in D3.
+- **Building from the sdist on Windows without `KIVY_DEPS_ROOT` fails** with a clear message naming `tools/build_windows_dependencies.sh` and `KIVY_DEPS_ROOT`. `setup.py` does not run the script itself.
+- **arm64 Windows wheels** are in scope (D2/D5 proved builds; kivyforge’s arm64 gate needs them).
+- **Kivy 2.x gets Python 3.15 wheels**, so kivy-sdk-packager’s Windows jobs for 2.x (`sdl2`, `glew`, `angle` 0.5, `gstreamer`) stay maintained. Only the Kivy 3 job (`sdl3`) retires.
+
+```mermaid
+flowchart LR
+  subgraph parallel [Start now]
+    D3[D3 wheel spike]
+    AB[PR_A angle-builder]
+    KivyB[PR_C drop glew sdl3 default]
+  end
+  subgraph kivyPRs [kivy]
+    KivyA[PR_B deps plus delvewheel]
+    KivyD[PR_D SDL 3.4.20]
+    KivyE[PR_E win_arm64]
+  end
+  subgraph cleanup [After B on master]
+    SDK[PR_F sdk-packager]
+    KF[PR_G kivyforge]
+  end
+  D3 -.->|informs| KivyA
+  AB --> KivyA
+  KivyB --> KivyA
+  KivyA --> KivyD
+  KivyA --> KivyE
+  KivyA --> SDK
+  KivyA --> KF
+```
+
+## Status checklist
+
+| Id | Item | Status |
+|---|---|---|
+| d3-spike | D3 in parallel: delvewheel wheel at the shipping pins, clean-venv suite, ANGLE placement, sdist error, PyInstaller + kivyforge checks, `results/D3.md` (feeds PR B, does not block PR A or C) | pending |
+| proposal | Maintainer proposal gate | cancelled (Discord agreement) |
+| pr-angle-builder | PR A: angle-builder Windows x64/arm64 + chromium/6943 release | pending — start now |
+| pr-kivy-glew | PR C: sdl3 default, remove GLEW, `kivy_deps.glew*` out of `pyproject.toml` | pending — start now |
+| pr-kivy-packaging | PR B: build_windows_dependencies + KIVY_DEPS_ROOT + delvewheel + obsolete deps + docs/hooks | pending (after A and C) |
+| pr-sdl-align | PR D: fix sRGB / raise Windows SDL pin toward 3.4.20 | pending |
+| pr-arm64 | PR E: win_arm64 wheels matrix | pending |
+| pr-sdk-packager | PR F: sdk-packager — retire the Kivy 3 `sdl3` job; keep 2.x jobs (incl. 3.15) + dmg; README | pending |
+| pr-kivyforge | PR G: kivyforge fixtures, docs, bundle DLL-origin test | pending |
+
+---
+
+## Phase 0 — D3 validation (parallel with PR A and PR C, informs PR B)
+
+Prove a self-contained Windows wheel against D2’s tree. Does **not** block opening angle-builder, the GLEW PR, or drafting the kivy packaging PR.
+
+- Build the deps tree at the **shipping pins** (SDL3 3.4.2, image 3.4.0, mixer 3.2.4, ttf 3.2.2), not D2’s 3.4.20; confirm mixer 3.2.4 builds against SDL 3.4.2 and the FBO/screenshot tests pass.
+- Build with `KIVY_DEPS_ROOT`; repair with **delvewheel** (`--no-mangle` for ANGLE/SDL names if any remain load-by-name).
+- **ANGLE placement.** delvewheel only bundles link-time dependencies, and nothing links `libEGL`/`libGLESv2` (SDL loads them by name), so they must be added deliberately: delvewheel `--add-dll` with `--no-mangle` into `kivy.libs\`, or package data in a fixed folder inside `kivy\`. Prefer the fixed folder (kivyforge requirement 8). Record the choice and the load mechanism that works.
+- Clean venv: install only the repaired wheel; full suite under `sdl3` and `angle_sdl3`.
+- Same venv with the old `kivy_deps.sdl3` also installed: confirm it is not imported and its DLLs don’t load (will need `_OBSOLETE_DEPS` in the spike branch).
+- Sizes vs today’s Kivy + `kivy_deps.*` download set.
+- `pip install` from the sdist on Windows without `KIVY_DEPS_ROOT`: confirm the clear failure message; with `KIVY_DEPS_ROOT`, confirm it builds.
+- PyInstaller hooks/tests without `from kivy_deps import …`. ANGLE is not a link dependency, so PyInstaller won’t find it on its own: the hook must collect it explicitly.
+- kivyforge check per [kivyforge-requirements.md](kivyforge-requirements.md): bundle from the wheel; confirm DLLs load from inside the bundle; with a stale `kivy_deps.sdl3` in the lock, confirm it is **not** loaded.
+- Document ANGLE load-by-name: with static SDL codecs, only ANGLE still needs absolute-path or PATH help from Kivy/delvewheel layout — record the exact mechanism that works.
+- Write [results/D3.md](results/D3.md); update [plan.md](plan.md).
+
+Fold D3 findings into PR B’s description and test plan; no separate proposal document.
+
+---
+
+## Phase 1 — Implementation PRs (start now)
+
+Order still matters for merges: ANGLE release artifacts must exist before Kivy’s Windows script downloads them; GLEW must be gone (PR C) before PR B removes the last `kivy_deps` from `pyproject.toml`; sdk-packager’s Kivy 3 publish job stays until master no longer needs it.
+
+### PR A — `kivy/angle-builder`: Windows x64 + arm64 releases (**start first**)
+
+Repo: [kivy/angle-builder](https://github.com/kivy/angle-builder) (upstream from the spike fork `ElliotGarbus/angle-builder` `windows-builds`).
+
+- Land Windows build targets + CI (`windows-2022`, D3D11-only, **no** `d3dcompiler`).
+- Verify the D3D11-only GN args build and pass the EGL smoke test on **6943** (D5 tested them on 7151 only).
+- Publish a release tagged for **`chromium/6943`** (or `chromium-6943_rev1` parity with macOS/iOS scripts), x64 + arm64 archives.
+- Docs: how Apple + Windows consume the same release layout.
+
+### PR C — `kivy/kivy`: `sdl3` default, remove GLEW (**start now**, independent)
+
+No dependency on A or B: SDL still comes from `kivy_deps.sdl3` until B. Lands before B, because `setup.py` links `glew32`, builds `cgl_glew.pyx`, and `gl_redirect.h` includes `GL/glew.h` on Windows, so `kivy_deps.glew_dev` can’t leave the build requirements until GLEW is gone.
+
+- Default Windows CGL backend → `sdl3` (`cgl.pyx` auto order); remove `cgl_glew.pyx` and its `setup.py` entries.
+- `KIVY_GL_BACKEND=glew`: log a deprecation warning and use `sdl3`.
+- Replace `GL/glew.h` in `gl_redirect.h` with `GL/gl.h` + vendored Khronos `glext.h`; remove `glew32` from link libs.
+- Delete glew-only workaround in `shader.pyx` (`glFlush` in `Shader.use`) if still present.
+- `pyproject.toml`: remove `kivy_deps.glew` / `glew_dev` from build and runtime requirements and the `[glew]` extra.
+- `kivy/__init__.py`: add `glew`, `glew_dev` to `_OBSOLETE_DEPS`.
+- CI: keep a job on `angle_sdl3` for GPU-less runners; default/local path `sdl3`.
+- Docs: migration note (`glew` backend removed, env var falls back to `sdl3`), `cgl.pyx` backend list, PyInstaller hook/test specs (`from kivy_deps import sdl3, glew`).
+
+### PR B — `kivy/kivy`: Windows dependency build + self-contained wheels
+
+Largest PR (or split B1/B2 if review demands it; prefer one logical change-set). Depends on PR A’s release for ANGLE download URL and on PR C (GLEW gone).
+
+**B1 — build + link**
+
+- Add `tools/build_windows_dependencies.sh` (spike → production): SDL pin **3.4.2**, static codecs, zlib/libpng for FreeType, ThorVG via existing `build_thorvg.sh`, download ANGLE from the PR A release.
+- `setup.py`: honor `KIVY_DEPS_ROOT` on win32 without `-Wl,-rpath`; stop requiring `kivy_deps.sdl3_dev`; on win32 without `KIVY_DEPS_ROOT`, fail with a clear message naming the script.
+- Wire `.github/workflows/windows_wheels.yml` and test workflows: run the Windows deps script, set `KIVY_DEPS_ROOT`, **delvewheel repair**, drop `kivy_deps.sdl3` / `sdl3_dev` / `angle` from build/runtime deps in `pyproject.toml`.
+- Put ANGLE in the wheel at the place D3 chose (fixed folder inside `kivy\`, or `kivy.libs\` via `--add-dll`, unmangled).
+- `kivy/__init__.py`: add `sdl3`, `sdl3_dev`, `angle` to `_OBSOLETE_DEPS` (same pattern as gstreamer; `glew*` added in C).
+- Ensure ANGLE DLLs are findable under `angle_sdl3` without `PATH` from an external package (mechanism proven in D3).
+
+**B2 — can merge with B1 or immediately after**
+
+- Docs: `packaging-windows.rst`, installation (incl. building from source on Windows: the script + `KIVY_DEPS_ROOT`), migration, FAQ, changelog — no `pip install kivy_deps.*` for Kivy 3.
+- PyInstaller hooks/tests: stop requiring `kivy_deps`; collect from `kivy.libs` / repaired layout, and collect ANGLE explicitly.
+- Optional extras: remove the `[angle]` extra that only pulled `kivy_deps.angle`.
+
+### PR D — `kivy/kivy`: SDL 3.4.20 alignment (follow-up)
+
+After sRGB is fixed (SDL bump and/or Kivy sets a stable `SDL_OPENGL_FORCE_SRGB_FRAMEBUFFER` / attribute policy that restores FBO and screenshot pixels on Windows NVIDIA):
+
+- Raise Windows (and ideally Linux) pins toward macOS 3.4.20 / shared versions table.
+- Re-run format + pixel tests.
+
+### PR E — `kivy/kivy`: `win_arm64` wheels (can track with B or follow)
+
+- Extend `windows_wheels.yml` matrix with arm64 (`windows-11-arm` or cross), using the same deps script (D2 already built arm64 SDL in CI) and PR A’s arm64 ANGLE archive.
+
+---
+
+## Phase 2 — Downstream and sdk-packager
+
+### What changes on `kivy-sdk-packager`?
+
+Kivy 2.x gets Python 3.15 wheels, so 2.x needs new `cp315` `kivy_deps` wheels: `sdl2`/`sdl2_dev` 0.8, `glew`/`glew_dev` 0.3.1, `angle` 0.5 (Kivy 2.3.2 pins `~=0.5.0` for Python ≥ 3.14), `gstreamer`/`gstreamer_dev` 0.3.3.
+
+**Keep and maintain (Kivy 2.x):**
+
+- macOS **Kivy.dmg** path (`osx/`, used from kivy’s `.ci/osx_ci.sh`).
+- `windows_sdl2_wheels.yml`, `windows_glew_wheels.yml`, `windows_angle_wheels.yml`, `windows_gstreamer_wheels.yml`, with their 2.x test rows; these get the 3.15 matrix entries.
+- Do **not** delete the repo or the Windows tree while 2.x is supported.
+
+**Change after Kivy master no longer installs `kivy_deps` for 3.0 (after PR B merges):**
+
+- `windows_sdl3_wheels.yml`, `win/sdl3.py`, `win/build_sdl3.ps1` — the only Kivy-3-only parts: stop publishing `kivy_deps.sdl3` / `sdl3_dev`; disable or remove.
+- `windows_angle_wheels.yml` — keep building `kivy_deps.angle` 0.5 for 2.x only; README notes Kivy 3 gets ANGLE from `angle-builder` releases.
+- README Windows table — Kivy 3 bundles its libraries (`kivy/tools/build_windows_dependencies.sh`); these wheels are for Kivy 2.x.
+
+**No functional change required for the dmg** for this project (explicitly out of scope in the notes).
+
+Prefer **one sdk-packager PR** after B is on master: docs + retire the `sdl3` job, without breaking the 2.x jobs.
+
+### PR G — `kivyforge` (after a Kivy wheel without `kivy_deps` exists)
+
+Per [kivyforge-requirements.md](kivyforge-requirements.md): **no required code change** if delvewheel + `_OBSOLETE_DEPS` are correct.
+
+- Update Windows lock fixtures / golden pylocks once a real wheel exists.
+- Bundle test: `sdl3` + `angle_sdl3`, DLL origin check.
+- Docs: both layouts; arm64 gate → “Kivy `win_arm64` wheels”; `angle_sdl3` naming.
+
+---
+
+## Suggested PR / repo checklist
+
+| # | Repo | PR | Depends on |
+|---|---|---|---|
+| 0 | local / spike | D3 spike + `results/D3.md` | D2 done; parallel with A and C |
+| A | angle-builder | Windows builds + 6943 release | **start now** |
+| C | kivy | sdl3 default, remove GLEW | **start now** |
+| B | kivy | In-tree Windows deps + delvewheel + obsolete deps + docs/hooks | A release; C merged; D3 findings |
+| D | kivy | SDL 3.4.20 / sRGB fix | B |
+| E | kivy | win_arm64 wheels | B (and A’s arm64 archive) |
+| F | kivy-sdk-packager | Retire the Kivy 3 `sdl3` job; keep 2.x jobs + dmg | B on master |
+| G | kivyforge | Fixtures + docs + bundle test | B published wheel |
+
+---
+
+## Risks (cite in PR descriptions)
+
+- **SDL 3.4.20 sRGB / half-intensity** on Windows NVIDIA (D2); mitigated by initial 3.4.2 pin.
+- **ANGLE Chromium toolchain** needs windows-2022 for 6943/7151; bump cadence is release-based, not every Kivy wheel build.
+- **Stale `kivy_deps` in user envs / locks** — `_OBSOLETE_DEPS` + migration guide.
+- **PyInstaller / kivyforge** — D3 must prove DLL discovery without package `PATH` side effects; ANGLE load-by-name is the sharp edge, and ANGLE isn’t a link dependency, so neither delvewheel nor PyInstaller picks it up on its own.
+- **Format changes vs `kivy_deps.sdl3`** — gains TIFF, WebP, AIFF, CBDT emoji; drops GME (off, LGPL; no Kivy fixtures). Note in the migration guide.
+- **sdk-packager dual life** — 2.x still needs Windows wheels, including new 3.15 ones; communicate clearly so nobody deletes the SDL2/glew/angle/gstreamer jobs by mistake.
