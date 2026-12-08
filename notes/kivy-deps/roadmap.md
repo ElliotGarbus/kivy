@@ -51,7 +51,7 @@ flowchart LR
 | d3-spike | D3 in parallel: delvewheel wheel at the shipping pins, clean-venv suite, ANGLE placement, sdist error, PyInstaller + kivyforge checks, `results/D3.md` (feeds PR B, does not block PR A or C) | pending |
 | proposal | Maintainer proposal gate | cancelled (Discord agreement) |
 | pr-angle-builder | PR A: angle-builder Windows x64/arm64 + `chromium-7151_rev2` release | in progress — [kivy/angle-builder#18](https://github.com/kivy/angle-builder/pull/18) open, CI green (run 47973021538: macOS/iOS on `macos-15`, Windows builds + smoke); awaiting review |
-| pr-kivy-glew | PR C: sdl3 default, remove GLEW, `kivy_deps.glew*` out of `pyproject.toml` | pending — start now |
+| pr-kivy-glew | PR C: sdl3 default, remove GLEW, `kivy_deps.glew*` out of `pyproject.toml` | in progress — [kivy/kivy#9595](https://github.com/kivy/kivy/pull/9595) open, awaiting CI and review |
 | pr-kivy-packaging | PR B: build_windows_dependencies + KIVY_DEPS_ROOT + delvewheel + obsolete deps + docs/hooks | pending (after A and C) |
 | pr-sdl-align | PR D: fix sRGB / raise Windows SDL pin toward 3.4.20 | pending |
 | pr-arm64 | PR E: win_arm64 wheels matrix | not driven — left for a contributor with Windows on ARM hardware; don't preclude it |
@@ -100,12 +100,14 @@ No dependency on A or B: SDL still comes from `kivy_deps.sdl3` until B. Lands be
 
 - Default Windows CGL backend → `sdl3` (`cgl.pyx` auto order); remove `cgl_glew.pyx` and its `setup.py` entries.
 - `KIVY_GL_BACKEND=glew`: log a deprecation warning and use `sdl3`.
-- Replace `GL/glew.h` in `gl_redirect.h` with `GL/gl.h` + vendored Khronos `glext.h`; remove `glew32` from link libs.
+- Replace `GL/glew.h` in `gl_redirect.h` with Kivy's own `common_subset.h` (the GLES 2 subset the mock and Apple builds already compile against): on Windows every GL function is loaded at run time, so only types and constants are needed. Nothing vendored (decided 2026-12-08, replacing the vendored Khronos `glext.h` plan). Remove `glew32` from link libs; `opengl32` stays (Media Foundation's WGL calls). `cgl_gl.link_static` becomes a no-op on Windows (opengl32 only exports GL 1.1; it was only reachable through `cgl_glew`).
 - Delete glew-only workaround in `shader.pyx` (`glFlush` in `Shader.use`) if still present.
 - `pyproject.toml`: remove `kivy_deps.glew` / `glew_dev` from build and runtime requirements and the `[glew]` extra.
 - `kivy/__init__.py`: add `glew`, `glew_dev` to `_OBSOLETE_DEPS`.
 - CI: keep a job on `angle_sdl3` for GPU-less runners; default/local path `sdl3`.
-- Docs: migration note (`glew` backend removed, env var falls back to `sdl3`), `cgl.pyx` backend list, PyInstaller hook/test specs (`from kivy_deps import sdl3, glew`).
+- Docs: migration note (`glew` backend removed, env var falls back to `sdl3`), PyInstaller hook/test specs (`from kivy_deps import sdl3, glew`).
+- Generated API docs: rewrite the `cgl.pyx` module docstring, which becomes [api-kivy.graphics.cgl](https://kivy.org/doc/stable/api-kivy.graphics.cgl.html). Besides `glew` (listed as the Windows default), it is stale throughout: "Python 3.5+", `kivy_deps.sdl3`/`angle` requirements (go in B), the `USE_OPENGL_MOCK` wording, the `angle` entry's indentation, "Logs al gl calls". Also the Media Foundation provider docstring (`video_mediafoundation.pyx:177`, "``glew`` and ``sdl3`` always run …") and the comment in `video_mediafoundation_implem.h:11`.
+- Other GLEW mentions: `installation.rst` (backend list, `kivy_deps.glew`, `KIVY_GL_BACKEND=glew`), `packaging-windows.rst` (`sdl3.dep_bins + glew.dep_bins`, 4 places), `licensing.rst` (glew license), `migration.rst:1490` (Windows GL backends), `kivy/tools/report.py` (`glew` in the reported deps), `doc/sources/images/architecture.svg`. Leave `changelog.rst` (history). Leave the architecture diagram too: the docs show `architecture.png`, rendered long ago from the SVG, and it is out of date throughout (Pygame, Cairo).
 
 ### PR B — `kivy/kivy`: Windows dependency build + self-contained wheels
 
