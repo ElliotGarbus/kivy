@@ -12,11 +12,11 @@ Kivy 3.0 stops depending on `kivy_deps.sdl3`, `sdl3_dev`, `glew`, `glew_dev`, an
 
 - **Build SDL in-tree** (static codecs). Reject SDL’s official VC zips.
 - **Default GL backend: `sdl3`.** Drop GLEW / `kivy_deps.glew*`. Keep ANGLE for GPU-less hosts. `KIVY_GL_BACKEND=glew` logs a deprecation warning and falls back to `sdl3` (D4: pixel-identical); it does not fail.
-- **ANGLE from `kivy/angle-builder` Windows releases**, D3D11-only, **no `d3dcompiler_47.dll`**. First Windows tag: **`chromium/6943`** (same as Apple and today’s `kivy_deps.angle` 0.5.0). vcpkg is fallback only, not the shipping path. D5 built and tested **7151** on Windows; a D3D11-only **6943** Windows build is not yet tested (PR A checks it).
+- **ANGLE from `kivy/angle-builder` Windows releases**, D3D11-only, **no `d3dcompiler_47.dll`**. First Windows release: **`chromium/7151`** (decided 2026-12-07), as `chromium-7151_rev2`. angle-builder releases always build the default branch on `main`, which is 7151 (PR #17, chosen to match DexerBR’s `skia-builder`); 7151 is also what D5 fully tested on Windows. Windows then runs a newer ANGLE than the Apple scripts (`chromium-6943_rev1`) until they are bumped to the same release. vcpkg is fallback only, not the shipping path.
 - **ANGLE ships in every Windows wheel**, opt-in at run time (`angle_sdl3`, not in the auto list), as `kivy_deps.angle` is a required dependency today.
 - **First Windows SDL pin: 3.4.2** (known-good FBO/screenshot on NVIDIA). Mixer/image/ttf still at 3.2.4 / 3.4.0 / 3.2.2. Align SDL3 to macOS **3.4.20** in a later PR after the sRGB/`SDL_OPENGL_FORCE_SRGB_FRAMEBUFFER` issue is fixed in SDL or Kivy. D2 built only at 3.4.20: the in-tree build at the shipping pins (3.4.2 with mixer 3.2.4) is tested in D3.
 - **Building from the sdist on Windows without `KIVY_DEPS_ROOT` fails** with a clear message naming `tools/build_windows_dependencies.sh` and `KIVY_DEPS_ROOT`. `setup.py` does not run the script itself.
-- **arm64 Windows wheels** are in scope (D2/D5 proved builds; kivyforge’s arm64 gate needs them).
+- **Windows on ARM is not driven by this work** (decided 2026-12-07: no test hardware, not a focus; the Kivy 3.0 gaps come first). Nothing may preclude it: angle-builder publishes the arm64 ANGLE archive (PR A), and the deps script and wheel workflow stay architecture-neutral, so `win_arm64` wheels (PR E) are left for a contributor with hardware. Their open question: the default GL backend on Windows on ARM, where desktop OpenGL needs Microsoft's Compatibility Pack (D4: without it Kivy stops at the OpenGL 2.0 message box and never tries ANGLE).
 - **Kivy 2.x gets Python 3.15 wheels**, so kivy-sdk-packager’s Windows jobs for 2.x (`sdl2`, `glew`, `angle` 0.5, `gstreamer`) stay maintained. Only the Kivy 3 job (`sdl3`) retires.
 
 ```mermaid
@@ -29,7 +29,7 @@ flowchart LR
   subgraph kivyPRs [kivy]
     KivyA[PR_B deps plus delvewheel]
     KivyD[PR_D SDL 3.4.20]
-    KivyE[PR_E win_arm64]
+    KivyE[PR_E win_arm64 - not driven]
   end
   subgraph cleanup [After B on master]
     SDK[PR_F sdk-packager]
@@ -50,11 +50,11 @@ flowchart LR
 |---|---|---|
 | d3-spike | D3 in parallel: delvewheel wheel at the shipping pins, clean-venv suite, ANGLE placement, sdist error, PyInstaller + kivyforge checks, `results/D3.md` (feeds PR B, does not block PR A or C) | pending |
 | proposal | Maintainer proposal gate | cancelled (Discord agreement) |
-| pr-angle-builder | PR A: angle-builder Windows x64/arm64 + chromium/6943 release | pending — start now |
+| pr-angle-builder | PR A: angle-builder Windows x64/arm64 + `chromium-7151_rev2` release | in progress — [kivy/angle-builder#18](https://github.com/kivy/angle-builder/pull/18) open, CI green (run 47973021538: macOS/iOS on `macos-15`, Windows builds + smoke); awaiting review |
 | pr-kivy-glew | PR C: sdl3 default, remove GLEW, `kivy_deps.glew*` out of `pyproject.toml` | pending — start now |
 | pr-kivy-packaging | PR B: build_windows_dependencies + KIVY_DEPS_ROOT + delvewheel + obsolete deps + docs/hooks | pending (after A and C) |
 | pr-sdl-align | PR D: fix sRGB / raise Windows SDL pin toward 3.4.20 | pending |
-| pr-arm64 | PR E: win_arm64 wheels matrix | pending |
+| pr-arm64 | PR E: win_arm64 wheels matrix | not driven — left for a contributor with Windows on ARM hardware; don't preclude it |
 | pr-sdk-packager | PR F: sdk-packager — retire the Kivy 3 `sdl3` job; keep 2.x jobs (incl. 3.15) + dmg; README | pending |
 | pr-kivyforge | PR G: kivyforge fixtures, docs, bundle DLL-origin test | pending |
 
@@ -88,10 +88,11 @@ Order still matters for merges: ANGLE release artifacts must exist before Kivy�
 
 Repo: [kivy/angle-builder](https://github.com/kivy/angle-builder) (upstream from the spike fork `ElliotGarbus/angle-builder` `windows-builds`).
 
-- Land Windows build targets + CI (`windows-2022`, D3D11-only, **no** `d3dcompiler`).
-- Verify the D3D11-only GN args build and pass the EGL smoke test on **6943** (D5 tested them on 7151 only).
-- Publish a release tagged for **`chromium/6943`** (or `chromium-6943_rev1` parity with macOS/iOS scripts), x64 + arm64 archives.
-- Docs: how Apple + Windows consume the same release layout.
+- Land Windows build targets (`windows-x64`, `windows-arm64`; D3D11-only is the default in code, **no** `d3dcompiler`).
+- `build.yml`: Windows builds on `windows-2022`, EGL smoke tests on `windows-2025` (x64) and `windows-11-arm` (arm64), default adapter and WARP; one `release` job attaches every platform’s archives to the draft release after the smoke tests pass. The spike workflow (`build-windows.yml`, full-backend and 8205 builds) is dropped.
+- After merge, a maintainer tags **`chromium-7151_rev2`** on `main`; the release carries the Apple archives plus `angle-windows-x64.tar.gz` and `angle-windows-arm64.tar.gz`.
+- Docs: README lists the Windows targets, the D3D11-only choice, the Visual Studio requirement and `--gn-arg`.
+- Follow-up in kivy (with PR B or separately): bump the macOS/iOS scripts from `chromium-6943_rev1` to the same release.
 
 ### PR C — `kivy/kivy`: `sdl3` default, remove GLEW (**start now**, independent)
 
@@ -132,7 +133,9 @@ After sRGB is fixed (SDL bump and/or Kivy sets a stable `SDL_OPENGL_FORCE_SRGB_F
 - Raise Windows (and ideally Linux) pins toward macOS 3.4.20 / shared versions table.
 - Re-run format + pixel tests.
 
-### PR E — `kivy/kivy`: `win_arm64` wheels (can track with B or follow)
+### PR E — `kivy/kivy`: `win_arm64` wheels (not driven; open to a contributor)
+
+Not part of this plan's work (no test hardware). B and later PRs only keep it possible: no x64-only assumptions in the deps script or the wheel workflow.
 
 - Extend `windows_wheels.yml` matrix with arm64 (`windows-11-arm` or cross), using the same deps script (D2 already built arm64 SDL in CI) and PR A’s arm64 ANGLE archive.
 
@@ -175,11 +178,11 @@ Per [kivyforge-requirements.md](kivyforge-requirements.md): **no required code c
 | # | Repo | PR | Depends on |
 |---|---|---|---|
 | 0 | local / spike | D3 spike + `results/D3.md` | D2 done; parallel with A and C |
-| A | angle-builder | Windows builds + 6943 release | **start now** |
+| A | angle-builder | Windows builds + `chromium-7151_rev2` release | **in progress** |
 | C | kivy | sdl3 default, remove GLEW | **start now** |
 | B | kivy | In-tree Windows deps + delvewheel + obsolete deps + docs/hooks | A release; C merged; D3 findings |
 | D | kivy | SDL 3.4.20 / sRGB fix | B |
-| E | kivy | win_arm64 wheels | B (and A’s arm64 archive) |
+| E | kivy | win_arm64 wheels — not driven, open to a contributor | B (and A’s arm64 archive) |
 | F | kivy-sdk-packager | Retire the Kivy 3 `sdl3` job; keep 2.x jobs + dmg | B on master |
 | G | kivyforge | Fixtures + docs + bundle test | B published wheel |
 
