@@ -100,8 +100,10 @@ maintenance and delivery, not on past costs or downstream counts.
 - **Done (2026-12-07), `results/D2.md`:** in-tree build works for x64 and
   arm64 (~6 / ~5 min in CI), four statically-linked DLLs (6.6 MB) that beat
   `kivy_deps.sdl3` on formats and need no `PATH`. Official SDL VC prebuilts
-  rejected (runtime `LoadLibrary` of optionals). Open: SDL 3.4.20 halves
-  FBO/screenshot pixels on Windows NVIDIA; 3.4.2 is fine.
+  rejected (runtime `LoadLibrary` of optionals). ~~Open: SDL 3.4.20 halves
+  FBO/screenshot pixels on Windows NVIDIA; 3.4.2 is fine.~~ Resolved by D3:
+  the cause is SDL_image 3.4.0's grayscale PNG palette (fixed in 3.4.10), not
+  SDL 3.4.20.
 
 ### D3: A self-contained Kivy wheel on Windows
 
@@ -122,6 +124,16 @@ maintenance and delivery, not on past costs or downstream counts.
   with an old `kivy_deps.sdl3` pinned in the lock and check it isn't loaded
   (requirement 5).
 - Output: sizes, test results, the list of code and doc changes needed.
+- **Done (2026-12-08), `results/D3.md`:** a delvewheel-repaired wheel passes
+  the full suite in a clean venv under `sdl3` and `angle_sdl3` (2251 passed,
+  0 failed each); all SDL and ANGLE DLLs load from inside the wheel in a venv,
+  PyInstaller and kivyforge, also with stale `kivy_deps` installed. Release
+  download 18.7 -> 12.0 MB. Findings: SDL_image 3.4.0 halves untextured
+  drawing (pin 3.4.10; also explains D2's "3.4.20" pixels); `angle_sdl3`
+  preloads `libGLESv2` + `SDL_HINT_EGL_LIBRARY` (not
+  `SDL_HINT_OPENGL_LIBRARY`); the `KIVY_DEPS_ROOT` error goes in
+  `build_ext.run`; ANGLE copied in `build_ext` and pruned from the sdist.
+  Run on the development box, not a clean VM.
 
 ### D4: The OpenGL default on Windows
 
@@ -158,5 +170,5 @@ maintenance and delivery, not on past costs or downstream counts.
 
 ## Order
 
-D2, D4 and D5 are done. D3 comes next (it needs D2's output). The proposal
-is drafted as the results arrive, then shared.
+D2, D3, D4 and D5 are done. The concept has agreement; the work moves
+straight to PRs (`roadmap.md`), with these notes as their evidence.

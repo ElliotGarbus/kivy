@@ -1,0 +1,491 @@
+diff --git a/.gitignore b/.gitignore
+index 24010e68d..5f33b3a82 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -95,3 +95,4 @@ kivy/core/system_tray/_system_tray_sdl3.c
+ kivy/core/image/_img_sdl3.cpp
+ wheelhouse/
+ /.vscode
++kivy/binary_deps/angle/
+diff --git a/MANIFEST.in b/MANIFEST.in
+index b7b04205f..ab2c58047 100644
+--- a/MANIFEST.in
++++ b/MANIFEST.in
+@@ -6,3 +6,5 @@ recursive-include kivy/tools *.png *.txt *.bat *.sh *.py
+ recursive-include kivy/tests *.py *.png
+ recursive-include kivy/tests/audio_fixtures *
+ recursive-include kivy *.pyd *.pyx *.c *.pxi *.h *.pxd *.m
++# ANGLE is copied in at build time on Windows; it belongs in wheels only.
++prune kivy/binary_deps/angle
+diff --git a/kivy/__init__.py b/kivy/__init__.py
+index 7ca221b16..4e701ab60 100644
+--- a/kivy/__init__.py
++++ b/kivy/__init__.py
+@@ -274,7 +274,8 @@ for examples_dir in (
+ #   GStreamer found another way (the official installer,
+ #   KIVY_GSTREAMER_ROOT) also reads: its 1.18 plugins would load into it.
+ # - glew, glew_dev. Kivy 3 has no glew backend.
+-_OBSOLETE_DEPS = ('gstreamer', 'gstreamer_dev', 'glew', 'glew_dev')
++_OBSOLETE_DEPS = ('gstreamer', 'gstreamer_dev', 'glew', 'glew_dev',
++                  'sdl3', 'sdl3_dev', 'angle')
+ 
+ # if there are deps, import them so they can do their magic.
+ _packages = []
+diff --git a/kivy/core/window/_window_sdl3.pyx b/kivy/core/window/_window_sdl3.pyx
+index 7c06a48f2..d04cb2164 100644
+--- a/kivy/core/window/_window_sdl3.pyx
++++ b/kivy/core/window/_window_sdl3.pyx
+@@ -230,13 +230,14 @@ cdef class _WindowSDL3Storage:
+             SDL_SetHint(SDL_HINT_VIDEO_WIN_D3DCOMPILER, "none")
+             # On Windows, SDL serves an OpenGL ES context from the driver's
+             # own ES profile over WGL when the driver has one (NVIDIA does),
+-            # and only loads EGL (ANGLE, from kivy_deps.angle) otherwise.
++            # and only loads EGL (ANGLE) otherwise.
+             # Ask for EGL so angle_sdl3 runs on ANGLE with every driver.
+             # A SDL_OPENGL_ES_DRIVER environment variable is the user's
+             # choice and is left alone (SDL_OPENGL_ES_DRIVER=0 keeps the
+             # driver's ES profile).
+             if 'SDL_OPENGL_ES_DRIVER' not in environ:
+                 SDL_SetHint(SDL_HINT_OPENGL_ES_DRIVER, b'1')
++            _set_angle_library_hints()
+ 
+     def setup_window(self, x, y, width, height, borderless, fullscreen, resizable, state, gl_backend):
+         self.gl_backend_name = gl_backend
+@@ -1249,3 +1250,41 @@ cdef SDL_Surface* flipVert(SDL_Surface* sfc):
+         memcpy(&rpixels[pos], &pixels[(pxlength - pos) - pitch], pitch)
+ 
+     return result
++
++
++_angle_gles_handle = None
++
++
++def _set_angle_library_hints():
++    """Point SDL at the ANGLE that ships in Kivy's Windows wheel.
++
++    ANGLE is in ``kivy.kivy_binary_deps_dir`` (``kivy/binary_deps/angle``).
++    SDL loads ``libGLESv2.dll`` and then ``libEGL.dll`` with a plain
++    ``LoadLibrary``, which doesn't search the folders added with
++    ``os.add_dll_directory``.
++
++    ``libGLESv2.dll`` is loaded here by its absolute path. Windows then
++    resolves SDL's ``LoadLibrary("libGLESv2.dll")``, and ``libEGL``'s own
++    import of it, to that copy. SDL's ``SDL_HINT_OPENGL_LIBRARY`` can't be
++    used for it: SDL first loads WGL (from that same hint) and only switches
++    to EGL when it creates the context. ``libEGL.dll`` gets its absolute
++    path through ``SDL_HINT_EGL_LIBRARY``, which only the EGL path reads.
++
++    The ``SDL_OPENGL_LIBRARY`` and ``SDL_EGL_LIBRARY`` environment variables
++    override them.
++    """
++    global _angle_gles_handle
++    import ctypes
++    from os.path import join, exists
++    from kivy import kivy_binary_deps_dir
++    angle_dir = join(kivy_binary_deps_dir, 'angle')
++    gles = join(angle_dir, 'libGLESv2.dll')
++    egl = join(angle_dir, 'libEGL.dll')
++    if not (exists(gles) and exists(egl)):
++        Logger.debug('Window: no bundled ANGLE in {}'.format(angle_dir))
++        return
++    if 'SDL_OPENGL_LIBRARY' not in environ and _angle_gles_handle is None:
++        _angle_gles_handle = ctypes.WinDLL(gles)
++    if 'SDL_EGL_LIBRARY' not in environ:
++        SDL_SetHint(SDL_HINT_EGL_LIBRARY, egl.encode('utf-8'))
++    Logger.info('Window: ANGLE from {}'.format(angle_dir))
+diff --git a/kivy/lib/sdl3.pxi b/kivy/lib/sdl3.pxi
+index 4169159e7..f9d987b71 100644
+--- a/kivy/lib/sdl3.pxi
++++ b/kivy/lib/sdl3.pxi
+@@ -492,6 +492,7 @@ cdef extern from "SDL.h":
+     cdef char *SDL_HINT_VIDEO_WIN_D3DCOMPILER
+     cdef char *SDL_HINT_VIDEO_FORCE_EGL
+     cdef char *SDL_HINT_OPENGL_ES_DRIVER
++    cdef char *SDL_HINT_EGL_LIBRARY
+     cdef char *SDL_HINT_ANDROID_TRAP_BACK_BUTTON
+     cdef char *SDL_HINT_WINDOWS_DPI_AWARENESS
+ 
+diff --git a/kivy/tests/pyinstaller/simple_widget/main.spec b/kivy/tests/pyinstaller/simple_widget/main.spec
+index 7b10da1a6..42b672fdf 100644
+--- a/kivy/tests/pyinstaller/simple_widget/main.spec
++++ b/kivy/tests/pyinstaller/simple_widget/main.spec
+@@ -1,7 +1,6 @@
+ # -*- mode: python -*-
+ 
+ block_cipher = None
+-from kivy_deps import sdl3
+ from kivy.tools.packaging.pyinstaller_hooks import runtime_hooks, hookspath
+ import os
+ 
+@@ -31,7 +30,6 @@ coll = COLLECT(exe,
+                a.binaries,
+                a.zipfiles,
+                a.datas,
+-               *[Tree(p) for p in sdl3.dep_bins],
+                strip=False,
+                upx=True,
+                name='main')
+diff --git a/kivy/tests/pyinstaller/video_widget/main.spec b/kivy/tests/pyinstaller/video_widget/main.spec
+index 862494184..72a0c9024 100644
+--- a/kivy/tests/pyinstaller/video_widget/main.spec
++++ b/kivy/tests/pyinstaller/video_widget/main.spec
+@@ -1,12 +1,11 @@
+ # -*- mode: python -*-
+ 
+ block_cipher = None
+-from kivy_deps import sdl3
+ from kivy.tools.packaging.pyinstaller_hooks import (
+     runtime_hooks, hookspath, get_gstreamer_datas)
+ import os
+ 
+-deps = list(sdl3.dep_bins)
++deps = []
+ try:
+     import ffpyplayer
+     deps.extend(ffpyplayer.dep_bins)
+diff --git a/kivy/tools/packaging/pyinstaller_hooks/__init__.py b/kivy/tools/packaging/pyinstaller_hooks/__init__.py
+index 75bea6de4..a27864e93 100644
+--- a/kivy/tools/packaging/pyinstaller_hooks/__init__.py
++++ b/kivy/tools/packaging/pyinstaller_hooks/__init__.py
+@@ -113,6 +113,13 @@ if 'KIVY_DOC' not in environ:
+         (kivy.kivy_modules_dir,
+          os.path.join('kivy_install', os.path.basename(kivy.kivy_modules_dir)))
+     ]
++    # Windows: the ANGLE in Kivy's wheel (kivy/binary_deps/angle), for
++    # angle_sdl3. The sdl3 window loads it by absolute path, so the import
++    # analysis can't find it; it keeps its place under kivy/ in the app.
++    _angle_dir = os.path.join(kivy.kivy_binary_deps_dir, 'angle')
++    if os.path.isdir(_angle_dir):
++        datas.append(
++            (_angle_dir, os.path.join('kivy', 'binary_deps', 'angle')))
+ '''List of data to be included by pyinstaller.
+ '''
+ 
+@@ -334,7 +341,7 @@ def add_dep_paths():
+     if old_deps is not None:
+         for importer, modname, ispkg in pkgutil.iter_modules(
+                 old_deps.__path__):
+-            if not ispkg:
++            if not ispkg or modname in kivy._OBSOLETE_DEPS:
+                 continue
+             try:
+                 module_spec = importer.find_spec(modname)
+@@ -353,7 +360,9 @@ def add_dep_paths():
+ 
+     paths = []
+     for importer, modname, ispkg in pkgutil.iter_modules(kivy_deps.__path__):
+-        if not ispkg:
++        # Old kivy_deps packages Kivy no longer uses (kivy._OBSOLETE_DEPS)
++        # would put their DLLs ahead of the ones in Kivy's wheel.
++        if not ispkg or modname in kivy._OBSOLETE_DEPS:
+             continue
+         try:
+             module_spec = importer.find_spec(modname)
+diff --git a/pyproject.toml b/pyproject.toml
+index 660341d9a..745971b41 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -5,8 +5,6 @@ requires = [
+     "packaging~=26.0",
+     "cython>=0.29.1,<=3.2.0",
+     'tomli; python_version < "3.11"',
+-    'kivy_deps.sdl3_dev~=0.1.0; sys_platform == "win32"',
+-    'kivy_deps.sdl3~=0.1.0; sys_platform == "win32"',
+ ]
+ 
+ [project]
+@@ -57,8 +55,6 @@ dependencies = [
+     'pygments',
+     'requests',
+     'filetype',
+-    'kivy_deps.angle~=0.5.0; sys_platform == "win32"',
+-    'kivy_deps.sdl3~=0.1.0; sys_platform == "win32"',
+     'pypiwin32; sys_platform == "win32"',
+     'rubicon-objc>=0.5; sys_platform == "darwin" or sys_platform == "ios"',
+ ]
+@@ -81,7 +77,6 @@ dev = [
+     "pytest-httpserver==1.1.5",
+     "trustme==1.2.1",
+     "pyinstaller",
+-    'kivy_deps.sdl3_dev~=0.1.0; sys_platform == "win32"',
+     "pre-commit",
+     "responses",
+     "ruff>=0.8.3,<1.0.0",
+@@ -127,7 +122,6 @@ full = [
+     # todo(cclauss): modify when python3.14 -m pip install ffpyplayer works
+     'ffpyplayer; (sys_platform == "linux" or sys_platform == "darwin") and python_version < "3.14"',
+ ]
+-angle = ['kivy_deps.angle~=0.5.0; sys_platform == "win32"']
+ 
+ [tool.setuptools.packages.find]
+ # Constrain automatic package discovery to Kivy only. Without this, the
+diff --git a/setup.py b/setup.py
+index 52afeea08..6457bc3e3 100644
+--- a/setup.py
++++ b/setup.py
+@@ -18,6 +18,7 @@ from collections import OrderedDict
+ from os import walk, environ, makedirs
+ from os.path import join, dirname, exists, basename, isdir, relpath
+ import os
++import shutil
+ from copy import deepcopy
+ from kivy.utils import pi_version
+ import sys
+@@ -173,6 +174,18 @@ if environ.get('KIVY_CROSS_PLATFORM'):
+ # (ATM only SDL) dependencies. Otherwise, use the default locations.
+ KIVY_DEPS_ROOT = os.environ.get('KIVY_DEPS_ROOT', None)
+ 
++# Windows builds take SDL3, ANGLE and ThorVG from KIVY_DEPS_ROOT, as the
++# wheels on PyPI do. KivyBuildExt stops with this message before compiling
++# anything without it (an sdist doesn't need it).
++WINDOWS_NO_DEPS_MSG = (
++    'Building Kivy on Windows needs its native dependencies (SDL3, '
++    'ANGLE, ThorVG) in a folder named by KIVY_DEPS_ROOT.' + os.linesep +
++    'Build them with tools/build_windows_dependencies.sh (Git Bash, in '
++    'an MSVC developer environment), then set KIVY_DEPS_ROOT to the '
++    'kivy-dependencies folder it creates.' + os.linesep +
++    'Kivy wheels on PyPI already include them: "pip install kivy" '
++    'uses a wheel when one exists for your Python.')
++
+ # if KIVY_DEPS_ROOT is None and platform is linux or darwin show a warning
+ # message, because using a system provided SDL3 is not recommended.
+ # (will be shown only in verbose mode)
+@@ -430,6 +443,38 @@ class KivyBuildExt(build_ext, object):
+ 
+         super().build_extensions()
+ 
++    def run(self):
++        # Here, not in finalize_options: egg_info (and so an sdist)
++        # finalizes build_ext too, without compiling anything.
++        if (platform == 'win32' and not KIVY_DEPS_ROOT
++                and not environ.get('READTHEDOCS')):
++            raise SystemExit(WINDOWS_NO_DEPS_MSG)
++        super().run()
++        self.copy_angle()
++
++    def copy_angle(self):
++        # Windows: ANGLE ships in the wheel in a fixed folder,
++        # kivy/binary_deps/angle (kivy.kivy_binary_deps_dir). Nothing links
++        # against it: the sdl3 window loads it by absolute path for
++        # angle_sdl3. It's copied here, not listed as package data, so an
++        # sdist never carries it.
++        if platform != 'win32' or not KIVY_DEPS_ROOT:
++            return
++        angle_src = join(KIVY_DEPS_ROOT, 'dist', 'angle')
++        if not isdir(angle_src):
++            return
++        if self.inplace or getattr(self, 'editable_mode', False):
++            root = src_path
++        else:
++            root = self.build_lib
++        angle_dst = join(root, 'kivy', 'binary_deps', 'angle')
++        if not isdir(angle_dst):
++            makedirs(angle_dst)
++        for name in ('libEGL.dll', 'libGLESv2.dll', 'LICENSE'):
++            if exists(join(angle_src, name)):
++                shutil.copy(join(angle_src, name), join(angle_dst, name))
++        print('Copied ANGLE from {} to {}'.format(angle_src, angle_dst))
++
+     def update_if_changed(self, fn, content):
+         need_update = True
+         if exists(fn):
+@@ -1214,10 +1259,11 @@ def determine_sdl3():
+         sdl3_paths if sdl3_paths else
+         ['/usr/local/lib/'])
+ 
+-    if kivy_sdl3_path:
++    if kivy_sdl3_path and platform != 'win32':
+         # If we have a custom path, we need to add the rpath to the linker
+         # so that the libraries can be found and loaded without having to
+-        # set LD_LIBRARY_PATH every time.
++        # set LD_LIBRARY_PATH every time. Windows loads the DLLs via
++        # PATH / add_dll_directory / delvewheel instead.
+         flags["extra_link_args"] = [
+             f"-Wl,-rpath,{l_path}"
+             for l_path in sdl3_paths
+diff --git a/tools/build_windows_dependencies.sh b/tools/build_windows_dependencies.sh
+new file mode 100644
+index 000000000..e389d9550
+--- /dev/null
++++ b/tools/build_windows_dependencies.sh
+@@ -0,0 +1,180 @@
++#!/bin/bash
++set -e -x
++
++# Builds Kivy's native dependencies for Windows (x64 or arm64) into
++# kivy-dependencies/dist, the tree setup.py reads when KIVY_DEPS_ROOT is set.
++#
++# Run from Git Bash inside an MSVC developer environment for the target
++# architecture (vcvarsall.bat x64|arm64, or ilammy/msvc-dev-cmd in CI), with
++# cmake, ninja, meson, curl and git on PATH.
++#
++# Codecs and image libraries are SDL's vendored copies, linked statically into
++# SDL3_mixer.dll and SDL3_image.dll (*_DEPS_SHARED=OFF): with the default
++# (ON), SDL loads them by name at run time, which wheel repair tools cannot see.
++
++WINDOWS__SDL3__VERSION="3.4.20"
++WINDOWS__SDL3__URL="https://github.com/libsdl-org/SDL/releases/download/release-$WINDOWS__SDL3__VERSION/SDL3-$WINDOWS__SDL3__VERSION.tar.gz"
++WINDOWS__SDL3__FOLDER="SDL3-${WINDOWS__SDL3__VERSION}"
++
++WINDOWS__SDL3_IMAGE__VERSION="3.4.10"
++WINDOWS__SDL3_IMAGE__URL="https://github.com/libsdl-org/SDL_image/releases/download/release-$WINDOWS__SDL3_IMAGE__VERSION/SDL3_image-$WINDOWS__SDL3_IMAGE__VERSION.tar.gz"
++WINDOWS__SDL3_IMAGE__FOLDER="SDL3_image-${WINDOWS__SDL3_IMAGE__VERSION}"
++
++WINDOWS__SDL3_MIXER__VERSION="3.2.4"
++WINDOWS__SDL3_MIXER__URL="https://github.com/libsdl-org/SDL_mixer/releases/download/release-$WINDOWS__SDL3_MIXER__VERSION/SDL3_mixer-$WINDOWS__SDL3_MIXER__VERSION.tar.gz"
++WINDOWS__SDL3_MIXER__FOLDER="SDL3_mixer-${WINDOWS__SDL3_MIXER__VERSION}"
++
++WINDOWS__SDL3_TTF__VERSION="3.2.2"
++WINDOWS__SDL3_TTF__URL="https://github.com/libsdl-org/SDL_ttf/releases/download/release-$WINDOWS__SDL3_TTF__VERSION/SDL3_ttf-$WINDOWS__SDL3_TTF__VERSION.tar.gz"
++WINDOWS__SDL3_TTF__FOLDER="SDL3_ttf-${WINDOWS__SDL3_TTF__VERSION}"
++
++WINDOWS__ZLIB__VERSION="1.3.1"
++WINDOWS__ZLIB__URL="https://github.com/madler/zlib/releases/download/v$WINDOWS__ZLIB__VERSION/zlib-$WINDOWS__ZLIB__VERSION.tar.gz"
++WINDOWS__ZLIB__FOLDER="zlib-${WINDOWS__ZLIB__VERSION}"
++
++WINDOWS__LIBPNG__VERSION="1.6.47"
++WINDOWS__LIBPNG__URL="https://downloads.sourceforge.net/project/libpng/libpng16/$WINDOWS__LIBPNG__VERSION/libpng-$WINDOWS__LIBPNG__VERSION.tar.gz"
++WINDOWS__LIBPNG__FOLDER="libpng-${WINDOWS__LIBPNG__VERSION}"
++
++for tool in cl cmake ninja curl git tar; do
++  if ! command -v "$tool" > /dev/null; then
++    echo "$tool not found; run from an MSVC developer environment" >&2
++    exit 1
++  fi
++done
++
++rm -rf kivy-dependencies
++mkdir -p kivy-dependencies/download kivy-dependencies/build kivy-dependencies/dist
++ROOT="$(pwd -W)/kivy-dependencies"
++DIST="$ROOT/dist"
++# zlib and libpng are only used by FreeType (color emoji bitmaps), linked
++# statically into SDL3_ttf.dll, so they stay out of dist.
++STATIC="$ROOT/static"
++
++echo "Downloading dependencies..."
++pushd kivy-dependencies/download
++curl -fL "$WINDOWS__SDL3__URL" -o "${WINDOWS__SDL3__FOLDER}.tar.gz"
++curl -fL "$WINDOWS__SDL3_IMAGE__URL" -o "${WINDOWS__SDL3_IMAGE__FOLDER}.tar.gz"
++curl -fL "$WINDOWS__SDL3_MIXER__URL" -o "${WINDOWS__SDL3_MIXER__FOLDER}.tar.gz"
++curl -fL "$WINDOWS__SDL3_TTF__URL" -o "${WINDOWS__SDL3_TTF__FOLDER}.tar.gz"
++curl -fL "$WINDOWS__ZLIB__URL" -o "${WINDOWS__ZLIB__FOLDER}.tar.gz"
++curl -fL "$WINDOWS__LIBPNG__URL" -o "${WINDOWS__LIBPNG__FOLDER}.tar.gz"
++popd
++
++echo "Extracting dependencies..."
++pushd kivy-dependencies/build
++for archive in ../download/*.tar.gz; do
++  tar -xzf "$archive"
++done
++
++common_args=(
++  -GNinja
++  -DCMAKE_BUILD_TYPE=Release
++  -DCMAKE_INSTALL_PREFIX="$DIST"
++  -DCMAKE_PREFIX_PATH="$DIST"
++)
++
++echo "-- Build SDL3"
++pushd "$WINDOWS__SDL3__FOLDER"
++  cmake -S . -B build "${common_args[@]}" -DSDL_TESTS=OFF -DSDL_EXAMPLES=OFF
++  cmake --build build --parallel
++  cmake --install build
++popd
++
++echo "-- Build SDL3_mixer"
++pushd "$WINDOWS__SDL3_MIXER__FOLDER"
++  ./external/download.sh
++  # game-music-emu is LGPL: off rather than linked statically.
++  cmake -S . -B build "${common_args[@]}" \
++    -DSDLMIXER_VENDORED=ON \
++    -DSDLMIXER_DEPS_SHARED=OFF \
++    -DSDLMIXER_MP3_MPG123=OFF \
++    -DSDLMIXER_FLAC_LIBFLAC=OFF \
++    -DSDLMIXER_FLAC_DRFLAC=ON \
++    -DSDLMIXER_GME=OFF \
++    -DSDLMIXER_TESTS=OFF \
++    -DSDLMIXER_EXAMPLES=OFF
++  cmake --build build --parallel
++  cmake --install build
++popd
++
++echo "-- Build SDL3_image"
++pushd "$WINDOWS__SDL3_IMAGE__FOLDER"
++  ./external/download.sh
++  cmake -S . -B build "${common_args[@]}" \
++    -DSDLIMAGE_VENDORED=ON \
++    -DSDLIMAGE_DEPS_SHARED=OFF \
++    -DSDLIMAGE_AVIF=OFF \
++    -DSDLIMAGE_SAMPLES=OFF \
++    -DSDLIMAGE_TESTS=OFF
++  cmake --build build --parallel
++  cmake --install build
++popd
++
++echo "-- Build zlib (static)"
++pushd "$WINDOWS__ZLIB__FOLDER"
++  cmake -S . -B build -GNinja -DCMAKE_BUILD_TYPE=Release \
++    -DCMAKE_INSTALL_PREFIX="$STATIC" \
++    -DCMAKE_POLICY_VERSION_MINIMUM=3.5
++  cmake --build build --parallel --target zlibstatic
++  mkdir -p "$STATIC/lib" "$STATIC/include"
++  cp build/zlibstatic.lib "$STATIC/lib/"
++  cp zlib.h build/zconf.h "$STATIC/include/"
++popd
++
++echo "-- Build libpng (static)"
++pushd "$WINDOWS__LIBPNG__FOLDER"
++  cmake -S . -B build -GNinja -DCMAKE_BUILD_TYPE=Release \
++    -DCMAKE_INSTALL_PREFIX="$STATIC" \
++    -DZLIB_LIBRARY="$STATIC/lib/zlibstatic.lib" \
++    -DZLIB_INCLUDE_DIR="$STATIC/include" \
++    -DPNG_SHARED=OFF \
++    -DPNG_STATIC=ON \
++    -DPNG_TESTS=OFF \
++    -DPNG_TOOLS=OFF \
++    -DPNG_HARDWARE_OPTIMIZATIONS=OFF
++  cmake --build build --parallel
++  cmake --install build
++popd
++
++echo "-- Build SDL3_ttf"
++pushd "$WINDOWS__SDL3_TTF__FOLDER"
++  ./external/download.sh
++  cmake -S . -B build "${common_args[@]}" \
++    -DSDLTTF_VENDORED=ON \
++    -DSDLTTF_HARFBUZZ=ON \
++    -DSDLTTF_SAMPLES=OFF \
++    -DFT_DISABLE_PNG=OFF \
++    -DFT_REQUIRE_PNG=ON \
++    -DPNG_LIBRARY="$STATIC/lib/libpng16_static.lib" \
++    -DPNG_PNG_INCLUDE_DIR="$STATIC/include" \
++    -DZLIB_LIBRARY="$STATIC/lib/zlibstatic.lib" \
++    -DZLIB_INCLUDE_DIR="$STATIC/include"
++  cmake --build build --parallel
++  cmake --install build
++popd
++
++popd
++
++echo "-- ANGLE (prebuilt, kivy/angle-builder release)"
++# Nothing links against ANGLE: setup.py copies dist/angle into the wheel as
++# package data (kivy/binary_deps/angle), and the sdl3 window gives SDL the
++# absolute paths. KIVY_ANGLE_ARCHIVE names a local archive instead (an
++# angle-builder CI artifact, before a release exists).
++WINDOWS__ANGLE__VERSION="chromium-7151_rev2"
++case "${VSCMD_ARG_TGT_ARCH:-x64}" in
++  arm64) ANGLE_ARCH=arm64 ;;
++  *) ANGLE_ARCH=x64 ;;
++esac
++WINDOWS__ANGLE__URL="https://github.com/kivy/angle-builder/releases/download/$WINDOWS__ANGLE__VERSION/angle-windows-$ANGLE_ARCH.tar.gz"
++mkdir -p "$ROOT/build/angle" "$DIST/angle"
++if [ -n "${KIVY_ANGLE_ARCHIVE:-}" ]; then
++  tar -xzf "$KIVY_ANGLE_ARCHIVE" -C "$ROOT/build/angle"
++else
++  curl -fL "$WINDOWS__ANGLE__URL" -o "$ROOT/download/angle-windows-$ANGLE_ARCH.tar.gz"
++  tar -xzf "$ROOT/download/angle-windows-$ANGLE_ARCH.tar.gz" -C "$ROOT/build/angle"
++fi
++cp "$ROOT/build/angle/libEGL.dll" "$ROOT/build/angle/libGLESv2.dll"   "$ROOT/build/angle/LICENSE" "$DIST/angle/"
++
++echo "-- Build ThorVG (static)"
++bash "$(dirname "$0")/build_thorvg.sh"
