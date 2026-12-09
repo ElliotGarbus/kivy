@@ -172,3 +172,6 @@ maintenance and delivery, not on past costs or downstream counts.
 
 D2, D3, D4 and D5 are done. The concept has agreement; the work moves
 straight to PRs (`roadmap.md`), with these notes as their evidence.
+PR B is committed locally (2026-12-08) and waits on PR A's release and
+PR C; see `roadmap.md`. The macOS/iOS SDL_image check is handed to the
+Mac (`mac-sdl-image-check-prompt.md`).
