@@ -11,6 +11,22 @@ they leave CI entirely and run only on real hardware. The gap that leaves is
 written down in P3. Some CI coverage is also lost silently today: providers
 that skip instead of fail.
 
+**Status (2026-12-13).** Every proposal is in a PR:
+
+| Step | PR | State |
+|---|---|---|
+| P2 + P4: stall-proof waits, no silent skips | kivy/kivy#9619 | merged |
+| GStreamer 4472 skip for `test_unload_cycles` (section 7) | kivy/kivy#9615 | merged |
+| P5: CI configuration | kivy/kivy#9621 | merged |
+| P6: clean-up, `test_audio.py` removed | kivy/kivy#9620 | merged |
+| Media Foundation URL test fix (section 8) | kivy/kivy#9623 | merged |
+| Media Foundation docs: unanswered URLs block their host (section 8) | kivy/kivy#9626 | open, needs review |
+| P3: timing checks on hardware only | kivy/kivy#9627 | open, needs review |
+| P7: one format per provider, every format when audio changes | kivy/kivy#9628 | draft on #9627 |
+
+Still waiting: the GStreamer 1.28.10 pin bump, until PyPI has Windows
+wheels (only `macosx_10_13_universal2` on 2026-12-13).
+
 ## 1. What CI runs today
 
 Real playback in CI, per job (master, run of 2026-12-12):
@@ -271,7 +287,45 @@ with timing checks gone. It doesn't need a public setting:
 - Category C leaves CI (P3). `test_play_to_end` keeps its event-order
   check in CI and moves its duration bounds.
 
-### P3. Timing checks run on hardware only (decided 2026-12-12)
+### P3. Timing checks run on hardware only (decided 2026-12-12; kivy/kivy#9627)
+
+**As built (2026-12-13).** Whole tests aren't marked; each timing check is
+split, so the correctness half stays in CI:
+
+- `test_play_to_end` keeps "the end isn't early", timed from before
+  `play()` (a stall only makes the sound seem longer); `test_timing_end`
+  checks the end within `LATE_END`.
+- `test_pause` allows a paused position to drift 0.15 s (a playing sound
+  moves 0.3 s); `test_timing_pause` checks 0.05 s.
+- `test_seek_playing` checks state and events only; `test_timing_seek`
+  checks the position within 0.1 s after 0.15 s. Where a seek lands is
+  checked in CI by `test_seek_paused`, where the position can't move by
+  itself.
+- `test_seek_paused` checks the position never goes back after `resume()`,
+  instead of reading it once after a fixed 0.05 s.
+- `audio_timing` in `kivy/tests/audio_common.py` is a `skipif`: it skips
+  unless `KIVY_TEST_AUDIO_TIMING=1`, with the reason "timing check: run
+  with KIVY_TEST_AUDIO_TIMING=1 on a machine with an audio device".
+- `avplayer`: `test_timing_pause` is in `_KNOWN_FAILURES` (its `pause()`
+  does nothing); `test_timing_end` passes for it (`state` goes to `stop`
+  at the end, without `on_eos`), so no entry. Checked on a macOS runner
+  with `--runxfail` and on the Mac.
+- Runs with `KIVY_TEST_AUDIO_TIMING=1`: Windows machine, all 51 timing
+  cases pass; Mac (M5 Pro, macOS 26.7.3) sdl3 88/88 after rebuilding a
+  stale `audio_sdl3` module (built before #9573, it failed every pause and
+  `on_eos` test), avplayer as listed.
+- Telling contributors: `CONTRIBUTING.md` has an "Audio tests" section on
+  `KIVY_TEST_AUDIO`, `KIVY_TEST_AUDIO_REQUIRE`, `KIVY_TEST_AUDIO_FORMATS`
+  and `KIVY_TEST_AUDIO_TIMING`; P7's CI step adds a notice to runs that
+  change `kivy/core/audio_output/`. Decided 2026-12-13: no PR template
+  line (the template is the maintainers' merge checklist), and the timing
+  tests stay opt-in, not on by default when `CI` is unset.
+- The URL tests' `< 1 s` load check (`test_url_load_returns_at_once`,
+  gstplayer and mediafoundation) stays in CI (decided 2026-12-13); revisit
+  only if it fails there.
+
+The plan as proposed:
+
 
 - Mark category C `@pytest.mark.audio_timing`. Skipped unless
   `KIVY_TEST_AUDIO_TIMING=1`. No CI job sets it: not on PRs, not on a
@@ -327,7 +381,40 @@ with timing checks gone. It doesn't need a public setting:
 - Drop the local `fix-unload-cycles-load-timeout` branch (a retry that P1
   and P2 replace).
 
-### P7. Gate on Kivy's interface; check the format matrix on dependency changes (proposed 2026-12-12; Q3 decided)
+### P7. Gate on Kivy's interface; check the format matrix on dependency changes (proposed 2026-12-12; Q3 decided; draft kivy/kivy#9628)
+
+**As built (2026-12-13).**
+
+- `GATE_FORMATS = ('mp3', 'wav')`: each provider plays the first it
+  claims. Extra cases: `_GATE_EXTRA` (`test_load[*-aac]`) and the
+  `_ERROR_REQUIRED` rows of `test_damaged`.
+- `KIVY_TEST_AUDIO_FORMATS`: `all`, or a list such as `m4a,aac`
+  (`formats_wanted()` in `audio_common.py`).
+- `.ci/audio_formats.sh`, a step before "Test Kivy" in the Windows, Ubuntu
+  and macOS test workflows, lists the changed files with `gh api` (pull
+  request files; for a push, a compare with `github.event.before`, or with
+  the default branch for a new branch) and sets
+  `KIVY_TEST_AUDIO_FORMATS=all` when any matches:
+  `kivy/core/audio_output/`, `test_audio_behavior.py`, `audio_common.py`,
+  `audio_fixtures/`, `pyproject.toml`, `tools/build_{linux,macos}_dependencies.sh`,
+  `.ci/{audio_formats,ubuntu_ci,osx_ci}.sh`, `.ci/windows_ci.ps1`, and the
+  three test workflows. If it can't list them, every format. Provider code
+  was added to the proposal's dependency-only filter: audio PRs get the
+  full matrix, unrelated PRs the gate.
+- A change under `kivy/core/audio_output/` also gets a `::notice` asking
+  for the timing checks on real hardware.
+- Duplicates removed: `test_audio_provider.py`'s
+  `test_registration_follows_kivy_options` (the `test_audio_contracts.py`
+  version is general) and `test_audio_mediafoundation.py`'s
+  `test_provider_configs_order` (`test_audio_provider.py` checks the whole
+  order).
+- Windows machine: the behavior file collects 73 cases instead of 375
+  (about 1 min instead of 5); `all` passes 317, skips 58 (51 timing, 7
+  deadlock). As CI: 63 passed, 10 skipped. The script, tried on real PRs:
+  #9626 every format with the notice, #9627 every format, #9601 the gate.
+
+The proposal:
+
 
 Why: the behavior suite runs its 18 scenarios for every provider and
 format (gstplayer 7 formats, sdl3 5, mediafoundation 5: 306 tests on the
@@ -430,17 +517,18 @@ in the PR was the alternative, rejected as easy to forget.
 
 1. P2 + P4, tests only (one PR: the CI multiplier for waits, required
    providers). No provider code changes. P1 dropped (section 7).
-   Opened as kivy/kivy#9619 (branch `audio-ci-robust-waits`, 3f753f334,
-   2026-12-13). Alongside: kivy/kivy#9615 skips gstplayer
+   kivy/kivy#9619 (branch `audio-ci-robust-waits`), merged 2026-12-13.
+   Alongside: kivy/kivy#9615 skips gstplayer
    `test_unload_cycles` on Windows with GStreamer older than 1.28.10
    (section 7); the 1.28.10 pin bump waits for its Windows wheels
    (Renovate's #9613 and #9614 bump one line each and fail Windows install:
-   don't merge).
-2. P5 (CI only).
-3. P3 (marker and env var; no workflow).
-4. P6 (clean-up).
+   don't merge). #9615 merged 2026-12-13.
+2. P5 (CI only): kivy/kivy#9621, merged 2026-12-13.
+3. P3 (marker and env var; no workflow): kivy/kivy#9627, open.
+4. P6 (clean-up): kivy/kivy#9620, merged 2026-12-13 (done before P3).
 5. P7 (gate formats, `KIVY_TEST_AUDIO_FORMATS`, the path-filtered
-   full-matrix job, duplicates).
+   full-matrix job, duplicates): draft kivy/kivy#9628 on #9627's branch;
+   rebase onto master and mark ready once #9627 merges.
 
 Open questions (all closed):
 
@@ -575,3 +663,62 @@ Consequences:
 - Upstream CI runs no playback on Windows (section 3, GStreamer
   comparison), and the bug was found on Android; Kivy's 50-cycle test is a
   useful stress test of `playbin3`.
+
+## 8. The Media Foundation URL test timeout: a WinINet connection limit (2026-12-13)
+
+One Windows CI failure (2026-12-09, Python 3.13):
+`test_audio_mediafoundation.py::test_url_failure_dispatches_on_error` got
+no `on_error` within 10 s for a 404 that normally arrives in 0.2 s.
+
+Found:
+
+- Not a race in the provider: `EngineNotify` sets `errored` before
+  `SetEvent(ready)`. A 404 alone took 0.2-0.3 s in 160 loads.
+- The whole file, run repeatedly, made the 404 about 2 s late in 7 of 16
+  runs. The trigger is the two tests before it
+  (`test_url_load_returns_at_once`, `test_soundloader_gives_http_to_mediafoundation`):
+  each opens a URL on `silent_server` (accepts, never answers), then
+  unloads it.
+- `unload()` (`IMFMediaEngine::Shutdown()`) doesn't close a connection
+  still waiting for an answer. It stays until the server answers or closes
+  it, or until `MFShutdown`, when no Media Foundation sound or video is
+  left in the process.
+- WinINet, which Media Foundation's HTTP byte stream uses, allows 2
+  connections per host (port ignored). Two stuck connections to 127.0.0.1
+  block every later URL to 127.0.0.1; on 127.0.0.2 they block nothing; one
+  blocks nothing. With the silent server left open and the runtime held:
+  no error in 15 s, 18 of 20 runs.
+- When the silent server's fixture closes, the stuck connections fail and
+  free the slots: about 2 s locally, once more than 10 s on the runner.
+
+Tried in the provider and ruled out:
+
+- Opening the HTTP byte stream through the source resolver in
+  `SourceExtension` (`MF_OBJECT_BYTESTREAM`), keeping its cancel cookie,
+  and cancelling in `CancelObjectCreation` and before `Shutdown()`. The
+  cancel resets the socket at once, but WinINet immediately resends the
+  same GET on a new connection, which stayed open more than 3 minutes. The
+  404 still blocked in 6 of 10 runs (8 of 10 before). Patch kept in the
+  session scratchpad only.
+- `MFNETSOURCE_AUTORECONNECTLIMIT = 0` in the resolver's property store:
+  no change.
+- WinINet's process-wide receive timeout (`InternetSetOption` 6, 4 s): no
+  change.
+- Raising WinINet's per-host limit process-wide (`InternetSetOption` 73
+  and 74, to 10) unblocks it: 0.14-0.19 s in 6 of 6. Not done: it changes
+  a setting for all WinINet use in the process and only gives more room.
+
+Outcome:
+
+- kivy/kivy#9623 (merged): `silent_server` listens on 127.0.0.2; the 404
+  test was on time in 16 of 16 runs of the file.
+- kivy/kivy#9626: the provider's docs say a server that accepts but never
+  answers keeps its connection after `unload()`, and that after two such
+  URLs every later URL to that host waits.
+- A failed load of a file that isn't audio releases the runtime
+  (`storage.release()` on every error path); if Media Foundation stays up
+  after it, that's inside Windows, not a Kivy leak.
+- CI search (2026-12-13): no URL test failure in the 19 still-failed
+  Windows and Ubuntu runs since the URL tests were added (2026-12-05).
+  Runs re-run to success aren't searchable that way; the 2026-12-09 failure
+  was one (passed on attempt 5).

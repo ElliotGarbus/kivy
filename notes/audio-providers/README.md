@@ -10,7 +10,7 @@ upstream PR.
 | `MOBILE-AUDIO.md` | SDL3 versus native audio on Android and iOS, for the default order; spike SP8 |
 | `PLAN-MAC.md` | Shared work (Python, `sdl3`, test suite, docs), macOS and iOS. Steps M0, M1, M2 (only if ffpyplayer is kept), M6, S1-S4 |
 | `PLAN-WINDOWS.md` | Windows, Linux, Raspberry Pi and Android. Steps W1-W6 |
-| `TEST-STRATEGY.md` | Review of the audio tests in CI (2026-12-12): what gates, what flakes, proposals P2-P7, the GStreamer 4472 deadlock; first PR #9619, deadlock skip #9615 |
+| `TEST-STRATEGY.md` | Review of the audio tests in CI (2026-12-12): what gates, what flakes, proposals P2-P7, the GStreamer 4472 deadlock, the Media Foundation WinINet limit; status table at the top (#9619, #9615, #9620, #9621, #9623 merged; #9626, #9627, draft #9628 open) |
 | `tools/` | `make_fixtures.py`, `format_probe.py` (M0), `bench_audio.py`, `summarize_audio.py` (from the rubicon spike), `stall_plugin.py` and `run_stalls.sh` (CI stall injection, TEST-STRATEGY.md section 6) |
 | `fixtures/` | Test audio for both machines (M0) |
 | `results/` | One directory per platform and step, e.g. `results/pi5-w1/` |
