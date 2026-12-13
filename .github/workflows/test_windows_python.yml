@@ -17,9 +17,11 @@ jobs:
   unit_test:
     runs-on: windows-2025
     strategy:
+      fail-fast: false
       matrix:
         python: ['3.11', '3.12', '3.13', '3.14']
         arch: ['x64']
+        rep: [1, 2, 3]
     steps:
     - uses: actions/checkout@v7
     - name: Set up Python ${{ matrix.python }} on ${{ matrix.arch }}
@@ -56,16 +58,15 @@ jobs:
       run: |
         . .\.ci\windows_ci.ps1
         Install-kivy
-    - name: Test Kivy
+    - name: Test audio (fork only, repeated)
+      shell: bash
+      env:
+        KIVY_NO_ARGS: 1
       run: |
-        . .\.ci\windows_ci.ps1
-        Test-kivy
-    - name: Test Kivy benchmarks
-      run: |
-        . .\.ci\windows_ci.ps1
-        Test-kivy-benchmark
-    - name: Upload benchmarks as artifact
-      uses: actions/upload-artifact@v7
-      with:
-        name: benchmarks-windows-unittests-python-${{ matrix.python }}-${{ matrix.arch }}
-        path: .benchmarks-kivy
+        status=0
+        for i in 1 2 3; do
+          echo "=== AUDIO RUN $i"
+          python -m pytest kivy/tests/test_audio*.py -rsfE --timeout=400 \
+              -p no:cacheprovider || { status=1; echo "=== AUDIO RUN $i FAILED"; }
+        done
+        exit $status

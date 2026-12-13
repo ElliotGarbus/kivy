@@ -18,7 +18,7 @@ env:
 
 jobs:
   unit_test:
-    name: "unit_test (${{ matrix.runs_on }}, ${{ matrix.python }})"
+    name: "unit_test (${{ matrix.runs_on }}, ${{ matrix.python }}, ${{ matrix.rep }})"
     runs-on: ${{ matrix.runs_on }}
     strategy:
       fail-fast: false
@@ -27,9 +27,17 @@ jobs:
         # macos-latest and macos-26 run on Apple Silicon ARM
         runs_on: ['macos-15-intel', 'macos-26', 'macos-latest']
         python: ['3.x']
+        rep: [1, 2, 3]
         include:
           - runs_on: 'macos-latest'
             python: '3.14'
+            rep: 1
+          - runs_on: 'macos-latest'
+            python: '3.14'
+            rep: 2
+          - runs_on: 'macos-latest'
+            python: '3.14'
+            rep: 3
     steps:
     - if: matrix.runs_on == 'macos-26'
       run: xcodebuild -downloadComponent MetalToolchain
@@ -66,7 +74,15 @@ jobs:
         source .ci/ubuntu_ci.sh
         export KIVY_DEPS_ROOT=$(pwd)/kivy-dependencies
         install_kivy
-    - name: Test Kivy
+    - name: Test audio (fork only, repeated)
+      shell: bash
+      env:
+        KIVY_NO_ARGS: 1
       run: |
-        source .ci/ubuntu_ci.sh
-        test_kivy
+        status=0
+        for i in 1 2 3; do
+          echo "=== AUDIO RUN $i"
+          python -m pytest kivy/tests/test_audio*.py -rsfE --timeout=400 \
+              -p no:cacheprovider || { status=1; echo "=== AUDIO RUN $i FAILED"; }
+        done
+        exit $status
