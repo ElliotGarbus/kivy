@@ -55,15 +55,21 @@ jobs:
       run: |
         . .\.ci\windows_ci.ps1
         Install-kivy
-    - name: Test audio (fork only, repeated)
+    - name: GStreamer load hang repro (fork only)
       shell: bash
       env:
         KIVY_NO_ARGS: 1
+        GST_DEBUG_NO_COLOR: 1
+        GST_DEBUG: '2,GST_STATES:4,autodetect:4,wasapi2*:4'
       run: |
-        status=0
-        for i in 1 2 3; do
-          echo "=== AUDIO RUN $i"
-          python -m pytest kivy/tests/test_audio*.py -rsfE --timeout=400 \
-              -p no:cacheprovider || { status=1; echo "=== AUDIO RUN $i FAILED"; }
+        mkdir -p gstlogs
+        for ext in aac m4a opus mp3 wav; do
+          GST_DEBUG_FILE=gstlogs/$ext.log python .ci/fork_gst_hang_repro.py "$PWD" 8 $ext 2>&1 | grep -v "^\[" || true
         done
-        exit $status
+        gzip gstlogs/*.log
+    - name: Upload GStreamer logs
+      if: always()
+      uses: actions/upload-artifact@v7
+      with:
+        name: gstlogs-${{ matrix.python }}-${{ matrix.rep }}
+        path: gstlogs

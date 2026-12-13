@@ -1,6 +1,6 @@
 name: OSX Unittests
 
-on: [push, pull_request]
+on: [workflow_dispatch]
 
 env:
   KIVY_SPLIT_EXAMPLES: 1
