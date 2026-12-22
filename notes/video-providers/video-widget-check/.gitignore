@@ -4,3 +4,8 @@ overlay/
 results/
 src/overlay/
 src/clips/cityCC0.mp4
+ios/src/
+ios/assets/
+ios/pyproject.toml
+ios/pylock.ios.toml
+ios/*-ios/

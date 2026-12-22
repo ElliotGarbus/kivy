@@ -6,6 +6,8 @@ Prints one ``VCHECK`` line per result and exits by itself after about 40 s:
 - ``VCHECK DONE pass=<n> fail=<n>``
 
 On a desktop, run it with the Kivy to test:  python main.py
+On macOS and iOS it also plays a sound through the avplayer provider while
+a video plays (kivy/kivy PRs 9574 and 9577).
 On Android, run_android.sh picks the Python video modules to use, from
 src/overlay/old or src/overlay/new, with a system property.
 """
@@ -123,6 +125,22 @@ def case_3055_loaded_last(app):
         '(duration, position, texture) = {}'.format(seen[0])
 
 
+def case_3055_many_loads(app, count=25):
+    # A provider can show its first frame before it knows the duration, in
+    # some loads only.
+    durations = []
+    for _ in range(count):
+        video = app.video(state='play')
+        video.bind(loaded=lambda v, loaded: loaded and durations.append(
+            round(v.duration, 2)))
+        wanted = len(durations) + 1
+        yield from until(lambda: len(durations) == wanted)
+        app.clear()
+    wrong = [d for d in durations if abs(d - 7.6) > .3]
+    return not wrong, '{} of {} loads without the duration {}'.format(
+        len(wrong), count, wrong[:3])
+
+
 def resume(widget, core):
     yield from until(lambda: core().position > 1.)
     widget.state = 'pause'
@@ -222,10 +240,57 @@ def case_9131_60_fps(app):
 
 
 def case_9131_fps_option(app):
+    if CoreVideo.__name__ == 'VideoGstplayer':
+        return True, 'not supported by this provider'
     video, clock = yield from frame_rate(app, fps=10)
     return 5 < video < 13, 'fps=10: video {:.1f}, app {:.1f} frames/s'.format(
         video, clock)
 
+
+def case_avplayer_sound_with_video(app):
+    from kivy.core.audio_output import SoundLoader
+    provider = next(cls for cls in SoundLoader._classes
+                    if cls._provider_name == 'avplayer')
+    video = app.video(state='play', eos='loop')
+    video.volume = .1
+    yield from until(lambda: video.position > .3)
+    errors = []
+    video.bind(on_error=lambda v, error: errors.append(('video', error)))
+    sound = provider(source=clip('tone.mp3'))
+    sound.bind(on_error=lambda s, error: errors.append(('sound', error)))
+    sound.volume = .1
+    sound.loop = True
+    moved = []
+
+    def advances(seconds=.8):
+        start = video.position
+        yield seconds
+        moved.append(round(video.position - start, 2))
+
+    sound.play()
+    yield from advances()
+    playing = sound.state
+    sound.pause()
+    yield from advances()
+    paused = sound.state
+    sound.resume()
+    video.state = 'pause'
+    yield .5
+    resumed = sound.state
+    video.state = 'play'
+    sound.stop()
+    sound.unload()
+    yield .3
+    yield from advances()
+    states = (playing, paused, resumed)
+    return (not errors and states == ('play', 'pause', 'play')
+            and all(.4 < m < 1.3 for m in moved)), \
+        'sound states {}, video moved {} in 0.8 s each, errors {}'.format(
+            states, moved, errors)
+
+
+if sys.platform not in ('darwin', 'ios'):
+    del case_avplayer_sound_with_video
 
 CASES = [(name[5:], case) for name, case in list(globals().items())
          if name.startswith('case_')]
