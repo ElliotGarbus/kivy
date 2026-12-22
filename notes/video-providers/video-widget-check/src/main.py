@@ -47,6 +47,10 @@ if os.path.isdir(os.path.join(HERE, 'overlay')):
         capture_output=True, text=True).stdout.strip() or 'new'
     OVERLAY = os.path.join(HERE, 'overlay', which)
     sys.meta_path.insert(0, OverlayFinder())
+    if subprocess.run(['/system/bin/getprop', 'debug.videocheck.url'],
+                      capture_output=True, text=True).stdout.strip():
+        import stream_check  # noqa: F401  (runs its app)
+        sys.exit()
 
 from kivy.app import App
 from kivy.clock import Clock
