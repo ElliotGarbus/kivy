@@ -84,11 +84,11 @@ Build the device and Simulator wheels from the worktree of step 1 the way
 with `video-combo` as the short name. Then:
 
     cd ../kivy-video-notes/notes/video-providers/video-widget-check/ios
-    ./prepare.sh <path to>/ios-build/wheelhouse-video-combo <audio notes checkout>
+    ./prepare.sh <path to>/ios-build/wheelhouse-video-combo <audio notes checkout> <path to>/kivy-video-combo
     $KF lock -p ios
     $KF run -p ios --device --destination <the iPhone's UDID, see PLAN-MAC.md>
 
-`prepare.sh` was written on Windows and has not been run; fix what it needs
+If `prepare.sh` needs a change, make it in a copy
 and say what you changed. Expected: `DONE pass=13 fail=0` in the run log.
 
 If the iPhone isn't connected, use the Simulator and say so. Frame rates and
