@@ -23,17 +23,24 @@ def run(*args):
         args, check=True, capture_output=True, text=True).stdout
 
 
+def nm(*args):
+    if sys.platform == 'darwin':
+        # Otherwise nm only reads this machine's half of a universal file.
+        args = ('-arch', 'all') + args
+    return run('nm', *args)
+
+
 def exported(path):
     if sys.platform == 'win32':
         table = run('dumpbin', '/nologo', '/exports', path)
         # ordinal, hint, address, name
         return re.findall(r'^ +\d+ +[0-9A-F]+ +[0-9A-F]{8} (\S+)', table, re.M)
     if sys.platform == 'darwin':
-        table = run('nm', '-gU', path)
+        table = nm('-gU', path)
     else:
-        table = run('nm', '-D', '--defined-only', path)
+        table = nm('-D', '--defined-only', path)
     names = {line.split()[-1] for line in table.splitlines() if line.strip()}
-    # A universal macOS file also has a header line for each architecture.
+    # For a universal file, nm also prints a header line for each half.
     return sorted(n for n in names if not n.endswith(':'))
 
 
@@ -45,12 +52,12 @@ def check(path):
     if names != [init]:
         problems.append('exports {} instead of only {}'.format(names, init))
 
-    if sys.platform != 'win32' and 'allocator_shim' in run('nm', path):
+    if sys.platform != 'win32' and 'allocator_shim' in nm(path):
         problems.append('contains allocator_shim')
 
     if sys.platform == 'darwin':
         missing = re.findall(
-            r'external (\S+) \(dynamically looked up\)', run('nm', '-mu', path))
+            r'external (\S+) \(dynamically looked up\)', nm('-mu', path))
         missing = sorted({n for n in missing if not re.match('_+Py', n)})
         if missing:
             problems.append('has undefined symbols: {}'.format(missing))
