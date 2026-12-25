@@ -69,7 +69,12 @@ fetch() {
   fi
   # Keep only the parts Kivy uses. The public headers need some from src. unzip
   # could pick them itself, but its patterns work differently in Git Bash.
-  unzip -q "${work}/${name}" -d "${work}/all"
+  if command -v unzip > /dev/null; then
+    unzip -q "${work}/${name}" -d "${work}/all"
+  else
+    # GitHub's Windows runners have no unzip.
+    python -m zipfile -e "${work}/${name}" "${work}/all"
+  fi
   mkdir -p "$2"
   mv "${work}/all/include" "${work}/all/modules" "${work}/all/src" "$2"
   mv "${work}/all/out/Release-$1" "$2/lib"
