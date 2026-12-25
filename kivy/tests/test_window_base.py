@@ -29,6 +29,26 @@ class WindowBaseTest(GraphicUnitTest):
         finally:
             win.unbind(left=left, top=top)
 
+    def test_custom_titlebar_updates_window_border(self):
+        win = self.Window
+        if type(win).__name__ != 'WindowSDL':
+            pytest.skip('custom_titlebar is only implemented for SDL3')
+        assert not win.custom_titlebar and not win.borderless
+        real_win = win._win
+        win._win = mock.Mock(wraps=real_win)
+        set_border_state = win._win.set_border_state
+        try:
+            win.custom_titlebar = True
+            self.advance_frames(1)
+            set_border_state.assert_called_with(True)
+            win.custom_titlebar = False
+            self.advance_frames(1)
+            set_border_state.assert_called_with(False)
+        finally:
+            win._win = real_win
+            win.custom_titlebar = False
+            real_win.set_border_state(win.borderless)
+
     def test_to_normalized_pos(self):
         win = self.Window
         old_system_size = win.system_size[:]
