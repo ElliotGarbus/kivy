@@ -172,7 +172,7 @@ maintenance and delivery, not on past costs or downstream counts.
 
 D2, D3, D4 and D5 are done. The concept has agreement; the work moves
 straight to PRs (`roadmap.md`), with these notes as their evidence.
-PRs A and C are merged. PR B is a draft PR
-([kivy/kivy#9708](https://github.com/kivy/kivy/pull/9708), rebased and retested 2026-12-23) and waits only on angle-builder's `chromium-7151_rev2`
-release; see `roadmap.md`. The macOS/iOS SDL_image check is handed to the
+PRs A and C are merged and angle-builder's `chromium-7151_rev2` is
+published. PR B ([kivy/kivy#9708](https://github.com/kivy/kivy/pull/9708)) is
+in review with all CI green; see `roadmap.md`. The macOS/iOS SDL_image check is handed to the
 Mac (`mac-sdl-image-check-prompt.md`).

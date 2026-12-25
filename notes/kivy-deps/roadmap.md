@@ -49,9 +49,9 @@ flowchart LR
 |---|---|---|
 | d3-spike | D3 in parallel: delvewheel wheel at the shipping pins, clean-venv suite, ANGLE placement, sdist error, PyInstaller + kivyforge checks, `results/D3.md` (feeds PR B, does not block PR A or C) | done (2026-12-08) — [results/D3.md](results/D3.md); 2251 passed / 0 failed under `sdl3` and `angle_sdl3`; code in `d3/spike.patch` |
 | proposal | Maintainer proposal gate | cancelled (Discord agreement) |
-| pr-angle-builder | PR A: angle-builder Windows x64/arm64 + `chromium-7151_rev2` release | **merged** 2026-12-09 ([kivy/angle-builder#18](https://github.com/kivy/angle-builder/pull/18), `c2bb2d5`); **release not published** as of 2026-12-23. Needs someone with write access (we have triage). The CI job uploads to a *draft* release, so it also has to be published |
+| pr-angle-builder | PR A: angle-builder Windows x64/arm64 + `chromium-7151_rev2` release | **done**: merged 2026-12-09 ([kivy/angle-builder#18](https://github.com/kivy/angle-builder/pull/18), `c2bb2d5`), [`chromium-7151_rev2`](https://github.com/kivy/angle-builder/releases/tag/chromium-7151_rev2) published 2026-12-24 with both Windows archives |
 | pr-kivy-glew | PR C: sdl3 default, remove GLEW, `kivy_deps.glew*` out of `pyproject.toml` | **merged** 2026-12-09 ([kivy/kivy#9595](https://github.com/kivy/kivy/pull/9595), `ffaf3e2d6`) |
-| pr-kivy-packaging | PR B: build_windows_dependencies + KIVY_DEPS_ROOT + delvewheel + obsolete deps + docs/hooks | **draft PR open** 2026-12-23 ([kivy/kivy#9708](https://github.com/kivy/kivy/pull/9708)), rebased and retested — `e3e860a6e` on `windows-self-contained-wheels` (worktree `KivyPRs-prb`, on `upstream/master` `9d181df95`); pushed. Waits only on A's `chromium-7151_rev2` release: Windows CI fails until then. After it: check the x64/arm64 assets, add `[build wheel win]` to the title, rerun CI, mark ready |
+| pr-kivy-packaging | PR B: build_windows_dependencies + KIVY_DEPS_ROOT + delvewheel + obsolete deps + docs/hooks | **ready for review** 2026-12-24 ([kivy/kivy#9708](https://github.com/kivy/kivy/pull/9708), `182126e74` on `windows-self-contained-wheels`, worktree `KivyPRs-prb`); all CI green |
 | pr-sdl-align | PR D: fix sRGB / raise Windows SDL pin toward 3.4.20 | dropped (2026-12-08): PR B pins SDL 3.4.20 + SDL_image 3.4.10 directly (D3) |
 | pr-arm64 | PR E: win_arm64 wheels matrix | not driven — left for a contributor with Windows on ARM hardware; don't preclude it |
 | pr-sdk-packager | PR F: sdk-packager — retire the Kivy 3 `sdl3` job; keep 2.x jobs (incl. 3.15) + dmg; README | pending |
@@ -172,7 +172,9 @@ Results (Python 3.12, wheel 12.05 MB, deps rebuilt from scratch in 321 s, wheel 
 | Missing ANGLE; build without `KIVY_DEPS_ROOT` | clear messages |
 | sdist | builds without `KIVY_DEPS_ROOT`; no `binary_deps` inside |
 
-Still not covered: CI, Python 3.11/3.13/3.14, a clean VM.
+**CI (2026-12-24, `182126e74`, on `d42a0fce0`), with `[build wheel win]` in the title:** wheels built and tested on Python 3.11 to 3.14, full suite 2597 passed on each installed wheel and on an sdist install; unit jobs 2889 passed on each. The tag has since been taken off the title: put it back and push to build wheels again (a re-run keeps the old title).
+
+Still not covered: a clean VM, win_arm64.
 
 ### PR D — dropped
 
@@ -223,9 +225,9 @@ Per [kivyforge-requirements.md](kivyforge-requirements.md): **no required code c
 | # | Repo | PR | Depends on |
 |---|---|---|---|
 | 0 | local / spike | D3 spike + `results/D3.md` | D2 done; parallel with A and C |
-| A | angle-builder | Windows builds + `chromium-7151_rev2` release | merged; **release pending** |
+| A | angle-builder | Windows builds + `chromium-7151_rev2` release | **done** |
 | C | kivy | sdl3 default, remove GLEW | **merged** |
-| B | kivy | In-tree Windows deps + delvewheel + obsolete deps + docs/hooks — **draft PR** [kivy/kivy#9708](https://github.com/kivy/kivy/pull/9708) (`e3e860a6e`) | A release |
+| B | kivy | In-tree Windows deps + delvewheel + obsolete deps + docs/hooks — **in review** [kivy/kivy#9708](https://github.com/kivy/kivy/pull/9708) | review |
 | D | kivy | ~~SDL 3.4.20 / sRGB fix~~ dropped: in B | — |
 | E | kivy | win_arm64 wheels — not driven, open to a contributor | B (and A’s arm64 archive) |
 | F | kivy-sdk-packager | Retire the Kivy 3 `sdl3` job; keep 2.x jobs + dmg | B on master |
