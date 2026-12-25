@@ -897,6 +897,10 @@ class WindowBase(EventDispatcher):
 
     .. versionadded:: 2.1.0
 
+    .. versionchanged:: 3.0.0
+        Changes apply right away. Setting it to False restores the native
+        title bar, and the titlebar widget no longer drags the window.
+
     see :meth:`~kivy.core.window.WindowBase.set_custom_titlebar`
     for detailed usage
     :attr:`custom_titlebar` is a :class:`~kivy.properties.BooleanProperty` and

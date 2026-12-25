@@ -1129,6 +1129,9 @@ cdef class _WindowSDL3Storage:
         return x - wx, y - wy
 
     def set_custom_titlebar(self, titlebar_widget):
+        if titlebar_widget is None:
+            # Without this, SDL keeps dragging the window by the old widget.
+            return SDL_SetWindowHitTest(self.win, NULL, NULL)
         SDL_SetWindowBordered(self.win, False)
         return SDL_SetWindowHitTest(self.win, <SDL_HitTest>custom_titlebar_handler_callback,<void *>titlebar_widget)
 

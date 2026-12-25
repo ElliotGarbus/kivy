@@ -49,6 +49,56 @@ class WindowBaseTest(GraphicUnitTest):
             win.custom_titlebar = False
             real_win.set_border_state(win.borderless)
 
+    def test_custom_titlebar_toggle_updates_drag_area(self):
+        from kivy.uix.widget import Widget
+
+        win = self.Window
+        if type(win).__name__ != 'WindowSDL':
+            pytest.skip('custom_titlebar is only implemented for SDL3')
+        real_win = win._win
+        win._win = mock.Mock(wraps=real_win)
+        set_titlebar = win._win.set_custom_titlebar
+        titlebar = Widget()
+        try:
+            win.custom_titlebar = True
+            set_titlebar.assert_not_called()
+            win.set_custom_titlebar(titlebar)
+            set_titlebar.assert_called_once_with(titlebar)
+            win.custom_titlebar = False
+            set_titlebar.assert_called_with(None)
+            win.custom_titlebar = True
+            set_titlebar.assert_called_with(titlebar)
+        finally:
+            win.custom_titlebar = False
+            win._win = real_win
+            win.titlebar_widget = None
+            real_win.set_border_state(win.borderless)
+
+    def test_window_is_created_without_border_for_custom_titlebar(self):
+        class SetupCalled(Exception):
+            pass
+
+        win = self.Window
+        if type(win).__name__ != 'WindowSDL':
+            pytest.skip('custom_titlebar is only implemented for SDL3')
+        real_win = win._win
+        win._win = mock.Mock()
+        # Stop before a second window and canvas are created.
+        win._win.setup_window.side_effect = SetupCalled
+        win.initialized = False
+        try:
+            for custom_titlebar in (True, False):
+                win.custom_titlebar = custom_titlebar
+                with pytest.raises(SetupCalled):
+                    win.create_window()
+                borderless = win._win.setup_window.call_args.args[4]
+                assert borderless is custom_titlebar
+        finally:
+            win.custom_titlebar = False
+            win.trigger_create_window.cancel()
+            win.initialized = True
+            win._win = real_win
+
     def test_to_normalized_pos(self):
         win = self.Window
         old_system_size = win.system_size[:]
