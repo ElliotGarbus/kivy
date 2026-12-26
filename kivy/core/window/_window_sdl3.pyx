@@ -1173,6 +1173,27 @@ cdef class _WindowSDL3Storage:
         return w, h
 
 
+def is_titlebar_drag_point(titlebar_widget, x, y, density):
+    """Whether the window can be dragged by the point (x, y) of the titlebar.
+
+    The point is in SDL's window coordinates, but with the origin at the
+    bottom left.
+    """
+    # Widgets are placed in pixels. SDL returns 0 if it has no density.
+    x *= density or 1.
+    y *= density or 1.
+    if not titlebar_widget.collide_point(x, y):
+        return False
+    in_drag_area = getattr(titlebar_widget, 'in_drag_area', None)
+    if callable(in_drag_area):
+        return bool(in_drag_area(x, y))
+    for child in titlebar_widget.walk():
+        drag = getattr(child, 'draggable', None)
+        if drag is not None and not drag and child.collide_point(x, y):
+            return False
+    return True
+
+
 cdef SDL_HitTestResult custom_titlebar_handler_callback(SDL_Window* win, const SDL_Point* pts, void* data) with gil:
 
     cdef int border = max(
@@ -1199,21 +1220,9 @@ cdef SDL_HitTestResult custom_titlebar_handler_callback(SDL_Window* win, const S
             return SDL_HITTEST_RESIZE_BOTTOMRIGHT
         elif w - pts.x  > border > h - pts.y:
             return SDL_HITTEST_RESIZE_BOTTOM
-    widget = <object> data
-    if widget.collide_point(pts.x, h - pts.y):
-        in_drag_area = getattr(widget, 'in_drag_area', None)
-        if callable(in_drag_area):
-            if in_drag_area(pts.x, h - pts.y):
-                return SDL_HITTEST_DRAGGABLE
-            else:
-                return SDL_HitTestResult.SDL_HITTEST_NORMAL
-        for child in widget.walk():
-            drag = getattr(child, 'draggable', None)
-            if drag is not None and not drag and child.collide_point(pts.x, h - pts.y):
-                return SDL_HitTestResult.SDL_HITTEST_NORMAL
+    if is_titlebar_drag_point(
+            <object> data, pts.x, h - pts.y, SDL_GetWindowPixelDensity(win)):
         return SDL_HITTEST_DRAGGABLE
-
-
     return SDL_HitTestResult.SDL_HITTEST_NORMAL
 # Based on the example at
 # http://content.gpwiki.org/index.php/OpenGL:Tutorials:Taking_a_Screenshot

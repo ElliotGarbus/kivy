@@ -1529,6 +1529,10 @@ class WindowBase(EventDispatcher):
         | `True` if that point should be used to drag the window
         | `False` if you want to receive the touch event at the point
 
+        .. versionchanged:: 3.0.0
+            On high density displays, x and y are in pixels, like the
+            position of the widget.
+
         .. note::
             If you use :meth:`in_drag_area` property `draggable`
             will not be checked

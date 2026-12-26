@@ -100,6 +100,35 @@ class WindowBaseTest(GraphicUnitTest):
             win.titlebar_widget = None
             real_win.set_border_state(win.borderless)
 
+    def test_custom_titlebar_drag_area_uses_pixels(self):
+        from kivy.uix.widget import Widget
+
+        if type(self.Window).__name__ != 'WindowSDL':
+            pytest.skip('custom_titlebar is only implemented for SDL3')
+        from kivy.core.window._window_sdl3 import is_titlebar_drag_point
+
+        # SDL reports points, while widgets are placed in pixels.
+        for density in (1., 1.5, 2.):
+            def scaled(*values):
+                return [value * density for value in values]
+
+            titlebar = Widget(pos=scaled(0, 500), size=scaled(400, 40))
+            button = Widget(pos=scaled(300, 500), size=scaled(100, 40))
+            button.draggable = False
+            titlebar.add_widget(button)
+
+            assert is_titlebar_drag_point(titlebar, 200, 520, density)
+            assert not is_titlebar_drag_point(titlebar, 350, 520, density)
+            assert not is_titlebar_drag_point(titlebar, 200, 400, density)
+
+            # The app decides, with a point in the widget's coordinates.
+            for drag in (True, False):
+                titlebar.in_drag_area = mock.Mock(return_value=drag)
+                assert is_titlebar_drag_point(
+                    titlebar, 350, 520, density) is drag
+                titlebar.in_drag_area.assert_called_once_with(
+                    *scaled(350, 520))
+
     def test_window_is_created_without_border_for_custom_titlebar(self):
         class SetupCalled(Exception):
             pass
