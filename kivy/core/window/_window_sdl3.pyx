@@ -386,18 +386,7 @@ cdef class _WindowSDL3Storage:
         # vsync
         vsync = Config.get('graphics', 'vsync')
         if self.sdl_manages_egl_context and vsync and vsync != 'none':
-            vsync = Config.getint('graphics', 'vsync')
-
-            Logger.debug(f'WindowSDL: setting vsync interval=={vsync}')
-            res = SDL_GL_SetSwapInterval(vsync)
-
-            if res == -1:
-                status = ''
-                if vsync not in (0, 1):
-                    res = SDL_GL_SetSwapInterval(1)
-                    status = ', trying fallback to 1: ' + ('failed' if res == -1 else 'succeeded')
-
-                Logger.debug('WindowSDL: requested vsync failed' + status)
+            self.set_vsync(Config.getint('graphics', 'vsync'))
 
         # Open all available joysticks
         cdef int joy_i
@@ -419,6 +408,17 @@ cdef class _WindowSDL3Storage:
         SDL_ShowWindow(self.win)
 
         return w, h
+
+    def set_vsync(self, vsync):
+        Logger.debug(f'WindowSDL: setting vsync interval=={vsync}')
+
+        if not SDL_GL_SetSwapInterval(vsync):
+            status = ''
+            if vsync not in (0, 1):
+                res = SDL_GL_SetSwapInterval(1)
+                status = ', trying fallback to 1: ' + ('succeeded' if res else 'failed')
+
+            Logger.debug('WindowSDL: requested vsync failed' + status)
 
     def _set_cursor_state(self, value):
         if value:
@@ -756,7 +756,6 @@ cdef class _WindowSDL3Storage:
         return _pitch
 
     cpdef set_shape(self, shape_image):
-        cdef char* error = NULL
         cdef SDL_PixelFormat _format
         cdef int _pitch
 
@@ -781,8 +780,8 @@ cdef class _WindowSDL3Storage:
             _pitch,
         )
             
-        if SDL_SetWindowShape(self.win, self.shape_surface) is False:
-            error = SDL_GetError()
+        if not SDL_SetWindowShape(self.win, self.shape_surface):
+            error = (<bytes>SDL_GetError()).decode('utf-8', 'replace')
             Logger.error(
                 'Window: Setting shape failed: %s' % error
             )

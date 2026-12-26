@@ -2,6 +2,7 @@ import math
 import os
 import sys
 import tempfile
+import threading
 import types
 from itertools import product
 from unittest import mock
@@ -488,6 +489,55 @@ class WindowOpacityTest(GraphicUnitTest):
         if self.check_opacity_support():
             self.Window.opacity = -1.5
             self.assertEqual(self.Window.opacity, 0.0)
+
+
+class WindowSDLFailureTest(GraphicUnitTest):
+    # SDL3 returns false on failure, where SDL2 returned a negative number.
+
+    def setUp(self):
+        super().setUp()
+        if type(self.Window).__name__ != 'WindowSDL':
+            self.skipTest('Only for the SDL3 window provider')
+
+    def get_messages(self, level, func, *args):
+        from kivy.core.window import _window_sdl3
+        with mock.patch.object(_window_sdl3, 'Logger') as logger:
+            func(*args)
+        return [call.args[0] for call in getattr(logger, level).call_args_list]
+
+    def set_vsync_without_context(self, vsync):
+        # The GL context is only current in the main thread, so SDL refuses
+        # to set the swap interval in another one.
+        messages = []
+        thread = threading.Thread(target=lambda: messages.extend(
+            self.get_messages('debug', self.Window._win.set_vsync, vsync)))
+        thread.start()
+        thread.join()
+        return messages
+
+    def test_vsync_failure_tries_fallback(self):
+        for vsync in (-1, 2):
+            assert self.set_vsync_without_context(vsync)[1:] == [
+                'WindowSDL: requested vsync failed, '
+                'trying fallback to 1: failed']
+
+    def test_vsync_failure_without_fallback(self):
+        for vsync in (0, 1):
+            assert self.set_vsync_without_context(vsync)[1:] == [
+                'WindowSDL: requested vsync failed']
+
+    def test_shape_failure_is_logged(self):
+        from kivy.core.image import ImageLoader
+        from kivy.resources import resource_find
+
+        image = ImageLoader.load(
+            resource_find('data/logo/kivy-icon-32.png'))
+        # Without a window, SDL refuses the shape.
+        storage = type(self.Window._win)()
+        messages = self.get_messages('error', storage.set_shape, image)
+        assert len(messages) == 1
+        assert messages[0].startswith('Window: Setting shape failed: ')
+        assert "b'" not in messages[0]
 
 
 class WindowNativeHandleTest(GraphicUnitTest):
