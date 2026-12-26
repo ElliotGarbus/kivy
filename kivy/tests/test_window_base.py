@@ -74,6 +74,28 @@ class WindowBaseTest(GraphicUnitTest):
             win.titlebar_widget = None
             real_win.set_border_state(win.borderless)
 
+    def test_set_custom_titlebar_returns_whether_it_worked(self):
+        from kivy.uix.widget import Widget
+
+        win = self.Window
+        if type(win).__name__ != 'WindowSDL':
+            pytest.skip('custom_titlebar is only implemented for SDL3')
+        real_win = win._win
+        titlebar = Widget()
+        try:
+            assert win.set_custom_titlebar(titlebar) is False
+            win.custom_titlebar = True
+            assert win.set_custom_titlebar(titlebar) is True
+            # SDL returns false where the video driver has no hit test.
+            win._win = mock.Mock(wraps=real_win)
+            win._win.set_custom_titlebar.side_effect = lambda widget: 0
+            assert win.set_custom_titlebar(titlebar) is False
+        finally:
+            win._win = real_win
+            win.custom_titlebar = False
+            win.titlebar_widget = None
+            real_win.set_border_state(win.borderless)
+
     def test_window_is_created_without_border_for_custom_titlebar(self):
         class SetupCalled(Exception):
             pass

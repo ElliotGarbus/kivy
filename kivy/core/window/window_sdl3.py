@@ -908,9 +908,9 @@ class WindowSDL(WindowBase):
         if not self.custom_titlebar:
             Logger.warning("Window: Window.custom_titlebar not set to True… "
                            "can't set custom titlebar")
-            return
+            return False
         self.titlebar_widget = titlebar_widget
-        return self._win.set_custom_titlebar(self.titlebar_widget) == 0
+        return bool(self._win.set_custom_titlebar(self.titlebar_widget))
 
     def _update_titlebar_drag_area(self, *args):
         # The widget is kept, so that turning custom_titlebar back on makes
