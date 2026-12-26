@@ -1,9 +1,11 @@
 import math
 import os
+import struct
 import sys
 import tempfile
 import threading
 import types
+import zlib
 from itertools import product
 from unittest import mock
 
@@ -548,13 +550,19 @@ class WindowShapeTest(GraphicUnitTest):
             self.skipTest('Only for the SDL3 window provider')
 
     def set_shape(self, opacity):
-        from kivy.graphics.texture import Texture
+        # Write the PNG here, as the ImageIO provider saves without alpha.
+        def chunk(name, data):
+            return (struct.pack('>I', len(data)) + name + data
+                    + struct.pack('>I', zlib.crc32(name + data)))
 
-        texture = Texture.create((4, 4), colorfmt='rgba')
-        texture.blit_buffer(bytes([255, 255, 255, opacity] * 16),
-                            colorfmt='rgba', bufferfmt='ubyte')
+        size = 4
+        header = struct.pack('>IIBBBBB', size, size, 8, 6, 0, 0, 0)
+        row = b'\0' + bytes([255, 255, 255, opacity] * size)
         filename = os.path.join(self.folder.name, f'{opacity}.png')
-        texture.save(filename)
+        with open(filename, 'wb') as f:
+            f.write(b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', header)
+                    + chunk(b'IDAT', zlib.compress(row * size))
+                    + chunk(b'IEND', b''))
         self.Window.shape_image = filename
 
     def draw_once(self):
@@ -562,9 +570,9 @@ class WindowShapeTest(GraphicUnitTest):
 
         self.Window.dispatch('on_draw')
         # Stay near the corner: other tests leave a density behind that makes
-        # Window.size larger than the surface.
+        # Window.size larger than the surface. ANGLE on Metal can't read RGB.
         return tuple(gl.glReadPixels(
-            5, 5, 1, 1, gl.GL_RGB, gl.GL_UNSIGNED_BYTE))
+            5, 5, 1, 1, gl.GL_RGBA, gl.GL_UNSIGNED_BYTE))[:3]
 
     def test_shape_applies_to_the_first_draw(self):
         from kivy.graphics import Color, Rectangle
