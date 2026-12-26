@@ -1282,6 +1282,7 @@ class WindowBase(EventDispatcher):
         self._keyboards = {'system': self._system_keyboard}
         self._vkeyboard_cls = None
         self._shape_image = None
+        self._shape_binding = None
         self.SHAPE_TEXTURE_INDEX = 1
 
         self.children = []
@@ -2687,11 +2688,17 @@ class WindowBase(EventDispatcher):
 
         self._shape_image = ImageLoader.load(self.shape_image)
 
-        with self.render_context:
-            BindTexture(
+        if self._shape_binding is None:
+            self._shape_binding = BindTexture(
                 texture=self._shape_image.texture,
                 index=self.SHAPE_TEXTURE_INDEX,
+                noadd=True,
             )
+            # Bind before the canvas draws. Otherwise, a new shape only shows
+            # from the second draw on.
+            self.render_context.insert(0, self._shape_binding)
+        else:
+            self._shape_binding.texture = self._shape_image.texture
 
         self.canvas.ask_update()
 

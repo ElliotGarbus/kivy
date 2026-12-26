@@ -540,6 +540,69 @@ class WindowSDLFailureTest(GraphicUnitTest):
         assert "b'" not in messages[0]
 
 
+class WindowShapeTest(GraphicUnitTest):
+
+    def setUp(self):
+        super().setUp()
+        if type(self.Window).__name__ != 'WindowSDL':
+            self.skipTest('Only for the SDL3 window provider')
+
+    def set_shape(self, opacity):
+        from kivy.graphics.texture import Texture
+
+        texture = Texture.create((4, 4), colorfmt='rgba')
+        texture.blit_buffer(bytes([255, 255, 255, opacity] * 16),
+                            colorfmt='rgba', bufferfmt='ubyte')
+        filename = os.path.join(self.folder.name, f'{opacity}.png')
+        texture.save(filename)
+        self.Window.shape_image = filename
+
+    def draw_once(self):
+        from kivy.graphics import opengl as gl
+
+        self.Window.dispatch('on_draw')
+        # Stay near the corner: other tests leave a density behind that makes
+        # Window.size larger than the surface.
+        return tuple(gl.glReadPixels(
+            5, 5, 1, 1, gl.GL_RGB, gl.GL_UNSIGNED_BYTE))
+
+    def test_shape_applies_to_the_first_draw(self):
+        from kivy.graphics import Color, Rectangle
+
+        win = self.Window
+        context = win.render_context
+        instructions = list(context.children)
+        shader = context.shader.fs
+        clearcolor = win.clearcolor
+        self.folder = tempfile.TemporaryDirectory()
+        try:
+            win.clearcolor = 0, 0, 0, 1
+            with win.canvas:
+                Color(1, 1, 1, 1)
+                Rectangle(size=win.size)
+            assert self.draw_once() == (255, 255, 255)
+
+            # The test window isn't shaped, so only check the drawing.
+            win._set_fsshader_for_shape()
+            with mock.patch.object(win, '_set_shape') as set_shape:
+                for opacity in (0, 255, 0):
+                    self.set_shape(opacity)
+                    assert self.draw_once() == (opacity,) * 3
+            assert set_shape.call_count == 3
+            # Changing the shape must not pile up instructions.
+            assert len(context.children) == len(instructions) + 1
+        finally:
+            win.shape_image = ''
+            win._shape_binding = None
+            for instruction in list(context.children):
+                if instruction not in instructions:
+                    context.remove(instruction)
+            context.shader.fs = shader
+            win.canvas.clear()
+            win.clearcolor = clearcolor
+            self.folder.cleanup()
+
+
 class WindowNativeHandleTest(GraphicUnitTest):
 
     def test_native_handle_non_zero(self):
