@@ -1,3 +1,4 @@
+import math
 import os
 import sys
 import tempfile
@@ -454,6 +455,29 @@ class WindowOpacityTest(GraphicUnitTest):
             opacity = self.get_new_opacity_value()
             self.Window.opacity = opacity
             self.assertEqual(self.Window.opacity, opacity)
+
+    def test_window_opacity_reports_success_and_failure(self):
+        win = self.Window
+        if type(win).__name__ != 'WindowSDL':
+            self.skipTest('Window.opacity is only implemented for SDL3')
+        opacity = self.get_new_opacity_value()
+        observer = mock.Mock()
+        win.bind(opacity=observer)
+        LoggerHistory.clear_history()
+        try:
+            win.opacity = opacity
+        finally:
+            win.unbind(opacity=observer)
+        # Ask SDL, as some video drivers can't change the opacity.
+        applied = math.isclose(
+            win._win.get_window_opacity(), opacity, abs_tol=1e-5)
+        assert observer.called is applied
+        assert bool(LoggerHistory.history) is not applied
+
+        # Without a window, SDL refuses the change.
+        LoggerHistory.clear_history()
+        assert type(win._win)().set_window_opacity(opacity) is False
+        assert LoggerHistory.history
 
     def test_window_opacity_clamping_positive(self):
         if self.check_opacity_support():

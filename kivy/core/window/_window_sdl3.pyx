@@ -572,7 +572,7 @@ cdef class _WindowSDL3Storage:
         SDL_SetWindowPosition(self.win, x, y)
 
     def set_window_opacity(self, opacity):
-        if SDL_SetWindowOpacity(self.win, opacity):
+        if not SDL_SetWindowOpacity(self.win, opacity):
             message = (<bytes>SDL_GetError()).decode('utf-8', 'replace')
             Logger.error(f'WindowSDL: Setting opacity to {opacity} failed - '
                          f'{message}')
