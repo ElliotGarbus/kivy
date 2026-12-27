@@ -51,10 +51,10 @@ flowchart LR
 | proposal | Maintainer proposal gate | cancelled (Discord agreement) |
 | pr-angle-builder | PR A: angle-builder Windows x64/arm64 + `chromium-7151_rev2` release | **done**: merged 2026-12-09 ([kivy/angle-builder#18](https://github.com/kivy/angle-builder/pull/18), `c2bb2d5`), [`chromium-7151_rev2`](https://github.com/kivy/angle-builder/releases/tag/chromium-7151_rev2) published 2026-12-24 with both Windows archives |
 | pr-kivy-glew | PR C: sdl3 default, remove GLEW, `kivy_deps.glew*` out of `pyproject.toml` | **merged** 2026-12-09 ([kivy/kivy#9595](https://github.com/kivy/kivy/pull/9595), `ffaf3e2d6`) |
-| pr-kivy-packaging | PR B: build_windows_dependencies + KIVY_DEPS_ROOT + delvewheel + obsolete deps + docs/hooks | **ready for review** 2026-12-24 ([kivy/kivy#9708](https://github.com/kivy/kivy/pull/9708), `182126e74` on `windows-self-contained-wheels`, worktree `KivyPRs-prb`); all CI green |
+| pr-kivy-packaging | PR B: build_windows_dependencies + KIVY_DEPS_ROOT + delvewheel + obsolete deps + docs/hooks | **merged** 2026-12-26 ([kivy/kivy#9708](https://github.com/kivy/kivy/pull/9708), `c6d0c282c`) |
 | pr-sdl-align | PR D: fix sRGB / raise Windows SDL pin toward 3.4.20 | dropped (2026-12-08): PR B pins SDL 3.4.20 + SDL_image 3.4.10 directly (D3) |
 | pr-arm64 | PR E: win_arm64 wheels matrix | not driven — left for a contributor with Windows on ARM hardware; don't preclude it |
-| pr-sdk-packager | PR F: sdk-packager — retire the Kivy 3 `sdl3` job; keep 2.x jobs (incl. 3.15) + dmg; README | pending |
+| pr-sdk-packager | PR F: sdk-packager — retire the Kivy 3 `sdl3` job; keep 2.x jobs (incl. 3.15) + dmg; README | **draft PR open** 2026-12-26 ([kivy/kivy-sdk-packager#199](https://github.com/kivy/kivy-sdk-packager/pull/199), `ci/retire-sdl3-wheels`, worktree `kivy-sdk-packager-sdl3`); stacked on the open #192, #193, #194, #196, which wait for review |
 | pr-kivyforge | PR G: kivyforge fixtures, docs, bundle DLL-origin test | pending |
 
 ---
@@ -210,6 +210,12 @@ Kivy 2.x gets Python 3.15 wheels, so 2.x needs new `cp315` `kivy_deps` wheels: `
 
 Prefer **one sdk-packager PR** after B is on master: docs + retire the `sdl3` job, without breaking the 2.x jobs.
 
+**State on 2026-12-26 (B merged):**
+
+- sdk-packager `main` tests the `angle`, `glew` and `gstreamer` rows for Python 3.11+, and all `sdl3` rows, by building Kivy `master` from source. `master` now needs `KIVY_DEPS_ROOT` and no longer uses these packages, so those rows should fail on their next run (not run yet).
+- The open kivy/kivy-sdk-packager#194 (stacked on #192 and #193) already moves `angle`, `glew` and `gstreamer` to Kivy 2.3.2. It keeps `sdl3` on `master`, so PR F has to remove those rows.
+- **Nightly uploads** (all platforms) fail with "No space left on device" on the download server, since 2026-12-25 (Linux, macOS, RPi) and 2026-12-26 (Windows). Not caused by PR B, but it blocks a complete set of nightly Windows wheels for PR G. Wheel builds and tests pass. Nightly wheels went from 11.4 to 17.5 MB with SDL3 and ANGLE inside.
+
 ### PR G — `kivyforge` (after a Kivy wheel without `kivy_deps` exists)
 
 Per [kivyforge-requirements.md](kivyforge-requirements.md): **no required code change** if delvewheel + `_OBSOLETE_DEPS` are correct.
@@ -227,7 +233,7 @@ Per [kivyforge-requirements.md](kivyforge-requirements.md): **no required code c
 | 0 | local / spike | D3 spike + `results/D3.md` | D2 done; parallel with A and C |
 | A | angle-builder | Windows builds + `chromium-7151_rev2` release | **done** |
 | C | kivy | sdl3 default, remove GLEW | **merged** |
-| B | kivy | In-tree Windows deps + delvewheel + obsolete deps + docs/hooks — **in review** [kivy/kivy#9708](https://github.com/kivy/kivy/pull/9708) | review |
+| B | kivy | In-tree Windows deps + delvewheel + obsolete deps + docs/hooks — [kivy/kivy#9708](https://github.com/kivy/kivy/pull/9708) | **merged** |
 | D | kivy | ~~SDL 3.4.20 / sRGB fix~~ dropped: in B | — |
 | E | kivy | win_arm64 wheels — not driven, open to a contributor | B (and A’s arm64 archive) |
 | F | kivy-sdk-packager | Retire the Kivy 3 `sdl3` job; keep 2.x jobs + dmg | B on master |
