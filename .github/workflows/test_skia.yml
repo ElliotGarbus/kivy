@@ -1,7 +1,7 @@
 name: Skia wrapper
 
 # Downloads Skia, builds only kivy.lib.skia, and tests it on each desktop
-# platform. The other workflows build Kivy without Skia.
+# platform. The wheel workflows test it as a part of Kivy.
 
 on:
   push:
@@ -58,6 +58,13 @@ jobs:
         run: python .ci/skia_build.py build_ext --inplace
       - name: Check symbols
         run: python .ci/check_skia_symbols.py
+      - name: Load it without fontconfig
+        # The slim image has no libfontconfig. Skia then has no system fonts,
+        # but it must still load.
+        if: runner.os == 'Linux'
+        run: |
+          docker run --rm -v "$PWD/kivy/lib/skia:/skia:ro" -w /skia python:3.12-slim \
+            python -c "import _skia; _skia.init_icu(); assert _skia.count_system_families() == 0"
       - name: Test
         # Kivy's other modules aren't built, so use the same stand-in for the
         # kivy package as the ThorVG wrapper's tests.

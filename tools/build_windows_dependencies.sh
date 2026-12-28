@@ -202,6 +202,14 @@ cp "$ROOT/build/angle/libEGL.dll" "$ROOT/build/angle/libGLESv2.dll"   "$ROOT/bui
 echo "-- Build ThorVG (static)"
 bash "$(dirname "$0")/build_thorvg.sh"
 
+if [ "${VSCMD_ARG_TGT_ARCH:-x64}" = x64 ]; then
+  echo "-- Download Skia"
+  # Prebuilt and static. There is no build for ARM64; Kivy then leaves
+  # kivy.lib.skia out.
+  SKIA_INSTALL_PREFIX="$DIST/skia" \
+    bash "$(dirname "$0")/fetch_skia.sh" windows-x64
+fi
+
 echo "-- Collect licenses"
 # Everything above ends up in the wheel (SDL3*.dll via delvewheel, ANGLE and
 # these licenses via setup.py, ThorVG linked into kivy.lib.thorvg), most of
