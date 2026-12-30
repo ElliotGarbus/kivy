@@ -352,6 +352,20 @@ def test_ellipsis():
     assert pixels(paragraph) != pixels(plain)
 
 
+@pytest.mark.parametrize('rtl', [False, True])
+@pytest.mark.parametrize('text', [
+    'one two three four', '\u05e9\u05dc\u05d5\u05dd ' * 4])
+def test_width_includes_the_ellipsis(text, rtl):
+    paragraph = layout(text, 110, style('DejaVu'), max_lines=1, rtl=rtl,
+                       ellipsis='\u2026')
+    assert paragraph.truncated
+    mask = pixels(paragraph)
+    right = max(x for x in range(400) if any(mask[x::400])) + 1 - 10
+    # There can be a space at the end, next to the ellipsis
+    assert right - 1 <= paragraph.width <= min(right + 8, 110)
+    assert paragraph.width == paragraph.lines[0].width
+
+
 def test_direction_of_the_paragraph():
     # Two Hebrew letters, then two Latin ones
     text = '\u05d0\u05d1 ab'
