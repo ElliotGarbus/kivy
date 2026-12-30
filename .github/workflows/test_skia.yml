@@ -8,7 +8,8 @@ on:
   push:
     paths:
       - 'kivy/lib/skia/**'
-      - 'kivy/tests/test_skia.py'
+      - 'kivy/tests/test_skia*.py'
+      - 'kivy/tests/text_fixtures/**'
       - 'kivy/tools/packaging/skia_cfg.py'
       - 'tools/fetch_skia.sh'
       - '.ci/skia_build.py'
@@ -18,7 +19,8 @@ on:
   pull_request:
     paths:
       - 'kivy/lib/skia/**'
-      - 'kivy/tests/test_skia.py'
+      - 'kivy/tests/test_skia*.py'
+      - 'kivy/tests/text_fixtures/**'
       - 'kivy/tools/packaging/skia_cfg.py'
       - 'tools/fetch_skia.sh'
       - '.ci/skia_build.py'
@@ -65,8 +67,19 @@ jobs:
         run: |
           mkdir gate_tests
           cp .ci/thorvg_wrapper_conftest.py gate_tests/conftest.py
-          cp kivy/tests/test_skia.py gate_tests/
+          cp -r kivy/tests/test_skia*.py kivy/tests/text_fixtures gate_tests/
           python -m pytest gate_tests -v --confcutdir=gate_tests -p no:cacheprovider
+      - name: Test with AddressSanitizer
+        # Finds invalid memory accesses in the wrapper, and in Skia those to
+        # freed memory. Leaks aren't checked: Python itself reports many.
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          export CXXFLAGS='-fsanitize=address -fno-omit-frame-pointer -g -O1'
+          export LDFLAGS='-fsanitize=address'
+          python .ci/skia_build.py build_ext --inplace --force
+          export LD_PRELOAD="$(gcc -print-file-name=libasan.so)"
+          export ASAN_OPTIONS=detect_leaks=0
+          python -m pytest gate_tests --confcutdir=gate_tests -p no:cacheprovider
 
   test_mobile:
     runs-on: ${{ matrix.os }}
@@ -114,8 +127,14 @@ jobs:
           # Nothing to add to the wheel: Skia is linked statically
           CIBW_REPAIR_WHEEL_COMMAND: ''
           CIBW_TEST_REQUIRES: pytest
-          CIBW_TEST_SOURCES: kivy/tests/test_skia.py
-          CIBW_TEST_COMMAND: python -m pytest -v kivy/tests/test_skia.py
+          CIBW_TEST_SOURCES: >-
+            kivy/tests/test_skia.py
+            kivy/tests/test_skia_paragraph.py
+            kivy/tests/text_fixtures
+          CIBW_TEST_COMMAND: >-
+            python -m pytest -v
+            kivy/tests/test_skia.py
+            kivy/tests/test_skia_paragraph.py
         run: |
           cp .ci/skia_build.py setup.py
           printf '[build-system]\nrequires = ["cython", "packaging", "setuptools"]\n' > pyproject.toml

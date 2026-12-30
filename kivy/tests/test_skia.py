@@ -17,17 +17,23 @@ skia = pytest.importorskip('kivy.lib.skia')
 SIZE = 300, 40
 
 
-@pytest.fixture(scope='module')
+@pytest.fixture(scope='module', autouse=True)
 def roboto():
     # Not kivy_data_dir: CI also runs these tests without the rest of Kivy.
     kivy_dir = dirname(dirname(dirname(skia.__file__)))
-    path = join(kivy_dir, 'data', 'fonts', 'Roboto-Regular.ttf')
-    with open(path, 'rb') as f:
-        return f.read()
+    skia.register_font(
+        'Roboto', join(kivy_dir, 'data', 'fonts', 'Roboto-Regular.ttf'))
 
 
-def draw(target, font, color, size=16):
-    target.draw_text(font, size, 'The quick brown fox 0123', 5.3, 28, color)
+def make_text(text, color, size=16):
+    paragraph = skia.Paragraph(
+        text, [(len(text), skia.TextStyle('Roboto', size, color))])
+    paragraph.layout()
+    return paragraph
+
+
+def draw(target, color, size=16):
+    make_text('The quick brown fox 0123', color, size).paint(target, 5, 5)
 
 
 def test_milestone_has_thread_safe_font_collection():
@@ -66,11 +72,11 @@ def test_system_fonts():
 
 @pytest.mark.parametrize('kind, pixel', [
     ('SkiaSurface', 4), ('SkiaMask', 1)])
-def test_new_and_resized_pixels_are_empty(kind, pixel, roboto):
+def test_new_and_resized_pixels_are_empty(kind, pixel):
     target = getattr(skia, kind)(*SIZE)
     assert (target.width, target.height) == SIZE
     assert bytes(target) == bytes(300 * 40 * pixel)
-    draw(target, roboto, (1, 1, 1, 1))
+    draw(target, (1, 1, 1, 1))
     assert any(bytes(target))
     target.resize(7, 3)
     assert (target.width, target.height) == (7, 3)
@@ -100,16 +106,16 @@ def test_clear():
     assert bytes(surface) == bytes(24)
 
 
-def test_clear_mask(roboto):
+def test_clear_mask():
     mask = skia.SkiaMask(*SIZE)
-    draw(mask, roboto, (1, 1, 1, 1))
+    draw(mask, (1, 1, 1, 1))
     mask.clear()
     assert not any(bytes(mask))
 
 
-def test_rows_start_at_the_top(roboto):
+def test_rows_start_at_the_top():
     surface = skia.SkiaSurface(40, 100)
-    surface.draw_text(roboto, 20, 'H', 5, 25, (1, 1, 1, 1))
+    make_text('H', (1, 1, 1, 1), 20).paint(surface, 5, 5)
     half = 40 * 50 * 4
     assert any(bytes(surface)[:half])
     assert not any(bytes(surface)[half:])
@@ -137,16 +143,16 @@ def test_buffer_keeps_the_pixels_alive():
     assert bytes(view) == b'\xff' * 8
 
 
-def test_calls_fail_while_another_thread_draws(roboto):
+def test_calls_fail_while_another_thread_draws():
     surface = skia.SkiaSurface(2000, 200)
     mask = skia.SkiaMask(2000, 200)
+    text = make_text('busy ' * 200, (1, 1, 1, 1), 150)
     stop = threading.Event()
 
     def draw_until_stopped():
         while not stop.is_set():
             try:
-                surface.draw_text(
-                    roboto, 150, 'busy ' * 200, 0, 150, (1, 1, 1, 1))
+                text.paint(surface)
             except RuntimeError:
                 pass  # a call below was faster
 
@@ -154,7 +160,7 @@ def test_calls_fail_while_another_thread_draws(roboto):
         surface.clear,
         lambda: surface.resize(2000, 200),
         lambda: bytes(surface),
-        lambda: draw(surface, roboto, (1, 1, 1, 1)),
+        lambda: draw(surface, (1, 1, 1, 1)),
         lambda: mask.expand(surface, (1, 1, 1, 1)),
     ]
     thread = threading.Thread(target=draw_until_stopped)
@@ -172,28 +178,20 @@ def test_calls_fail_while_another_thread_draws(roboto):
         call()
 
 
-def test_unusable_font():
-    surface = skia.SkiaSurface(*SIZE)
-    for font in b'', b'not a font':
-        with pytest.raises(ValueError, match='could not load the font'):
-            draw(surface, font, (1, 1, 1, 1))
-    surface.clear()  # not busy
-
-
 @pytest.mark.parametrize('color', [
     (1, 1, 1, 1), (0, 0, 0, 1), (1, 0, 0, 1),
     (1, 1, 1, 0.5), (0.1, 0.5, 0.6, 0.7), (0.1, 0.5, 0.6, 0.1)])
-def test_text_from_a_mask_equals_text_drawn_directly(color, roboto):
+def test_text_from_a_mask_equals_text_drawn_directly(color):
     # Skia chooses the weight of text by its color, so this fails if the mask
     # is drawn in another one.
     mask = skia.SkiaMask(*SIZE)
     surface, expected = skia.SkiaSurface(*SIZE), skia.SkiaSurface(*SIZE)
     for size in 12, 16, 30:
         mask.clear()
-        draw(mask, roboto, color, size)
+        draw(mask, color, size)
         mask.expand(surface, color)
         expected.clear()
-        draw(expected, roboto, color, size)
+        draw(expected, color, size)
         pixels, wanted = bytes(surface), bytes(expected)
         assert any(wanted)
         assert pixels[3::4] == wanted[3::4]
@@ -222,11 +220,11 @@ def test_works_without_fontconfig(tmp_path):
 @pytest.mark.skipif(
     not sys.platform.startswith(('linux', 'android')),
     reason='elsewhere the system chooses the weight')
-def test_white_text_is_not_much_heavier_than_black_text(roboto):
+def test_white_text_is_not_much_heavier_than_black_text():
     ink = []
     for color in (1, 1, 1, 1), (0, 0, 0, 1):
         mask = skia.SkiaMask(*SIZE)
-        draw(mask, roboto, color, 12)
+        draw(mask, color, 12)
         ink.append(sum(bytes(mask)))
     # 1.35 as in Windows, 1.7 with Skia's default contrast and gamma
     assert 1.2 < ink[0] / ink[1] < 1.5
@@ -250,7 +248,7 @@ def test_expand_needs_the_same_size():
 @pytest.mark.skipif(
     sys.platform == 'darwin' and platform.machine() == 'x86_64',
     reason='reading a texture back is unreliable on the Intel CI machines')
-def test_pixels_survive_the_upload_to_a_texture(roboto):
+def test_pixels_survive_the_upload_to_a_texture():
     pytest.importorskip(
         'kivy.graphics.texture', reason='needs the rest of Kivy',
         exc_type=ImportError)
@@ -260,7 +258,7 @@ def test_pixels_survive_the_upload_to_a_texture(roboto):
         pytest.skip('needs a window')
     surface = skia.SkiaSurface(*SIZE)
     surface.clear((0.2, 0.4, 0.6, 0.5))
-    draw(surface, roboto, (1, 0.5, 0, 0.7))
+    draw(surface, (1, 0.5, 0, 0.7))
     texture = Texture.create(size=SIZE, colorfmt='rgba')
     texture.blit_buffer(surface, colorfmt='rgba', bufferfmt='ubyte')
     assert texture.pixels == bytes(surface)
