@@ -43,6 +43,9 @@ int kivy_skia_draw_text(const kivy_skia_target* target, const void* font,
  * Both have the same width and height. */
 void kivy_skia_expand(const kivy_skia_target* mask,
                       const kivy_skia_target* rgba, uint32_t color);
+/* How many font families of the system Skia can use. 0 on Linux without
+ * fontconfig. */
+int kivy_skia_count_system_families(void);
 
 #ifdef __cplusplus
 }
