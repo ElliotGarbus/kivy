@@ -467,6 +467,33 @@ def test_letters_are_where_the_metrics_say(size, strut):
     assert rows[-1] < paragraph.height
 
 
+@pytest.mark.parametrize('shifts', [
+    (0, 5), (5, 0), (0, -9), (-9, 0), (-1, 0, 1), (4, 5), (-9, -8), (1,)])
+@pytest.mark.parametrize('line_height', [1, 1.5])
+def test_baseline_ignores_shifted_text(shifts, line_height):
+    runs = [(1, style(baseline_shift=shift)) for shift in shifts]
+    paragraph = skia.Paragraph('H' * len(runs), runs, line_height=line_height)
+    paragraph.layout()
+    assert rows_with_ink(paragraph)[-1] == \
+        paragraph.lines[0].baseline - 1 + max(shifts)
+
+
+def test_baseline_with_shifted_text_in_wrapped_lines():
+    # Letters of two and three UTF-8 bytes before the shifted ones
+    text = '\xe4\u20ac H H H\nHH'
+    runs = [(3, style()), (2, style(baseline_shift=4)),
+            (4, style(baseline_shift=-6)), (2, style(baseline_shift=5))]
+    paragraph = skia.Paragraph(text, runs)
+    paragraph.layout(30)
+    lines = paragraph.lines
+    assert len(lines) == 5
+    for i, shift in enumerate((None, 4, -6, -6, 5)):
+        if shift is not None:
+            data = pixels(paragraph, (50, 80), (5, 10), start=i, stop=i + 1)
+            bottom = max(j // 50 for j, value in enumerate(data) if value) - 10
+            assert bottom == lines[i].baseline - 1 + shift
+
+
 def test_underline_is_one_sharp_line():
     paragraph = layout('HHH', text_style=style(underline=True))
     size = 60, paragraph.height

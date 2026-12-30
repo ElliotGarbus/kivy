@@ -47,6 +47,7 @@ SK_API sk_sp<SkFontMgr> SkFontMgr_New_FontConfig(
 #include <shared_mutex>
 #include <string>
 #include <unordered_map>
+#include <utility>
 #include <variant>
 #include <vector>
 
@@ -256,6 +257,9 @@ struct kivy_skia_paragraph {
     std::vector<int> newlines;
     float line_height = 1;
     bool has_strut = false;
+    // The baseline shift of each run, by where the run starts in the UTF-8 text.
+    // Empty if no run has one.
+    std::vector<std::pair<uint32_t, float>> shifts;
     kivy_skia_metrics metrics = {};
     std::vector<kivy_skia_line> lines;
     // Skia's lines aren't on whole pixels
@@ -274,6 +278,14 @@ struct kivy_skia_paragraph {
     int line_at(float y) const {
         auto after = std::upper_bound(tops.begin(), tops.end(), y);
         return std::max(0, (int)(after - tops.begin()) - 1);
+    }
+    float shift_at(uint32_t byte) const {
+        float shift = 0;
+        for (const auto& [start, value] : shifts) {
+            if (start > byte) break;
+            shift = value;
+        }
+        return shift;
     }
     // How far a line is below its place in Skia's layout
     float shift(int line) const {
@@ -387,8 +399,15 @@ kivy_skia_paragraph* kivy_skia_paragraph_new(
 
     auto builder =
         ParagraphBuilder::make(style, font_collection(), unicode());
+    const bool has_shift = std::any_of(
+        runs, runs + count, [](const kivy_skia_run& run) {
+            return run.style && run.style->baseline_shift != 0;
+        });
     size_t at = 0;
     for (int i = 0; i < count; i++) {
+        if (has_shift)
+            paragraph->shifts.emplace_back(
+                (uint32_t)at, runs[i].style ? runs[i].style->baseline_shift : 0);
         size_t end = at;
         for (int n = 0; n < runs[i].length; n++) end += utf8_length(utf8[end]);
         if (runs[i].style) {
@@ -438,7 +457,8 @@ static void set_range(const kivy_skia_paragraph* p, const LineMetrics& skia,
 static void find_baselines(kivy_skia_paragraph* p,
                            const std::vector<LineMetrics>& lines) {
     for (size_t i = 0; i < lines.size(); i++) {
-        // For lines without letters
+        // For lines without letters. It can be one pixel off if the font asks
+        // for space between lines.
         const LineMetrics& line = lines[i];
         double leading = line.fHeight - line.fAscent - line.fDescent;
         if (leading < 1) leading = 0;  // only the rounding
@@ -450,10 +470,14 @@ static void find_baselines(kivy_skia_paragraph* p,
                   (int)std::floor(p->skia->getAlphabeticBaseline() + 0.5));
         return;
     }
+    int found = -1;
     p->skia->visit([&](int line, const Paragraph::VisitorInfo* run) {
-        if (run)
-            p->baselines[line] =
-                (int)std::lround(run->origin.fY - p->tops[line]);
+        // One is enough. The last one of a line can be the ellipsis.
+        if (!run || run->count == 0 || line == found) return;
+        found = line;
+        // Letters are lower or higher by the baseline shift of their style
+        p->baselines[line] = (int)std::lround(
+            run->origin.fY - p->tops[line] - p->shift_at(run->utf8Starts[0]));
     });
 }
 
