@@ -55,7 +55,9 @@ flowchart LR
 | pr-sdl-align | PR D: fix sRGB / raise Windows SDL pin toward 3.4.20 | dropped (2026-12-08): PR B pins SDL 3.4.20 + SDL_image 3.4.10 directly (D3) |
 | pr-arm64 | PR E: win_arm64 wheels matrix | not driven — left for a contributor with Windows on ARM hardware; don't preclude it |
 | pr-sdk-packager | PR F: sdk-packager — retire the Kivy 3 `sdl3` job; keep 2.x jobs (incl. 3.15) + dmg; README | **draft PR open** 2026-12-26 ([kivy/kivy-sdk-packager#199](https://github.com/kivy/kivy-sdk-packager/pull/199), `ci/retire-sdl3-wheels`, worktree `kivy-sdk-packager-sdl3`); stacked on the open #192, #193, #194, #196, which wait for review |
-| pr-kivyforge | PR G: kivyforge docs, bundle DLL-origin test | **open** 2026-12-30: ElliotGarbus/kivyforge#264 (`docs/kivy3-windows-wheels`), tested, docs only |
+| pr-kivyforge | PR G: kivyforge docs, bundle DLL-origin test | **merged** 2026-12-30 ([ElliotGarbus/kivyforge#264](https://github.com/ElliotGarbus/kivyforge/pull/264), `878ddb79c`), docs only |
+| pr-kivy-deps-check | PR H: stop a Windows build when `KIVY_DEPS_ROOT` is incomplete; deps script in deep folders | **open** 2026-12-30 ([kivy/kivy#9786](https://github.com/kivy/kivy/pull/9786), `windows-deps-check`), waits for review |
+| mac-sdl-image | Check whether macOS/iOS SDL_image 3.4.0 has the grayscale PNG bug | not run yet — prompt in [mac-sdl-image-check-prompt.md](mac-sdl-image-check-prompt.md) |
 
 ---
 
@@ -218,7 +220,7 @@ Prefer **one sdk-packager PR** after B is on master: docs + retire the `sdl3` jo
 
 ### PR G — `kivyforge`
 
-**Tested 2026-12-30: no code change needed.** Branch `docs/kivy3-windows-wheels` (clone `kivyforge-kivy3-windows`), docs only.
+**Tested and merged 2026-12-30 ([ElliotGarbus/kivyforge#264](https://github.com/ElliotGarbus/kivyforge/pull/264)): no code change needed**, docs only.
 
 - Nightly wheel (`8f8be2a`), Python 3.13 and stripped 3.14 bundles, `sdl3` and `angle_sdl3`: every DLL from the bundle or Windows, with `PATH` cut down to Windows.
 - An app that still pins `kivy_deps.sdl3` loads only Kivy's SDL3, with the warning.
@@ -228,7 +230,16 @@ Prefer **one sdk-packager PR** after B is on master: docs + retire the `sdl3` jo
 
 Still open: a clean VM.
 
-**Follow-up for Kivy** (found while testing the guide from scratch): `setup.py` accepts an incomplete `KIVY_DEPS_ROOT` and builds a wheel without a window provider; `build_windows_dependencies.sh` fails with "Filename too long" when the Kivy folder's path is longer than about 60 characters.
+### PR H — `kivy/kivy`: incomplete dependencies and deep folders
+
+[kivy/kivy#9786](https://github.com/kivy/kivy/pull/9786), opened 2026-12-30. Both problems were found while testing the kivyforge guide from scratch:
+
+- `setup.py` accepted an incomplete `KIVY_DEPS_ROOT` and built a wheel without a window provider. `build_ext` now stops before compiling and lists the missing files. A Windows build without ThorVG now needs `USE_THORVG=0`.
+- `build_windows_dependencies.sh` failed with "Filename too long" when the Kivy folder's path was longer than about 60 characters. It now turns on git's long paths for the submodule downloads, and stops at the start above 90 characters, where the compiler fails.
+
+Not tested: the script with Windows' own long-path setting off.
+
+After it merges, update kivyforge's `kivy-dev-build.md`: it advises a path of about 50 characters and warns that a failed dependencies build gives a broken wheel with no error.
 
 ---
 
@@ -243,7 +254,8 @@ Still open: a clean VM.
 | D | kivy | ~~SDL 3.4.20 / sRGB fix~~ dropped: in B | — |
 | E | kivy | win_arm64 wheels — not driven, open to a contributor | B (and A’s arm64 archive) |
 | F | kivy-sdk-packager | Retire the Kivy 3 `sdl3` job; keep 2.x jobs + dmg | B on master |
-| G | kivyforge | Docs + bundle test; no code change needed | — |
+| G | kivyforge | Docs + bundle test; no code change needed — [ElliotGarbus/kivyforge#264](https://github.com/ElliotGarbus/kivyforge/pull/264) | **merged** |
+| H | kivy | Stop on incomplete Windows dependencies; deps script in deep folders — [kivy/kivy#9786](https://github.com/kivy/kivy/pull/9786) | open; then a small kivyforge guide update |
 
 ---
 
