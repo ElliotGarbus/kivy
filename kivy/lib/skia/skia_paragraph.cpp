@@ -260,6 +260,7 @@ struct kivy_skia_paragraph {
     std::vector<int> newlines;
     std::vector<int> indents;       // spaces at the start or after a newline
     float line_height = 1;
+    int line_spacing = 0;
     bool justify = false;
     bool has_ellipsis = false;
     bool has_strut = false;
@@ -405,6 +406,7 @@ kivy_skia_paragraph* kivy_skia_paragraph_new(
     if (!unicode()) return nullptr;
     auto paragraph = std::make_unique<kivy_skia_paragraph>();
     paragraph->line_height = options->line_height;
+    paragraph->line_spacing = options->line_spacing;
     paragraph->rtl = paragraph->mixes_directions = options->rtl != 0;
     paragraph->justify = options->justify != 0;
     paragraph->has_ellipsis = options->ellipsis && *options->ellipsis;
@@ -633,10 +635,15 @@ void kivy_skia_paragraph_layout(kivy_skia_paragraph* p, float width) {
     for (size_t i = 0; i < count; i++) {
         const LineMetrics& from = found[i];
         kivy_skia_line& line = p->lines[i];
-        line.hard_break = from.fHardBreak || i + 1 == count;
         line.x = (float)from.fLeft;
+        if (p->length > 0) set_range(p, from, i ? &line - 1 : nullptr, &line);
+        // The last line can also be one that is wrapped, if there is no room for
+        // more lines
+        line.hard_break = from.fHardBreak || line.end == p->length;
+        // Skia gives the spaces after a placeholder to no line if a word follows
+        // that is longer than a line
+        if (i && !p->lines[i - 1].hard_break) p->lines[i - 1].end = line.start;
         if (p->length > 0) {
-            set_range(p, from, i ? &line - 1 : nullptr, &line);
             line.width = line.full_width = (float)from.fWidth;
             if (line.hard_break && line.end > line.visible_end)
                 for (const TextBox& box : skia->getRectsForRange(
@@ -656,11 +663,12 @@ void kivy_skia_paragraph_layout(kivy_skia_paragraph* p, float width) {
         // More or less space goes above and below the text
         line.baseline = (int)std::lround(
             p->baselines[i] * (double)line.height / natural);
-        top += line.height;
+        p->metrics.height = top + line.height;
+        // Every line starts below the one before, whatever the spacing
+        top += std::max(1, line.height + p->line_spacing);
         p->metrics.width = std::max(p->metrics.width, line.full_width);
     }
     p->metrics.line_count = (int)count;
-    p->metrics.height = top;
     if (p->length > 0) {
         p->metrics.min_width = skia->getMinIntrinsicWidth();
         p->metrics.max_width = skia->getMaxIntrinsicWidth();
@@ -933,6 +941,8 @@ int kivy_skia_paragraph_hit_test(kivy_skia_paragraph* p, float x, float y,
         number++;
     const kivy_skia_line& line = p->lines[number];
     if (line.start == line.end) return line.start;
+    // Far away, a float can't tell the first character from the last
+    x = std::clamp(x, line.x - 1e5f, line.x + line.width + 1e5f);
 
     Grapheme best;
     float distance = std::numeric_limits<float>::infinity();

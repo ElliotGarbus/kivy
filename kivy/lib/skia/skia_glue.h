@@ -94,6 +94,7 @@ typedef struct {
     int32_t max_lines;          /* 0 for no limit */
     const char* ellipsis;       /* UTF-8, or NULL */
     float line_height;          /* 1 is what the fonts ask for */
+    int32_t line_spacing;       /* pixels between the lines, can be negative */
     const kivy_skia_style* strut;   /* All lines are as high as this style asks
                                      * for. NULL for no strut. */
 } kivy_skia_options;

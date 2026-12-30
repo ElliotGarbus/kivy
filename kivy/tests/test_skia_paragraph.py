@@ -280,6 +280,24 @@ def test_lines_are_on_whole_pixels(size, line_height):
     assert line.height == int(natural * line_height)
 
 
+@pytest.mark.parametrize('spacing', [0, 7, -3, -100])
+def test_line_spacing(spacing):
+    paragraph = layout('one\ntwo\n\nfour', line_spacing=spacing)
+    height = layout('one').height
+    step = max(1, height + spacing)
+    assert [line.top for line in paragraph.lines] == [
+        0, step, 2 * step, 3 * step]
+    assert {line.height for line in paragraph.lines} == {height}
+    assert paragraph.height == 3 * step + height
+
+
+def test_wrapped_last_line_is_not_a_hard_break():
+    paragraph = layout('one two three', 50, max_lines=1)
+    assert paragraph.truncated and not paragraph.lines[0].hard_break
+    paragraph = layout('one\ntwo', max_lines=1)
+    assert paragraph.truncated and paragraph.lines[0].hard_break
+
+
 def test_empty_text_is_as_high_as_a_letter():
     empty, letter = [
         layout(text, text_style=style(size=33)) for text in ('', 'a')]

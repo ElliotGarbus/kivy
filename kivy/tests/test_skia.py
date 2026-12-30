@@ -113,6 +113,32 @@ def test_clear_mask():
     assert not any(bytes(mask))
 
 
+def test_is_empty():
+    surface, mask = skia.SkiaSurface(*SIZE), skia.SkiaMask(*SIZE)
+    for target in surface, mask:
+        assert target.is_empty
+        draw(target, (1, 1, 1, 1))
+        assert not target.is_empty
+        target.clear()
+        assert target.is_empty
+        # Something could change the pixels, for as long as it has access
+        view = memoryview(target)
+        assert not target.is_empty
+        target.clear()
+        assert not target.is_empty
+        view.release()
+        target.clear()
+        assert target.is_empty
+    surface.clear((1, 0, 0, 1))
+    assert not surface.is_empty
+    surface.clear((1, 0, 0, 0))
+    assert surface.is_empty
+    mask.expand(surface, (1, 0, 0, 1))
+    assert not surface.is_empty
+    surface.resize(5, 5)
+    assert surface.is_empty
+
+
 def test_rows_start_at_the_top():
     surface = skia.SkiaSurface(40, 100)
     make_text('H', (1, 1, 1, 1), 20).paint(surface, 5, 5)

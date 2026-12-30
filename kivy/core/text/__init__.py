@@ -537,7 +537,6 @@ class LabelBase(object):
         # consistent regardless of whether a Path or str was supplied.
         fontname = options['font_name'] = path_to_str(options['font_name'])
         fonts = self._fonts
-        fontscache = self._fonts_cache
 
         if self._font_family_support and options['font_family']:
             options['font_name_r'] = None
@@ -553,23 +552,28 @@ class LabelBase(object):
                 bold = FONT_REGULAR
 
             options['font_name_r'] = fonts[fontname][italic | bold]
-
-        elif fontname in fontscache:
-            options['font_name_r'] = fontscache[fontname]
         else:
-            cache_key = fontname
-            filename = resource_find(fontname)
-            if not filename and not fontname.endswith('.ttf'):
-                fontname = '{}.ttf'.format(fontname)
-                filename = resource_find(fontname)
+            options['font_name_r'] = LabelBase._find_font_file(
+                fontname, self._fonts_cache)
 
-            if filename is None:
-                # XXX for compatibility, check directly in the data dir
-                filename = pep8_fn = os.path.join(kivy_data_dir, fontname)
-                if not os.path.exists(pep8_fn) or not os.path.isfile(pep8_fn):
-                    raise IOError('Label: File %r not found' % fontname)
-            fontscache[cache_key] = filename
-            options['font_name_r'] = filename
+    @staticmethod
+    def _find_font_file(fontname, fontscache):
+        # The file for a font name that isn't registered
+        if fontname in fontscache:
+            return fontscache[fontname]
+        cache_key = fontname
+        filename = resource_find(fontname)
+        if not filename and not fontname.endswith('.ttf'):
+            fontname = '{}.ttf'.format(fontname)
+            filename = resource_find(fontname)
+
+        if filename is None:
+            # XXX for compatibility, check directly in the data dir
+            filename = pep8_fn = os.path.join(kivy_data_dir, fontname)
+            if not os.path.exists(pep8_fn) or not os.path.isfile(pep8_fn):
+                raise IOError('Label: File %r not found' % fontname)
+        fontscache[cache_key] = filename
+        return filename
 
     @staticmethod
     def get_system_fonts_dir():
