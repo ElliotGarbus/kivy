@@ -1747,7 +1747,7 @@ if c_options['use_skia']:
         base_flags,
         get_skia_flags(platform, skia_dir, expand(src_path, 'lib', 'skia')),
         {'depends': ['lib/skia/' + name for name in SKIA_SOURCES + [
-            'skia_glue.h', 'fontconfig_shim.h']]})
+            'skia_glue.h', 'skia_target.h', 'fontconfig_shim.h']]})
 
 # -----------------------------------------------------------------------------
 # extension modules

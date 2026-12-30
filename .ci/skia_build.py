@@ -39,7 +39,7 @@ extension = Extension(
 setup(
     name='kivy-skia',
     packages=['kivy.lib.skia', 'kivy.data.fonts'],
-    package_data={'kivy.data.fonts': ['Roboto-Regular.ttf']},
+    package_data={'kivy.data.fonts': ['*.ttf']},
     ext_modules=cythonize([extension]))
 
 if sys.platform == 'win32':
