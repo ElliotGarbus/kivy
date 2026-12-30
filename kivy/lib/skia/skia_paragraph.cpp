@@ -257,6 +257,7 @@ struct kivy_skia_paragraph {
     std::vector<int> newlines;
     float line_height = 1;
     bool justify = false;
+    bool has_ellipsis = false;
     bool has_strut = false;
     // The baseline shift of each run, by where the run starts in the UTF-8 text.
     // Empty if no run has one.
@@ -366,6 +367,7 @@ kivy_skia_paragraph* kivy_skia_paragraph_new(
     auto paragraph = std::make_unique<kivy_skia_paragraph>();
     paragraph->line_height = options->line_height;
     paragraph->justify = options->justify != 0;
+    paragraph->has_ellipsis = options->ellipsis && *options->ellipsis;
 
     std::vector<uint32_t> units;
     uint32_t unit = 0;
@@ -483,6 +485,27 @@ static void find_baselines(kivy_skia_paragraph* p,
     });
 }
 
+// Skia leaves the ellipsis out of the width of its line
+static void add_ellipsis_width(kivy_skia_paragraph* p) {
+    const int last = (int)p->lines.size() - 1;
+    if (!p->has_ellipsis || !p->metrics.truncated || last < 0) return;
+    float right = 0;
+    std::vector<float> widths;
+    p->skia->visit([&](int line, const Paragraph::VisitorInfo* run) {
+        if (!run || line != last) return;
+        widths.resize(run->count);
+        run->font.getWidths({run->glyphs, (size_t)run->count},
+                            {widths.data(), widths.size()});
+        for (int i = 0; i < run->count; i++)
+            right = std::max(right, run->origin.fX + run->positions[i].fX +
+                                        widths[i]);
+    });
+    kivy_skia_line& line = p->lines[last];
+    line.width = std::max(line.width, right - line.x);
+    line.full_width = std::max(line.full_width, line.width);
+    p->metrics.width = std::max(p->metrics.width, line.full_width);
+}
+
 void kivy_skia_paragraph_layout(kivy_skia_paragraph* p, float width) {
     Paragraph* skia = p->skia.get();
     // Skia can't justify text without a width: it would have no lines
@@ -544,6 +567,7 @@ void kivy_skia_paragraph_layout(kivy_skia_paragraph* p, float width) {
     p->metrics.truncated =
         skia->didExceedMaxLines() ||
                 (count > 0 && p->lines[count - 1].end < p->length) ? 1 : 0;
+    add_ellipsis_width(p);
     p->metrics.missing_glyphs = std::max(0, (int)skia->unresolvedGlyphs());
 }
 
