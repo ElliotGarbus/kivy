@@ -8,6 +8,7 @@ Cython wrapper around the parts of Skia that Kivy uses. The C++ code is in
 import os
 import struct
 from collections import namedtuple
+from math import ceil, floor
 
 from cpython.buffer cimport PyBuffer_FillInfo
 from cpython.mem cimport PyMem_Calloc, PyMem_Free
@@ -76,6 +77,29 @@ cdef extern from "skia_glue.h" nogil:
         kivy_skia_paragraph*, const kivy_skia_target*, int x, int y, int first,
         int last, const float* offsets, float outline_width,
         uint32_t outline_color)
+
+    ctypedef struct kivy_skia_box:
+        float left, top, right, bottom
+        int32_t line, rtl
+    ctypedef struct kivy_skia_caret:
+        float x
+        int32_t line, rtl
+    kivy_skia_caret kivy_skia_paragraph_caret(
+        kivy_skia_paragraph*, int index, int upstream)
+    int kivy_skia_paragraph_hit_test(
+        kivy_skia_paragraph*, float x, float y, int* upstream)
+    int kivy_skia_paragraph_grapheme(
+        kivy_skia_paragraph*, int index, int* start, int* end,
+        kivy_skia_box* box)
+    int kivy_skia_paragraph_range(
+        kivy_skia_paragraph*, int start, int end, kivy_skia_box* boxes,
+        int capacity)
+    void kivy_skia_paragraph_word(
+        kivy_skia_paragraph*, int index, int* start, int* end)
+    int kivy_skia_paragraph_placeholders(
+        kivy_skia_paragraph*, kivy_skia_box* boxes, int capacity)
+    void kivy_skia_paragraph_ink(
+        kivy_skia_paragraph*, float outline_width, kivy_skia_box* boxes)
 
 
 MILESTONE = kivy_skia_milestone()
@@ -396,6 +420,24 @@ Line.__doc__ = '''A line of a :class:`Paragraph`.
 - `full_width`: the width with these spaces, unless the text is wrapped here.
 '''
 
+Box = namedtuple('Box', ('left', 'top', 'right', 'bottom', 'line', 'rtl'))
+Box.__doc__ = '''A box around text in a :class:`Paragraph`, and the number of its
+line. The height is that of the letters, which can be less than the line's.
+`rtl` is True if the text goes to the left.
+'''
+
+Caret = namedtuple('Caret', ('x', 'line', 'rtl'))
+Caret.__doc__ = '''Where a caret goes: `x`, and the number of the line. `rtl` is
+the direction of the character that it's next to.
+'''
+
+
+cdef list _boxes(const kivy_skia_box* box, int count):
+    return [
+        Box(box[i].left, box[i].top, box[i].right, box[i].bottom, box[i].line,
+            bool(box[i].rtl))
+        for i in range(count)]
+
 
 cdef class Paragraph:
     '''Text in lines. Positions in the text are the same as in the string.
@@ -573,6 +615,107 @@ cdef class Paragraph:
         emoji. A :class:`SkiaMask` can't show those.'''
         self.metrics()
         return bool(kivy_skia_paragraph_has_color_glyphs(self.paragraph))
+
+    def caret(self, int index, bint upstream=False):
+        '''The :class:`Caret` for a place in the text: next to the character
+        after it, or with `upstream`, next to the one before it. The two are
+        apart where a line is wrapped and where the direction changes.
+
+        A place inside a grapheme, such as between a letter and its accent,
+        counts as the start of the grapheme.
+        '''
+        self.metrics()
+        cdef kivy_skia_caret caret = kivy_skia_paragraph_caret(
+            self.paragraph, index, upstream)
+        return Caret(caret.x, caret.line, bool(caret.rtl))
+
+    def hit_test(self, float x, float y):
+        '''A tuple with the place in the text whose caret is nearest to a point,
+        and the `upstream` to give to :meth:`caret`.'''
+        cdef int upstream, index
+        self.metrics()
+        index = kivy_skia_paragraph_hit_test(self.paragraph, x, y, &upstream)
+        return index, bool(upstream)
+
+    def grapheme(self, int index):
+        '''What a reader sees as one character: a tuple with its start, its end,
+        and its :class:`Box`. The box is None for a newline and for text that
+        `max_lines` left out.'''
+        cdef int start, end, visible
+        cdef kivy_skia_box box
+        self.metrics()
+        visible = kivy_skia_paragraph_grapheme(
+            self.paragraph, index, &start, &end, &box)
+        return start, end, _boxes(&box, 1)[0] if visible else None
+
+    def range_boxes(self, int start, int end):
+        '''A list with the :class:`Box` or boxes in each line for a part of the
+        text, from left to right. Text that mixes directions can have several in
+        a line. Newlines have none, nor do the spaces where a line is wrapped.
+        '''
+        cdef kivy_skia_box few[16]
+        cdef kivy_skia_box* boxes
+        cdef int count
+        self.metrics()
+        count = kivy_skia_paragraph_range(self.paragraph, start, end, few, 16)
+        if count <= 16:
+            return _boxes(few, count)
+        boxes = <kivy_skia_box*>PyMem_Calloc(count, sizeof(kivy_skia_box))
+        if boxes == NULL:
+            raise MemoryError()
+        try:
+            kivy_skia_paragraph_range(self.paragraph, start, end, boxes, count)
+            return _boxes(boxes, count)
+        finally:
+            PyMem_Free(boxes)
+
+    def word(self, int index):
+        '''The start and end of the word with a character, or of the spaces or
+        the punctuation there.'''
+        cdef int start, end
+        self.metrics()
+        kivy_skia_paragraph_word(self.paragraph, index, &start, &end)
+        return start, end
+
+    @property
+    def placeholder_boxes(self):
+        '''A list with the :class:`Box` of each :class:`Placeholder`, in the
+        order of the text. Those that `max_lines` left out are missing at the
+        end.'''
+        cdef kivy_skia_box* boxes
+        cdef int count
+        self.metrics()
+        count = kivy_skia_paragraph_placeholders(self.paragraph, NULL, 0)
+        boxes = <kivy_skia_box*>PyMem_Calloc(count + 1, sizeof(kivy_skia_box))
+        if boxes == NULL:
+            raise MemoryError()
+        try:
+            kivy_skia_paragraph_placeholders(self.paragraph, boxes, count)
+            return _boxes(boxes, count)
+        finally:
+            PyMem_Free(boxes)
+
+    def ink_boxes(self, float outline_width=0):
+        '''What each line draws on: a list with left, top, right and bottom in
+        whole pixels, or None if it draws nothing. Accents, slanted letters and
+        outlines can be outside the line.'''
+        cdef int count = self.metrics().line_count, i
+        cdef kivy_skia_box* boxes = <kivy_skia_box*>PyMem_Calloc(
+            count, sizeof(kivy_skia_box))
+        if boxes == NULL:
+            raise MemoryError()
+        try:
+            self.busy = True
+            with nogil:
+                kivy_skia_paragraph_ink(self.paragraph, outline_width, boxes)
+            self.busy = False
+            return [
+                (floor(boxes[i].left), floor(boxes[i].top),
+                 ceil(boxes[i].right), ceil(boxes[i].bottom))
+                if boxes[i].left < boxes[i].right else None
+                for i in range(count)]
+        finally:
+            PyMem_Free(boxes)
 
     def paint(self, _Pixels target not None, int x=0, int y=0, start=0,
               stop=None, offsets=None, float outline_width=0,

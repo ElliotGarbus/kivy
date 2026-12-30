@@ -130,11 +130,13 @@ jobs:
           CIBW_TEST_SOURCES: >-
             kivy/tests/test_skia.py
             kivy/tests/test_skia_paragraph.py
+            kivy/tests/test_skia_queries.py
             kivy/tests/text_fixtures
           CIBW_TEST_COMMAND: >-
             python -m pytest -v
             kivy/tests/test_skia.py
             kivy/tests/test_skia_paragraph.py
+            kivy/tests/test_skia_queries.py
         run: |
           cp .ci/skia_build.py setup.py
           printf '[build-system]\nrequires = ["cython", "packaging", "setuptools"]\n' > pyproject.toml
