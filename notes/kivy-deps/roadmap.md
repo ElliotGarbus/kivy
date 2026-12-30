@@ -34,6 +34,7 @@ flowchart LR
   subgraph cleanup [After B on master]
     SDK[PR_F sdk-packager]
     KF[PR_G kivyforge]
+    KivyI[PR_I drop deps import loop]
   end
   D3 -.->|informs| KivyA
   AB --> KivyA
@@ -41,6 +42,7 @@ flowchart LR
   KivyA --> KivyE
   KivyA --> SDK
   KivyA --> KF
+  KivyA --> KivyI
 ```
 
 ## Status checklist
@@ -57,6 +59,7 @@ flowchart LR
 | pr-sdk-packager | PR F: sdk-packager — retire the Kivy 3 `sdl3` job; keep 2.x jobs (incl. 3.15) + dmg; README | **draft PR open** 2026-12-26 ([kivy/kivy-sdk-packager#199](https://github.com/kivy/kivy-sdk-packager/pull/199), `ci/retire-sdl3-wheels`, worktree `kivy-sdk-packager-sdl3`); stacked on the open #192, #193, #194, #196, which wait for review |
 | pr-kivyforge | PR G: kivyforge docs, bundle DLL-origin test | **merged** 2026-12-30 ([ElliotGarbus/kivyforge#264](https://github.com/ElliotGarbus/kivyforge/pull/264), `878ddb79c`), docs only |
 | pr-kivy-deps-check | PR H: stop a Windows build when `KIVY_DEPS_ROOT` is incomplete; deps script in deep folders | **open** 2026-12-30 ([kivy/kivy#9786](https://github.com/kivy/kivy/pull/9786), `windows-deps-check`), waits for review |
+| pr-deps-loop | PR I: replace the `kivy_deps` import loop with a warning about leftover packages, `sdl2` included | **planned** (added 2026-12-30), no code yet; independent of F and H |
 | mac-sdl-image | Check whether macOS/iOS SDL_image 3.4.0 has the grayscale PNG bug | not run yet — prompt in [mac-sdl-image-check-prompt.md](mac-sdl-image-check-prompt.md) |
 
 ---
@@ -243,6 +246,29 @@ After it merges, update kivyforge's `kivy-dev-build.md`: it advises a path of ab
 
 ---
 
+### PR I — `kivy/kivy`: drop the `kivy_deps` import loop (planned)
+
+Added 2026-12-30, while reviewing [kivy/kivy#9783](https://github.com/kivy/kivy/pull/9783). No code yet.
+
+**Why**
+
+- `kivy/__init__.py` still imports every `kivy.deps.*` and `kivy_deps.*` package that isn't in `_OBSOLETE_DEPS`, and `add_dep_paths()` in the PyInstaller hooks does the same. Kivy 3 needs none of them.
+- `_OBSOLETE_DEPS` misses `sdl2`, `sdl2_dev` and `angle_dev`, the only other `kivy_deps` packages on PyPI. Kivy 2.3.x installs `kivy_deps.sdl2` on Windows, so an environment upgraded from Kivy 2 probably still has it, and Kivy 3 imports it (from reading the code, not run).
+
+**Change**
+
+- `kivy/__init__.py`: replace the loop with a check that imports nothing and logs one warning for each leftover package, `sdl2` included, pointing to the migration guide.
+- `add_dep_paths()`: stop importing packages and extending `sys.path`. Kivy's `hook-kivy.py` calls it; check whether PyInstaller's stock hook does too. If so, keep the function and let it do nothing.
+- `kivy/deps/__init__.py`: check whether anything still needs it.
+- Tests: `TestKivy2GstreamerDeps` in `test_gstplayer_policy.py` expects an unknown package (`kivy_deps.other`) to still be imported. It should expect the opposite, and cover `sdl2`.
+- Migration guide: add `kivy_deps.sdl2` to the uninstall commands, and say that Kivy no longer imports `kivy_deps.*` or `kivy.deps.*` packages. An app with a private one has to import it itself, before `kivy`.
+
+**Risk:** private `kivy_deps.*` packages stop being loaded. No others are on PyPI under `kivy-deps-*`, but private ones can't be ruled out. Fallback if reviewers want to keep the loop: only add `sdl2`, `sdl2_dev` and `angle_dev` to `_OBSOLETE_DEPS`.
+
+**kivy/kivy#9783** guards this loop against a missing module spec ([#8255](https://github.com/kivy/kivy/issues/8255), reported with Nuitka on Kivy 2.x). PR I makes that unnecessary on master. `devel-2.3.x` has the same loop and still needs its `kivy_deps` packages, so the fix belongs there.
+
+---
+
 ## Suggested PR / repo checklist
 
 | # | Repo | PR | Depends on |
@@ -256,6 +282,7 @@ After it merges, update kivyforge's `kivy-dev-build.md`: it advises a path of ab
 | F | kivy-sdk-packager | Retire the Kivy 3 `sdl3` job; keep 2.x jobs + dmg | B on master |
 | G | kivyforge | Docs + bundle test; no code change needed — [ElliotGarbus/kivyforge#264](https://github.com/ElliotGarbus/kivyforge/pull/264) | **merged** |
 | H | kivy | Stop on incomplete Windows dependencies; deps script in deep folders — [kivy/kivy#9786](https://github.com/kivy/kivy/pull/9786) | open; then a small kivyforge guide update |
+| I | kivy | Replace the `kivy_deps` import loop with a leftover-package warning | B (merged); independent of F and H |
 
 ---
 
