@@ -55,7 +55,7 @@ flowchart LR
 | pr-sdl-align | PR D: fix sRGB / raise Windows SDL pin toward 3.4.20 | dropped (2026-12-08): PR B pins SDL 3.4.20 + SDL_image 3.4.10 directly (D3) |
 | pr-arm64 | PR E: win_arm64 wheels matrix | not driven — left for a contributor with Windows on ARM hardware; don't preclude it |
 | pr-sdk-packager | PR F: sdk-packager — retire the Kivy 3 `sdl3` job; keep 2.x jobs (incl. 3.15) + dmg; README | **draft PR open** 2026-12-26 ([kivy/kivy-sdk-packager#199](https://github.com/kivy/kivy-sdk-packager/pull/199), `ci/retire-sdl3-wheels`, worktree `kivy-sdk-packager-sdl3`); stacked on the open #192, #193, #194, #196, which wait for review |
-| pr-kivyforge | PR G: kivyforge fixtures, docs, bundle DLL-origin test | pending |
+| pr-kivyforge | PR G: kivyforge docs, bundle DLL-origin test | **open** 2026-12-30: ElliotGarbus/kivyforge#264 (`docs/kivy3-windows-wheels`), tested, docs only |
 
 ---
 
@@ -214,15 +214,21 @@ Prefer **one sdk-packager PR** after B is on master: docs + retire the `sdl3` jo
 
 - sdk-packager `main` tests the `angle`, `glew` and `gstreamer` rows for Python 3.11+, and all `sdl3` rows, by building Kivy `master` from source. `master` now needs `KIVY_DEPS_ROOT` and no longer uses these packages, so those rows should fail on their next run (not run yet).
 - The open kivy/kivy-sdk-packager#194 (stacked on #192 and #193) already moves `angle`, `glew` and `gstreamer` to Kivy 2.3.2. It keeps `sdl3` on `master`, so PR F has to remove those rows.
-- **Nightly uploads** (all platforms) fail with "No space left on device" on the download server, since 2026-12-25 (Linux, macOS, RPi) and 2026-12-26 (Windows). Not caused by PR B, but it blocks a complete set of nightly Windows wheels for PR G. Wheel builds and tests pass. Nightly wheels went from 11.4 to 17.5 MB with SDL3 and ANGLE inside.
+- **Nightly uploads** failed with "No space left on device" from 2026-12-25; fixed 2026-12-27. The server has Windows wheels for Python 3.11 to 3.14 (17.5 MB, was 11.4 MB without SDL3 and ANGLE).
 
-### PR G — `kivyforge` (after a Kivy wheel without `kivy_deps` exists)
+### PR G — `kivyforge`
 
-Per [kivyforge-requirements.md](kivyforge-requirements.md): **no required code change** if delvewheel + `_OBSOLETE_DEPS` are correct.
+**Tested 2026-12-30: no code change needed.** Branch `docs/kivy3-windows-wheels` (clone `kivyforge-kivy3-windows`), docs only.
 
-- Update Windows lock fixtures / golden pylocks once a real wheel exists.
-- Bundle test: `sdl3` + `angle_sdl3`, DLL origin check.
-- Docs: both layouts; arm64 gate → “Kivy `win_arm64` wheels”; `angle_sdl3` naming.
+- Nightly wheel (`8f8be2a`), Python 3.13 and stripped 3.14 bundles, `sdl3` and `angle_sdl3`: every DLL from the bundle or Windows, with `PATH` cut down to Windows.
+- An app that still pins `kivy_deps.sdl3` loads only Kivy's SDL3, with the warning.
+- Deleting `kivy/binary_deps/angle` leaves the default backend working; `angle_sdl3` fails with the clear message.
+- **Found:** kivyforge's guide for packaging with a Kivy development build no longer worked on Windows (plain `pip wheel`). Rewritten: dependencies script, `KIVY_DEPS_ROOT`, delvewheel; plus the nightly wheels.
+- The lock fixtures and golden locks pin Kivy 2.x and stay valid. Move `windows-gate` to Kivy 3 once 3.0 is on PyPI.
+
+Still open: a clean VM.
+
+**Follow-up for Kivy** (found while testing the guide from scratch): `setup.py` accepts an incomplete `KIVY_DEPS_ROOT` and builds a wheel without a window provider; `build_windows_dependencies.sh` fails with "Filename too long" when the Kivy folder's path is longer than about 60 characters.
 
 ---
 
@@ -237,7 +243,7 @@ Per [kivyforge-requirements.md](kivyforge-requirements.md): **no required code c
 | D | kivy | ~~SDL 3.4.20 / sRGB fix~~ dropped: in B | — |
 | E | kivy | win_arm64 wheels — not driven, open to a contributor | B (and A’s arm64 archive) |
 | F | kivy-sdk-packager | Retire the Kivy 3 `sdl3` job; keep 2.x jobs + dmg | B on master |
-| G | kivyforge | Fixtures + docs + bundle test | B published wheel |
+| G | kivyforge | Docs + bundle test; no code change needed | — |
 
 ---
 
