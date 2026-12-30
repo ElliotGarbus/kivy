@@ -52,6 +52,7 @@ cdef extern from "skia_glue.h" nogil:
         int32_t rtl, justify, max_lines
         const char* ellipsis
         float line_height
+        int32_t line_spacing
         const kivy_skia_style* strut
     ctypedef struct kivy_skia_line:
         int32_t start, end, visible_end, hard_break, top, height, baseline
@@ -144,7 +145,7 @@ cdef class _Pixels:
     cdef kivy_skia_target target
     cdef Py_ssize_t size
     cdef int exports
-    cdef bint busy
+    cdef bint busy, used
 
     @property
     def width(self):
@@ -153,6 +154,13 @@ cdef class _Pixels:
     @property
     def height(self):
         return self.target.height
+
+    @property
+    def is_empty(self):
+        '''True if nothing was drawn since it was made or cleared. False if
+        something had access to the pixels, because it could have changed them.
+        '''
+        return not self.used
 
     cdef int check_not_busy(self) except -1:
         if self.busy:
@@ -174,6 +182,7 @@ cdef class _Pixels:
         self.target.width = width
         self.target.height = height
         self.size = <Py_ssize_t>width * height * pixel
+        self.used = False
         return 0
 
     def resize(self, int width, int height):
@@ -192,6 +201,7 @@ cdef class _Pixels:
         self.check_not_busy()
         PyBuffer_FillInfo(view, self, self.target.pixels, self.size, 0, flags)
         self.exports += 1
+        self.used = True
 
     def __releasebuffer__(self, Py_buffer* view):
         self.exports -= 1
@@ -214,6 +224,7 @@ cdef class SkiaSurface(_Pixels):
         cdef uint32_t argb = _argb(color)
         self.check_not_busy()
         kivy_skia_fill(&self.target, argb)
+        self.used = argb >> 24 != 0 or self.exports > 0
 
 
 cdef class SkiaMask(_Pixels):
@@ -232,6 +243,7 @@ cdef class SkiaMask(_Pixels):
         '''Empty the mask.'''
         self.check_not_busy()
         memset(self.target.pixels, 0, self.size)
+        self.used = self.exports > 0
 
     def expand(self, SkiaSurface surface not None, color):
         '''Replace all pixels of a surface of the same size. They get the
@@ -252,6 +264,7 @@ cdef class SkiaMask(_Pixels):
         with nogil:
             kivy_skia_expand(&self.target, &surface.target, argb)
         self.busy = surface.busy = False
+        surface.used = True
 
 
 def count_system_families():
@@ -452,6 +465,8 @@ cdef class Paragraph:
     - `max_lines`, `ellipsis`: leave out the lines after that, and end the last
       one with the `ellipsis`.
     - `line_height`: a factor for the height of all lines.
+    - `line_spacing`: pixels between the lines. If it's negative, they overlap,
+      but each line starts at least a pixel below the one before.
     - `strut`: a :class:`TextStyle`. All lines get the height of its font,
       whatever other fonts they have.
 
@@ -464,7 +479,7 @@ cdef class Paragraph:
 
     def __cinit__(self, str text, runs, *, bint rtl=False, bint justify=False,
                   int max_lines=0, str ellipsis=None, float line_height=1,
-                  TextStyle strut=None):
+                  int line_spacing=0, TextStyle strut=None):
         cdef bytes data = text.encode('utf-8'), end = None
         cdef const char* text_data = data
         cdef kivy_skia_options options
@@ -481,6 +496,7 @@ cdef class Paragraph:
         options.justify = justify
         options.max_lines = max_lines
         options.line_height = line_height
+        options.line_spacing = line_spacing
         if ellipsis:
             end = ellipsis.encode('utf-8')
             options.ellipsis = end
@@ -752,6 +768,7 @@ cdef class Paragraph:
                     self.paragraph, &target.target, x, y, first, last - 1,
                     moves, outline_width, color)
             self.busy = target.busy = False
+            target.used = True
         finally:
             PyMem_Free(moves)
         if not result:

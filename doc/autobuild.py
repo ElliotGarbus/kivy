@@ -39,6 +39,7 @@ import kivy.core.spelling
 import kivy.core.system_tray
 import kivy.core.text
 import kivy.core.text.markup
+import kivy.core.text_layout
 import kivy.core.video
 import kivy.core.window
 import kivy.geometry
