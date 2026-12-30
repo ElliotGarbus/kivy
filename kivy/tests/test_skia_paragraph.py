@@ -327,6 +327,20 @@ def test_justify():
     assert last.width < 110
 
 
+@pytest.mark.parametrize('rtl', [False, True])
+def test_justify_needs_a_width(rtl):
+    text = 'one two three\nfour'
+    paragraph = layout(text, justify=True, rtl=rtl)
+    plain = layout(text)
+    assert paragraph.lines == plain.lines
+    assert pixels(paragraph) == pixels(plain)
+    # And back
+    paragraph.layout(90)
+    assert paragraph.lines[0].width == pytest.approx(90, abs=0.1)
+    paragraph.layout()
+    assert paragraph.lines == plain.lines
+
+
 def test_ellipsis():
     paragraph = layout(
         'one two three four', 90, max_lines=1, ellipsis='\u2026')

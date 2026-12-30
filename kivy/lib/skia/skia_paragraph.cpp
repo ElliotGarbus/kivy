@@ -256,6 +256,7 @@ struct kivy_skia_paragraph {
     std::vector<uint32_t> units;
     std::vector<int> newlines;
     float line_height = 1;
+    bool justify = false;
     bool has_strut = false;
     // The baseline shift of each run, by where the run starts in the UTF-8 text.
     // Empty if no run has one.
@@ -364,6 +365,7 @@ kivy_skia_paragraph* kivy_skia_paragraph_new(
     if (!unicode()) return nullptr;
     auto paragraph = std::make_unique<kivy_skia_paragraph>();
     paragraph->line_height = options->line_height;
+    paragraph->justify = options->justify != 0;
 
     std::vector<uint32_t> units;
     uint32_t unit = 0;
@@ -483,6 +485,10 @@ static void find_baselines(kivy_skia_paragraph* p,
 
 void kivy_skia_paragraph_layout(kivy_skia_paragraph* p, float width) {
     Paragraph* skia = p->skia.get();
+    // Skia can't justify text without a width: it would have no lines
+    if (p->justify)
+        skia->updateTextAlign(width < 0 ? TextAlign::kLeft
+                                        : TextAlign::kJustify);
     skia->layout(width < 0 ? std::numeric_limits<float>::infinity() : width);
 
     std::vector<LineMetrics> found;
