@@ -152,6 +152,60 @@ int kivy_skia_paragraph_paint(
     int y, int first, int last, const float* offsets, float outline_width,
     uint32_t outline_color);
 
+/* ---- Places in the text ----
+ * A place in the text is before the code point with that number. Places inside a
+ * grapheme, such as between a letter and its accent, count as its start. */
+
+/* y is where the letters are, which can be less than the line's height. */
+typedef struct {
+    float left, top, right, bottom;
+    int32_t line;
+    int32_t rtl;                /* 1 if the text goes to the left */
+} kivy_skia_box;
+
+typedef struct {
+    float x;
+    int32_t line;
+    int32_t rtl;                /* of the character that it's next to */
+} kivy_skia_caret;
+
+/* Where a caret goes: next to the character after it, or if upstream is 1, next
+ * to the one before it. These are apart where a line is wrapped and where the
+ * direction changes. */
+kivy_skia_caret kivy_skia_paragraph_caret(
+    kivy_skia_paragraph* paragraph, int index, int upstream);
+
+/* The place whose caret is nearest to a point. */
+int kivy_skia_paragraph_hit_test(
+    kivy_skia_paragraph* paragraph, float x, float y, int* upstream);
+
+/* The grapheme with a character. Returns 0 if it has no box, such as a newline
+ * or text that max_lines left out. start and end are always set. */
+int kivy_skia_paragraph_grapheme(
+    kivy_skia_paragraph* paragraph, int index, int* start, int* end,
+    kivy_skia_box* box);
+
+/* The boxes around a part of the text, from the first line to the last, and in
+ * each line from left to right. Returns how many there are, and writes at most
+ * `capacity` of them. */
+int kivy_skia_paragraph_range(
+    kivy_skia_paragraph* paragraph, int start, int end, kivy_skia_box* boxes,
+    int capacity);
+
+/* The word with a character, or the spaces or punctuation between words. */
+void kivy_skia_paragraph_word(
+    kivy_skia_paragraph* paragraph, int index, int* start, int* end);
+
+/* Where the placeholders are, in the order of the text. Returns how many are
+ * visible, and writes at most `capacity` of them. */
+int kivy_skia_paragraph_placeholders(
+    kivy_skia_paragraph* paragraph, kivy_skia_box* boxes, int capacity);
+
+/* What each line draws on, which can be more than its width and height. boxes
+ * needs room for all lines. An empty box has no width. */
+void kivy_skia_paragraph_ink(
+    kivy_skia_paragraph* paragraph, float outline_width, kivy_skia_box* boxes);
+
 #ifdef __cplusplus
 }
 #endif
