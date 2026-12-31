@@ -1,5 +1,12 @@
 # Prompt: SDL_image grayscale-PNG check on macOS (and iOS)
 
+**Answered 2026-12-31 without a Mac: not affected, no pin change needed.**
+
+- Kivy's macOS CI log (kivy/kivy#9786) shows `IMG_png.c` from SDL_image 3.4.0 compiled without `SDL_IMAGE_LIBPNG` or `PNG_USES_IMAGEIO`, so `IMG_LoadPNG_IO` calls SDL3's own `SDL_LoadPNG_IO`. The buggy code in `IMG_libpng.c` is left out.
+- The iOS script builds the same Xcode project, where libpng is only a commented-out option in `config.xcconfig`.
+- SDL 3.4.20, the version pinned on macOS, iOS and Windows, decodes `default.png` as white = 255 and 1, 2, 4 and 8-bit grayscale test PNGs exactly. Run on Windows through `SDL3.dll`.
+- Not covered: a run on a Mac. macOS CI uses the mock GL backend, so it doesn't check the two pixel tests. The steps below still work for that.
+
 Paste the text below into a Claude Code session on the Mac, in the Kivy
 checkout there.
 
