@@ -286,12 +286,22 @@ struct kivy_skia_paragraph {
     // Skia's lines aren't on whole pixels
     std::vector<float> tops;
     std::vector<int> baselines;     // from the top, rounded
-    // Room in Skia's boxes that isn't there in what it draws, for each line.
-    // Empty if no line has any. spaces is where a caret goes for the spaces that
-    // aren't drawn, or NaN if they are beside the text.
-    struct Gap { float left, width, spaces; };
+    // Lines where Skia's boxes aren't where it draws the letters. Empty if no
+    // line has that.
+    struct Place { int start; float left, right; };
+    struct Gap {
+        // Where a caret goes for the spaces that aren't drawn, or NaN if they
+        // are beside the text
+        float spaces = NAN;
+        // Where the characters are, if Skia's boxes have a hole
+        std::vector<Place> places;
+    };
     std::vector<Gap> gaps;
     bool gaps_found = false;
+    // Only for text that mixes directions
+    std::string text;
+    std::vector<uint8_t> levels;    // of each code point, once they are needed
+    std::vector<int> placeholders;  // where they are in the text
 
     int from_utf16(size_t unit) const {
         if (units.empty()) return (int)std::min<size_t>(unit, length);
@@ -321,14 +331,20 @@ struct kivy_skia_paragraph {
         }
         return shift;
     }
-    // From where Skia's boxes are to where the letters are, and back
-    float without_gap(float x, int line) const {
-        if (gaps.empty()) return x;
-        const Gap& gap = gaps[line];
-        return x - std::clamp(x - gap.left, 0.f, gap.width);
+    // If Skia's boxes for a line are wrong
+    bool has_places(int line) const {
+        return !gaps.empty() && !gaps[line].places.empty();
     }
-    float with_gap(float x, int line) const {
-        return gaps.empty() || x < gaps[line].left ? x : x + gaps[line].width;
+    // Move a box to where a character is, if Skia's box is wrong
+    void correct(SkRect* box, int line, int index) const {
+        if (!has_places(line)) return;
+        const std::vector<Place>& places = gaps[line].places;
+        auto after = std::upper_bound(
+            places.begin(), places.end(), index,
+            [](int i, const Place& place) { return i < place.start; });
+        if (after == places.begin()) return;
+        box->fLeft = after[-1].left;
+        box->fRight = after[-1].right;
     }
     // How far a line is below its place in Skia's layout
     float shift(int line) const {
@@ -440,6 +456,7 @@ kivy_skia_paragraph* kivy_skia_paragraph_new(
         unit += bytes == 4 ? 2 : 1;
         i += bytes;
     }
+    if (paragraph->mixes_directions) paragraph->text.assign(utf8, size);
     if (unit != (uint32_t)paragraph->length) {
         units.push_back(unit);
         paragraph->units = std::move(units);
@@ -469,6 +486,7 @@ kivy_skia_paragraph* kivy_skia_paragraph_new(
             return run.style && run.style->baseline_shift != 0;
         });
     size_t at = 0;
+    int character = 0;
     for (int i = 0; i < count; i++) {
         if (has_shift)
             paragraph->shifts.emplace_back(
@@ -482,12 +500,14 @@ kivy_skia_paragraph* kivy_skia_paragraph_new(
             builder->addText(utf8 + at, end - at);
             builder->pop();
         } else {
+            paragraph->placeholders.push_back(character);
             builder->addPlaceholder(PlaceholderStyle(
                 runs[i].width, runs[i].height,
                 (PlaceholderAlignment)runs[i].align,
                 TextBaseline::kAlphabetic, runs[i].baseline));
         }
         at = end;
+        character += runs[i].length;
     }
     // An empty text has no lines in Skia. Ours has one, as high as a letter.
     if (size == 0) builder->addText(" ", 1);
@@ -560,6 +580,52 @@ static std::vector<std::pair<float, float>> spans(const kivy_skia_paragraph* p,
     return found;
 }
 
+// Find where the characters of a line are from how wide they are, and the order
+// that their directions put them in. Skia's boxes have the right widths. But
+// after a hole, how far they are off can be different for each piece of text.
+static void place_characters(kivy_skia_paragraph* p, int number) {
+    if (p->levels.empty()) {
+        std::vector<SkUnicode::BidiRegion> regions;
+        unicode()->getBidiRegions(
+            p->text.data(), (int)p->text.size(),
+            p->rtl ? SkUnicode::TextDirection::kRTL
+                   : SkUnicode::TextDirection::kLTR,
+            &regions);
+        p->levels.reserve(p->length);
+        for (size_t at = 0, i = 0; at < p->text.size();
+             at += utf8_length(p->text[at])) {
+            while (i < regions.size() && regions[i].end <= at) i++;
+            p->levels.push_back(i < regions.size() ? regions[i].level : p->rtl);
+        }
+    }
+    const kivy_skia_line& line = p->lines[number];
+    const int end = line.hard_break ? line.end : line.visible_end;
+    std::vector<kivy_skia_paragraph::Place>& places = p->gaps[number].places;
+    std::vector<uint8_t> levels;
+    float width = 0;
+    for (int index = line.start; index < end;) {
+        Paragraph::GlyphInfo info;
+        int next = index + 1;
+        if (p->skia->getGlyphInfoAtUTF16Offset(p->to_utf16(index), &info)) {
+            const float own = info.fGraphemeLayoutBounds.width();
+            places.push_back({index, 0, own});  // the width, for now
+            levels.push_back(p->levels[index]);
+            width += own;
+            next = std::max(
+                next, p->from_utf16(info.fGraphemeClusterTextRange.end));
+        }
+        index = next;
+    }
+    std::vector<int32_t> order(places.size());
+    unicode()->reorderVisual(levels.data(), (int)levels.size(), order.data());
+    // On the side where the text ends, there can be spaces and an ellipsis
+    float x = p->rtl ? line.x + line.width - width : line.x;
+    for (int32_t logical : order) {
+        places[logical].left = x;
+        x = places[logical].right += x;
+    }
+}
+
 // In text that mixes directions, the spaces where a line is wrapped can be in
 // the middle of it, and the newline on the left. Skia doesn't draw these, but
 // its boxes can have a hole there. This waits for the first question about a
@@ -575,31 +641,31 @@ static void find_gaps(kivy_skia_paragraph* p) {
         if (p->justify && std::binary_search(p->indents.begin(),
                                              p->indents.end(), line.start))
             continue;
-        kivy_skia_paragraph::Gap gap = {0, 0, NAN};
+        float spaces = NAN;
         const float right = line.x + line.width;
         if (!line.hard_break && line.visible_end < line.end) {
-            const auto spaces = spans(p, line.visible_end, line.end);
-            if (!spaces.empty() && spaces.front().first < right - 0.5f &&
-                spaces.back().second > line.x + 0.5f)
-                gap.spaces = p->rtl ? spaces.front().first
-                                    : spaces.back().second;
+            const auto found = spans(p, line.visible_end, line.end);
+            if (!found.empty() && found.front().first < right - 0.5f &&
+                found.back().second > line.x + 0.5f)
+                spaces = p->rtl ? found.front().first : found.back().second;
         }
+        bool has_hole = false;
         const auto text = spans(p, line.start, line.visible_end);
         if (!text.empty() && text.back().second > right + 0.5f) {
             float end = line.x;
             for (const auto& [from, to] : text) {
                 if (from > end + 0.5f) {
-                    gap.left = end;
-                    gap.width = text.back().second - right;
-                    if (!line.hard_break) gap.spaces = end;
+                    has_hole = true;
+                    if (!line.hard_break) spaces = end;
                     break;
                 }
                 end = std::max(end, to);
             }
         }
-        if (gap.width == 0 && std::isnan(gap.spaces)) continue;
-        p->gaps.resize(p->lines.size(), {0, 0, NAN});
-        p->gaps[i] = gap;
+        if (!has_hole && std::isnan(spaces)) continue;
+        p->gaps.resize(p->lines.size());
+        p->gaps[i].spaces = spaces;
+        if (has_hole) place_characters(p, (int)i);
     }
 }
 
@@ -878,10 +944,7 @@ static kivy_skia_box make_box(const SkRect& rect, int line, bool rtl) {
 
 // Skia's box around text, where our layout has it
 static SkRect place(const kivy_skia_paragraph* p, const SkRect& box, int line) {
-    return SkRect::MakeLTRB(p->without_gap(box.fLeft, line),
-                            box.fTop + p->shift(line),
-                            p->without_gap(box.fRight, line),
-                            box.fBottom + p->shift(line));
+    return box.makeOffset(0, p->shift(line));
 }
 
 // A grapheme that is in a line. Skia knows where the parts of a ligature are.
@@ -916,6 +979,7 @@ static bool find_grapheme(const kivy_skia_paragraph* p, int index,
     const int number = p->line_of(index);
     const kivy_skia_line& line = p->lines[number];
     SkRect bounds = place(p, info.fGraphemeLayoutBounds, number);
+    p->correct(&bounds, number, found->start);
     if (!p->gaps.empty() && !std::isnan(p->gaps[number].spaces) &&
         index >= line.visible_end && index < line.end)
         bounds.fLeft = bounds.fRight = p->gaps[number].spaces;
@@ -984,8 +1048,9 @@ int kivy_skia_paragraph_hit_test(kivy_skia_paragraph* p, float x, float y,
         // of one that goes to the left, and it doesn't know about ligatures.
         distance = std::numeric_limits<float>::infinity();
         const float inside = std::clamp(x, left, std::max(left, right));
-        const int hit = p->from_utf16(p->skia->getGlyphPositionAtCoordinate(
-            p->with_gap(inside, number), p->tops[number] + 0.5f).position);
+        const int hit = p->has_places(number) ? line.start : p->from_utf16(
+            p->skia->getGlyphPositionAtCoordinate(
+                inside, p->tops[number] + 0.5f).position);
         for (int i = 0; distance > 0.05f &&
                  (hit - i > line.start || hit + i < line.end); i++) {
             look_at(hit + i, inside);
@@ -1037,11 +1102,19 @@ int kivy_skia_paragraph_range(kivy_skia_paragraph* p, int start, int end,
             end, (int)(line.hard_break ? line.end : line.visible_end));
         if (from >= to) continue;
         const size_t first = found.size();
-        for (const TextBox& text : p->skia->getRectsForRange(
-                 p->to_utf16(from), p->to_utf16(to), RectHeightStyle::kTight,
-                 RectWidthStyle::kTight))
-            found.push_back(make_box(place(p, text.rect, i), i,
-                                     text.direction == TextDirection::kRtl));
+        if (p->has_places(i)) {
+            SkRect rect;
+            for (int at = from; at < to; at = std::max(at + 1, g.end))
+                if (find_grapheme(p, at, &g, &rect))
+                    found.push_back(make_box(rect, i, g.rtl));
+        } else {
+            for (const TextBox& text : p->skia->getRectsForRange(
+                     p->to_utf16(from), p->to_utf16(to),
+                     RectHeightStyle::kTight, RectWidthStyle::kTight))
+                found.push_back(make_box(
+                    place(p, text.rect, i), i,
+                    text.direction == TextDirection::kRtl));
+        }
         std::stable_sort(
             found.begin() + first, found.end(),
             [](const kivy_skia_box& a, const kivy_skia_box& b) {
@@ -1081,8 +1154,11 @@ int kivy_skia_paragraph_placeholders(kivy_skia_paragraph* p,
     int count = 0;
     for (const TextBox& box : p->skia->getRectsForPlaceholders()) {
         const int line = p->line_at(box.rect.centerY());
+        SkRect rect = place(p, box.rect, line);
+        if (count < (int)p->placeholders.size())
+            p->correct(&rect, line, p->placeholders[count]);
         if (count < capacity)
-            boxes[count] = make_box(place(p, box.rect, line), line,
+            boxes[count] = make_box(rect, line,
                                     box.direction == TextDirection::kRtl);
         count++;
     }

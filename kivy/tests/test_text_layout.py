@@ -614,8 +614,8 @@ def test_spaces_between_a_placeholder_and_a_long_word(make):
     assert layout.grapheme(1)[2].line == 0
 
 
-PIECES = ['a', 'fi', ' ', ' ', 'word', HEBREW, ARABIC, '12', '\n', '.',
-          'e\u0301', None]
+PIECES = ['a', 'fi', ' ', ' ', '   ', 'word', HEBREW, HEBREW[2],
+          ARABIC, '12', '\n', '.', 'e\u0301', None]
 
 
 def random_layout(make, seed, **options):
@@ -633,13 +633,15 @@ def random_layout(make, seed, **options):
         line_spacing=choose.choice([0, 7]), **options)
 
 
-@pytest.mark.parametrize('seed', range(60))
+# In the last one, Skia's boxes are wrong by different amounts
+@pytest.mark.parametrize('seed', [*range(60), 1306])
 def test_places_agree_with_each_other(make, seed):
     layout = random_layout(make, seed)
     text, lines = layout.text, layout.lines
     for line, following in zip(lines, lines[1:]):
         assert line.end + line.hard_break == following.start
     assert lines[-1].end == len(text) and not layout.truncated
+    covered = [[] for _ in lines]
     index = 0
     while index < len(text):
         start, end, box = layout.grapheme(index)
@@ -650,6 +652,8 @@ def test_places_agree_with_each_other(make, seed):
             continue
         line = lines[box.line]
         assert line.start <= start and end <= line.end
+        if start < line.visible_end:
+            covered[box.line].append((box.left, box.right))
         # Spaces at the end can lie on each other if their styles differ
         if box.right - box.left < 2 or start >= line.visible_end:
             continue
@@ -666,6 +670,13 @@ def test_places_agree_with_each_other(make, seed):
             assert caret.x == pytest.approx(side, abs=.1)
             assert (caret.top, caret.bottom) == (
                 line.top, line.top + line.height)
+    # Next to each other, the boxes fill the line
+    for line, boxes in zip(lines, covered):
+        x = line.x
+        for left, right in sorted(boxes):
+            assert left == pytest.approx(x, abs=.1)
+            x = right
+        assert x == pytest.approx(line.x + line.width, abs=.1)
 
 
 @pytest.mark.parametrize('seed', range(60, 100))
