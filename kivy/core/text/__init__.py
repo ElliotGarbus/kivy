@@ -138,7 +138,7 @@ from kivy.graphics.texture import Texture
 from kivy.core import core_register_libs, get_provider_modules, make_provider_tuple
 from kivy.core.text.text_layout import layout_text, LayoutWord
 from kivy.resources import resource_find, resource_add_path
-from kivy.setupconfig import USE_SDL3, USE_PANGOFT2
+from kivy.setupconfig import USE_SDL3, USE_PANGOFT2, USE_SKIA
 from kivy.logger import Logger
 
 
@@ -235,12 +235,12 @@ class LabelBase(object):
         `outline_color`: tuple, defaults to (0, 0, 0)
             Color of the outline.
         `font_features`: str, defaults to None
-            OpenType font features in CSS format (Pango only)
+            OpenType font features in CSS format (Pango and Skia only)
         `base_direction`: str, defaults to None (auto)
             Text direction, one of `None`, `'ltr'`, `'rtl'`, `'weak_ltr'`,
-            or `'weak_rtl'` (Pango only)
+            or `'weak_rtl'` (Pango and Skia only)
         `text_language`: str, defaults to None (user locale)
-            RFC-3066 format language tag as a string (Pango only)
+            RFC-3066 format language tag as a string (Pango and Skia only)
         `limit_render_to_text_bbox`: bool, defaults to False. Available for SDL3
             and PIL text providers.
             If set to ``True``, this parameter indicates that rendering should
@@ -249,9 +249,12 @@ class LabelBase(object):
             By limiting the rendering to the bounding box of the text, it
             ensures a more precise alignment with surrounding elements when
             utilizing properties such as `valign`, `y`, `pos`, `pos_hint`, etc.
+        `tab_width`: float, defaults to 4
+            How far apart tab stops are, in spaces (Skia only)
 
     .. versionadded:: 3.0.0
         `limit_render_to_text_bbox` was implemented for SDL3 text provider.
+        `tab_width` was added.
 
     .. versionadded:: 2.3.0
         `limit_render_to_text_bbox` was added to allow to limit text rendering
@@ -327,7 +330,7 @@ class LabelBase(object):
             outline_width=None, outline_color=None, font_context=None,
             font_features=None, base_direction=None, font_direction='ltr',
             font_script_name='Latin', text_language=None,
-            limit_render_to_text_bbox=False,
+            limit_render_to_text_bbox=False, tab_width=4,
             **kwargs):
 
         # Include system fonts_dir in resource paths.
@@ -353,7 +356,8 @@ class LabelBase(object):
                    'font_direction': font_direction,
                    'font_script_name': font_script_name,
                    'text_language': text_language,
-                   'limit_render_to_text_bbox': limit_render_to_text_bbox}
+                   'limit_render_to_text_bbox': limit_render_to_text_bbox,
+                   'tab_width': tab_width}
 
         kwargs_get = kwargs.get
         options['color'] = color or (1, 1, 1, 1)
@@ -1227,6 +1231,9 @@ if USE_SDL3:
     label_libs.append(make_provider_tuple('sdl3', all_providers))
 
 label_libs.append(make_provider_tuple('pil', all_providers))
+
+if USE_SKIA:
+    label_libs.append(make_provider_tuple('skia', all_providers))
 
 # This imports all available provider modules, which self-register via
 # LabelBase.register_provider()

@@ -228,7 +228,7 @@ KIVY_WINDOW
 KIVY_TEXT
     Implementation to use for rendering text
 
-    Values: sdl3, pil, sdlttf
+    Values: sdl3, pil, pango, skia
 
 KIVY_VIDEO
     Implementation to use for rendering video

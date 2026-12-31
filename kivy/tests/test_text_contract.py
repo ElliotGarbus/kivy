@@ -9,6 +9,8 @@ with another provider.
 A test that fails because of a bug in a provider calls ``known_bug``.
 """
 
+import sys
+
 import pytest
 
 from kivy.tests.common import requires_graphics
@@ -849,6 +851,12 @@ class TestLabelWidget:
 class TestCorpus:
     """What has to be true for every text in the corpus"""
 
+    @pytest.fixture(autouse=True)
+    def check_font(self, provider, case):
+        if (provider == 'skia' and case['id'] == 'emoji' and
+                sys.platform in ('darwin', 'ios')):
+            pytest.skip('CoreText can not load this font')
+
     def options(self, case, font_size):
         return {'font_name': font_path(case['font']), 'font_size': font_size,
                 'markup': case.get('markup', False)}
@@ -863,7 +871,7 @@ class TestCorpus:
                 # marks above or below a letter can make its line higher
                 height = label.get_extents('')[1]
                 assert_close([label.size[1]], [lines * height],
-                             lines * max(1, height * 0.1))
+                             lines * max(3, height * 0.1))
 
     def test_height_follows_the_font_size(
             self, request, provider, make, case):

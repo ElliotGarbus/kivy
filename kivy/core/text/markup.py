@@ -1011,6 +1011,11 @@ class MarkupLabel(MarkupLabelBase):
 _markup_class_cache = {}
 
 
+# A provider can have its own class for markup
+if hasattr(Label, '_markup_class'):
+    MarkupLabel = Label._markup_class
+
+
 def get_markup_label_class(provider=None):
     '''Get a MarkupLabel class that uses a specific text provider.
 
@@ -1044,6 +1049,9 @@ def get_markup_label_class(provider=None):
     base_cls = LabelBase.get_provider_class(provider)
     if base_cls is None:
         return None
+
+    if hasattr(base_cls, '_markup_class'):
+        return base_cls._markup_class
 
     # Copy all MarkupLabel methods/attributes to create a new class
     # that inherits from the specified provider (skip dunder methods)

@@ -30,7 +30,7 @@ __all__ = ('PROVIDERS', 'FIXTURES', 'MONO', 'font_path', 'load_corpus',
            'ink_box', 'ink_amount', 'shifted', 'assert_close')
 
 #: The text providers that the contract tests run with.
-PROVIDERS = ('sdl3', )
+PROVIDERS = ('sdl3', 'skia')
 
 #: Folder with the fonts and the corpus of the text tests.
 FIXTURES = join(dirname(abspath(__file__)), 'text_fixtures')

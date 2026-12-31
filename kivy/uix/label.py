@@ -313,7 +313,7 @@ class Label(Widget):
                         'markup', 'font_hinting', 'font_kerning',
                         'font_blended', 'font_context', 'font_features',
                         'base_direction', 'text_language',
-                        'limit_render_to_text_bbox')
+                        'limit_render_to_text_bbox', 'tab_width')
 
     def __init__(self, **kwargs):
         self._trigger_texture = Clock.create_trigger(self.texture_update, -1)
@@ -542,7 +542,7 @@ class Label(Widget):
     "weak_rtl".
 
     .. note::
-        This feature requires the Pango text provider.
+        This feature requires the Pango or Skia text provider.
 
     .. note::
         Weak modes are currently not implemented in Kivy text layout, and
@@ -562,7 +562,7 @@ class Label(Widget):
     for `ur` and `ar` languages, though both use Arabic script.
 
     .. note::
-        This feature requires the Pango text provider.
+        This feature requires the Pango or Skia text provider.
 
     .. versionadded:: 1.11.0
 
@@ -631,6 +631,8 @@ class Label(Widget):
     - ``'pil'``: PIL/Pillow-based text rendering
     - ``'sdl3'``: SDL3_ttf-based text rendering
     - ``'pango'``: Pango-based text rendering (requires Pango installation)
+    - ``'skia'``: Skia-based text rendering, see
+      :mod:`~kivy.core.text.text_skia` (requires Kivy's Skia extension)
 
     If the specified provider is not available, a warning is logged and the
     default provider is used instead. To raise an error instead, set the
@@ -742,7 +744,7 @@ class Label(Widget):
     https://en.wikipedia.org/wiki/List_of_typographic_features
 
     .. note::
-        This feature requires the Pango text provider, and Pango library
+        This feature requires the Skia text provider, or Pango and its library
         v1.38 or later.
 
     .. versionadded:: 1.11.0
@@ -789,7 +791,7 @@ class Label(Widget):
     '''Adds an underline to the text.
 
     .. note::
-        This feature requires the SDL3 text provider.
+        This feature requires the SDL3 or Skia text provider.
 
     .. versionadded:: 1.10.0
 
@@ -801,7 +803,7 @@ class Label(Widget):
     '''Adds a strikethrough line to the text.
 
     .. note::
-        This feature requires the SDL3 text provider.
+        This feature requires the SDL3 or Skia text provider.
 
     .. versionadded:: 1.10.0
 
@@ -909,7 +911,7 @@ class Label(Widget):
     rendered if the value is None.
 
     .. note::
-        This feature requires the SDL3 text provider.
+        This feature requires the SDL3 or Skia text provider.
 
     .. versionadded:: 1.10.0
 
@@ -921,7 +923,7 @@ class Label(Widget):
     '''The color of the text outline, in the (r, g, b) format.
 
     .. note::
-        This feature requires the SDL3 text provider.
+        This feature requires the SDL3 or Skia text provider.
 
     .. versionadded:: 1.10.0
 
@@ -939,7 +941,7 @@ class Label(Widget):
     (r, g, b) format.
 
     .. note::
-        This feature requires the SDL3 text provider.
+        This feature requires the SDL3 or Skia text provider.
 
     .. versionadded:: 1.10.0
 
@@ -1190,6 +1192,18 @@ class Label(Widget):
     defaults to 0.
     '''
 
+    tab_width = NumericProperty(4)
+    '''How far apart tab stops are, as a number of spaces.
+
+    .. note::
+        This feature requires the Skia text provider.
+
+    .. versionadded:: 3.0.0
+
+    :attr:`tab_width` is a :class:`~kivy.properties.NumericProperty` and
+    defaults to 4.
+    '''
+
     strip = BooleanProperty(False)
     '''Whether leading and trailing spaces and newlines should be stripped from
     each displayed line. If True, every line will start at the right or left
@@ -1208,7 +1222,7 @@ class Label(Widget):
     Can be one of `'normal'`, `'light'`, `'mono'` or None.
 
     .. note::
-        This feature requires SDL3 or Pango text provider.
+        This feature requires the SDL3, Pango or Skia text provider.
 
     .. versionadded:: 1.10.0
 
@@ -1221,7 +1235,7 @@ class Label(Widget):
     only disable this if rendering is broken with a particular font file.
 
     .. note::
-        This feature requires the SDL3 text provider.
+        This feature requires the SDL3 or Skia text provider.
 
     .. versionadded:: 1.10.0
 
@@ -1233,7 +1247,7 @@ class Label(Widget):
     '''Whether blended or solid font rendering should be used.
 
     .. note::
-        This feature requires the SDL3 text provider.
+        This feature requires the SDL3 or Skia text provider.
 
     .. versionadded:: 1.10.0
 
@@ -1251,7 +1265,8 @@ class Label(Widget):
     such as `valign`, `y`, `pos`, `pos_hint`, etc.
 
     .. note::
-        This feature is available for SDL3 and PIL providers.
+        This feature is available for the SDL3, PIL and Skia text
+        providers.
 
     :attr:`limit_render_to_text_bbox` is a
     :class:`~kivy.properties.BooleanProperty` and defaults to False.

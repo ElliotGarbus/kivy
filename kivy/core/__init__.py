@@ -79,6 +79,7 @@ PROVIDER_CONFIGS = {
         ('pil', 'text_pil'),
         ('sdl3', 'text_sdl3'),
         ('pango', 'text_pango'),
+        ('skia', 'text_skia'),
     ],
     'video': [
         ('avfoundation', 'video_avfoundation'),
