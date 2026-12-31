@@ -903,7 +903,8 @@ private:
         const SkRect bar =
             SkRect::MakeXYWH(rect.fLeft + dx(), top, rect.width(), height);
         if (bars) {
-            (*bars)[line].join(bar);
+            // With the same margin as letters. See kivy_skia_paragraph_ink().
+            (*bars)[line].join(bar.makeOutset(1, 1));
         } else {
             canvas->drawRect(bar, decoration(style));
             touched.join(bar.makeOutset(2, 2));

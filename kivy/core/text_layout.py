@@ -815,7 +815,8 @@ class TextLayout:
         '''What the lines from `start` up to, but not including, `stop` draw on:
         a tuple with left, top, right and bottom in whole pixels, or None if they
         draw nothing. It includes outlines, and letters and accents that go
-        outside their line.'''
+        outside their line. On each side it has at least one pixel more, for
+        smooth edges.'''
         boxes = []
         for part, first, last in self._lines_of_parts(start, stop):
             found = part.shown.ink_boxes(self._style.outline_width)
