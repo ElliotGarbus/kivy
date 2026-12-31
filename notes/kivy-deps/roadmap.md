@@ -58,7 +58,7 @@ flowchart LR
 | pr-arm64 | PR E: win_arm64 wheels matrix | not driven — left for a contributor with Windows on ARM hardware; don't preclude it |
 | pr-sdk-packager | PR F: sdk-packager — retire the Kivy 3 `sdl3` job; keep 2.x jobs (incl. 3.15) + dmg; README | **draft PR open** 2026-12-26 ([kivy/kivy-sdk-packager#199](https://github.com/kivy/kivy-sdk-packager/pull/199), `ci/retire-sdl3-wheels`, worktree `kivy-sdk-packager-sdl3`); stacked on [#194](https://github.com/kivy/kivy-sdk-packager/pull/194) and [#196](https://github.com/kivy/kivy-sdk-packager/pull/196), which wait for review ([#192](https://github.com/kivy/kivy-sdk-packager/pull/192) and [#193](https://github.com/kivy/kivy-sdk-packager/pull/193) merged 2026-12-31) |
 | pr-kivyforge | PR G: kivyforge docs, bundle DLL-origin test | **merged** 2026-12-30 ([ElliotGarbus/kivyforge#264](https://github.com/ElliotGarbus/kivyforge/pull/264), `878ddb79c`), docs only |
-| pr-kivy-deps-check | PR H: stop a Windows build when `KIVY_DEPS_ROOT` is incomplete; deps script in deep folders | **merged** 2026-12-31 ([kivy/kivy#9786](https://github.com/kivy/kivy/pull/9786), `c4a4b24ef`); kivyforge guide follow-up: [ElliotGarbus/kivyforge#265](https://github.com/ElliotGarbus/kivyforge/pull/265), open |
+| pr-kivy-deps-check | PR H: stop a Windows build when `KIVY_DEPS_ROOT` is incomplete; deps script in deep folders | **merged** 2026-12-31 ([kivy/kivy#9786](https://github.com/kivy/kivy/pull/9786), `c4a4b24ef`); kivyforge guide follow-up: [ElliotGarbus/kivyforge#265](https://github.com/ElliotGarbus/kivyforge/pull/265), merged 2026-12-31 |
 | pr-deps-loop | PR I: replace the `kivy_deps` import loop with a warning about leftover packages, `sdl2` included | **open** 2026-12-30 ([kivy/kivy#9788](https://github.com/kivy/kivy/pull/9788), `drop-kivy-deps-loop`), waits for review |
 | mac-sdl-image | Check whether macOS/iOS SDL_image 3.4.0 has the grayscale PNG bug | **done** 2026-12-31: not affected, no pin change needed. Settled from CI logs and source, not run on a Mac; see [mac-sdl-image-check-prompt.md](mac-sdl-image-check-prompt.md) |
 
@@ -219,7 +219,7 @@ Prefer **one sdk-packager PR** after B is on master: docs + retire the `sdl3` jo
 
 - sdk-packager `main` tests the `angle`, `glew` and `gstreamer` rows for Python 3.11+, and all `sdl3` rows, by building Kivy `master` from source. `master` now needs `KIVY_DEPS_ROOT` and no longer uses these packages, so those rows should fail on their next run (not run yet).
 - The open kivy/kivy-sdk-packager#194 (stacked on #192 and #193) already moves `angle`, `glew` and `gstreamer` to Kivy 2.3.2. It keeps `sdl3` on `master`, so PR F has to remove those rows.
-- **2026-12-31:** #192 and #193 merged. #194, #196 and #199 then showed conflicts on GitHub, though git merged them cleanly. `master` was merged up through the stack (no rebase, no file changes). Merge #194, then #196, with merge commits; then mark #199 ready.
+- **2026-12-31:** #192 and #193 merged. #194, #196 and #199 then showed conflicts on GitHub, though git merged them cleanly. `master` was merged up through the stack (no rebase, no file changes). Merge #194, then #196, with merge commits; then mark #199 ready. The "SDL3 wheels" jobs on #194 and #196 fail as expected (they build Kivy `master` without `KIVY_DEPS_ROOT`); #199 removes them, and a comment on both PRs says so.
 - **Nightly uploads** failed with "No space left on device" from 2026-12-25; fixed 2026-12-27. The server has Windows wheels for Python 3.11 to 3.14 (17.5 MB, was 11.4 MB without SDL3 and ANGLE).
 
 ### PR G — `kivyforge`
@@ -243,7 +243,7 @@ Still open: a clean VM.
 
 Not tested: the script with Windows' own long-path setting off.
 
-kivyforge's `kivy-dev-build.md` is updated to match in [ElliotGarbus/kivyforge#265](https://github.com/ElliotGarbus/kivyforge/pull/265) (open).
+kivyforge's `kivy-dev-build.md` is updated to match in [ElliotGarbus/kivyforge#265](https://github.com/ElliotGarbus/kivyforge/pull/265), merged 2026-12-31 (`5f69c8813`).
 
 Its CI hit a flaky macOS test, `test_random_operations[sdl3-mp3]`, which was a real SDL3 audio bug: a seek just after a sound ended was reported as damaged audio. Fixed in [kivy/kivy#9787](https://github.com/kivy/kivy/pull/9787), merged 2026-12-31.
 
@@ -284,7 +284,7 @@ Added 2026-12-30, while reviewing [kivy/kivy#9783](https://github.com/kivy/kivy/
 | E | kivy | win_arm64 wheels — not driven, open to a contributor | B (and A’s arm64 archive) |
 | F | kivy-sdk-packager | Retire the Kivy 3 `sdl3` job; keep 2.x jobs + dmg | B on master |
 | G | kivyforge | Docs + bundle test; no code change needed — [ElliotGarbus/kivyforge#264](https://github.com/ElliotGarbus/kivyforge/pull/264) | **merged** |
-| H | kivy | Stop on incomplete Windows dependencies; deps script in deep folders — [kivy/kivy#9786](https://github.com/kivy/kivy/pull/9786) | **merged**; guide update [ElliotGarbus/kivyforge#265](https://github.com/ElliotGarbus/kivyforge/pull/265) open |
+| H | kivy | Stop on incomplete Windows dependencies; deps script in deep folders — [kivy/kivy#9786](https://github.com/kivy/kivy/pull/9786) | **merged**; guide update [ElliotGarbus/kivyforge#265](https://github.com/ElliotGarbus/kivyforge/pull/265) **merged** |
 | I | kivy | Replace the `kivy_deps` import loop with a leftover-package warning — [kivy/kivy#9788](https://github.com/kivy/kivy/pull/9788) | open |
 
 ---
