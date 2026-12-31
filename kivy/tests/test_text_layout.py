@@ -749,6 +749,43 @@ def test_transparent_pixels_have_the_color_of_the_text(make, second):
     assert data[:3] == b'\xff\0\0'
 
 
+def test_pixels_beside_a_letter_have_its_color(make):
+    # A scaled texture mixes each pixel with those next to it. Transparent ones
+    # must not add a color that isn't there.
+    red, blue, green = (255, 0, 0), (0, 0, 255), (0, 255, 0)
+    layout = make(
+        [Span('gypsy j\n', style(color=(1, 0, 0, 1))),
+         Span('j ' + HEBREW, style(color=(0, 0, 1, 1), underline=True))],
+        outline_width=2, outline_color=(0, 1, 0, 1))
+    plain = make([Span('gypsy j\n', style(color=(1, 0, 0, 1))),
+                  Span('j ' + HEBREW, style(color=(0, 0, 1, 1)))])
+    # An underline, and characters that have no glyph
+    bar = make([Span('\u200b', style(color=(1, 0, 0, 1))),
+                Span('     j', style(color=(0, 0, 1, 1), underline=True))])
+    for painted, colors in (layout, [green, blue]), (plain, [red, blue]), (
+            bar, [blue]):
+        width, height = painted.size[0] + 9, painted.size[1] + 9
+        # In the middle, and at the edge of the target
+        for x, y in (4, 4), (-3, -5), (10, 12):
+            target = painted.create_target(width, height)
+            painted.paint(target, x, y)
+            data = bytes(target)
+            pixels = [data[i:i + 4] for i in range(0, len(data), 4)]
+            beside = 0
+            for i, pixel in enumerate(pixels):
+                if pixel[3]:
+                    continue
+                row, column = divmod(i, width)
+                near = [pixels[r * width + c]
+                        for r in range(max(row - 1, 0), min(row + 2, height))
+                        for c in range(max(column - 1, 0),
+                                       min(column + 2, width))]
+                if any(other[3] for other in near):
+                    beside += 1
+                    assert tuple(pixel[:3]) in colors
+            assert beside > 50
+
+
 def test_several_layouts_in_one_target(make):
     layout = make('Hello')
     width, height = layout.size
