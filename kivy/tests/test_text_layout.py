@@ -749,6 +749,28 @@ def test_transparent_pixels_have_the_color_of_the_text(make, second):
     assert data[:3] == b'\xff\0\0'
 
 
+@pytest.mark.parametrize('alpha', [1, 0.6])
+def test_every_pixel_has_an_exact_color(make, alpha):
+    # Also where it's nearly transparent, and next to a letter. A scaled texture
+    # mixes those pixels with the ones beside them.
+    orange, teal = (255, 128, 51), (26, 153, 140)
+    layout = make([
+        Span(text, style(color=(*[c / 255 for c in color], alpha), font_size=30))
+        for text, color in (('gypsy   ', orange), ('jumps', teal))])
+    width, height = layout.size[0] + 9, layout.size[1] + 9
+    target = layout.create_target(width, height)
+    layout.paint(target, 4, 4)
+    data = bytes(target)
+    colors = set()
+    for y in range(1, height - 1):
+        for x in range(1, width - 1):
+            i = (y * width + x) * 4
+            if any(data[i + (row * width + column) * 4 + 3]
+                   for row in (-1, 0, 1) for column in (-1, 0, 1)):
+                colors.add(tuple(data[i:i + 3]))
+    assert colors == {orange, teal}
+
+
 def test_pixels_beside_a_letter_have_its_color(make):
     # A scaled texture mixes each pixel with those next to it. Transparent ones
     # must not add a color that isn't there.

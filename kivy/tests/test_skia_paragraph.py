@@ -44,9 +44,10 @@ def layout(text, width=None, text_style=None, **kwargs):
 
 
 def pixels(paragraph, size=(400, 80), pos=(10, 10), **kwargs):
-    mask = skia.SkiaMask(*size)
-    paragraph.paint(mask, *pos, **kwargs)
-    return bytes(mask)
+    # Only the alpha
+    surface = skia.SkiaSurface(*size)
+    paragraph.paint(surface, *pos, **kwargs)
+    return bytes(surface)[3::4]
 
 
 def draw(text, **kwargs):
@@ -153,7 +154,7 @@ def test_system_fonts_load_only_for_a_missing_character():
                 [(0, style) for style in styles[1:]], strut=styles[1])
             paragraph.layout(100)
             paragraph.has_color_glyphs
-            paragraph.paint(skia.SkiaMask(100, 100))
+            paragraph.paint(skia.SkiaSurface(100, 100))
             return paragraph.missing_characters
 
         # Characters without a glyph of their own don't need another font
@@ -575,8 +576,10 @@ def test_outline_is_behind_the_text():
             assert both[i:i + 4] == plain[i:i + 4]
         red += both[i:i + 4] == b'\xff\0\0\xff'
     assert red > 100
-    with pytest.raises(ValueError, match='SkiaMask cannot have an outline'):
-        pixels(paragraph, outline_width=1)
+    surface = skia.SkiaSurface(100, 40)
+    surface.begin_text()
+    with pytest.raises(ValueError, match='an outline is a second color'):
+        paragraph.paint(surface, outline_width=1)
 
 
 def test_paint_adds_to_what_is_there():

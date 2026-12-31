@@ -47,34 +47,16 @@ static SkSurfaceProps text_props() {
 
 sk_sp<SkSurface> kivy_skia_wrap(const kivy_skia_target* target) {
     const SkSurfaceProps props = text_props();
-    if (target->is_mask)
-        return SkSurfaces::WrapPixels(
-            SkImageInfo::MakeA8(target->width, target->height),
-            target->pixels, target->width, &props);
+    const SkImageInfo info =
+        target->one_color
+            ? SkImageInfo::MakeN32Premul(target->width, target->height)
+            : SkImageInfo::Make(target->width, target->height,
+                                kRGBA_8888_SkColorType, kUnpremul_SkAlphaType);
     return SkSurfaces::WrapPixels(
-        SkImageInfo::Make(target->width, target->height,
-                          kRGBA_8888_SkColorType, kUnpremul_SkAlphaType),
-        target->pixels, (size_t)target->width * 4, &props);
+        info, target->pixels, (size_t)target->width * 4, &props);
 }
 
-// RGBA in memory. Every platform Kivy has Skia for is little-endian.
-static uint32_t rgba_pixel(uint32_t color) {
-    return SkColorGetR(color) | SkColorGetG(color) << 8 |
-           SkColorGetB(color) << 16 | SkColorGetA(color) << 24;
-}
-
-void kivy_skia_fill(const kivy_skia_target* rgba, uint32_t color) {
-    uint32_t* pixels = static_cast<uint32_t*>(rgba->pixels);
-    std::fill_n(pixels, (size_t)rgba->width * rgba->height, rgba_pixel(color));
-}
-
-void kivy_skia_expand(const kivy_skia_target* mask,
-                      const kivy_skia_target* rgba, uint32_t color) {
-    const uint8_t* from = static_cast<const uint8_t*>(mask->pixels);
-    uint32_t* to = static_cast<uint32_t*>(rgba->pixels);
-    const uint32_t rgb = rgba_pixel(SkColorSetA(color, 0));
-    const uint32_t alpha = SkColorGetA(color);
-    const size_t count = (size_t)mask->width * mask->height;
-    for (size_t i = 0; i < count; i++)
-        to[i] = rgb | (from[i] * alpha + 127) / 255 << 24;
+void kivy_skia_fill(const kivy_skia_target* target, uint32_t color) {
+    std::fill_n(static_cast<uint32_t*>(target->pixels),
+                (size_t)target->width * target->height, rgba_pixel(color));
 }

@@ -46,7 +46,7 @@ import re
 from bisect import bisect_right
 from collections import namedtuple
 from dataclasses import dataclass, field, fields, replace
-from math import ceil, floor
+from math import ceil
 from unicodedata import bidirectional
 
 from kivy.core.text import DEFAULT_FONT, LabelBase
@@ -313,7 +313,7 @@ if skia:
         colors that aren't multiplied by alpha.
         '''
 
-        __slots__ = ('_mask',)
+        __slots__ = ()
 
         def clear(self):
             '''Make all pixels transparent.'''
@@ -367,12 +367,15 @@ class _Part:
     # Paragraphs that follow each other and have the same direction. They are one
     # paragraph for Skia, which has only one direction for each.
 
+    __slots__ = ('text', 'runs', 'start', 'rtl', 'tabs', 'max_lines', 'whole',
+                 'shown', 'end', 'hidden', 'line', 'top')
+
     def __init__(self, text, runs, start, rtl):
         self.text = text
         self.runs = runs            # (length, TextStyle or Placeholder)
         self.start = start
         self.rtl = rtl
-        self.tabs = {}              # their places, and how wide they are
+        self.tabs = None            # their places, and how wide they are
         self.max_lines = None
         self.whole = None           # the paragraph with all of the text
         self.shown = None           # the one to show, which can end earlier
@@ -400,6 +403,11 @@ class TextLayout:
         'grapheme_navigation', 'hit_test', 'justify', 'letter_spacing',
         'placeholders', 'script_itemization', 'shaping', 'spans'))
 
+    # Labels make many of these
+    __slots__ = (
+        '_text', '_style', '_first_style', '_color', '_parts', '_parts_shown',
+        '_width', '_truncated', '_size', '_lines', '_moves', '__weakref__')
+
     def __init__(self, spans, style=ParagraphStyle(), width=None):
         if skia is None:
             raise RuntimeError(
@@ -411,20 +419,34 @@ class TextLayout:
             raise ValueError('a text needs at least one Span')
         text = ''.join(
             span.text if isinstance(span, Span) else '\ufffc' for span in spans)
+        self._start(text, [
+            (len(span.text), span.style) if isinstance(span, Span)
+            else (1, span) for span in spans], styles[0], style, width)
+
+    @classmethod
+    def _from_runs(cls, text, runs, style, width=None):
+        # The same for a text with (length, TextStyle) for each part of it. For
+        # labels, which have it like this and need it fast.
+        layout = cls.__new__(cls)
+        layout._start(text, runs, runs[0][1], style, width)
+        return layout
+
+    def _start(self, text, runs, first_style, style, width):
         if not text.isascii():
             # Half of a surrogate pair isn't a character, and can't be encoded
             text = re.sub('[\ud800-\udfff]', '\ufffd', text)
         self._text = text
         self._style = style
-        self._first_style = styles[0]
-        runs = [
-            (len(span.text), span.style) if isinstance(span, Span)
-            else (1, span) for span in spans]
-        colors = {item.color for length, item in runs
-                  if length and isinstance(item, TextStyle)}
-        # Only text in one color can be painted as a mask
-        self._color = colors.pop() if len(colors) == 1 and \
-            not style.outline_width else None
+        self._first_style = first_style
+        # Text in one color is painted faster
+        self._color = None
+        if len(runs) == 1 and text and not style.outline_width:
+            self._color = first_style.color
+        elif not style.outline_width:
+            colors = {item.color for length, item in runs
+                      if length and isinstance(item, TextStyle)}
+            if len(colors) == 1:
+                self._color, = colors
         parts = _split_directions(text, style.base_direction)
         if len(parts) == 1:
             self._parts = [_Part(text, runs, 0, parts[0][2])]
@@ -448,18 +470,16 @@ class TextLayout:
         max_lines = self._style.max_lines
         self._parts_shown = shown = []
         self._truncated = False
-        self._min_width = self._max_width = 0
         left = max_lines
         for part in self._parts:
             part.hidden = max_lines > 0 and left == 0
             self._lay_out(part, room, left or max_lines)
-            self._min_width = max(self._min_width, part.whole.min_width)
-            self._max_width = max(self._max_width, part.whole.max_width)
             if part.hidden:
                 self._truncated = True
                 continue
             shown.append(part)
-            self._truncated |= part.whole.truncated
+            if part.whole.truncated:
+                self._truncated = True
             if max_lines:
                 left -= len(part.shown.lines)
         if self._truncated and self._style.ellipsis:
@@ -475,24 +495,26 @@ class TextLayout:
                 items.append((1, skia.Placeholder(
                     item.width, item.height, item.align)))
             elif not tabs or not length:
-                items.append((length, item._native))
+                if length or not text:
+                    items.append((length, item._native))
             else:
                 # Each tab is a letter with as much space after it as needed.
                 # That keeps it a tab for the order of mixed directions.
                 first = at
                 for tab, extra in tabs.items():
                     if at <= tab < at + length:
-                        items += [(tab - first, item._native), (1, item._make(
-                            extra or 0))]
+                        if first < tab:
+                            items.append((tab - first, item._native))
+                        items.append((1, item._make(extra or 0)))
                         first = tab + 1
-                items.append((at + length - first, item._native))
+                if first < at + length:
+                    items.append((at + length - first, item._native))
             at += length
         style = self._style
         if justify is None:
             justify = style.halign == 'justify'
         return skia.Paragraph(
-            text, [item for item in items if item[0] or not text],
-            rtl=part.rtl, justify=justify, max_lines=max_lines,
+            text, items, rtl=part.rtl, justify=justify, max_lines=max_lines,
             ellipsis=style.ellipsis or None, line_height=style.line_height,
             line_spacing=round(style.line_spacing),
             strut=style.strut and style.strut._native)
@@ -560,7 +582,8 @@ class TextLayout:
                       if isinstance(item, TextStyle)), self._first_style)
         part.shown = self._make(
             part, part.text[:end] + ellipsis, runs + [(len(ellipsis), style)],
-            {tab: extra for tab, extra in part.tabs.items() if tab < end},
+            part.tabs and {
+                tab: extra for tab, extra in part.tabs.items() if tab < end},
             part.max_lines)
         part.shown.layout(room)
         part.end = end
@@ -569,39 +592,21 @@ class TextLayout:
         # Put the lines of all parts below each other, and align them
         halign = self._style.halign
         spacing = round(self._style.line_spacing)
-        found = [part.shown.lines for part in self._parts_shown]
         room = self._width
         if room is None:
-            room = max([line.full_width for lines in found for line in lines])
+            room = max([part.shown.width for part in self._parts_shown])
         self._size = (max(0, ceil(room - _SLACK)), 0)
         self._lines = result = []
         self._moves = moves = []    # how far each line is moved to the right
         top = 0
-        for part, lines in zip(self._parts_shown, found):
+        for part in self._parts_shown:
             part.line = len(result)
             part.top = top
             align = halign
             if halign in ('auto', 'justify'):
                 align = 'right' if part.rtl else 'left'
-            for (start, end, visible_end, hard_break, line_top, height,
-                 baseline, x, width, full_width) in lines:
-                free = room - full_width
-                if free < 0:
-                    # It doesn't fit. Show the side where one starts to read.
-                    move = free if part.rtl else 0
-                elif align == 'center':
-                    move = free / 2
-                else:
-                    move = free if align == 'right' else 0
-                if part.rtl:
-                    # Spaces at the end are to the left of x
-                    move -= x - (full_width - width)
-                moves.append(move)
-                result.append(Line(
-                    start + part.start, min(end, part.end) + part.start,
-                    min(visible_end, part.end) + part.start, hard_break,
-                    line_top + top, height, baseline, x + move, width,
-                    full_width))
+            part.shown.place_lines(
+                Line, result, moves, part.start, part.end, top, room, align)
             last = result[-1]
             top = last.top + max(1, last.height + spacing)
         self._size = self._size[0], last.top + last.height
@@ -635,12 +640,12 @@ class TextLayout:
     def min_width(self):
         '''The width of the widest part that can't be wrapped, such as a
         word.'''
-        return self._min_width
+        return max([part.whole.min_width for part in self._parts])
 
     @property
     def max_width(self):
         '''How wide the text is without wrapping.'''
-        return self._max_width
+        return max([part.whole.max_width for part in self._parts])
 
     @property
     def truncated(self):
@@ -762,11 +767,13 @@ class TextLayout:
     def _lines_of_parts(self, start, stop):
         # Which lines of which parts are in a range of lines
         start, stop, _ = slice(start, stop).indices(len(self._lines))
-        ends = [part.line for part in self._parts_shown[1:]]
-        for part, end in zip(self._parts_shown, ends + [len(self._lines)]):
-            first, last = max(start, part.line), min(stop, end)
-            if first < last:
-                yield part, first, last
+        parts = self._parts_shown
+        if len(parts) == 1:
+            return [(parts[0], start, stop)] if start < stop else []
+        ends = [part.line for part in parts[1:]] + [len(self._lines)]
+        found = [(part, max(start, part.line), min(stop, end))
+                 for part, end in zip(parts, ends)]
+        return [item for item in found if item[1] < item[2]]
 
     @staticmethod
     def create_target(width, height):
@@ -781,35 +788,31 @@ class TextLayout:
         '''
         if not isinstance(target, RasterTarget):
             raise TypeError('cannot paint into {!r}'.format(target))
-        found = list(self._lines_of_parts(start, stop))
+        found = self._lines_of_parts(start, stop)
         if not found:
             return
         style = self._style
-        surface = target
+        fast = False
         if target.is_empty:
-            # Transparent pixels get the color of the text too. If they were
-            # black, the text would have a dark edge when its texture is scaled.
-            color = self._color or self._first_style.color
-            if self._color and not any(
-                    part.shown.has_color_glyphs for part, _, _ in found):
-                # The faster way, which replaces all pixels
-                surface = getattr(target, '_mask', None)
-                if surface is None or (surface.width, surface.height) != (
-                        target.width, target.height):
-                    surface = target._mask = skia.SkiaMask(
-                        target.width, target.height)
-                elif not surface.is_empty:
-                    surface.clear()
+            fast = self._color is not None and not any([
+                part.shown.has_color_glyphs for part, _, _ in found])
+            if fast:
+                target.begin_text()
             else:
-                skia.SkiaSurface.clear(target, (*color[:3], 0))
-        y -= self._lines[found[0][1]].top
-        for part, first, last in found:
-            part.shown.paint(
-                surface, x, y + self._lines[first].top, first - part.line,
-                last - part.line, self._moves[first:last],
-                style.outline_width, style.outline_color)
-        if surface is not target:
-            surface.expand(target, color)
+                # Transparent pixels get the color of the text too. If they were
+                # black, it would have a dark edge when its texture is scaled.
+                skia.SkiaSurface.clear(
+                    target, (*self._first_style.color[:3], 0))
+        try:
+            y -= self._lines[found[0][1]].top
+            for part, first, last in found:
+                part.shown.paint(
+                    target, x, y + self._lines[first].top, first - part.line,
+                    last - part.line, self._moves[first:last],
+                    style.outline_width, style.outline_color)
+        finally:
+            if fast:
+                target.finish_text(self._color)
 
     def ink_box(self, start=0, stop=None):
         '''What the lines from `start` up to, but not including, `stop` draw on:
@@ -819,17 +822,16 @@ class TextLayout:
         smooth edges.'''
         boxes = []
         for part, first, last in self._lines_of_parts(start, stop):
-            found = part.shown.ink_boxes(self._style.outline_width)
-            for line in range(first, last):
-                box = found[line - part.line]
-                if box:
-                    left, top, right, bottom = box
-                    move = self._moves[line]
-                    boxes.append((
-                        floor(left + move), top + part.top,
-                        ceil(right + move), bottom + part.top))
-        if not boxes:
-            return None
+            box = part.shown.ink_box(
+                first - part.line, last - part.line, self._moves[first:last],
+                self._style.outline_width)
+            if box and part.top:
+                left, top, right, bottom = box
+                box = left, top + part.top, right, bottom + part.top
+            if box:
+                boxes.append(box)
+        if len(boxes) < 2:
+            return boxes[0] if boxes else None
         left, top, right, bottom = zip(*boxes)
         return min(left), min(top), max(right), max(bottom)
 

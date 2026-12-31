@@ -136,7 +136,7 @@ def test_empty_text():
     assert paragraph.hit_test(5, 5) == (0, False)
     assert paragraph.range_boxes(0, 1) == []
     assert paragraph.placeholder_boxes == []
-    assert paragraph.ink_boxes() == [None]
+    assert paragraph.ink_box() is None
     assert paragraph.word(0) == (0, 0)
 
 
@@ -146,7 +146,7 @@ def test_layout_is_needed_first():
             lambda: paragraph.caret(0), lambda: paragraph.hit_test(0, 0),
             lambda: paragraph.grapheme(0), lambda: paragraph.range_boxes(0, 1),
             lambda: paragraph.word(0), lambda: paragraph.placeholder_boxes,
-            paragraph.ink_boxes):
+            paragraph.ink_box):
         with pytest.raises(RuntimeError):
             query()
 
@@ -436,12 +436,15 @@ INK = [
 @pytest.mark.parametrize('outline', [0, 1, 2.5])
 @pytest.mark.parametrize('size', [9, 10.5, 16, 33])
 @pytest.mark.parametrize('text, font, kwargs', INK, ids=range(len(INK)))
-def test_ink_boxes_contain_what_is_painted(text, font, kwargs, size, outline):
+def test_ink_box_contains_what_is_painted(text, font, kwargs, size, outline):
     paragraph = layout(
         text + '\n' + text, text_style=style(font, size, **kwargs))
     width = int(paragraph.width) + 100
     height = paragraph.height + 100
-    for number, box in enumerate(paragraph.ink_boxes(outline)):
+    boxes = []
+    for number in range(2):
+        box = paragraph.ink_box(number, number + 1, outline_width=outline)
+        boxes.append(box)
         surface = skia.SkiaSurface(width, height)
         # Painting starts at the top of the first line
         top = paragraph.lines[number].top
@@ -459,9 +462,14 @@ def test_ink_boxes_contain_what_is_painted(text, font, kwargs, size, outline):
         slack = 4 + size / 8 + outline
         assert painted[0] - left <= slack and painted[1] - top <= slack
         assert right - painted[2] <= slack and bottom - painted[3] <= slack
+    left, top, right, bottom = zip(*boxes)
+    assert paragraph.ink_box(outline_width=outline) == (
+        min(left), min(top), max(right), max(bottom))
+    assert paragraph.ink_box(1, 2, [7.5], outline) == (
+        left[1] + 7, top[1], right[1] + 8, bottom[1])
 
 
 def test_lines_without_ink():
     paragraph = layout('a\n\n  \nb')
-    boxes = paragraph.ink_boxes()
-    assert [box is None for box in boxes] == [False, True, True, False]
+    assert [paragraph.ink_box(i, i + 1) is None for i in range(4)] == [
+        False, True, True, False]

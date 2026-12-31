@@ -882,7 +882,6 @@ private:
     }
     float dy() const { return origin.fY + paragraph->shift(line); }
 
-    // A mask is about where the text is, so it ignores how opaque the color is
     SkPaint with_alpha(SkPaint paint) const {
         if (opaque) paint.setAlpha(0xFF);
         return paint;
@@ -925,44 +924,58 @@ private:
     int line = 0;
 };
 
-// Skia makes the transparent pixels around a letter black. That shows as a dark
-// edge when the texture is scaled, so they get the color that is next to them.
-void color_edges(const kivy_skia_target* target, const SkRect& painted) {
-    SkIRect area;
-    if (!area.intersect(painted.roundOut(),
-                        SkIRect::MakeWH(target->width, target->height)))
-        return;
+// Gives the transparent pixels in an area the color that is next to them: that of
+// the pixel that is the least transparent
+void color_edges(const kivy_skia_target* target, SkIRect area) {
+    if (!area.intersect(SkIRect::MakeWH(target->width, target->height))) return;
     uint32_t* pixels = static_cast<uint32_t*>(target->pixels);
     constexpr uint32_t alpha = 0xFF000000;
+    const int width = area.width();
+    // Alpha is the highest byte, so the largest pixel is the one to look for.
+    // First in each column of three pixels, with one more on both sides.
+    std::vector<uint32_t> columns(width + 2);
+    uint32_t* __restrict best = columns.data() + 1;
+    const int left = area.fLeft > 0 ? -1 : 0;
+    const int right = area.fRight < target->width ? width + 1 : width;
     for (int y = area.fTop; y < area.fBottom; y++) {
-        const int top = std::max(y - 1, 0);
-        const int bottom = std::min(y + 1, target->height - 1);
-        uint32_t* row = pixels + (size_t)y * target->width;
-        const uint32_t* rows[] = {pixels + (size_t)top * target->width, row,
-                                  pixels + (size_t)bottom * target->width};
-        const auto column = [&](int x) {
-            return x < 0 || x >= target->width
-                       ? 0 : (rows[0][x] | rows[1][x] | rows[2][x]) & alpha;
+        const auto row_at = [&](int row) {
+            row = std::clamp(row, 0, target->height - 1);
+            return pixels + (size_t)row * target->width + area.fLeft;
         };
-        uint32_t left = column(area.fLeft - 1), middle = column(area.fLeft);
-        for (int x = area.fLeft; x < area.fRight; x++) {
-            const uint32_t right = column(x + 1);
-            if ((left | middle | right) && !(row[x] & alpha)) {
-                // The one that is the least transparent
-                uint32_t best = 0;
-                for (int i = std::max(x - 1, 0);
-                     i <= std::min(x + 1, target->width - 1); i++)
-                    for (const uint32_t* near : rows)
-                        if ((near[i] & alpha) > (best & alpha)) best = near[i];
-                row[x] = best & ~alpha;
-            }
-            left = middle;
-            middle = right;
+        const uint32_t* above = row_at(y - 1);
+        const uint32_t* below = row_at(y + 1);
+        uint32_t* row = row_at(y);
+        for (int x = left; x < right; x++)
+            best[x] = std::max(row[x], std::max(above[x], below[x]));
+        for (int x = 0; x < width; x++) {
+            const uint32_t near =
+                std::max(best[x], std::max(best[x - 1], best[x + 1]));
+            row[x] = !(row[x] & alpha) && (near & alpha) ? near & ~alpha
+                                                         : row[x];
         }
     }
 }
 
 }  // namespace
+
+void kivy_skia_finish_text(kivy_skia_target* target, uint32_t color) {
+    uint32_t* pixels = static_cast<uint32_t*>(target->pixels);
+    const size_t count = (size_t)target->width * target->height;
+    const uint32_t rgb = rgba_pixel(SkColorSetA(color, 0));
+    const uint32_t alpha = SkColorGetA(color);
+    if (alpha == 0xFF) {
+        for (size_t i = 0; i < count; i++)
+            pixels[i] = rgb | (pixels[i] & 0xFF000000);
+    } else {
+        for (size_t i = 0; i < count; i++) {
+            // Divided by 255 and rounded. This is exact for all values, and
+            // compilers can do it for several pixels at once.
+            const uint32_t value = (pixels[i] >> 24) * alpha + 128;
+            pixels[i] = rgb | (value + (value >> 8)) >> 8 << 24;
+        }
+    }
+    target->one_color = 0;
+}
 
 int kivy_skia_paragraph_paint(
         kivy_skia_paragraph* paragraph, const kivy_skia_target* target, int x,
@@ -973,20 +986,22 @@ int kivy_skia_paragraph_paint(
     if (paragraph->length == 0) return 1;
     SkCanvas* canvas = surface->getCanvas();
     canvas->translate((float)x, (float)(y - paragraph->lines[first].top));
+    // With one color for all, that color says how opaque the text is
+    const bool opaque = target->one_color;
     SkRect painted = SkRect::MakeEmpty();
     if (outline_width > 0) {
-        LinePainter painter(paragraph, canvas, target->is_mask, first, last,
-                            offsets);
+        LinePainter painter(paragraph, canvas, opaque, first, last, offsets);
         painter.set_outline(outline_width, outline_color);
         paragraph->skia->paint(&painter, 0, 0);
         painted = painter.painted();
     }
-    LinePainter painter(paragraph, canvas, target->is_mask, first, last,
-                        offsets);
+    LinePainter painter(paragraph, canvas, opaque, first, last, offsets);
     paragraph->skia->paint(&painter, 0, 0);
     painted.join(painter.painted());
-    if (!target->is_mask)
-        color_edges(target, canvas->getLocalToDeviceAs3x3().mapRect(painted));
+    if (!opaque)
+        color_edges(
+            target,
+            canvas->getLocalToDeviceAs3x3().mapRect(painted).roundOut());
     return 1;
 }
 

@@ -34,6 +34,7 @@ import re
 from bisect import bisect_right
 from functools import lru_cache
 from math import ceil
+from operator import itemgetter
 
 # text_layout imports kivy.core.text, which imports this module. It can still be
 # loading here, so take names from it only when they are used.
@@ -58,29 +59,46 @@ _TAG = re.compile(r'\[(/?)(\w+)(?:=(.*))?\]')
 _reported = set()
 
 
+# The options of a TextStyle that are the same for a label
+_STYLE_OPTIONS = (
+    'bold', 'italic', 'underline', 'strikethrough', 'text_language',
+    'font_features', 'font_kerning', 'font_hinting', 'font_blended')
+
+_get_style = itemgetter('font_name', 'font_size', 'color', *_STYLE_OPTIONS)
+
+
+# Every label asks for its styles each time it changes, so these two caches take
+# their arguments in the way that is the fastest to look up
+
 @lru_cache(1024)
-def _text_style(files, **options):
+def _text_style(files, font_name, font_size, color, shift, *options):
     # `files` is only there because a font name can be registered again
-    return text_layout.TextStyle(**options)
+    options = dict(zip(_STYLE_OPTIONS, options))
+    options['font_features'] = options['font_features'] or ''
+    return text_layout.TextStyle(
+        font_name=font_name, font_size=font_size, color=color,
+        baseline_shift=shift, **options)
 
 
 def _make_style(options):
-    font = options['font_name']
+    font, size, color, *others = _get_style(options)
+    # A size of 0 is normal at the start of an animation, for example
     return _text_style(
-        LabelBase._fonts.get(font), font_name=font,
-        # A size of 0 is normal at the start of an animation, for example
-        font_size=max(1, options['font_size']),
-        color=tuple(options['color']),
-        font_features=options['font_features'] or '',
-        baseline_shift=options.get('baseline_shift', 0),
-        **{name: options[name] for name in (
-            'bold', 'italic', 'underline', 'strikethrough', 'text_language',
-            'font_kerning', 'font_hinting', 'font_blended')})
+        LabelBase._fonts.get(font), font, max(1, size), tuple(color),
+        options.get('baseline_shift', 0), *others)
 
 
 @lru_cache(256)
-def _paragraph_style(**options):
-    return text_layout.ParagraphStyle(**options)
+def _paragraph_style(halign, base_direction, line_height, tab_width, max_lines,
+                     outline_width, outline_color):
+    return text_layout.ParagraphStyle(
+        halign=halign, base_direction=base_direction, line_height=line_height,
+        tab_width=tab_width, max_lines=max_lines, outline_width=outline_width,
+        outline_color=outline_color)
+
+
+_get_paragraph_style = itemgetter(
+    'halign', 'base_direction', 'line_height', 'tab_width')
 
 
 @lru_cache(1)
@@ -101,13 +119,9 @@ class _Content:
         self.refs = refs
         self.anchors = anchors
 
-    def spans(self):
-        spans = []
-        at = 0
-        for length, style in self.runs:
-            spans.append(text_layout.Span(self.text[at:at + length], style))
-            at += length
-        return spans
+    def lay_out(self, style, width=None):
+        return text_layout.TextLayout._from_runs(
+            self.text, self.runs, style, width)
 
     def remove(self, cuts):
         '''Without the parts in `cuts`, a list of (start, end) in order.'''
@@ -238,13 +252,8 @@ class LabelSkia(LabelBase):
     def _paragraph_style(self):
         options = self.options
         return _paragraph_style(
-            halign=options['halign'],
-            base_direction=options['base_direction'],
-            line_height=options['line_height'],
-            max_lines=options.get('max_lines') or 0,
-            tab_width=options['tab_width'],
-            outline_width=options['outline_width'] or 0,
-            outline_color=tuple(options['outline_color']))
+            *_get_paragraph_style(options), options.get('max_lines') or 0,
+            options['outline_width'] or 0, tuple(options['outline_color']))
 
     def _content(self):
         text = self.text
@@ -300,9 +309,8 @@ class LabelSkia(LabelBase):
             0 if self.options['limit_render_to_text_bbox'] else outline)
 
     def get_extents(self, text):
-        layout = text_layout.TextLayout(
-            [text_layout.Span(text, _make_style(self.options))],
-            self._paragraph_style())
+        layout = _Content(text, [(len(text), _make_style(
+            self.options))]).lay_out(self._paragraph_style())
         side, above = self._outline_room()
         left, top, right, bottom = self._overhang(layout, 0, 1)
         return (_text_width(layout) + 2 * side + left + right,
@@ -310,8 +318,7 @@ class LabelSkia(LabelBase):
 
     def _measure(self, content, width):
         # The layout of a text in one line, and how much too wide it is
-        layout = text_layout.TextLayout(
-            content.spans(), self._paragraph_style())
+        layout = content.lay_out(self._paragraph_style())
         over = layout.size[0] - width
         if over <= 0:
             # It takes a while to find the ink, and this is only a little more
@@ -365,9 +372,11 @@ class LabelSkia(LabelBase):
         return tuple([min(value, limit) for value in size])
 
     def _report_missing(self, layout):
+        missing = layout.missing_characters
+        if not missing:
+            return
         font = self.options['font_name']
-        missing = [char for char in layout.missing_characters
-                   if (font, char) not in _reported]
+        missing = [char for char in missing if (font, char) not in _reported]
         if missing:
             _reported.update([(font, char) for char in missing])
             Logger.warning('Label: no font has {}, used with {!r}'.format(
@@ -390,8 +399,9 @@ class LabelSkia(LabelBase):
 
         content = self._content()
         if options['strip'] or options['halign'] == 'justify':
-            content = content.remove(
-                [match.span() for match in _STRIP.finditer(content.text)])
+            spaces = [match.span() for match in _STRIP.finditer(content.text)]
+            if spaces:
+                content = content.remove(spaces)
         # The room for the text. Labels cut off a part of a pixel from their
         # size, and here it's added, so a label's own size is enough for it.
         room = None if width is None else max(
@@ -401,8 +411,7 @@ class LabelSkia(LabelBase):
         if not content.text or options['line_height'] <= 0:
             return 0, 0
 
-        layout = text_layout.TextLayout(
-            content.spans(), self._paragraph_style(), room)
+        layout = content.lay_out(self._paragraph_style(), room)
         self._report_missing(layout)
         over = self._overhang(layout)
         # One pixel can come from rounding. It would wrap a label that has just
@@ -453,7 +462,8 @@ class LabelSkia(LabelBase):
         self._layout = layout
         self._internal_size = (layout.size[0] + side_left + side_right,
                                used + 2 * above + top + bottom)
-        self._place(content.refs, content.anchors)
+        if content.refs or content.anchors:
+            self._place(content.refs, content.anchors)
         if full[1] > 1 and full[0] < 2:
             full = 2, full[1]
         if min(full) <= 1:
@@ -462,8 +472,6 @@ class LabelSkia(LabelBase):
 
     def _place(self, refs, anchors):
         # Find the boxes of the refs, and the places of the anchors
-        if not refs and not anchors:
-            return
         layout = self._layout
         lines = {number: (y + self._y, height, layout.lines[number].top + top)
                  for number, y, height, top in self._lines}

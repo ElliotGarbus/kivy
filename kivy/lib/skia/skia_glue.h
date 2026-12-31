@@ -24,17 +24,24 @@ int kivy_skia_init_icu(void);
 typedef struct {
     void* pixels;
     int32_t width, height;
-    int32_t is_mask;    /* 1: one byte per pixel, the coverage.
-                         * 0: four, RGBA with straight alpha. */
+    int32_t one_color;          /* 0: RGBA with straight alpha. 1: see
+                                 * kivy_skia_finish_text(). */
 } kivy_skia_target;
 
-/* Gives all pixels of an RGBA target one color. color is ARGB. */
-void kivy_skia_fill(const kivy_skia_target* rgba, uint32_t color);
+/* Gives all pixels one color. color is ARGB. */
+void kivy_skia_fill(const kivy_skia_target* target, uint32_t color);
 
-/* Replaces the pixels of rgba with the color, where the mask is its alpha.
- * Both have the same width and height. */
-void kivy_skia_expand(const kivy_skia_target* mask,
-                      const kivy_skia_target* rgba, uint32_t color);
+/* Skia draws text into its own format several times faster than into RGBA. For
+ * text in one color, set one_color to 1 while all pixels are transparent black,
+ * and call this after painting. It makes RGBA of the pixels: all of them get
+ * this color, and its alpha is multiplied by theirs.
+ *
+ * Transparent pixels get the color too. If they were black, the text would have
+ * a dark edge when its texture is scaled.
+ *
+ * It can't be used for several colors. In Skia's format they are multiplied by
+ * alpha, so where alpha is low, too little is left of them for such an edge. */
+void kivy_skia_finish_text(kivy_skia_target* target, uint32_t color);
 
 /* ---- Fonts ----
  * Load fonts on one thread at a time. Other threads can lay out text meanwhile. */

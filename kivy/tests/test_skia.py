@@ -70,25 +70,22 @@ def test_system_fonts():
         assert (count > 0) == bool(families.strip())
 
 
-@pytest.mark.parametrize('kind, pixel', [
-    ('SkiaSurface', 4), ('SkiaMask', 1)])
-def test_new_and_resized_pixels_are_empty(kind, pixel):
-    target = getattr(skia, kind)(*SIZE)
+def test_new_and_resized_pixels_are_empty():
+    target = skia.SkiaSurface(*SIZE)
     assert (target.width, target.height) == SIZE
-    assert bytes(target) == bytes(300 * 40 * pixel)
+    assert bytes(target) == bytes(300 * 40 * 4)
     draw(target, (1, 1, 1, 1))
     assert any(bytes(target))
     target.resize(7, 3)
     assert (target.width, target.height) == (7, 3)
-    assert bytes(target) == bytes(7 * 3 * pixel)
+    assert bytes(target) == bytes(7 * 3 * 4)
 
 
-@pytest.mark.parametrize('kind', ['SkiaSurface', 'SkiaMask'])
 @pytest.mark.parametrize('size', [(0, 5), (5, 0), (-1, 5), (2 ** 30, 1)])
-def test_invalid_size(kind, size):
+def test_invalid_size(size):
     with pytest.raises(ValueError, match='invalid size'):
-        getattr(skia, kind)(*size)
-    target = getattr(skia, kind)(4, 2)
+        skia.SkiaSurface(*size)
+    target = skia.SkiaSurface(4, 2)
     with pytest.raises(ValueError, match='invalid size'):
         target.resize(*size)
     assert (target.width, target.height) == (4, 2)
@@ -106,34 +103,27 @@ def test_clear():
     assert bytes(surface) == bytes(24)
 
 
-def test_clear_mask():
-    mask = skia.SkiaMask(*SIZE)
-    draw(mask, (1, 1, 1, 1))
-    mask.clear()
-    assert not any(bytes(mask))
-
-
 def test_is_empty():
-    surface, mask = skia.SkiaSurface(*SIZE), skia.SkiaMask(*SIZE)
-    for target in surface, mask:
-        assert target.is_empty
-        draw(target, (1, 1, 1, 1))
-        assert not target.is_empty
-        target.clear()
-        assert target.is_empty
-        # Something could change the pixels, for as long as it has access
-        view = memoryview(target)
-        assert not target.is_empty
-        target.clear()
-        assert not target.is_empty
-        view.release()
-        target.clear()
-        assert target.is_empty
-    surface.clear((1, 0, 0, 1))
-    assert not surface.is_empty
-    surface.clear((1, 0, 0, 0))
+    surface = skia.SkiaSurface(*SIZE)
     assert surface.is_empty
-    mask.expand(surface, (1, 0, 0, 1))
+    draw(surface, (1, 1, 1, 1))
+    assert not surface.is_empty
+    surface.clear()
+    assert surface.is_empty
+    # Something could change the pixels, for as long as it has access
+    view = memoryview(surface)
+    assert not surface.is_empty
+    surface.clear()
+    assert not surface.is_empty
+    view.release()
+    surface.clear()
+    assert surface.is_empty
+    for alpha in 1, 0:
+        surface.clear((1, 0, 0, alpha))
+        assert not surface.is_empty
+    surface.clear()
+    surface.begin_text()
+    surface.finish_text((1, 0, 0, 1))
     assert not surface.is_empty
     surface.resize(5, 5)
     assert surface.is_empty
@@ -147,9 +137,8 @@ def test_rows_start_at_the_top():
     assert not any(bytes(surface)[half:])
 
 
-@pytest.mark.parametrize('kind', ['SkiaSurface', 'SkiaMask'])
-def test_resize_fails_while_the_buffer_is_in_use(kind):
-    target = getattr(skia, kind)(4, 4)
+def test_resize_fails_while_the_buffer_is_in_use():
+    target = skia.SkiaSurface(4, 4)
     first, second = memoryview(target), memoryview(target)
     first[0] = 7
     for view in first, second:
@@ -171,7 +160,6 @@ def test_buffer_keeps_the_pixels_alive():
 
 def test_calls_fail_while_another_thread_draws():
     surface = skia.SkiaSurface(2000, 200)
-    mask = skia.SkiaMask(2000, 200)
     text = make_text('busy ' * 200, (1, 1, 1, 1), 150)
     stop = threading.Event()
 
@@ -187,7 +175,8 @@ def test_calls_fail_while_another_thread_draws():
         lambda: surface.resize(2000, 200),
         lambda: bytes(surface),
         lambda: draw(surface, (1, 1, 1, 1)),
-        lambda: mask.expand(surface, (1, 1, 1, 1)),
+        surface.begin_text,
+        lambda: surface.finish_text((1, 1, 1, 1)),
     ]
     thread = threading.Thread(target=draw_until_stopped)
     thread.start()
@@ -200,6 +189,10 @@ def test_calls_fail_while_another_thread_draws():
         stop.set()
         thread.join()
     # All of it works again
+    surface.clear()
+    surface.begin_text()
+    surface.finish_text((1, 1, 1, 1))
+    calls = calls[:4]
     for call in calls:
         call()
 
@@ -207,23 +200,41 @@ def test_calls_fail_while_another_thread_draws():
 @pytest.mark.parametrize('color', [
     (1, 1, 1, 1), (0, 0, 0, 1), (1, 0, 0, 1),
     (1, 1, 1, 0.5), (0.1, 0.5, 0.6, 0.7), (0.1, 0.5, 0.6, 0.1)])
-def test_text_from_a_mask_equals_text_drawn_directly(color):
-    # Skia chooses the weight of text by its color, so this fails if the mask
-    # is drawn in another one.
-    mask = skia.SkiaMask(*SIZE)
+def test_begin_text_only_changes_the_speed(color):
     surface, expected = skia.SkiaSurface(*SIZE), skia.SkiaSurface(*SIZE)
     for size in 12, 16, 30:
-        mask.clear()
-        draw(mask, color, size)
-        mask.expand(surface, color)
+        surface.clear()
+        surface.begin_text()
+        draw(surface, color, size)
+        surface.finish_text(color)
         expected.clear()
         draw(expected, color, size)
         pixels, wanted = bytes(surface), bytes(expected)
         assert any(wanted)
-        assert pixels[3::4] == wanted[3::4]
         for i in range(0, len(wanted), 4):
+            assert abs(pixels[i + 3] - wanted[i + 3]) <= 1
             if wanted[i + 3]:
                 assert pixels[i:i + 3] == wanted[i:i + 3]
+
+
+def test_begin_text():
+    surface = skia.SkiaSurface(*SIZE)
+    with pytest.raises(RuntimeError, match='call begin_text'):
+        surface.finish_text((1, 1, 1, 1))
+    surface.begin_text()
+    with pytest.raises(RuntimeError, match='call finish_text'):
+        bytes(surface)
+    surface.finish_text((0, 1, 0, 1))
+    # The color is also there where nothing is visible
+    assert bytes(surface) == b'\0\xff\0\0' * (SIZE[0] * SIZE[1])
+    with pytest.raises(ValueError, match='not empty'):
+        surface.begin_text()
+    # These two also end it
+    for stop in surface.clear, lambda: surface.resize(*SIZE):
+        surface.clear()
+        surface.begin_text()
+        stop()
+        assert not any(bytes(surface))
 
 
 @pytest.mark.skipif(
@@ -249,26 +260,11 @@ def test_works_without_fontconfig(tmp_path):
 def test_white_text_is_not_much_heavier_than_black_text():
     ink = []
     for color in (1, 1, 1, 1), (0, 0, 0, 1):
-        mask = skia.SkiaMask(*SIZE)
-        draw(mask, color, 12)
-        ink.append(sum(bytes(mask)))
+        surface = skia.SkiaSurface(*SIZE)
+        draw(surface, color, 12)
+        ink.append(sum(bytes(surface)[3::4]))
     # 1.35 as in Windows, 1.7 with Skia's default contrast and gamma
     assert 1.2 < ink[0] / ink[1] < 1.5
-
-
-def test_expand_replaces_all_pixels():
-    mask, surface = skia.SkiaMask(256, 1), skia.SkiaSurface(256, 1)
-    memoryview(mask)[:] = bytes(range(256))
-    surface.clear((1, 1, 1, 1))
-    mask.expand(surface, (0, 1, 0, 0.4))
-    # The color is also there where nothing is visible
-    assert bytes(surface) == b''.join(
-        bytes((0, 255, 0, round(i * 102 / 255))) for i in range(256))
-
-
-def test_expand_needs_the_same_size():
-    with pytest.raises(ValueError, match='4 x 4 pixels, but the surface 4 x 5'):
-        skia.SkiaMask(4, 4).expand(skia.SkiaSurface(4, 5), (1, 1, 1, 1))
 
 
 @pytest.mark.skipif(

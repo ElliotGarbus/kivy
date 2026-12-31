@@ -9,24 +9,22 @@ import os
 import struct
 import sys
 from collections import namedtuple
-from math import ceil, floor
 
 from cpython.buffer cimport PyBuffer_FillInfo
 from cpython.mem cimport PyMem_Calloc, PyMem_Free
 from libc.stdint cimport int32_t, uint8_t, uint32_t
+from libc.math cimport INFINITY, ceil, floor
 from libc.string cimport memset
 
 cdef extern from "skia_glue.h" nogil:
     ctypedef struct kivy_skia_target:
         void* pixels
         int32_t width, height
-        int32_t is_mask
+        int32_t one_color
     int kivy_skia_milestone()
     int kivy_skia_init_icu()
     void kivy_skia_fill(const kivy_skia_target*, uint32_t color)
-    void kivy_skia_expand(
-        const kivy_skia_target* mask, const kivy_skia_target* rgba,
-        uint32_t color)
+    void kivy_skia_finish_text(kivy_skia_target*, uint32_t color)
 
     int kivy_skia_load_font(const char* path)
     int kivy_skia_count_system_families()
@@ -136,9 +134,12 @@ cdef uint32_t _argb(color) except? 0:
         <uint32_t>b
 
 
-cdef class _Pixels:
-    '''Memory that Skia draws into, rows from the top. It has the buffer
-    protocol.
+cdef class SkiaSurface:
+    '''RGBA pixels that Skia draws into, one byte per channel, with straight
+    alpha and rows from the top. That's what
+    :meth:`~kivy.graphics.texture.Texture.blit_buffer` expects, and it reads
+    them without a copy through the buffer protocol. A new surface is
+    transparent.
 
     Only one thread can use it at a time. Drawing releases the GIL, and until
     it's done, any other call raises :class:`RuntimeError`.
@@ -147,6 +148,9 @@ cdef class _Pixels:
     cdef Py_ssize_t size
     cdef int exports
     cdef bint busy, used
+
+    def __cinit__(self, int width, int height):
+        self.allocate(width, height)
 
     @property
     def width(self):
@@ -170,19 +174,19 @@ cdef class _Pixels:
         return 0
 
     cdef int allocate(self, int width, int height) except -1:
-        cdef int pixel = 1 if self.target.is_mask else 4
         cdef void* pixels
         if not (0 < width <= _MAX_SIDE and 0 < height <= _MAX_SIDE):
             raise ValueError(
                 'invalid size: {} x {} pixels'.format(width, height))
-        pixels = PyMem_Calloc(height, <size_t>width * pixel)
+        pixels = PyMem_Calloc(height, <size_t>width * 4)
         if pixels == NULL:
             raise MemoryError()
         PyMem_Free(self.target.pixels)
         self.target.pixels = pixels
         self.target.width = width
         self.target.height = height
-        self.size = <Py_ssize_t>width * height * pixel
+        self.target.one_color = False
+        self.size = <Py_ssize_t>width * height * 4
         self.used = False
         return 0
 
@@ -200,6 +204,8 @@ cdef class _Pixels:
 
     def __getbuffer__(self, Py_buffer* view, int flags):
         self.check_not_busy()
+        if self.target.one_color:
+            raise RuntimeError('call finish_text() first')
         PyBuffer_FillInfo(view, self, self.target.pixels, self.size, 0, flags)
         self.exports += 1
         self.used = True
@@ -211,61 +217,42 @@ cdef class _Pixels:
         PyMem_Free(self.target.pixels)
 
 
-cdef class SkiaSurface(_Pixels):
-    '''RGBA pixels, one byte per channel, with straight alpha. That's what
-    :meth:`~kivy.graphics.texture.Texture.blit_buffer` expects, and it reads
-    them without a copy. A new surface is transparent.
-    '''
-
-    def __cinit__(self, int width, int height):
-        self.allocate(width, height)
-
     def clear(self, color=(0, 0, 0, 0)):
         '''Give all pixels one color.'''
         cdef uint32_t argb = _argb(color)
         self.check_not_busy()
         kivy_skia_fill(&self.target, argb)
-        self.used = argb >> 24 != 0 or self.exports > 0
+        self.target.one_color = False
+        self.used = argb != 0 or self.exports > 0
 
+    def begin_text(self):
+        '''Make :meth:`Paragraph.paint` several times faster until
+        :meth:`finish_text`, which has to be called before the pixels are used.
+        This only works for text in one color, without glyphs that have colors
+        of their own, and if :attr:`is_empty` is True.
 
-cdef class SkiaMask(_Pixels):
-    '''How much of each pixel is covered, in one byte. A new mask is empty.
-
-    Text in one color is drawn faster into a mask than into a
-    :class:`SkiaSurface`. :meth:`expand` then makes RGBA pixels of it. Skia
-    chooses the weight of text by its color, so each color needs its own mask.
-    '''
-
-    def __cinit__(self, int width, int height):
-        self.target.is_mask = 1
-        self.allocate(width, height)
-
-    def clear(self):
-        '''Empty the mask.'''
+        Skia chooses the weight of text by its color, so the styles of the text
+        need the color that :meth:`finish_text` gets.
+        '''
         self.check_not_busy()
-        memset(self.target.pixels, 0, self.size)
-        self.used = self.exports > 0
+        if self.used:
+            raise ValueError('the surface is not empty')
+        self.target.one_color = True
 
-    def expand(self, SkiaSurface surface not None, color):
-        '''Replace all pixels of a surface of the same size. They get the
-        color, and the mask times the color's alpha as their alpha.
-
-        That includes the pixels that end up transparent. If they were black,
-        the text would get a dark edge when its texture is scaled.
+    def finish_text(self, color):
+        '''After :meth:`begin_text`: make RGBA pixels of what was painted, in
+        this color. Transparent ones get it too. If they were black, the text
+        would have a dark edge when its texture is scaled.
         '''
         cdef uint32_t argb = _argb(color)
         self.check_not_busy()
-        surface.check_not_busy()
-        if (self.target.width != surface.target.width or
-                self.target.height != surface.target.height):
-            raise ValueError(
-                'the mask has {} x {} pixels, but the surface {} x {}'.format(
-                    self.width, self.height, surface.width, surface.height))
-        self.busy = surface.busy = True
+        if not self.target.one_color:
+            raise RuntimeError('call begin_text() first')
+        self.busy = True
         with nogil:
-            kivy_skia_expand(&self.target, &surface.target, argb)
-        self.busy = surface.busy = False
-        surface.used = True
+            kivy_skia_finish_text(&self.target, argb)
+        self.busy = False
+        self.used = True
 
 
 def count_system_families():
@@ -485,7 +472,7 @@ cdef class Paragraph:
     they're done, any other call raises :class:`RuntimeError`.
     '''
     cdef kivy_skia_paragraph* paragraph
-    cdef bint busy, ready
+    cdef bint busy, ready, rtl
 
     def __cinit__(self, str text, runs, *, bint rtl=False, bint justify=False,
                   int max_lines=0, str ellipsis=None, float line_height=1,
@@ -502,7 +489,7 @@ cdef class Paragraph:
         if not 0 < line_height < 1000:
             raise ValueError('invalid line height: {}'.format(line_height))
         memset(&options, 0, sizeof(kivy_skia_options))
-        options.rtl = rtl
+        options.rtl = self.rtl = rtl
         options.justify = justify
         options.max_lines = max_lines
         options.line_height = line_height
@@ -592,6 +579,46 @@ cdef class Paragraph:
                  line[i].full_width)
             for i in range(count)]
 
+    def place_lines(self, cls, list lines, list moves, int start, int end,
+                    int top, double room, str align):
+        '''Add the lines to a :class:`~kivy.core.text_layout.TextLayout`. This
+        is here because it's done for every label, and takes much longer in
+        Python.
+
+        - `cls`: the tuple to make for each line, with the fields of
+          :class:`Line`. They go to the end of `lines`, and how far each line is
+          moved to the right goes to the end of `moves`.
+        - `start`, `end`: where this text is in the whole text.
+        - `top`: where the first line goes.
+        - `room`, `align`: the width to align the lines in, and ``'left'``,
+          ``'center'`` or ``'right'``.
+        '''
+        cdef int count = self.metrics().line_count, i
+        cdef const kivy_skia_line* line = \
+            kivy_skia_paragraph_lines(self.paragraph)
+        cdef double x, width, full_width, free, move
+        cdef bint center = align == 'center', right = align == 'right'
+        for i in range(count):
+            x, width, full_width = line.x, line.width, line.full_width
+            free = room - full_width
+            if free < 0:
+                # It doesn't fit. Show the side where one starts to read.
+                move = free if self.rtl else 0
+            elif center:
+                move = free / 2
+            else:
+                move = free if right else 0
+            if self.rtl:
+                # Spaces at the end are to the left of x
+                move -= x - (full_width - width)
+            moves.append(move)
+            lines.append(tuple.__new__(cls, (
+                line.start + start, min(line.end, end) + start,
+                min(line.visible_end, end) + start, bool(line.hard_break),
+                line.top + top, line.height, line.baseline, x + move, width,
+                full_width)))
+            line += 1
+
     @property
     def height(self):
         '''The height of all lines, in whole pixels.'''
@@ -638,7 +665,7 @@ cdef class Paragraph:
     @property
     def has_color_glyphs(self):
         '''If a font in use can have glyphs with colors of their own, such as
-        emoji. A :class:`SkiaMask` can't show those.'''
+        emoji.'''
         self.metrics()
         return bool(kivy_skia_paragraph_has_color_glyphs(self.paragraph))
 
@@ -721,13 +748,19 @@ cdef class Paragraph:
         finally:
             PyMem_Free(boxes)
 
-    def ink_boxes(self, float outline_width=0):
-        '''What each line draws on: a list with left, top, right and bottom in
-        whole pixels, or None if it draws nothing. Accents, slanted letters and
-        outlines can be outside the line.'''
-        cdef int count = self.metrics().line_count, i
-        cdef kivy_skia_box* boxes = <kivy_skia_box*>PyMem_Calloc(
-            count, sizeof(kivy_skia_box))
+    def ink_box(self, start=0, stop=None, offsets=None,
+                float outline_width=0):
+        '''What the lines from `start` up to, but not including, `stop` draw
+        on: left, top, right and bottom in whole pixels, or None if they draw
+        nothing. Accents, slanted letters and outlines can be outside the line.
+        `offsets` is the same as for :meth:`paint`.'''
+        cdef int count = self.metrics().line_count, first, last, i
+        cdef double left = INFINITY, top = INFINITY, move = 0
+        cdef double right = -INFINITY, bottom = -INFINITY
+        cdef kivy_skia_box* boxes
+        cdef kivy_skia_box* box
+        first, last, _ = slice(start, stop).indices(count)
+        boxes = <kivy_skia_box*>PyMem_Calloc(count, sizeof(kivy_skia_box))
         if boxes == NULL:
             raise MemoryError()
         try:
@@ -735,29 +768,35 @@ cdef class Paragraph:
             with nogil:
                 kivy_skia_paragraph_ink(self.paragraph, outline_width, boxes)
             self.busy = False
-            return [
-                (floor(boxes[i].left), floor(boxes[i].top),
-                 ceil(boxes[i].right), ceil(boxes[i].bottom))
-                if boxes[i].left < boxes[i].right else None
-                for i in range(count)]
+            for i in range(first, last):
+                box = &boxes[i]
+                if box.left < box.right:
+                    if offsets is not None:
+                        move = offsets[i - first]
+                    left = min(left, floor(floor(box.left) + move))
+                    top = min(top, floor(box.top))
+                    right = max(right, ceil(ceil(box.right) + move))
+                    bottom = max(bottom, ceil(box.bottom))
         finally:
             PyMem_Free(boxes)
+        if left > right:
+            return None
+        return int(left), int(top), int(right), int(bottom)
 
-    def paint(self, _Pixels target not None, int x=0, int y=0, start=0,
+    def paint(self, SkiaSurface target not None, int x=0, int y=0, start=0,
               stop=None, offsets=None, float outline_width=0,
               outline_color=(0, 0, 0, 1)):
         '''Draw the lines from `start` up to, but not including, `stop`, with
         the top left of the first one at `x`, `y`. `offsets` has one number for
         each of these lines: how far to move it to the right.
-
-        A :class:`SkiaMask` can't have an outline, because that's a second color.
         '''
         cdef int count = self.metrics().line_count, first, last, i, result
         cdef float* moves = NULL
-        cdef uint32_t color = _argb(outline_color)
+        cdef uint32_t outline = 0 if outline_width <= 0 else \
+            _argb(outline_color)
         target.check_not_busy()
-        if outline_width > 0 and target.target.is_mask:
-            raise ValueError('a SkiaMask cannot have an outline')
+        if outline_width > 0 and target.target.one_color:
+            raise ValueError('an outline is a second color')
         first, last, _ = slice(start, stop).indices(count)
         if offsets is not None and len(offsets) != max(0, last - first):
             raise ValueError('{} offsets for {} lines'.format(
@@ -776,7 +815,7 @@ cdef class Paragraph:
             with nogil:
                 result = kivy_skia_paragraph_paint(
                     self.paragraph, &target.target, x, y, first, last - 1,
-                    moves, outline_width, color)
+                    moves, outline_width, outline)
             self.busy = target.busy = False
             target.used = True
         finally:
