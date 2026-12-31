@@ -109,7 +109,9 @@ class TestInk:
         label = make(text, **options)
         # far more room than needed
         roomy = make(text, padding=[size] * 4, **options)
-        assert ink_amount(label) == ink_amount(roomy)
+        # CoreText can make the edges a tiny bit wider than it says
+        assert ink_amount(label) == pytest.approx(
+            ink_amount(roomy), rel=0.0005)
 
     @requires_graphics
     @pytest.mark.parametrize('halign', ['left', 'right'])

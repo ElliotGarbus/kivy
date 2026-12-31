@@ -483,6 +483,8 @@ class TestMarkupLabelProvider:
             label.bind(on_ref_press=lambda _, ref: pressed.append(ref))
             touch = UnitTestTouch(
                 label.x + (x1 + x2) / 2, label.top - (y1 + y2) / 2)
+            # it only gets its position when it's dispatched
+            touch.scale_for_screen(kivy_window.width, kivy_window.height)
             assert label.on_touch_down(touch), provider
             assert pressed == ["link"], provider
 

@@ -1233,8 +1233,13 @@ void kivy_skia_paragraph_ink(kivy_skia_paragraph* p, float outline_width,
                                 {glyphs.data(), glyphs.size()}, nullptr);
             const float y = to_pixel(run->origin.fY + p->shift(line));
             // One pixel more, because hinting and smooth edges can go beyond
-            // the bounds that the font reports, and so can imitated bold
+            // the bounds that the font reports, and so can imitated bold.
+            // With CoreText, Skia adds that pixel to the bounds by itself.
+#ifdef __APPLE__
+            float margin = 0;
+#else
             float margin = 1;
+#endif
             // The outline goes around the letter's shape without hinting, which
             // can be another pixel larger
             if (outline_width > 0) margin += 1 + outline_width;
