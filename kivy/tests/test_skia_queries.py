@@ -336,6 +336,39 @@ def test_more_boxes_than_usual():
     assert boxes == sorted(boxes, key=lambda box: (box.line, box.left))
 
 
+@pytest.mark.parametrize('start', ['', 'ab '])
+@pytest.mark.parametrize('sizes', [(30, 20), (30, 30, 30, 20), (20, 30)])
+def test_wrapped_spaces_of_different_sizes(start, sizes):
+    # Skia leaves room for some of these spaces between the letters. How far its
+    # boxes are off then depends on how wide each piece of text is.
+    def places(sizes):
+        runs = [(len(start), style()), (1, style(size=31)), (1, style()),
+                (1, skia.Placeholder(6, 5)), (1, style(size=25)), (4, style())]
+        text = start + '\u05d5\u05d5' + PLACEHOLDER + '\u05d5' + HEBREW
+        end = len(text)
+        paragraph = skia.Paragraph(
+            text + ' ' * len(sizes) + HEBREW * 5,
+            [run for run in runs if run[0]] +
+            [(1, style(size=size)) for size in sizes] + [(20, style())])
+        paragraph.layout(130 if start else 100)
+        line = paragraph.lines[0]
+        assert (line.visible_end, line.end) == (end, end + len(sizes))
+        boxes = [paragraph.grapheme(i)[2] for i in range(end)]
+        boxes += paragraph.placeholder_boxes + paragraph.range_boxes(
+            len(start) + 1, end - 2)
+        x = [value for box in boxes for value in (box.left, box.right)]
+        x += [paragraph.caret(i)[0] for i in range(end)]
+        y = line.height / 2
+        return x, [paragraph.hit_test(x, y)
+                   for x in range(int(line.x), int(line.x + line.width))]
+
+    expected, hits = places((20, 20))
+    found, found_hits = places(sizes)
+    assert found == pytest.approx(expected, abs=.1)
+    # Rounding can decide between two carets that are equally near
+    assert sum(a != b for a, b in zip(hits, found_hits)) <= 2
+
+
 @pytest.mark.parametrize('text, font', [
     (FAMILY, 'Emoji'), (ACCENTS, 'DejaVu'), (THAI, 'Thai')])
 def test_range_covers_whole_characters(text, font):
