@@ -56,10 +56,10 @@ flowchart LR
 | pr-kivy-packaging | PR B: build_windows_dependencies + KIVY_DEPS_ROOT + delvewheel + obsolete deps + docs/hooks | **merged** 2026-12-26 ([kivy/kivy#9708](https://github.com/kivy/kivy/pull/9708), `c6d0c282c`) |
 | pr-sdl-align | PR D: fix sRGB / raise Windows SDL pin toward 3.4.20 | dropped (2026-12-08): PR B pins SDL 3.4.20 + SDL_image 3.4.10 directly (D3) |
 | pr-arm64 | PR E: win_arm64 wheels matrix | not driven — left for a contributor with Windows on ARM hardware; don't preclude it |
-| pr-sdk-packager | PR F: sdk-packager — retire the Kivy 3 `sdl3` job; keep 2.x jobs (incl. 3.15) + dmg; README | **draft PR open** 2026-12-26 ([kivy/kivy-sdk-packager#199](https://github.com/kivy/kivy-sdk-packager/pull/199), `ci/retire-sdl3-wheels`, worktree `kivy-sdk-packager-sdl3`); stacked on the open #192, #193, #194, #196, which wait for review |
+| pr-sdk-packager | PR F: sdk-packager — retire the Kivy 3 `sdl3` job; keep 2.x jobs (incl. 3.15) + dmg; README | **draft PR open** 2026-12-26 ([kivy/kivy-sdk-packager#199](https://github.com/kivy/kivy-sdk-packager/pull/199), `ci/retire-sdl3-wheels`, worktree `kivy-sdk-packager-sdl3`); stacked on [#194](https://github.com/kivy/kivy-sdk-packager/pull/194) and [#196](https://github.com/kivy/kivy-sdk-packager/pull/196), which wait for review ([#192](https://github.com/kivy/kivy-sdk-packager/pull/192) and [#193](https://github.com/kivy/kivy-sdk-packager/pull/193) merged 2026-12-31) |
 | pr-kivyforge | PR G: kivyforge docs, bundle DLL-origin test | **merged** 2026-12-30 ([ElliotGarbus/kivyforge#264](https://github.com/ElliotGarbus/kivyforge/pull/264), `878ddb79c`), docs only |
-| pr-kivy-deps-check | PR H: stop a Windows build when `KIVY_DEPS_ROOT` is incomplete; deps script in deep folders | **open** 2026-12-30 ([kivy/kivy#9786](https://github.com/kivy/kivy/pull/9786), `windows-deps-check`), waits for review |
-| pr-deps-loop | PR I: replace the `kivy_deps` import loop with a warning about leftover packages, `sdl2` included | **planned** (added 2026-12-30), no code yet; independent of F and H |
+| pr-kivy-deps-check | PR H: stop a Windows build when `KIVY_DEPS_ROOT` is incomplete; deps script in deep folders | **merged** 2026-12-31 ([kivy/kivy#9786](https://github.com/kivy/kivy/pull/9786), `c4a4b24ef`); kivyforge guide follow-up: [ElliotGarbus/kivyforge#265](https://github.com/ElliotGarbus/kivyforge/pull/265), open |
+| pr-deps-loop | PR I: replace the `kivy_deps` import loop with a warning about leftover packages, `sdl2` included | **open** 2026-12-30 ([kivy/kivy#9788](https://github.com/kivy/kivy/pull/9788), `drop-kivy-deps-loop`), waits for review |
 | mac-sdl-image | Check whether macOS/iOS SDL_image 3.4.0 has the grayscale PNG bug | not run yet — prompt in [mac-sdl-image-check-prompt.md](mac-sdl-image-check-prompt.md) |
 
 ---
@@ -219,6 +219,7 @@ Prefer **one sdk-packager PR** after B is on master: docs + retire the `sdl3` jo
 
 - sdk-packager `main` tests the `angle`, `glew` and `gstreamer` rows for Python 3.11+, and all `sdl3` rows, by building Kivy `master` from source. `master` now needs `KIVY_DEPS_ROOT` and no longer uses these packages, so those rows should fail on their next run (not run yet).
 - The open kivy/kivy-sdk-packager#194 (stacked on #192 and #193) already moves `angle`, `glew` and `gstreamer` to Kivy 2.3.2. It keeps `sdl3` on `master`, so PR F has to remove those rows.
+- **2026-12-31:** #192 and #193 merged. #194, #196 and #199 then showed conflicts on GitHub, though git merged them cleanly. `master` was merged up through the stack (no rebase, no file changes). Merge #194, then #196, with merge commits; then mark #199 ready.
 - **Nightly uploads** failed with "No space left on device" from 2026-12-25; fixed 2026-12-27. The server has Windows wheels for Python 3.11 to 3.14 (17.5 MB, was 11.4 MB without SDL3 and ANGLE).
 
 ### PR G — `kivyforge`
@@ -235,20 +236,22 @@ Still open: a clean VM.
 
 ### PR H — `kivy/kivy`: incomplete dependencies and deep folders
 
-[kivy/kivy#9786](https://github.com/kivy/kivy/pull/9786), opened 2026-12-30. Both problems were found while testing the kivyforge guide from scratch:
+[kivy/kivy#9786](https://github.com/kivy/kivy/pull/9786), merged 2026-12-31. Both problems were found while testing the kivyforge guide from scratch:
 
 - `setup.py` accepted an incomplete `KIVY_DEPS_ROOT` and built a wheel without a window provider. `build_ext` now stops before compiling and lists the missing files. A Windows build without ThorVG now needs `USE_THORVG=0`.
 - `build_windows_dependencies.sh` failed with "Filename too long" when the Kivy folder's path was longer than about 60 characters. It now turns on git's long paths for the submodule downloads, and stops at the start above 90 characters, where the compiler fails.
 
 Not tested: the script with Windows' own long-path setting off.
 
-After it merges, update kivyforge's `kivy-dev-build.md`: it advises a path of about 50 characters and warns that a failed dependencies build gives a broken wheel with no error.
+kivyforge's `kivy-dev-build.md` is updated to match in [ElliotGarbus/kivyforge#265](https://github.com/ElliotGarbus/kivyforge/pull/265) (open).
+
+Its CI hit a flaky macOS test, `test_random_operations[sdl3-mp3]`, which was a real SDL3 audio bug: a seek just after a sound ended was reported as damaged audio. Fixed in [kivy/kivy#9787](https://github.com/kivy/kivy/pull/9787), merged 2026-12-31.
 
 ---
 
-### PR I — `kivy/kivy`: drop the `kivy_deps` import loop (planned)
+### PR I — `kivy/kivy`: drop the `kivy_deps` import loop
 
-Added 2026-12-30, while reviewing [kivy/kivy#9783](https://github.com/kivy/kivy/pull/9783). No code yet.
+Added 2026-12-30, while reviewing [kivy/kivy#9783](https://github.com/kivy/kivy/pull/9783). Opened the same day as [kivy/kivy#9788](https://github.com/kivy/kivy/pull/9788); `master` merged in on 2026-12-31 for the audio fix. As built: `import kivy` only warns about leftover packages, `add_dep_paths()` stays but does nothing (PyInstaller's own hook calls it), and `kivy/deps` is removed. The plan it was built from:
 
 **Why**
 
@@ -265,7 +268,7 @@ Added 2026-12-30, while reviewing [kivy/kivy#9783](https://github.com/kivy/kivy/
 
 **Risk:** private `kivy_deps.*` packages stop being loaded. No others are on PyPI under `kivy-deps-*`, but private ones can't be ruled out. Fallback if reviewers want to keep the loop: only add `sdl2`, `sdl2_dev` and `angle_dev` to `_OBSOLETE_DEPS`.
 
-**kivy/kivy#9783** guards this loop against a missing module spec ([#8255](https://github.com/kivy/kivy/issues/8255), reported with Nuitka on Kivy 2.x). PR I makes that unnecessary on master. `devel-2.3.x` has the same loop and still needs its `kivy_deps` packages, so the fix belongs there.
+**kivy/kivy#9783** guards this loop against a missing module spec ([#8255](https://github.com/kivy/kivy/issues/8255), reported with Nuitka on Kivy 2.x). PR I makes that unnecessary on master. `devel-2.3.x` has the same loop and still needs its `kivy_deps` packages, so the fix belongs there. #9783 was closed; the 2.3.x fix is [kivy/kivy#9789](https://github.com/kivy/kivy/pull/9789), open.
 
 ---
 
@@ -281,8 +284,8 @@ Added 2026-12-30, while reviewing [kivy/kivy#9783](https://github.com/kivy/kivy/
 | E | kivy | win_arm64 wheels — not driven, open to a contributor | B (and A’s arm64 archive) |
 | F | kivy-sdk-packager | Retire the Kivy 3 `sdl3` job; keep 2.x jobs + dmg | B on master |
 | G | kivyforge | Docs + bundle test; no code change needed — [ElliotGarbus/kivyforge#264](https://github.com/ElliotGarbus/kivyforge/pull/264) | **merged** |
-| H | kivy | Stop on incomplete Windows dependencies; deps script in deep folders — [kivy/kivy#9786](https://github.com/kivy/kivy/pull/9786) | open; then a small kivyforge guide update |
-| I | kivy | Replace the `kivy_deps` import loop with a leftover-package warning | B (merged); independent of F and H |
+| H | kivy | Stop on incomplete Windows dependencies; deps script in deep folders — [kivy/kivy#9786](https://github.com/kivy/kivy/pull/9786) | **merged**; guide update [ElliotGarbus/kivyforge#265](https://github.com/ElliotGarbus/kivyforge/pull/265) open |
+| I | kivy | Replace the `kivy_deps` import loop with a leftover-package warning — [kivy/kivy#9788](https://github.com/kivy/kivy/pull/9788) | open |
 
 ---
 
