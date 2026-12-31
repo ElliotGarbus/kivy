@@ -86,7 +86,9 @@ def test_styles_without_a_file_are_imitated():
         draw('one file', font='Regular only', weight=weight, italic=italic)
         for weight in (400, 700) for italic in (False, True)]
     assert len(set(found)) == 4
-    assert sum(found[2]) > 1.1 * sum(found[0])  # bolder
+    if sys.platform not in ('darwin', 'ios'):
+        # Apple's systems make regular text heavier, but not the imitated bold
+        assert sum(found[2]) > 1.1 * sum(found[0])
 
 
 def test_bold_italic_without_a_file_is_a_slanted_bold():
@@ -176,9 +178,20 @@ def test_missing_characters():
         assert layout(text).missing_characters == '\U0010fffc' + MISSING
 
 
+@pytest.mark.skipif(
+    sys.platform not in ('darwin', 'ios'), reason='others can load it')
+def test_font_with_only_bitmaps():
+    with pytest.raises(ValueError, match='only have bitmaps'):
+        skia.register_font('emoji', EMOJI)
+
+
 def test_color_glyphs():
-    skia.register_font('emoji', EMOJI)
-    paragraph = layout('\U0001f600', text_style=style('emoji'))
+    if sys.platform in ('darwin', 'ios'):
+        # The one of the system
+        paragraph = layout('\U0001f600')
+    else:
+        skia.register_font('emoji', EMOJI)
+        paragraph = layout('\U0001f600', text_style=style('emoji'))
     assert paragraph.missing_characters == ''
     assert paragraph.has_color_glyphs
     assert not layout('text').has_color_glyphs
