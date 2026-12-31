@@ -138,6 +138,20 @@ private:
     std::vector<sk_sp<SkTypeface>> faces;
 };
 
+// Where no font has a character, Apple's systems offer one named .LastResort,
+// which has a box for each. Without it, the character counts as missing, and
+// looks as it does on other systems.
+sk_sp<SkTypeface> unless_last_resort(sk_sp<SkTypeface> face) {
+#if defined(__APPLE__)
+    if (face) {
+        SkString family;
+        face->getFamilyName(&family);
+        if (family.equals(".LastResort")) return nullptr;
+    }
+#endif
+    return face;
+}
+
 // The fonts of the system, which are only loaded when Skia asks for one. It
 // does that when a font from a file lacks a character.
 class SystemFonts : public SkFontMgr {
@@ -162,14 +176,14 @@ protected:
             const char family[], const SkFontStyle& style,
             const char* languages[], int count,
             SkUnichar character) const override {
-        return system_fonts()->matchFamilyStyleCharacter(
-            family, style, languages, count, character);
+        return unless_last_resort(system_fonts()->matchFamilyStyleCharacter(
+            family, style, languages, count, character));
     }
     sk_sp<SkTypeface> onMatch(const Request& request) const override {
         return system_fonts()->match(request);
     }
     sk_sp<SkTypeface> onFallback(const Request& request) const override {
-        return system_fonts()->fallback(request);
+        return unless_last_resort(system_fonts()->fallback(request));
     }
     sk_sp<SkTypeface> onLegacyMakeTypeface(
             const char family[], SkFontStyle style) const override {
@@ -889,7 +903,7 @@ static bool find_grapheme(const kivy_skia_paragraph* p, int index,
         // Skia may not know the later parts of a grapheme that isn't shown
         for (int i = index - 1; i >= 0 && i > index - 32; i--)
             if (p->skia->getGlyphInfoAtUTF16Offset(p->to_utf16(i), &info)) {
-                const TextRange range = info.fGraphemeClusterTextRange;
+                const auto range = info.fGraphemeClusterTextRange;
                 if (p->from_utf16(range.end) > index)
                     *found = {p->from_utf16(range.start),
                               p->from_utf16(range.end)};

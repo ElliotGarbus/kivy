@@ -4,6 +4,7 @@ text. They're skipped if Kivy was built without Skia.
 '''
 
 import random
+import sys
 from os.path import dirname, join
 
 import pytest
@@ -15,7 +16,7 @@ FONTS = join(dirname(dirname(dirname(skia.__file__))), 'data', 'fonts')
 FIXTURES = join(dirname(__file__), 'text_fixtures', 'fonts')
 
 # Kivy's fonts and the fixtures have all of these, so the tests don't depend on
-# the system's fonts
+# the system's fonts, except for emoji on Apple's systems
 FAMILY = '\U0001f468\u200d\U0001f469\u200d\U0001f467'
 FLAG = '\U0001f1eb\U0001f1f7'
 THUMB = '\U0001f44d\U0001f3fd'
@@ -33,7 +34,12 @@ def fonts():
         'Roboto', *(join(FONTS, 'Roboto-{}.ttf'.format(style))
                     for style in ('Regular', 'Italic', 'Bold', 'BoldItalic')))
     skia.register_font('DejaVu', join(FONTS, 'DejaVuSans.ttf'))
-    skia.register_font('Emoji', join(FIXTURES, 'NotoColorEmoji-Subset.ttf'))
+    # Apple's systems can't load this one. Any other font then gets the emoji of
+    # the system.
+    skia.register_font(
+        'Emoji', join(FONTS, 'Roboto-Regular.ttf')
+        if sys.platform in ('darwin', 'ios')
+        else join(FIXTURES, 'NotoColorEmoji-Subset.ttf'))
     skia.register_font(
         'Hindi', join(FIXTURES, 'NotoSansDevanagari-Regular-Subset.ttf'))
     skia.register_font(

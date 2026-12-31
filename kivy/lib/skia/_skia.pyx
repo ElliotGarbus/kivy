@@ -7,6 +7,7 @@ Cython wrapper around the parts of Skia that Kivy uses. The C++ code is in
 
 import os
 import struct
+import sys
 from collections import namedtuple
 from math import ceil, floor
 
@@ -303,7 +304,12 @@ cdef object _load_font(path):
     if number is None:
         number = kivy_skia_load_font(path.encode('utf-8'))
         if number < 0:
-            raise ValueError('Skia could not load the font {}'.format(path))
+            message = 'Skia could not load the font {}'.format(path)
+            if sys.platform in ('darwin', 'ios'):
+                message += (
+                    '. Apple\'s systems have no support for fonts that only '
+                    'have bitmaps, such as some color emoji fonts.')
+            raise ValueError(message)
         _files[key] = number
     return number
 
@@ -314,6 +320,10 @@ def register_font(str name, regular, italic=None, bold=None, bold_italic=None):
     :meth:`LabelBase.register() <kivy.core.text.LabelBase.register>`, but the
     paths have to be complete. For a style without a file, Skia makes the letters
     of another one bolder or slanted.
+
+    Apple's systems can't load a font that only has bitmaps, such as the usual
+    file of Noto Color Emoji. They have a color emoji font of their own, which
+    is used for characters that a font lacks.
 
     A name can be registered again. That only affects new styles. Register fonts
     on the main thread; other threads can lay out text meanwhile.
