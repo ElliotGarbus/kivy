@@ -825,10 +825,18 @@ public:
         if (bars) return;
         // y is the baseline. It can be the top of the next line.
         line = paragraph->line_at(origin.fY + y - 0.5f);
-        if (hidden()) return;
-        canvas->drawTextBlob(blob, x + dx(), to_pixel(y + dy()),
+        // There is none if no character has a glyph
+        if (hidden() || !blob) return;
+        const SkPoint at = {x + dx(), to_pixel(y + dy())};
+        canvas->drawTextBlob(blob, at.fX, at.fY,
                              only_outline ? outline : color_of(paint));
+        const float margin = 2 + (only_outline ? outline.getStrokeWidth() : 0);
+        touched.join(
+            blob->bounds().makeOffset(at).makeOutset(margin, margin));
     }
+
+    // Around what was painted, before the canvas moves it
+    const SkRect& painted() const { return touched; }
 
     // Skia draws an underline with one of these three. Before that, it moves
     // the origin to the top left of the line. Like the baseline, underlines go
@@ -849,6 +857,7 @@ public:
         canvas->save();
         canvas->translate(dx(), dy());
         canvas->drawPath(path, decoration(style));
+        touched.join(path.getBounds().makeOffset(dx(), dy()).makeOutset(2, 2));
         canvas->restore();
     }
 
@@ -893,10 +902,12 @@ private:
         const float height = std::max(1.f, std::round(rect.height()));
         const SkRect bar =
             SkRect::MakeXYWH(rect.fLeft + dx(), top, rect.width(), height);
-        if (bars)
+        if (bars) {
             (*bars)[line].join(bar);
-        else
+        } else {
             canvas->drawRect(bar, decoration(style));
+            touched.join(bar.makeOutset(2, 2));
+        }
     }
 
     const kivy_skia_paragraph* paragraph;
@@ -907,10 +918,48 @@ private:
     SkPaint outline;
     bool only_outline = false;
     std::vector<SkRect>* bars = nullptr;
+    SkRect touched = SkRect::MakeEmpty();
     SkPoint origin = {0, 0};
     std::vector<SkPoint> origins;   // saved
     int line = 0;
 };
+
+// Skia makes the transparent pixels around a letter black. That shows as a dark
+// edge when the texture is scaled, so they get the color that is next to them.
+void color_edges(const kivy_skia_target* target, const SkRect& painted) {
+    SkIRect area;
+    if (!area.intersect(painted.roundOut(),
+                        SkIRect::MakeWH(target->width, target->height)))
+        return;
+    uint32_t* pixels = static_cast<uint32_t*>(target->pixels);
+    constexpr uint32_t alpha = 0xFF000000;
+    for (int y = area.fTop; y < area.fBottom; y++) {
+        const int top = std::max(y - 1, 0);
+        const int bottom = std::min(y + 1, target->height - 1);
+        uint32_t* row = pixels + (size_t)y * target->width;
+        const uint32_t* rows[] = {pixels + (size_t)top * target->width, row,
+                                  pixels + (size_t)bottom * target->width};
+        const auto column = [&](int x) {
+            return x < 0 || x >= target->width
+                       ? 0 : (rows[0][x] | rows[1][x] | rows[2][x]) & alpha;
+        };
+        uint32_t left = column(area.fLeft - 1), middle = column(area.fLeft);
+        for (int x = area.fLeft; x < area.fRight; x++) {
+            const uint32_t right = column(x + 1);
+            if ((left | middle | right) && !(row[x] & alpha)) {
+                // The one that is the least transparent
+                uint32_t best = 0;
+                for (int i = std::max(x - 1, 0);
+                     i <= std::min(x + 1, target->width - 1); i++)
+                    for (const uint32_t* near : rows)
+                        if ((near[i] & alpha) > (best & alpha)) best = near[i];
+                row[x] = best & ~alpha;
+            }
+            left = middle;
+            middle = right;
+        }
+    }
+}
 
 }  // namespace
 
@@ -923,15 +972,20 @@ int kivy_skia_paragraph_paint(
     if (paragraph->length == 0) return 1;
     SkCanvas* canvas = surface->getCanvas();
     canvas->translate((float)x, (float)(y - paragraph->lines[first].top));
+    SkRect painted = SkRect::MakeEmpty();
     if (outline_width > 0) {
         LinePainter painter(paragraph, canvas, target->is_mask, first, last,
                             offsets);
         painter.set_outline(outline_width, outline_color);
         paragraph->skia->paint(&painter, 0, 0);
+        painted = painter.painted();
     }
     LinePainter painter(paragraph, canvas, target->is_mask, first, last,
                         offsets);
     paragraph->skia->paint(&painter, 0, 0);
+    painted.join(painter.painted());
+    if (!target->is_mask)
+        color_edges(target, canvas->getLocalToDeviceAs3x3().mapRect(painted));
     return 1;
 }
 
