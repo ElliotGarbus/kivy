@@ -10,7 +10,9 @@ It's only built when Skia's static libraries are found. See
 '''
 
 from kivy.lib.skia._skia import (
-    MILESTONE, SkiaMask, SkiaSurface, count_system_families, init_icu)
+    MILESTONE, Line, Paragraph, Placeholder, SkiaSurface, TextStyle,
+    count_system_families, init_icu, register_font, uses_system_fonts)
 
 __all__ = (
-    'MILESTONE', 'SkiaMask', 'SkiaSurface', 'count_system_families', 'init_icu')
+    'MILESTONE', 'Line', 'Paragraph', 'Placeholder', 'SkiaSurface', 'TextStyle',
+    'count_system_families', 'init_icu', 'register_font', 'uses_system_fonts')

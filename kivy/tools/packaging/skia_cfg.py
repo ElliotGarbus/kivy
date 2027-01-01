@@ -29,7 +29,7 @@ MOBILE_PLATFORMS = {
 }
 
 # The C++ sources of the extension, in kivy/lib/skia
-SOURCES = ['skia_glue.cpp', 'fontconfig_shim.cpp']
+SOURCES = ['skia_glue.cpp', 'skia_paragraph.cpp', 'fontconfig_shim.cpp']
 
 # The text libraries, each before the ones it uses. They already contain
 # HarfBuzz, ICU and FreeType.
